@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="google-adsense-account" content="ca-pub-3460345178700798">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3460345178700798" crossorigin="anonymous"></script>
+<title>Korean Name to English – Romanization Converter (Revised Romanization)</title>
+<meta name="description" content="Write a Korean name in English letters. Uses the official Revised Romanization rules for names, and shows the common passport spelling of the family name (Kim, Lee, Park…).">
+<link rel="canonical" href="https://yeogreenji.github.io/korean-name-romanization/">
+<style>
+:root{--bg:#fafaf7;--fg:#1d1d1b;--muted:#5d5d58;--card:#fff;--line:#e4e2dc;--accent:#1f5fbf}
+@media (prefers-color-scheme:dark){:root{--bg:#17181a;--fg:#ececea;--muted:#a3a39e;--card:#202124;--line:#34363a;--accent:#7fb0ff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+main{max-width:760px;margin:0 auto;padding:24px 16px 48px}h1{font-size:1.6rem;margin:8px 0}a{color:var(--accent)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin:16px 0}
+label{display:block;font-weight:600;margin:8px 0 4px}input[type=text]{font:inherit;font-size:1.2rem;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg);width:100%;max-width:320px}
+table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}td.n{font-size:1.3rem;font-weight:700;word-break:break-word}
+.muted{color:var(--muted);font-size:.92rem}nav{font-size:.9rem}
+</style>
+</head>
+<body>
+<main>
+<nav><a href="/">Free Korean-language tools</a></nav>
+<h1>Korean Name to English (Romanization)</h1>
+<p>Type a Korean name in Hangul, family name first. You get the official romanization and the spelling most people use for the family name.</p>
+<div class="card">
+<label for="name">Korean name</label><input type="text" id="name" value="홍길동" autocomplete="off">
+<label><input type="checkbox" id="hy"> Hyphen between given-name syllables (Gil-dong)</label>
+</div>
+<div class="card">
+<table>
+<tr><th>Official (Revised Romanization)</th><td class="n" id="rr">–</td></tr>
+<tr><th>Common family-name spelling</th><td class="n" id="common">–</td></tr>
+<tr><th>Family name / given name</th><td id="split">–</td></tr>
+</table>
+<p class="muted" id="note"></p>
+</div>
+<h2>How names are romanized</h2>
+<p>Korea's official system is the Revised Romanization of Korean (2000). For personal names it has three special rules: the family name comes first and is written separately; sound changes between the syllables of a given name are not written (한복남 → Han Boknam, 홍빛나 → Hong Bitna); and a hyphen may be used between given-name syllables (Bok-nam). When a syllable ends in a consonant and the next starts with a vowel (석우), this tool adds the hyphen automatically (Seok-u) so the name is not misread as Seo-ku.</p>
+<p>Many family names have older spellings that almost everyone still uses on passports and in media, such as Kim (김, official Gim), Lee (이, official I) and Park (박, official Bak). The second row shows that common spelling.</p>
+<h2>FAQ</h2>
+<p><strong>Is this my passport spelling?</strong> Not necessarily. A Korean passport keeps the spelling chosen when it was first issued, and family members often share it. Use this tool for a standard spelling, and check existing documents first.</p>
+<p><strong>Two-syllable family names?</strong> Names that start with 남궁, 황보, 제갈, 선우, 독고, 사공, 서문 or 동방 and have three or more syllables are split as two-syllable family names.</p>
+<p class="muted">Converted in your browser. Nothing is sent anywhere.</p>
+</main>
+<script>
+var I=['g','kk','n','d','tt','r','m','b','pp','s','ss','','j','jj','ch','k','t','p','h'];
+var V=['a','ae','ya','yae','eo','e','yeo','ye','o','wa','wae','oe','yo','u','wo','we','wi','yu','eu','ui','i'];
+var F=['','k','k','k','n','n','n','t','l','k','m','l','l','l','p','l','m','p','p','t','t','ng','t','t','k','t','p','t'];
+var C={'김':'Kim','이':'Lee','박':'Park','최':'Choi','정':'Jung','강':'Kang','조':'Cho','윤':'Yoon','장':'Jang','임':'Lim','한':'Han','오':'Oh','서':'Seo','신':'Shin','권':'Kwon','황':'Hwang','안':'Ahn','송':'Song','류':'Ryu','유':'Yoo','전':'Jeon','홍':'Hong','고':'Ko','문':'Moon','양':'Yang','손':'Son','배':'Bae','백':'Baek','허':'Heo','노':'Noh','남':'Nam','심':'Shim','하':'Ha','곽':'Kwak','성':'Sung','차':'Cha','주':'Joo','우':'Woo','구':'Koo','민':'Min','나':'Na','진':'Jin','지':'Ji','엄':'Um','채':'Chae','원':'Won','천':'Cheon','방':'Bang','공':'Kong','현':'Hyun','남궁':'Namgoong','황보':'Hwangbo','제갈':'Jegal','선우':'Sunwoo','독고':'Dokgo','사공':'Sagong','서문':'Seomun','동방':'Dongbang'};
+var TWO=['남궁','황보','제갈','선우','독고','사공','서문','동방'];
+function parts(ch){var c=ch.charCodeAt(0)-0xAC00;if(c<0||c>11171)return null;return [Math.floor(c/588),Math.floor((c%588)/28),c%28]}
+function rom(s,hy){var out='';var prevF=-1;for(var k=0;k<s.length;k++){var p=parts(s[k]);if(!p)return null;var ini=I[p[0]];if(p[0]===5&&prevF===8)ini='l';if(k>0)out+=(hy||(p[0]===11&&prevF>0))?'-':'';out+=ini+V[p[1]]+F[p[2]];prevF=p[2]}return out}
+function cap(x){return x.charAt(0).toUpperCase()+x.slice(1)}
+function conv(){var raw=document.getElementById('name').value.replace(/\s+/g,'');var hy=document.getElementById('hy').checked;var n=document.getElementById('note');
+var set=function(a,b,c){document.getElementById('rr').textContent=a;document.getElementById('common').textContent=b;document.getElementById('split').textContent=c};
+if(!raw){set('–','–','–');n.textContent='Type a name in Hangul.';return}
+if(!/^[가-힣]+$/.test(raw)){set('–','–','–');n.textContent='Use complete Hangul syllables only (for example 김민준).';return}
+var fl=(raw.length>=3&&TWO.indexOf(raw.slice(0,2))>=0)?2:1;if(raw.length===1)fl=1;
+var fam=raw.slice(0,fl),giv=raw.slice(fl);
+var fr=cap(rom(fam,false));var gr=giv?cap(rom(giv,hy)):'';
+var rr=gr?fr+' '+gr:fr;var cm=C[fam]?(gr?C[fam]+' '+gr:C[fam]):rr;
+set(rr,cm,fam+' / '+(giv||'–'));n.textContent=C[fam]?'Common spelling of '+fam+': '+C[fam]+'.':'No widely used alternative spelling listed for '+fam+'.'}
+document.getElementById('name').addEventListener('input',conv);document.getElementById('hy').addEventListener('change',conv);conv();
+</script>
+</body>
+</html>
