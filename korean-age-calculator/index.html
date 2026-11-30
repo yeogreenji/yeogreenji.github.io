@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="google-adsense-account" content="ca-pub-3460345178700798">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3460345178700798" crossorigin="anonymous"></script>
+<title>Korean Age Calculator (2026) – International, Korean and Year Age</title>
+<meta name="description" content="Find your Korean age, international age (만 나이) and year age (연 나이) for any date. Explains which age Korea uses since the June 2023 law change.">
+<link rel="canonical" href="https://yeogreenji.github.io/korean-age-calculator/">
+<style>
+:root{--bg:#fafaf7;--fg:#1d1d1b;--muted:#5d5d58;--card:#fff;--line:#e4e2dc;--accent:#1f5fbf}
+@media (prefers-color-scheme:dark){:root{--bg:#17181a;--fg:#ececea;--muted:#a3a39e;--card:#202124;--line:#34363a;--accent:#7fb0ff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+main{max-width:760px;margin:0 auto;padding:24px 16px 48px}h1{font-size:1.6rem;margin:8px 0}a{color:var(--accent)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin:16px 0}
+label{display:block;font-weight:600;margin:8px 0 4px}input{font:inherit;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg);width:100%;max-width:260px}
+table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid var(--line);padding:8px;text-align:left}td.n{font-size:1.4rem;font-weight:700}
+.muted{color:var(--muted);font-size:.92rem}nav{font-size:.9rem}
+</style>
+</head>
+<body>
+<main>
+<nav><a href="/">Free Korean-language tools</a></nav>
+<h1>Korean Age Calculator</h1>
+<p>Enter your birth date. You get all three ages used in Korea and which one applies where.</p>
+<div class="card">
+<label for="birth">Birth date</label><input type="date" id="birth" value="2000-01-01">
+<label for="ref">Age on (default: today)</label><input type="date" id="ref">
+</div>
+<div class="card">
+<table>
+<tr><th>International age (만 나이)</th><td class="n" id="intl">–</td></tr>
+<tr><th>Year age (연 나이)</th><td class="n" id="year">–</td></tr>
+<tr><th>Traditional Korean age (세는 나이)</th><td class="n" id="korean">–</td></tr>
+</table>
+<p class="muted" id="note"></p>
+</div>
+<h2>Which age does Korea use now?</h2>
+<p>Since 28 June 2023, Korean law and government services use <strong>international age</strong> (만 나이), the same age used in most countries. Some laws still use <strong>year age</strong> (연 나이 = this year minus birth year), for example the Youth Protection Act (buying alcohol and tobacco) and the Military Service Act. The <strong>traditional Korean age</strong> (everyone turns one at birth and gets a year older on 1 January) has no legal use, but people still say it in daily life.</p>
+<h2>How each age is calculated</h2>
+<ul>
+<li><strong>International age</strong>: full years since birth. It goes up on your birthday. If you were born on 29 February, this tool counts your birthday as 1 March in non-leap years.</li>
+<li><strong>Year age</strong>: reference year − birth year.</li>
+<li><strong>Korean age</strong>: reference year − birth year + 1.</li>
+</ul>
+<h2>FAQ</h2>
+<p><strong>Why is my Korean age one or two years higher?</strong> Korean age starts at 1 and goes up every 1 January, so it is 1 year higher than international age after your birthday and 2 years higher before it.</p>
+<p><strong>Do Korean idols' ages still use Korean age?</strong> Official profiles now usually use international age or just the birth year. Fans often still mention Korean age.</p>
+<p class="muted">Calculated in your browser. Nothing is sent anywhere.</p>
+</main>
+<script>
+function p(v){if(!v)return null;var a=v.split('-').map(Number);return {y:a[0],m:a[1],d:a[2]}}
+function intlAge(b,r){var a=r.y-b.y;var bm=b.m,bd=b.d;var leap=(r.y%4===0&&r.y%100!==0)||r.y%400===0;if(bm===2&&bd===29&&!leap){bm=3;bd=1}if(r.m<bm||(r.m===bm&&r.d<bd))a--;return a}
+function calc(){var b=p(document.getElementById('birth').value),r=p(document.getElementById('ref').value);var n=document.getElementById('note');
+if(!b||!r){n.textContent='Enter both dates.';return}
+if(b.y*10000+b.m*100+b.d>r.y*10000+r.m*100+r.d){['intl','year','korean'].forEach(function(i){document.getElementById(i).textContent='–'});n.textContent='Birth date is after the reference date.';return}
+var i=intlAge(b,r);document.getElementById('intl').textContent=i;document.getElementById('year').textContent=r.y-b.y;document.getElementById('korean').textContent=r.y-b.y+1;n.textContent='Ages on '+document.getElementById('ref').value+'.'}
+var t=new Date();document.getElementById('ref').value=t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');
+document.getElementById('birth').addEventListener('input',calc);document.getElementById('ref').addEventListener('input',calc);calc();
+</script>
+</body>
+</html>
