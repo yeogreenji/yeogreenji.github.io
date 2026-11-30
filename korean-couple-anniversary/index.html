@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="google-adsense-account" content="ca-pub-3460345178700798">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3460345178700798" crossorigin="anonymous"></script>
+<title>Korean Couple 100 Days Calculator – 100th, 200th, 1000th Day Anniversaries</title>
+<meta name="description" content="Korean couples celebrate 100 days, 200 days and 1000 days together. Enter the day you started dating to get every anniversary date and today's day count.">
+<link rel="canonical" href="https://yeogreenji.github.io/korean-couple-anniversary/">
+<style>
+:root{--bg:#fafaf7;--fg:#1d1d1b;--muted:#5d5d58;--card:#fff;--line:#e4e2dc;--accent:#1f5fbf}
+@media (prefers-color-scheme:dark){:root{--bg:#17181a;--fg:#ececea;--muted:#a3a39e;--card:#202124;--line:#34363a;--accent:#7fb0ff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+main{max-width:760px;margin:0 auto;padding:24px 16px 48px}h1{font-size:1.6rem;margin:8px 0}a{color:var(--accent)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin:16px 0}
+label{display:block;font-weight:600;margin:8px 0 4px}input[type=date]{font:inherit;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg);width:100%;max-width:260px}
+table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left}.big{font-size:1.4rem;font-weight:700}
+.past{color:var(--muted)}.muted{color:var(--muted);font-size:.92rem}nav{font-size:.9rem}
+</style>
+</head>
+<body>
+<main>
+<nav><a href="/">Free Korean-language tools</a></nav>
+<h1>Korean Couple Anniversary Calculator (100 Days)</h1>
+<p>In Korea, couples count the days they have been together and celebrate every 100 days (백일) as well as yearly anniversaries. Enter your first day together.</p>
+<div class="card">
+<label for="start">First day together</label><input type="date" id="start" value="2026-01-01">
+<label for="ref">Today (or another date)</label><input type="date" id="ref">
+<label><input type="checkbox" id="k" checked> Count the first day as day 1 (Korean custom)</label>
+</div>
+<div class="card">
+<p>On <span id="refd">–</span> you are on <span class="big" id="dn">–</span></p>
+<table><thead><tr><th>Anniversary</th><th>Date</th><th>Weekday</th></tr></thead><tbody id="list"></tbody></table>
+</div>
+<h2>How Korean couples count days</h2>
+<p>Most Korean couples count the day they started dating as day 1 (사귄 날 = 1일). So the 100th day falls 99 days after the first day. If you count the first day as day 0, every date moves one day later. The checkbox switches between the two.</p>
+<p>Yearly anniversaries (1주년, 2주년…) fall on the same calendar date each year. If you started on 29 February, this tool uses 28 February in non-leap years.</p>
+<h2>FAQ</h2>
+<p><strong>What do couples do on the 100th day?</strong> It is often the first big celebration: a dinner, flowers or couple rings. The 22nd day (투투) and 1000th day are also celebrated by some couples.</p>
+<p class="muted">Calculated in your browser. Nothing is sent anywhere.</p>
+</main>
+<script>
+var W=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+function d(v){if(!v)return null;var a=v.split('-').map(Number);return new Date(Date.UTC(a[0],a[1]-1,a[2]))}
+function f(x){return x.toISOString().slice(0,10)}
+function add(x,n){return new Date(x.getTime()+n*86400000)}
+function yr(s,y){var m=s.getUTCMonth(),dd=s.getUTCDate();var t=new Date(Date.UTC(s.getUTCFullYear()+y,m,dd));if(t.getUTCMonth()!==m)t=new Date(Date.UTC(s.getUTCFullYear()+y,m+1,0));return t}
+function run(){var s=d(document.getElementById('start').value),r=d(document.getElementById('ref').value),k=document.getElementById('k').checked;var L=document.getElementById('list');L.innerHTML='';
+if(!s||!r){document.getElementById('dn').textContent='–';return}
+var off=k?1:0;var diff=Math.round((r-s)/86400000);document.getElementById('refd').textContent=f(r);
+document.getElementById('dn').textContent=diff<0?'not started yet':'day '+(diff+off);
+var rows=[];rows.push(['22 days (투투)',add(s,22-off)]);for(var n=100;n<=1000;n+=100)rows.push([n+' days',add(s,n-off)]);for(var y=1;y<=10;y++)rows.push([y+(y===1?' year':' years')+' ('+y+'주년)',yr(s,y)]);
+rows.sort(function(a,b){return a[1]-b[1]});
+rows.forEach(function(x){var tr=document.createElement('tr');if(x[1]<r)tr.className='past';tr.innerHTML='<td>'+x[0]+'</td><td>'+f(x[1])+'</td><td>'+W[x[1].getUTCDay()]+'</td>';L.appendChild(tr)})}
+var t=new Date();document.getElementById('ref').value=t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');
+['start','ref','k'].forEach(function(i){document.getElementById(i).addEventListener('input',run);document.getElementById(i).addEventListener('change',run)});run();
+</script>
+</body>
+</html>
