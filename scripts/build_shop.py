@@ -484,10 +484,34 @@ def build(products: list[dict]) -> None:
     update_sitemap(products, today)
 
 
+INDEXNOW_KEY = "4cd57d19f93e07cb6425caeacbf15b77"  # served at /4cd57d19f93e07cb6425caeacbf15b77.txt
+
+
+def indexnow(paths: list[str]) -> None:
+    """Tell Bing, Naver, Yandex and Seznam about changed pages (free, no account)."""
+    urls = sorted({f"{SITE}{p}" for p in paths})
+    if not urls:
+        return
+    body = json.dumps({"host": "yeogreenji.github.io", "key": INDEXNOW_KEY,
+                       "keyLocation": f"{SITE}/{INDEXNOW_KEY}.txt", "urlList": urls}).encode()
+    for endpoint in ("https://api.indexnow.org/indexnow", "https://searchadvisor.naver.com/indexnow"):
+        try:
+            req = urllib.request.Request(endpoint, data=body, method="POST",
+                                         headers={"Content-Type": "application/json; charset=utf-8", "User-Agent": UA})
+            with urllib.request.urlopen(req, timeout=30) as r:
+                print(f"indexnow {endpoint}: {r.status} ({len(urls)} urls)")
+        except Exception as e:  # never fail the sync over a ping
+            print(f"indexnow {endpoint}: {e}")
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--offline", action="store_true", help="rebuild from shop/products.json")
+    ap.add_argument("--indexnow", nargs="*", metavar="PATH", help="only ping IndexNow for these site paths")
     args = ap.parse_args()
+    if args.indexnow is not None:
+        indexnow(args.indexnow)
+        return 0
     cache = SHOP / "products.json"
     old = json.loads(cache.read_text(encoding="utf-8")) if cache.exists() else []
     if args.offline:
