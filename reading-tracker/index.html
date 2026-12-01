@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="google-adsense-account" content="ca-pub-3460345178700798">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3460345178700798" crossorigin="anonymous"></script>
+<title>Free Reading Tracker for Google Sheets (2027) + Reading Goal Calculator</title>
+<meta name="description" content="Copy a free reading tracker for Google Sheets: log books, ratings and pages, and watch your yearly goal fill in. Plus a calculator for how many books per month and pages per day you need.">
+<link rel="canonical" href="https://yeogreenji.github.io/reading-tracker/">
+<meta property="og:title" content="Free Reading Tracker for Google Sheets (2027)">
+<meta property="og:description" content="Book log, goal progress and books per month. Free copy plus a reading goal calculator.">
+<meta property="og:image" content="https://yeogreenji.github.io/reading-tracker/preview.png">
+<meta property="og:type" content="article">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Free Reading Tracker for Google Sheets (2027) + Reading Goal Calculator","datePublished":"2026-12-01","inLanguage":"en","image":"https://yeogreenji.github.io/reading-tracker/preview.png","author":{"@type":"Organization","name":"BRIE"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Is the reading tracker really free?","acceptedAnswer":{"@type":"Answer","text":"Yes. The Lite version is a free Google Sheets copy for up to 30 books with a dashboard. You need a free Google account to make a copy."}},
+{"@type":"Question","name":"How many books a month do I need to read to hit my goal?","acceptedAnswer":{"@type":"Answer","text":"Divide what is left of your goal by the months left in the year. For a goal of 24 books with 20 still to read and 10 months left, that is 2 books a month."}},
+{"@type":"Question","name":"Does it work in Excel?","acceptedAnswer":{"@type":"Answer","text":"Yes. In Google Sheets choose File, Download, Microsoft Excel to keep an .xlsx copy."}}]}</script>
+<style>
+:root{--bg:#faf9fc;--fg:#1f1c26;--muted:#5e5a68;--card:#fff;--line:#e5e1ec;--accent:#5b4a8b;--soft:#f1edf8}
+@media (prefers-color-scheme:dark){:root{--bg:#16141b;--fg:#ecebf0;--muted:#a7a2b3;--card:#1f1c26;--line:#36323f;--accent:#b6a4ef;--soft:#26222f}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:760px;margin:0 auto;padding:24px 16px 48px}h1{font-size:1.65rem;line-height:1.3;margin:8px 0}h2{font-size:1.2rem;margin-top:2rem}a{color:var(--accent)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:16px 0}
+img{max-width:100%;height:auto;border-radius:10px;border:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}label{display:block;font-size:.9rem;color:var(--muted)}
+input{font:inherit;width:100%;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg)}
+.out{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}.out div{background:var(--soft);border-radius:10px;padding:10px}.big{font-size:1.5rem;font-weight:700;color:var(--accent)}
+.cta{display:inline-block;margin:6px 8px 0 0;padding:11px 16px;border-radius:10px;background:var(--accent);color:var(--bg);text-decoration:none;font-weight:600}
+.muted{color:var(--muted);font-size:.92rem}nav{font-size:.9rem}
+@media (max-width:540px){.grid,.out{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<main>
+<nav><a href="/">Free tools</a> · Reading tracker</nav>
+<h1>Free Reading Tracker for Google Sheets (2027)</h1>
+<p>A reading log that does the counting for you. Add a book, mark it Finished, and the dashboard updates: books finished, progress toward your yearly goal, pages read, average rating and books per month.</p>
+<p><a class="cta" href="https://docs.google.com/spreadsheets/d/1UPHLjJHqOj7zB4RC8roa8veabbGJbmo6ujSk-hqojqw/copy">Make a free copy (Google Sheets)</a></p>
+<p class="muted">Opens Google's "Make a copy" screen. The copy goes to your own Google Drive; nothing is shared with us.</p>
+<img src="preview.png" alt="Reading tracker dashboard preview: books finished, goal percentage, pages and average rating, with books per month chart" width="1280" height="720" loading="lazy">
+
+<h2>Reading goal calculator</h2>
+<div class="card">
+<div class="grid">
+<label>Yearly goal (books)<input id="goal" type="number" min="1" value="24"></label>
+<label>Books finished so far<input id="done" type="number" min="0" value="3"></label>
+<label>Average pages per book<input id="pages" type="number" min="1" value="320"></label>
+</div>
+<div class="out" id="out"></div>
+<p class="muted" id="note"></p>
+</div>
+
+<h2>What's in the free tracker</h2>
+<ul>
+<li><b>Library:</b> up to 30 books with title, author, genre, format, status, start and finish dates, pages and a 1–5 star rating.</li>
+<li><b>Dashboard:</b> books finished, goal progress, pages read, average rating, books reading now and to read, and books and pages per month.</li>
+<li><b>Settings:</b> change the year, your book and page goals, and the genre list.</li>
+</ul>
+
+<h2>How to set it up in 2 minutes</h2>
+<ol>
+<li>Click <b>Make a free copy</b> above and sign in to Google if asked.</li>
+<li>Open <b>Settings</b> and type your yearly goal.</li>
+<li>Go to <b>Library</b>, replace the example book with your first one, and pick a status from the dropdown.</li>
+<li>When you finish a book, set the status to <b>Finished</b> and add the finish date. That is what counts toward the goal.</li>
+</ol>
+
+<h2>Tips that keep a reading log going</h2>
+<ul>
+<li>Log the book when you start it, not when you finish. Half the habit is opening the sheet.</li>
+<li>Set a goal you can beat. Hitting 110% of 12 books feels better than 60% of 40.</li>
+<li>Use <b>Did Not Finish</b> without guilt. It keeps your stats honest and your list moving.</li>
+</ul>
+
+<h2>FAQ</h2>
+<p><b>Is it really free?</b> Yes. The Lite version is free for up to 30 books. You need a free Google account to make a copy.</p>
+<p><b>Does it work in Excel?</b> Yes. In Google Sheets choose File → Download → Microsoft Excel (.xlsx).</p>
+<p><b>Can I use it on my phone?</b> Adding books works in the Google Sheets app. The dashboard is easiest to read on a computer or tablet.</p>
+
+<p class="muted">Also free: <a href="/debt-payoff-calculator/">debt payoff calculator</a>.</p>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+function calc(){
+  const goal=Math.max(1,+$('goal').value||1),done=Math.max(0,+$('done').value||0),pages=Math.max(1,+$('pages').value||1);
+  const now=new Date(),end=new Date(now.getFullYear(),11,31),start=new Date(now.getFullYear(),0,1);
+  const daysLeft=Math.max(1,Math.ceil((end-now)/864e5)+1),monthsLeft=Math.max(1,12-now.getMonth()-(now.getDate()>15?0.5:0));
+  const left=Math.max(0,goal-done),elapsed=Math.max(1,Math.ceil((now-start)/864e5));
+  const pace=done/elapsed*365;
+  $('out').innerHTML=`<div><div class="big">${left}</div>books to go</div><div><div class="big">${(left/monthsLeft).toFixed(1)}</div>books per month</div><div><div class="big">${Math.ceil(left*pages/daysLeft)}</div>pages per day</div>`;
+  $('note').textContent=left===0?'Goal reached. Time to raise it?':`At your current pace you would finish about ${Math.round(pace)} books this year. ${daysLeft} days left.`;
+}
+['goal','done','pages'].forEach(i=>$(i).addEventListener('input',calc));calc();
+</script>
+</body>
+</html>
