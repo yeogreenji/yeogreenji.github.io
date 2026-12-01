@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="google-adsense-account" content="ca-pub-3460345178700798">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3460345178700798" crossorigin="anonymous"></script>
+<title>Defect Density (D0) From Yield Calculator – Poisson, Murphy, Seeds</title>
+<meta name="description" content="Free calculator that works backwards from die yield and die area to defect density D0, and scales yield to a different die size. Poisson, Murphy, Moore, Seeds and negative binomial models.">
+<link rel="canonical" href="https://yeogreenji.github.io/defect-density-calculator/">
+<style>
+:root{--bg:#fafaf7;--fg:#1d1d1b;--muted:#5d5d58;--card:#fff;--line:#e4e2dc;--accent:#1f5fbf}
+@media (prefers-color-scheme:dark){:root{--bg:#17181a;--fg:#ececea;--muted:#a3a39e;--card:#202124;--line:#34363a;--accent:#7fb0ff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+main{max-width:860px;margin:0 auto;padding:24px 16px 48px}h1{font-size:1.6rem;margin:8px 0}a{color:var(--accent)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin:16px 0}
+.grid{display:grid;gap:10px 16px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+label{display:block;font-weight:600;font-size:.92rem;margin:0 0 4px}input{font:inherit;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg);width:100%}
+table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;font-variant-numeric:tabular-nums}td.r,th.r{text-align:right}
+.muted{color:var(--muted);font-size:.92rem}nav{font-size:.9rem}.wrap{overflow-x:auto}code{font-size:.92em}
+</style>
+</head>
+<body>
+<main>
+<nav><a href="/">Free tools</a> · <a href="/die-per-wafer-calculator/">Die per wafer calculator</a> · <a href="/thermal-oxidation-calculator/">Thermal oxidation calculator</a></nav>
+<h1>Defect Density (D₀) From Yield Calculator</h1>
+<p>Know the yield of one die and want the defect density behind it? Or want to predict the yield of a bigger or smaller die on the same process? Enter the measured yield and die area. Each yield model gives its own D₀ and its own prediction for the new die size.</p>
+
+<div class="card">
+<div class="grid">
+<div><label for="y">Measured die yield (%)</label><input id="y" type="number" step="0.1" min="0.1" max="99.99" value="80"></div>
+<div><label for="a">Die area (mm²)</label><input id="a" type="number" step="0.1" min="0.01" value="100"></div>
+<div><label for="a2">New die area to predict (mm²)</label><input id="a2" type="number" step="0.1" min="0.01" value="400"></div>
+<div><label for="al">Clustering α (neg. binomial)</label><input id="al" type="number" step="0.1" min="0.1" value="3"></div>
+</div>
+<p class="muted" id="err" role="alert"></p>
+</div>
+
+<div class="card" aria-live="polite">
+<div class="wrap"><table>
+<thead><tr><th>Model</th><th>Yield formula</th><th class="r">D₀ (defects/cm²)</th><th class="r">Predicted yield, new die</th></tr></thead>
+<tbody id="tab"></tbody>
+</table></div>
+<p class="muted">The same measured yield implies a different D₀ in each model, because each model assumes a different spread of defects. Compare the predicted yields rather than D₀ values across models.</p>
+</div>
+
+<h2>How it works</h2>
+<p>Each model gives yield <code>Y</code> as a function of <code>AD = A·D₀</code> (die area in cm² × defect density). The calculator solves for <code>AD</code> from the measured yield, divides by the die area to get D₀, then puts D₀ back into the same model with the new die area.</p>
+<ul>
+<li><strong>Poisson</strong>: <code>Y = e^(−AD)</code>, so <code>AD = −ln Y</code>.</li>
+<li><strong>Moore</strong>: <code>Y = e^(−√AD)</code>, so <code>AD = (ln Y)²</code>.</li>
+<li><strong>Seeds</strong>: <code>Y = 1/(1 + AD)</code>, so <code>AD = 1/Y − 1</code>.</li>
+<li><strong>Negative binomial</strong>: <code>Y = (1 + AD/α)^(−α)</code>, so <code>AD = α·(Y^(−1/α) − 1)</code>.</li>
+<li><strong>Murphy</strong>: <code>Y = ((1 − e^(−AD))/AD)²</code>. This has no closed-form inverse, so it is solved numerically (bisection to 10⁻¹² precision).</li>
+</ul>
+<p>These models describe random defect yield only. If your measured yield includes parametric or systematic losses, the D₀ you get will be too high.</p>
+
+<h2>FAQ</h2>
+<p><strong>Which model should I use?</strong> Poisson is the most pessimistic for large dies; Seeds is the most optimistic. Murphy and negative binomial are common middle choices. If you have yields from two different die sizes on the same process, pick the model whose prediction matches the second one.</p>
+<p><strong>Why does yield fall so fast for big dies?</strong> A bigger die is more likely to catch at least one killer defect. With Poisson, quadrupling the area raises the yield to the fourth power: 80% becomes about 41%.</p>
+<p class="muted">Calculated in your browser. Nothing is sent anywhere.</p>
+</main>
+<script>
+var M={poisson:{n:'Poisson',f:'e^(−AD)',y:function(x){return Math.exp(-x)},inv:function(Y){return -Math.log(Y)}},
+moore:{n:'Moore',f:'e^(−√AD)',y:function(x){return Math.exp(-Math.sqrt(x))},inv:function(Y){var l=Math.log(Y);return l*l}},
+seeds:{n:'Seeds',f:'1/(1+AD)',y:function(x){return 1/(1+x)},inv:function(Y){return 1/Y-1}},
+murphy:{n:'Murphy',f:'((1−e^(−AD))/AD)²',y:function(x){return x<=0?1:Math.pow((1-Math.exp(-x))/x,2)},inv:function(Y){var lo=0,hi=1;while(this.y(hi)>Y)hi*=2;for(var i=0;i<200;i++){var m=(lo+hi)/2;if(this.y(m)>Y)lo=m;else hi=m;if(hi-lo<1e-12)break}return (lo+hi)/2}},
+negbin:{n:'Negative binomial',f:'(1+AD/α)^(−α)',y:null,inv:null}};
+function v(id){return parseFloat(document.getElementById(id).value)}
+function solve(Y,A,A2,al){var out=[];M.negbin.y=function(x){return Math.pow(1+x/al,-al)};M.negbin.inv=function(Yv){return al*(Math.pow(Yv,-1/al)-1)};
+ ['poisson','murphy','moore','seeds','negbin'].forEach(function(k){var m=M[k],AD=m.inv(Y),D0=AD/A;out.push({k:k,n:m.n,f:m.f,D0:D0,Y2:m.y(D0*A2)})});return out}
+function run(){var Y=v('y')/100,A=v('a')/100,A2=v('a2')/100,al=v('al')||3,err=document.getElementById('err');
+ if(!(Y>0&&Y<1)){err.textContent='Enter a yield between 0 and 100% (not exactly 0 or 100).';return}
+ if(!(A>0&&A2>0)){err.textContent='Enter die areas above 0.';return}err.textContent='';
+ var rows='';solve(Y,A,A2,al).forEach(function(r){rows+='<tr><td>'+r.n+'</td><td><code>'+r.f+'</code></td><td class="r">'+r.D0.toFixed(4)+'</td><td class="r">'+(r.Y2*100).toFixed(1)+'%</td></tr>'});
+ document.getElementById('tab').innerHTML=rows}
+['y','a','a2','al'].forEach(function(id){document.getElementById(id).addEventListener('input',run)});run();
+</script>
+</body>
+</html>

@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="google-adsense-account" content="ca-pub-3460345178700798">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3460345178700798" crossorigin="anonymous"></script>
+<title>Silicon Thermal Oxidation Calculator (Deal-Grove) – Oxide Thickness and Time</title>
+<meta name="description" content="Free Deal-Grove calculator for silicon dioxide growth. Get oxide thickness from time, or oxidation time for a target thickness, for dry or wet oxidation on (100) or (111) silicon.">
+<link rel="canonical" href="https://yeogreenji.github.io/thermal-oxidation-calculator/">
+<style>
+:root{--bg:#fafaf7;--fg:#1d1d1b;--muted:#5d5d58;--card:#fff;--line:#e4e2dc;--accent:#1f5fbf}
+@media (prefers-color-scheme:dark){:root{--bg:#17181a;--fg:#ececea;--muted:#a3a39e;--card:#202124;--line:#34363a;--accent:#7fb0ff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+main{max-width:860px;margin:0 auto;padding:24px 16px 48px}h1{font-size:1.6rem;margin:8px 0}a{color:var(--accent)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin:16px 0}
+.grid{display:grid;gap:10px 16px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+label{display:block;font-weight:600;font-size:.92rem;margin:0 0 4px}input,select{font:inherit;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg);width:100%}
+table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;font-variant-numeric:tabular-nums}td.r,th.r{text-align:right}
+.big{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-bottom:8px}.big div{border:1px solid var(--line);border-radius:8px;padding:10px}.big b{display:block;font-size:1.5rem}.big span{font-size:.85rem;color:var(--muted)}
+.muted{color:var(--muted);font-size:.92rem}nav{font-size:.9rem}.wrap{overflow-x:auto}code{font-size:.92em}
+</style>
+</head>
+<body>
+<main>
+<nav><a href="/">Free tools</a> · <a href="/die-per-wafer-calculator/">Die per wafer calculator</a> · <a href="/defect-density-calculator/">Defect density calculator</a></nav>
+<h1>Silicon Thermal Oxidation Calculator (Deal-Grove)</h1>
+<p>Estimate how thick a thermal SiO₂ layer grows on silicon, or how long you need to grow a target thickness. Uses the Deal-Grove model with the classic rate constants for dry O₂ and wet (H₂O) oxidation at 1 atm.</p>
+
+<div class="card">
+<div class="grid">
+<div><label for="mode">Calculate</label><select id="mode"><option value="x">Thickness from time</option><option value="t">Time for a target thickness</option></select></div>
+<div><label for="amb">Ambient</label><select id="amb"><option value="dry">Dry O₂</option><option value="wet">Wet (H₂O / steam)</option></select></div>
+<div><label for="ori">Silicon orientation</label><select id="ori"><option value="100">(100)</option><option value="111">(111)</option></select></div>
+<div><label for="T">Temperature (°C)</label><input id="T" type="number" step="1" min="700" max="1300" value="1000"></div>
+<div id="tw"><label for="t">Oxidation time (minutes)</label><input id="t" type="number" step="1" min="0" value="60"></div>
+<div id="xw" hidden><label for="x">Target total thickness (nm)</label><input id="x" type="number" step="1" min="0" value="100"></div>
+<div><label for="xi">Starting oxide (nm)</label><input id="xi" type="number" step="0.1" min="0" value="0"></div>
+</div>
+<p class="muted" id="err" role="alert"></p>
+</div>
+
+<div class="card" aria-live="polite">
+<div class="big">
+<div><b id="r1">–</b><span id="r1l">total oxide thickness</span></div>
+<div><b id="r2">–</b><span>silicon consumed (≈ 0.44 × grown oxide)</span></div>
+<div><b id="r3">–</b><span>linear rate constant B/A</span></div>
+<div><b id="r4">–</b><span>parabolic rate constant B</span></div>
+</div>
+<p class="muted" id="info"></p>
+<div class="wrap"><table>
+<thead><tr><th>Time</th><th class="r">Total oxide (nm)</th><th class="r">Grown (nm)</th></tr></thead>
+<tbody id="tab"></tbody>
+</table></div>
+</div>
+
+<h2>The Deal-Grove model</h2>
+<p>Oxide thickness <code>x</code> after time <code>t</code> follows <code>x² + A·x = B·(t + τ)</code>, so</p>
+<p><code>x = (A/2)·(√(1 + (t + τ)/(A²/4B)) − 1)</code>, with <code>A = B / (B/A)</code> and <code>τ = (xᵢ² + A·xᵢ) / B</code> for a starting oxide <code>xᵢ</code>.</p>
+<p>The rate constants follow Arrhenius laws, <code>B = C₁·e^(−E₁/kT)</code> and <code>B/A = C₂·e^(−E₂/kT)</code>. This calculator uses the widely taught values from Deal and Grove (1965) for (111) silicon:</p>
+<div class="wrap"><table>
+<thead><tr><th>Ambient</th><th>C₁ (µm²/h)</th><th>E₁ (eV)</th><th>C₂ (µm/h)</th><th>E₂ (eV)</th></tr></thead>
+<tbody><tr><td>Dry O₂</td><td>7.72×10²</td><td>1.23</td><td>6.23×10⁶</td><td>2.0</td></tr>
+<tr><td>Wet H₂O (640 torr)</td><td>3.86×10²</td><td>0.78</td><td>1.63×10⁸</td><td>2.05</td></tr></tbody>
+</table></div>
+<p>For (100) silicon, B/A is divided by 1.68. B does not depend on orientation.</p>
+<p class="muted">Sources: B. E. Deal and A. S. Grove, J. Appl. Phys. 36, 3770 (1965); parameter table as reproduced in <a href="https://www.iue.tuwien.ac.at/phd/hollauer/node16.html">Hollauer, TU Wien, section 2.6</a>. Check: for 200 nm of dry oxide at 1100 °C on (100) silicon from a 25 nm start, the calculator gives 2.70 h, and for wet oxidation at 1000 °C from 200 nm to 500 nm it gives 1.07 h, both matching the classic textbook examples (R. C. Jaeger, <em>Introduction to Microelectronic Fabrication</em>, ch. 3).</p>
+
+<h2>Limits you should know</h2>
+<ul>
+<li><strong>Thin dry oxides grow faster than the model predicts</strong> in the first ~25–30 nm. A common workaround is to enter a starting oxide of about 25 nm for dry oxidation on bare silicon (Deal and Grove used this offset). Results under ~30 nm are rough either way.</li>
+<li>Pressure, chlorine (HCl/TCA) additions, heavy doping and furnace ramp steps all change real growth rates. Calibrate with your own tool data.</li>
+<li>The result is an estimate for planning, not a recipe.</li>
+</ul>
+
+<h2>FAQ</h2>
+<p><strong>Why is wet oxidation so much faster?</strong> Water diffuses through SiO₂ more easily and has a much higher solubility in the oxide than O₂, so the parabolic constant B is far larger.</p>
+<p><strong>How much silicon is consumed?</strong> About 0.44 nm of silicon for every 1 nm of oxide grown, from the density and molecular weight of Si and SiO₂.</p>
+<p><strong>Is (100) or (111) faster?</strong> (111) oxidizes faster in the linear (thin-oxide) regime. For thick oxides the difference fades because growth is diffusion limited.</p>
+<p class="muted">Calculated in your browser. Nothing is sent anywhere.</p>
+</main>
+<script>
+var K=8.617333262e-5;
+var P={dry:{C1:772,E1:1.23,C2:6.23e6,E2:2.0},wet:{C1:386,E1:0.78,C2:1.63e8,E2:2.05}};
+function consts(amb,ori,Tc){var c=P[amb],kT=K*(Tc+273.15);var B=c.C1*Math.exp(-c.E1/kT);var BA=c.C2*Math.exp(-c.E2/kT);if(ori==='100')BA/=1.68;return{B:B,BA:BA,A:B/BA}}
+// x, xi in µm; t in hours
+function thick(k,t,xi){var tau=(xi*xi+k.A*xi)/k.B;return (k.A/2)*(Math.sqrt(1+(t+tau)/(k.A*k.A/(4*k.B)))-1)}
+function timeFor(k,x,xi){var tau=(xi*xi+k.A*xi)/k.B;return (x*x+k.A*x)/k.B-tau}
+function fmtT(h){var m=h*60;if(m<120)return m.toFixed(1)+' min';return (h).toFixed(2)+' h ('+Math.round(m)+' min)'}
+function v(id){return parseFloat(document.getElementById(id).value)}
+function run(){var mode=document.getElementById('mode').value,amb=document.getElementById('amb').value,ori=document.getElementById('ori').value;
+ document.getElementById('tw').hidden=mode!=='x';document.getElementById('xw').hidden=mode!=='t';
+ var T=v('T'),xi=(v('xi')||0)/1000,err=document.getElementById('err');
+ if(!(T>=700&&T<=1300)){err.textContent='Enter a temperature between 700 and 1300 °C.';return}
+ var k=consts(amb,ori,T),total,grown;
+ if(mode==='x'){var t=v('t')/60;if(!(t>=0)){err.textContent='Enter a time of 0 or more.';return}
+  total=thick(k,t,xi);document.getElementById('r1').textContent=(total*1000).toFixed(1)+' nm';document.getElementById('r1l').textContent='total oxide thickness'}
+ else{var x=v('x')/1000;if(!(x>0)){err.textContent='Enter a target thickness above 0.';return}
+  if(x<=xi){err.textContent='Target must be thicker than the starting oxide.';return}
+  total=x;var th=timeFor(k,x,xi);document.getElementById('r1').textContent=fmtT(th);document.getElementById('r1l').textContent='oxidation time needed'}
+ err.textContent='';grown=Math.max(0,total-xi);
+ document.getElementById('r2').textContent=(grown*1000*0.44).toFixed(1)+' nm';
+ document.getElementById('r3').textContent=k.BA.toExponential(3)+' µm/h';
+ document.getElementById('r4').textContent=k.B.toExponential(3)+' µm²/h';
+ document.getElementById('info').textContent='A = '+(k.A*1000).toFixed(1)+' nm, A²/4B = '+(k.A*k.A/(4*k.B)*60).toFixed(1)+' min. Growth is mostly '+(total<k.A/2?'reaction-limited (linear)':'diffusion-limited (parabolic)')+' at this thickness.';
+ var rows='';[15,30,60,120,240,480].forEach(function(m){var x=thick(k,m/60,xi);rows+='<tr><td>'+(m<60?m+' min':(m/60)+' h')+'</td><td class="r">'+(x*1000).toFixed(1)+'</td><td class="r">'+((x-xi)*1000).toFixed(1)+'</td></tr>'});
+ document.getElementById('tab').innerHTML=rows}
+['mode','amb','ori','T','t','x','xi'].forEach(function(id){document.getElementById(id).addEventListener('input',run)});run();
+</script>
+</body>
+</html>
