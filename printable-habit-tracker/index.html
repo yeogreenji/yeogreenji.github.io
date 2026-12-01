@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="google-adsense-account" content="ca-pub-3460345178700798">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3460345178700798" crossorigin="anonymous"></script>
+<title>Printable Habit Tracker (Free, Any Month): Type Your Habits and Print</title>
+<meta name="description" content="Make a free printable habit tracker for any month. Type up to 12 habits, pick a month and print a clean landscape grid. No sign-up, no download.">
+<link rel="canonical" href="https://yeogreenji.github.io/printable-habit-tracker/">
+<meta property="og:title" content="Free printable habit tracker for any month">
+<meta property="og:description" content="Type your habits, pick a month, print. Free, no sign-up.">
+<meta property="og:image" content="https://yeogreenji.github.io/printable-habit-tracker/pin.png">
+<meta property="og:type" content="website">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is this printable habit tracker free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Pick a month, type your habits and print. No sign-up, no download, and nothing you type leaves your browser."}}, {"@type": "Question", "name": "How many habits can I track?", "acceptedAnswer": {"@type": "Answer", "text": "Up to 12 on one landscape page. Three to five is easier to keep up, so start small."}}, {"@type": "Question", "name": "What paper size does it print on?", "acceptedAnswer": {"@type": "Answer", "text": "It fits US Letter and A4 in landscape. In the print dialog, set margins to default or minimum and turn off headers and footers."}}, {"@type": "Question", "name": "Can I track habits on my phone instead?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The free Google Sheets habit tracker works on any phone and works out your streaks and completion rate for you."}}]}</script>
+<style>
+:root{--bg:#f7faf9;--fg:#1b2420;--muted:#5a6762;--card:#fff;--line:#dfe8e4;--accent:#2c7a64;--soft:#e6f3ee}
+@media (prefers-color-scheme:dark){:root{--bg:#131816;--fg:#e9efec;--muted:#a1ada8;--card:#1b2220;--line:#313b37;--accent:#6fd0b0;--soft:#1f2c28}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:980px;margin:0 auto;padding:24px 16px 48px}h1{font-size:1.65rem;line-height:1.3;margin:8px 0}h2{font-size:1.2rem;margin-top:2rem}a{color:var(--accent)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:16px 0}
+.row{display:grid;grid-template-columns:1fr 2fr;gap:12px}@media (max-width:640px){.row{grid-template-columns:1fr}}
+label{display:block;font-size:.9rem;color:var(--muted)}select,textarea,input{font:inherit;width:100%;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg)}
+button{font:inherit;padding:10px 16px;border-radius:10px;border:0;background:var(--accent);color:var(--bg);font-weight:600;cursor:pointer;margin:10px 8px 0 0}
+.cta{display:inline-block;margin:6px 8px 0 0;padding:11px 16px;border-radius:10px;background:var(--accent);color:var(--bg);text-decoration:none;font-weight:600}
+.muted{color:var(--muted);font-size:.92rem}nav{font-size:.9rem}img{max-width:100%;height:auto;border-radius:10px;border:1px solid var(--line)}
+.sheetwrap{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px}
+#sheet{color:#1b2420;min-width:860px}#sheet h2{margin:0 0 2px;font-size:1.4rem;color:#1b2420}#sheet .goal{font-size:.85rem;color:#5a6762;margin-bottom:8px}
+#sheet table{border-collapse:collapse;width:100%;table-layout:fixed;font-size:11px}
+#sheet th,#sheet td{border:1px solid #b9c9c2;text-align:center;height:26px;padding:0}
+#sheet th.h,#sheet td.h{width:170px;text-align:left;padding:0 6px;font-size:12px;overflow:hidden;white-space:nowrap}
+#sheet th{background:#e6f3ee;font-weight:600}#sheet th.we{background:#d3e8df}#sheet td.tot{width:42px}
+#sheet .foot{display:flex;justify-content:space-between;font-size:10px;color:#5a6762;margin-top:6px}
+@media print{@page{size:landscape;margin:10mm}body{background:#fff}main>*:not(.sheetwrap){display:none!important}main{max-width:none;padding:0}.sheetwrap{border:0;padding:0;overflow:visible}#sheet{min-width:0}#sheet td{height:44px}#sheet table{font-size:12px}}
+</style>
+</head>
+<body>
+<main>
+<nav><a href="/">Free tools</a> · <a href="/habit-tracker/">Habit tracker</a> · Printable habit tracker</nav>
+<h1>Printable Habit Tracker for Any Month</h1>
+<p>Type your habits, pick a month and print a clean one-page grid for the fridge or your desk. Weekends are shaded, every day has a box, and there is a total column for the end of the month. Nothing you type leaves your browser.</p>
+<div class="card">
+<div class="row">
+<div><label for="month">Month</label><select id="month"></select>
+<label for="goal" style="margin-top:10px">Goal for the month (optional)</label><input id="goal" placeholder="e.g. Feel rested by spring"></div>
+<div><label for="habits">Habits, one per line (up to 12)</label><textarea id="habits" rows="7"></textarea></div>
+</div>
+<button id="print">Print my tracker</button> <span class="muted">Landscape, US Letter or A4.</span>
+</div>
+<div class="sheetwrap"><div id="sheet"></div></div>
+<div class="card">
+<h2 style="margin-top:0">Rather tick it on your phone?</h2>
+<p>The <a href="/habit-tracker/?utm_source=printable">free Google Sheets habit tracker</a> fills in your streaks and completion rate for you. For 15 habits on 12 month tabs with mood and sleep rows and a year dashboard, see the <a href="https://jihyunan.gumroad.com/l/habit-tracker-2027?utm_source=site&amp;utm_medium=printable">Habit Tracker 2027 ($9)</a>.</p>
+<a class="cta" href="/habit-tracker/?utm_source=printable">Get the free tracker</a> <a class="cta" href="/habit-tracker-ideas/">50 habit ideas</a>
+</div>
+<h2>How to make a paper habit tracker stick</h2>
+<ul>
+<li><b>Track 3 to 5 habits, not 12.</b> A grid with a few rows you fill every day beats a full page you abandon in week two.</li>
+<li><b>Make each habit a yes or no.</b> "Read 10 pages" works; "read more" doesn't.</li>
+<li><b>Keep it where the habit happens.</b> Water and vitamins on the fridge, reading by the bed.</li>
+<li><b>Don't break the chain twice.</b> Missing one day is normal. Get back on the next day.</li>
+<li><b>Count the total on the last day.</b> Then keep, shrink or swap each habit for next month.</li>
+</ul>
+<h2>FAQ</h2>
+<h3>Is this printable habit tracker free?</h3><p>Yes. Pick a month, type your habits and print. No sign-up, no download, and nothing you type leaves your browser.</p><h3>How many habits can I track?</h3><p>Up to 12 on one landscape page. Three to five is easier to keep up, so start small.</p><h3>What paper size does it print on?</h3><p>It fits US Letter and A4 in landscape. In the print dialog, set margins to default or minimum and turn off headers and footers.</p><h3>Can I track habits on my phone instead?</h3><p>Yes. The free Google Sheets habit tracker works on any phone and works out your streaks and completion rate for you.</p>
+<h2>Save it for later</h2>
+<p><img src="pin.png" alt="Free printable habit tracker for any month" width="500" height="750" loading="lazy"></p>
+</main>
+<script>
+const K='pht';let st={};try{st=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}};
+const $=id=>document.getElementById(id),M=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const now=new Date();const opts=[];for(let i=0;i<14;i++){const d=new Date(now.getFullYear(),now.getMonth()+i,1);opts.push(d.getFullYear()+'-'+d.getMonth())}
+$('month').innerHTML=opts.map(v=>{const [y,m]=v.split('-');return '<option value="'+v+'">'+M[m]+' '+y+'</option>'}).join('');
+$('month').value=st.month&&opts.includes(st.month)?st.month:opts[Math.min(1,opts.length-1)];
+$('habits').value=st.habits!=null?st.habits:'Drink 8 glasses of water\nRead 10 pages\nWalk 20 minutes\nNo phone in bed\nNo-spend day';
+$('goal').value=st.goal||'';
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function draw(){const [y,m]=$('month').value.split('-').map(Number);const n=new Date(y,m+1,0).getDate();
+const hs=$('habits').value.split('\n').map(s=>s.trim()).filter(Boolean).slice(0,12);while(hs.length<5)hs.push('');
+let h='<h2>'+M[m]+' '+y+' habit tracker</h2>';const g=$('goal').value.trim();h+='<div class="goal">'+(g?'Goal: '+esc(g):'&nbsp;')+'</div><table><tr><th class="h">Habit</th>';
+for(let d=1;d<=n;d++){const wd=new Date(y,m,d).getDay();h+='<th class="'+(wd%6===0?'we':'')+'">'+d+'<br>'+'SMTWTFS'[wd]+'</th>'}h+='<th class="tot">Total</th></tr>';
+for(const x of hs){h+='<tr><td class="h">'+esc(x)+'</td>';for(let d=1;d<=n;d++)h+='<td></td>';h+='<td class="tot"></td></tr>'}
+h+='</table><div class="foot"><span>Tick it the moment you do it. Miss one day, never two.</span><span>yeogreenji.github.io/printable-habit-tracker</span></div>';$('sheet').innerHTML=h;
+st={month:$('month').value,habits:$('habits').value,goal:$('goal').value};save()}
+['month','habits','goal'].forEach(i=>$(i).addEventListener('input',draw));$('print').onclick=()=>{draw();print()};draw();
+</script>
+</body>
+</html>
