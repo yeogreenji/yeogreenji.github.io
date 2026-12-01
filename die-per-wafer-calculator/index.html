@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="google-adsense-account" content="ca-pub-3460345178700798">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3460345178700798" crossorigin="anonymous"></script>
+<title>Die Per Wafer, Yield and Cost Per Good Die Calculator</title>
+<meta name="description" content="Free die per wafer calculator with wafer map, scribe lines and edge exclusion. Compares Poisson, Murphy, Moore, Seeds and negative binomial yield models and gives cost per good die.">
+<link rel="canonical" href="https://yeogreenji.github.io/die-per-wafer-calculator/">
+<style>
+:root{--bg:#fafaf7;--fg:#1d1d1b;--muted:#5d5d58;--card:#fff;--line:#e4e2dc;--accent:#1f5fbf;--good:#2f8f5b;--edge:#c9c6bd;--wafer:#eef1f6}
+@media (prefers-color-scheme:dark){:root{--bg:#17181a;--fg:#ececea;--muted:#a3a39e;--card:#202124;--line:#34363a;--accent:#7fb0ff;--good:#5cc28a;--edge:#4a4c50;--wafer:#26292f}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+main{max-width:860px;margin:0 auto;padding:24px 16px 48px}h1{font-size:1.6rem;margin:8px 0}a{color:var(--accent)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin:16px 0}
+.grid{display:grid;gap:10px 16px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+label{display:block;font-weight:600;font-size:.92rem;margin:0 0 4px}input,select{font:inherit;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg);width:100%}
+table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;font-variant-numeric:tabular-nums}td.r,th.r{text-align:right}
+.big{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-bottom:8px}.big div{border:1px solid var(--line);border-radius:8px;padding:10px}.big b{display:block;font-size:1.5rem}.big span{font-size:.85rem;color:var(--muted)}
+.muted{color:var(--muted);font-size:.92rem}nav{font-size:.9rem}.wrap{overflow-x:auto}
+svg{display:block;width:100%;max-width:420px;margin:8px auto;height:auto}
+.btns button{font:inherit;font-size:.88rem;padding:6px 10px;margin:0 6px 6px 0;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg);cursor:pointer}
+code{font-size:.92em}
+</style>
+</head>
+<body>
+<main>
+<nav><a href="/">Free tools</a></nav>
+<h1>Die Per Wafer, Yield and Cost Per Good Die Calculator</h1>
+<p>Enter the die size and wafer. The calculator counts how many whole dies fit on the wafer (exact placement, with a wafer map), estimates yield with five common defect models, and works out the cost of each good die.</p>
+
+<div class="card">
+<div class="btns" aria-label="Examples"><span class="muted">Examples: </span>
+<button type="button" data-ex="10,10,300,3,80,80,0.1,3,17000">10×10 mm, 300 mm</button>
+<button type="button" data-ex="26,33,300,3,80,80,0.1,3,17000">Reticle-size 26×33 mm</button>
+<button type="button" data-ex="5,5,200,3,100,100,0.3,3,4000">5×5 mm, 200 mm</button>
+<button type="button" data-ex="2,2,150,3,60,60,0.5,3,1000">2×2 mm, 150 mm</button>
+</div>
+<div class="grid">
+<div><label for="w">Die width (mm)</label><input id="w" type="number" step="0.01" min="0.05" value="10"></div>
+<div><label for="h">Die height (mm)</label><input id="h" type="number" step="0.01" min="0.05" value="10"></div>
+<div><label for="d">Wafer diameter (mm)</label><select id="d"><option>100</option><option>150</option><option>200</option><option selected>300</option><option>450</option></select></div>
+<div><label for="e">Edge exclusion (mm)</label><input id="e" type="number" step="0.1" min="0" value="3"></div>
+<div><label for="sx">Scribe line X (µm)</label><input id="sx" type="number" step="1" min="0" value="80"></div>
+<div><label for="sy">Scribe line Y (µm)</label><input id="sy" type="number" step="1" min="0" value="80"></div>
+<div><label for="d0">Defect density D₀ (per cm²)</label><input id="d0" type="number" step="0.01" min="0" value="0.1"></div>
+<div><label for="al">Clustering α (neg. binomial)</label><input id="al" type="number" step="0.1" min="0.1" value="3"></div>
+<div><label for="c">Wafer cost (USD)</label><input id="c" type="number" step="1" min="0" value="17000"></div>
+</div>
+<p class="muted" id="err" role="alert"></p>
+</div>
+
+<div class="card" aria-live="polite">
+<div class="big">
+<div><b id="gross">–</b><span>whole dies per wafer (exact placement)</span></div>
+<div><b id="formula">–</b><span>formula estimate (see below)</span></div>
+<div><b id="good">–</b><span>good dies (Murphy model)</span></div>
+<div><b id="cpg">–</b><span>cost per good die (Murphy)</span></div>
+</div>
+<svg id="map" viewBox="-1 -1 2 2" role="img" aria-label="Wafer map"></svg>
+<p class="muted" id="mapnote"></p>
+<div class="wrap"><table>
+<thead><tr><th>Yield model</th><th>Formula</th><th class="r">Yield</th><th class="r">Good dies</th><th class="r">Cost / good die</th></tr></thead>
+<tbody id="yt"></tbody>
+</table></div>
+<p class="muted">Cost per gross die: <span id="cpd">–</span>. Die area: <span id="area">–</span>. Usable wafer area: <span id="ua">–</span> (utilisation <span id="util">–</span>).</p>
+</div>
+
+<h2>How the die count is calculated</h2>
+<p><strong>Exact placement.</strong> The dies are laid on a grid with a step of die size + scribe line. A die counts only if all four corners sit inside the usable circle (wafer radius minus edge exclusion). The calculator tries four grid positions (die centred on the wafer centre, die corner on the centre, and the two mixed cases) and reports the best one. Notch and flat are ignored.</p>
+<p><strong>Formula estimate.</strong> The widely used approximation is <code>DPW = π·(d/2)² / S − π·d / √(2·S)</code>, where <code>d</code> is the usable diameter and <code>S</code> is the die area including scribe. The second term subtracts partial dies around the edge. It is quick but can be off by a few percent, especially for large dies, which is why the exact count is shown first.</p>
+
+<h2>Yield models</h2>
+<p>All models use <code>A·D₀</code>, the die area in cm² times the defect density. With <code>AD = A·D₀</code>:</p>
+<ul>
+<li><strong>Poisson</strong>: <code>Y = e^(−AD)</code>. Assumes random, unclustered defects. The most pessimistic for large dies.</li>
+<li><strong>Murphy</strong>: <code>Y = ((1 − e^(−AD)) / AD)²</code>. A common middle estimate, used for the headline numbers above.</li>
+<li><strong>Moore</strong>: <code>Y = e^(−√AD)</code>.</li>
+<li><strong>Seeds</strong>: <code>Y = 1 / (1 + AD)</code>. The most optimistic of these.</li>
+<li><strong>Negative binomial</strong>: <code>Y = (1 + AD/α)^(−α)</code>. α describes defect clustering. Small α means strong clustering (higher yield); large α approaches Poisson.</li>
+</ul>
+<p>These models cover random defects only. Real yield also depends on parametric and systematic losses, so treat the result as an estimate, not a fab quote.</p>
+
+<h2>FAQ</h2>
+<p><strong>Why is the formula number different from the exact count?</strong> The formula assumes the edge loss is the same for any die shape. Exact placement depends on how the grid lines up with the circle, so it can be a few dies higher or lower.</p>
+<p><strong>What edge exclusion should I use?</strong> 2–3 mm is a common assumption for 300 mm wafers. Use your fab's value if you have it.</p>
+<p><strong>What is a typical defect density?</strong> It depends on the process and its maturity. Published figures for mature logic processes are often around 0.05–0.2 defects/cm², and new processes start higher. Use your own data when you can.</p>
+<p class="muted">Everything is calculated in your browser. Nothing is sent anywhere. This page is an estimate tool, not engineering sign-off.</p>
+</main>
+<script>
+function dpwFormula(d,S){if(d<=0||S<=0)return 0;var v=Math.PI*d*d/4/S-Math.PI*d/Math.sqrt(2*S);return Math.max(0,Math.floor(v))}
+function place(R,w,h,px,py,ox,oy){
+ // ox,oy: grid offset as fraction of pitch (0 = die centred at origin, 0.5 = die corner at origin)
+ var out=[],R2=R*R,n=Math.ceil(R/Math.min(px,py))+2;
+ for(var i=-n;i<=n;i++){var cx=(i+ox)*px;for(var j=-n;j<=n;j++){var cy=(j+oy)*py;
+  var x1=cx-w/2,x2=cx+w/2,y1=cy-h/2,y2=cy+h/2;
+  var fx=Math.max(x1*x1,x2*x2),fy=Math.max(y1*y1,y2*y2);
+  if(fx+fy<=R2+1e-9)out.push([x1,y1])}}
+ return out}
+function exactCount(R,w,h,px,py){var best=null;[[0,0],[0.5,0.5],[0.5,0],[0,0.5]].forEach(function(o){var r=place(R,w,h,px,py,o[0],o[1]);if(!best||r.length>best.length)best=r});return best||[]}
+function yields(AD,a){if(AD<=0)return{poisson:1,murphy:1,moore:1,seeds:1,negbin:1};
+ return{poisson:Math.exp(-AD),murphy:Math.pow((1-Math.exp(-AD))/AD,2),moore:Math.exp(-Math.sqrt(AD)),seeds:1/(1+AD),negbin:Math.pow(1+AD/a,-a)}}
+function compute(p){
+ var R=p.d/2-p.e;if(R<=0)return{error:'Edge exclusion is larger than the wafer radius.'};
+ if(!(p.w>0&&p.h>0))return{error:'Enter a die width and height above 0.'};
+ var px=p.w+p.sx/1000,py=p.h+p.sy/1000;var dies=exactCount(R,p.w,p.h,px,py);
+ var A=p.w*p.h/100,AD=A*p.d0,Y=yields(AD,p.al);
+ return{R:R,dies:dies,gross:dies.length,formula:dpwFormula(2*R,px*py),A:A,Y:Y}}
+function fmt$(v){if(!isFinite(v))return'–';return'$'+(v>=100?v.toLocaleString('en-US',{maximumFractionDigits:0}):v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}))}
+function val(id){return parseFloat(document.getElementById(id).value)}
+function run(){
+ var p={w:val('w'),h:val('h'),d:val('d'),e:val('e')||0,sx:val('sx')||0,sy:val('sy')||0,d0:val('d0')||0,al:val('al')||3,c:val('c')||0};
+ var r=compute(p),err=document.getElementById('err');
+ if(r.error){err.textContent=r.error;return}err.textContent='';
+ var g=r.gross;document.getElementById('gross').textContent=g.toLocaleString('en-US');
+ document.getElementById('formula').textContent=r.formula.toLocaleString('en-US');
+ var names=[['poisson','Poisson','e^(−AD)'],['murphy','Murphy','((1−e^(−AD))/AD)²'],['moore','Moore','e^(−√AD)'],['seeds','Seeds','1/(1+AD)'],['negbin','Negative binomial','(1+AD/α)^(−α)']];
+ var rows='';names.forEach(function(n){var y=r.Y[n[0]],gd=Math.floor(g*y);rows+='<tr><td>'+n[1]+'</td><td><code>'+n[2]+'</code></td><td class="r">'+(y*100).toFixed(1)+'%</td><td class="r">'+gd.toLocaleString('en-US')+'</td><td class="r">'+(gd>0?fmt$(p.c/gd):'–')+'</td></tr>'});
+ document.getElementById('yt').innerHTML=rows;
+ var gm=Math.floor(g*r.Y.murphy);document.getElementById('good').textContent=gm.toLocaleString('en-US');
+ document.getElementById('cpg').textContent=gm>0?fmt$(p.c/gm):'–';
+ document.getElementById('cpd').textContent=g>0?fmt$(p.c/g):'–';
+ document.getElementById('area').textContent=(r.A*100).toFixed(2)+' mm² ('+r.A.toFixed(3)+' cm², AD = '+(r.A*p.d0).toFixed(3)+')';
+ var ua=Math.PI*r.R*r.R;document.getElementById('ua').textContent=Math.round(ua).toLocaleString('en-US')+' mm²';
+ document.getElementById('util').textContent=(g*p.w*p.h/ua*100).toFixed(1)+'%';
+ draw(p,r)}
+function draw(p,r){var s=document.getElementById('map'),W=p.d/2,ns='http://www.w3.org/2000/svg';s.setAttribute('viewBox',(-W-1)+' '+(-W-1)+' '+(2*W+2)+' '+(2*W+2));s.innerHTML='';
+ function el(t,a){var e=document.createElementNS(ns,t);for(var k in a)e.setAttribute(k,a[k]);s.appendChild(e);return e}
+ el('circle',{cx:0,cy:0,r:W,fill:'var(--wafer)',stroke:'var(--edge)','stroke-width':W/150});
+ el('circle',{cx:0,cy:0,r:r.R,fill:'none',stroke:'var(--edge)','stroke-width':W/300,'stroke-dasharray':(W/60)+' '+(W/60)});
+ var note=document.getElementById('mapnote');
+ if(r.dies.length>6000){note.textContent='Wafer map hidden above 6,000 dies to keep the page fast.';return}
+ note.textContent='Green: whole dies counted. Dashed circle: edge exclusion.';
+ var path='';r.dies.forEach(function(d){path+='M'+d[0]+' '+d[1]+'h'+p.w+'v'+p.h+'h'+(-p.w)+'z'});
+ el('path',{d:path,fill:'var(--good)','fill-opacity':0.75})}
+['w','h','d','e','sx','sy','d0','al','c'].forEach(function(id){document.getElementById(id).addEventListener('input',run)});
+document.querySelectorAll('[data-ex]').forEach(function(b){b.addEventListener('click',function(){var v=b.getAttribute('data-ex').split(',');['w','h','d','e','sx','sy','d0','al','c'].forEach(function(id,i){document.getElementById(id).value=v[i]});run()})});
+run();
+</script>
+</body>
+</html>
