@@ -1,7 +1,82 @@
 [
  {
-  "slug": "reading-tracker-2027",
+  "slug": "pagesnap-pro",
   "order": 0,
+  "name": "PageSnap Pro – Full Page Screenshot & PDF (Firefox · Edge)",
+  "url": "https://jihyunan.gumroad.com/l/pagesnap-pro",
+  "summary": "Full-page screenshots plus A4 PDF, annotations and blur. Monthly or yearly, cancel any time.",
+  "description_html": "<p>Capture an entire web page in one click, then mark it up and save it the way you need.</p><h3>Free in the extension</h3><ul>\n<li>Full-page capture (PNG, JPG)</li>\n<li>Single-page PDF</li>\n<li>Copy to clipboard, Alt+Shift+S shortcut</li>\n</ul><h3>Pro unlocks</h3><ul>\n<li>PDF split into A4 pages, ready to print or send</li>\n<li>Box, arrow and text annotations</li>\n<li>Blur to hide emails, names and numbers before you share</li>\n<li>All future Pro features</li>\n</ul><h3>How it works</h3><p>Step 1: Install PageSnap for Firefox or Edge.</p><p>Step 2: Subscribe here and copy your license key from the receipt.</p><p>Step 3: In PageSnap, click \"Pro key\", paste the key, and press Activate.</p><p>Everything runs in your browser. Screenshots are never uploaded. Cancel any time from your Gumroad library.</p>",
+  "price_cents": 0,
+  "price_formatted": "$1.99+ a month",
+  "currency": "USD",
+  "pay_what_you_want": false,
+  "suggested_price_cents": null,
+  "recurring": true,
+  "recurrences": [
+   "monthly",
+   "yearly"
+  ],
+  "image": "https://public-files.gumroad.com/fxejls67gs7e79oigxtyl1byx4tw",
+  "thumbnail": "https://public-files.gumroad.com/wk7oyxc9eajn65b1logqsmsgb4a3",
+  "updated_at": "2026-12-01T11:28:03Z"
+ },
+ {
+  "slug": "habit-tracker-lite",
+  "order": 1,
+  "name": "Free 2027 Habit Tracker Lite for Google Sheets & Excel (5 Habits)",
+  "url": "https://jihyunan.gumroad.com/l/habit-tracker-lite",
+  "summary": "A free habit tracker for Google Sheets and Excel: 5 habits, any month, automatic dates and scores.",
+  "description_html": "<p>Free version of the <strong>2027 Habit Tracker</strong> for Google Sheets and Excel.</p><ul>\n<li>Choose the month in Settings and write up to 5 habits.</li>\n<li>Tick ✓ each day; days done, target % and a daily score fill in automatically.</li>\n</ul><p>Full version (15 habits, 12 month tabs, mood and sleep, year dashboard): <a href=\"https://jihyunan.gumroad.com/l/habit-tracker-2027\" target=\"_blank\" rel=\"noopener noreferrer nofollow\"></a><a target=\"_blank\" rel=\"noopener noreferrer nofollow\" href=\"http://jihyunan.gumroad.com/l/habit-tracker-2027\">jihyunan.gumroad.com/l/habit-tracker-202</a>7</p>",
+  "price_cents": 0,
+  "price_formatted": "$0+",
+  "currency": "USD",
+  "pay_what_you_want": true,
+  "suggested_price_cents": null,
+  "recurring": false,
+  "recurrences": [],
+  "image": "https://public-files.gumroad.com/kcxnqxt8ogdth1oydptsb6n6dd57",
+  "thumbnail": "https://public-files.gumroad.com/wjqyuctxhfnku0ikc321q9dy38an",
+  "updated_at": "2026-12-01T11:20:16Z"
+ },
+ {
+  "slug": "habit-tracker-2027",
+  "order": 2,
+  "name": "2027 Habit Tracker for Google Sheets & Excel: 12 Months, 15 Habits, Mood & Sleep Dashboard",
+  "url": "https://jihyunan.gumroad.com/l/habit-tracker-2027",
+  "summary": "Tick off up to 15 daily habits for all 12 months of 2027, with mood, sleep and a year dashboard. Google Sheets + Excel.",
+  "description_html": "<p>A simple daily habit tracker that fills in the dates, weekdays and scores for you.</p><h3>What's inside</h3><ul>\n<li>\n<strong>12 month tabs (Jan–Dec 2027):</strong> up to 15 habits, pick ✓ from a dropdown for each day.</li>\n<li>\n<strong>Per habit:</strong> days done, your monthly target and % of target with a progress bar.</li>\n<li>\n<strong>Daily score row</strong> that turns greener as you complete more habits.</li>\n<li>\n<strong>Mood (1-5) and sleep hours</strong> rows with monthly averages.</li>\n<li>\n<strong>Year tab:</strong> every habit by month, completion vs target per month and two charts.</li>\n<li>\n<strong>Settings:</strong> write your habits and target days once; every month updates.</li>\n</ul><h3>How you get it</h3><ul>\n<li>\n<strong>Google Sheets:</strong> click \"Make a copy\" (free Google account).</li>\n<li>\n<strong>Excel:</strong> download the .xlsx (Excel 2019 or Microsoft 365).</li>\n</ul><p>Try first: free Lite version (5 habits, one month) → <a href=\"https://jihyunan.gumroad.com/l/habit-tracker-lite\" target=\"_blank\" rel=\"noopener noreferrer nofollow\"></a><a target=\"_blank\" rel=\"noopener noreferrer nofollow\" href=\"http://jihyunan.gumroad.com/l/habit-tracker-lite\">jihyunan.gumroad.com/l/habit-tracker-lit</a>e</p><p>Digital product. Nothing is shipped. Personal use only.</p>",
+  "price_cents": 900,
+  "price_formatted": "$9",
+  "currency": "USD",
+  "pay_what_you_want": false,
+  "suggested_price_cents": null,
+  "recurring": false,
+  "recurrences": [],
+  "image": "https://public-files.gumroad.com/jk1wen51daz0ziwcihmyujza6jlj",
+  "thumbnail": "https://public-files.gumroad.com/2jyhg7ava68l6ljh59s36drrjh4u",
+  "updated_at": "2026-12-01T11:18:59Z"
+ },
+ {
+  "slug": "reading-tracker-lite",
+  "order": 3,
+  "name": "Free 2027 Reading Tracker Lite for Google Sheets & Excel (30 Books)",
+  "url": "https://jihyunan.gumroad.com/l/reading-tracker-lite",
+  "summary": "A free reading log for Google Sheets and Excel: 30 books, goal progress and a simple dashboard.",
+  "description_html": "<p>Free version of the <strong>2027 Reading Tracker</strong> for Google Sheets and Excel.</p><ul>\n<li>Log up to 30 books with genre, status, dates, pages and star ratings.</li>\n<li>See books finished, goal progress, pages read and books per month.</li>\n</ul><p>Want 300 rows, charts, genre stats and the 24-prompt reading challenge? Full version: <a href=\"https://jihyunan.gumroad.com/l/reading-tracker-2027\" target=\"_blank\" rel=\"noopener noreferrer nofollow\"></a><a target=\"_blank\" rel=\"noopener noreferrer nofollow\" href=\"http://jihyunan.gumroad.com/l/reading-tracker-2027\">jihyunan.gumroad.com/l/reading-tracker-202</a>7</p><p>Reading goal calculator (free): <a href=\"https://yeogreenji.github.io/reading-tracker/\" target=\"_blank\" rel=\"noopener noreferrer nofollow\"></a><a target=\"_blank\" rel=\"noopener noreferrer nofollow\" href=\"http://yeogreenji.github.io/reading-tracker\">yeogreenji.github.io/reading-tracke</a>r</p>",
+  "price_cents": 0,
+  "price_formatted": "$0+",
+  "currency": "USD",
+  "pay_what_you_want": true,
+  "suggested_price_cents": null,
+  "recurring": false,
+  "recurrences": [],
+  "image": "https://public-files.gumroad.com/theova215z96gve2dt8ctyvat74m",
+  "thumbnail": "https://public-files.gumroad.com/nq4bkf89h5m3ku6xwqmjt4xuwmo7",
+  "updated_at": "2026-12-01T11:17:26Z"
+ },
+ {
+  "slug": "reading-tracker-2027",
+  "order": 4,
   "name": "2027 Reading Tracker for Google Sheets & Excel: Book Log, Reading Goal Dashboard & Challenge",
   "url": "https://jihyunan.gumroad.com/l/reading-tracker-2027",
   "summary": "Log every book, hit your 2027 reading goal and see your year at a glance. Google Sheets + Excel.",
@@ -19,7 +94,7 @@
  },
  {
   "slug": "free-budget-mini",
-  "order": 1,
+  "order": 5,
   "name": "Free Monthly Budget Spreadsheet (Mini) – Excel & Google Sheets",
   "url": "https://jihyunan.gumroad.com/l/free-budget-mini",
   "summary": "",
@@ -37,7 +112,7 @@
  },
  {
   "slug": "freelance-client-os",
-  "order": 2,
+  "order": 6,
   "name": "Freelance Client OS — Notion CRM, Projects, Time Tracking & Invoices",
   "url": "https://jihyunan.gumroad.com/l/freelance-client-os",
   "summary": "Run your freelance business from one Notion page: clients, projects, hours, invoices and expenses, with overdue alerts and your real hourly rate.",
@@ -55,7 +130,7 @@
  },
  {
   "slug": "claude-code-playbook-pro",
-  "order": 3,
+  "order": 7,
   "name": "Claude Code Playbook Pro: Tested Hooks, Subagents & CLAUDE.md Templates",
   "url": "https://jihyunan.gumroad.com/l/claude-code-playbook-pro",
   "summary": "One-command install: 10 tested hooks, 12 subagents, 10 skills, 8 stack templates, 12-page guide.",
@@ -73,7 +148,7 @@
  },
  {
   "slug": "hangul-desde-cero",
-  "order": 4,
+  "order": 8,
   "name": "Hangul desde cero: aprende a leer y escribir coreano en 7 días (PDF imprimible, 31 páginas)",
   "url": "https://jihyunan.gumroad.com/l/hangul-desde-cero",
   "summary": "Aprende el alfabeto coreano en 7 días con trazos guiados y pronunciación explicada en español.",
@@ -91,7 +166,7 @@
  },
  {
   "slug": "budget-sheet",
-  "order": 5,
+  "order": 9,
   "name": "2027 Budget & Debt Payoff Spreadsheet + Printable Planner — Google Sheets, Excel & PDF (Snowball / Avalanche)",
   "url": "https://jihyunan.gumroad.com/l/budget-sheet",
   "summary": "Debt payoff calculator (Snowball/Avalanche), monthly budget, transactions log and dashboard. Google Sheets + Excel, plus a Korean edition.",
@@ -109,7 +184,7 @@
  },
  {
   "slug": "hangul-lint-pro",
-  "order": 6,
+  "order": 10,
   "name": "Hangul Lint Pro — Korean Localization & Subtitle QA",
   "url": "https://jihyunan.gumroad.com/l/hangul-lint-pro",
   "summary": "Unlimited Korean localization and subtitle QA in your browser: XLIFF, PO, Android, iOS, JSON, CSV and SRT/VTT.",
@@ -130,7 +205,7 @@
  },
  {
   "slug": "korean-game-localization-kit",
-  "order": 7,
+  "order": 11,
   "name": "Korean Game Localization Kit — UI strings, 168-term glossary, store & patch-note templates",
   "url": "https://jihyunan.gumroad.com/l/korean-game-localization-kit",
   "summary": "The full Korean launch kit for indie games: 183 UI strings, 168 game terms, and ready-to-fill store, patch-note and notice templates.",
@@ -148,7 +223,7 @@
  },
  {
   "slug": "topik-checker",
-  "order": 8,
+  "order": 12,
   "name": "Free TOPIK II Writing Checker (Q53/Q54) — Manuscript Grid, Formal Endings, Spoken Words",
   "url": "https://jihyunan.gumroad.com/l/topik-checker",
   "summary": "Paste your Q53 or Q54 answer and instantly see your manuscript-cell count, polite endings that should be ‑다, spoken words to replace, and paragraph structure. English, Vietnamese, Japanese, Korean.",
@@ -166,7 +241,7 @@
  },
  {
   "slug": "korea-cosmetics-ad-checklist",
-  "order": 9,
+  "order": 13,
   "name": "Korea Cosmetics Advertising Compliance Checklist",
   "url": "https://jihyunan.gumroad.com/l/korea-cosmetics-ad-checklist",
   "summary": "Check every cosmetics ad shown in Korea against 12 legal rules, including the new ban on AI-generated expert endorsements.",
@@ -184,7 +259,7 @@
  },
  {
   "slug": "bpkzyk",
-  "order": 10,
+  "order": 14,
   "name": "CSV Audit — Offline Duplicate & Conflict Checker",
   "url": "https://jihyunan.gumroad.com/l/bpkzyk",
   "summary": "Find duplicate rows and conflicting IDs before CSV imports. Offline Python CLI for UTF-8 files; no uploads or subscriptions.",
@@ -202,7 +277,7 @@
  },
  {
   "slug": "cjzrkw",
-  "order": 11,
+  "order": 15,
   "name": "Weekly Decision Brief — Offline KPI Report Builder (Source Edition)",
   "url": "https://jihyunan.gumroad.com/l/cjzrkw",
   "summary": "Local KPI reporting tool: buyer ZIP plus optional individual source files.",
@@ -220,7 +295,7 @@
  },
  {
   "slug": "free-hangul-sample",
-  "order": 12,
+  "order": 16,
   "name": "Free Hangul Practice Sheets: Korean Alphabet Sample (Printable PDF)",
   "url": "https://jihyunan.gumroad.com/l/free-hangul-sample",
   "summary": "Free 3-page printable sample of the Hangul Starter Workbook.",
@@ -238,7 +313,7 @@
  },
  {
   "slug": "hangul-workbook-ja",
-  "order": 13,
+  "order": 17,
   "name": "はじめてのハングル練習帳｜7日間で読み書き（印刷用PDF・31ページ）",
   "url": "https://jihyunan.gumroad.com/l/hangul-workbook-ja",
   "summary": "7日間でハングルの読み書きを。日本語の発音のコツ付き、印刷して使える31ページ。",
@@ -256,7 +331,7 @@
  },
  {
   "slug": "kbeauty-reg-watch-000",
-  "order": 14,
+  "order": 18,
   "name": "K-Beauty Reg Watch: Issue 000 (Free)",
   "url": "https://jihyunan.gumroad.com/l/kbeauty-reg-watch-000",
   "summary": "Six changes to Korea's Cosmetics Act, sorted by the day they take effect. Free.",
@@ -274,7 +349,7 @@
  },
  {
   "slug": "korea-safety-assessment-kit",
-  "order": 15,
+  "order": 19,
   "name": "Korea Cosmetics Safety Assessment Readiness Kit",
   "url": "https://jihyunan.gumroad.com/l/korea-safety-assessment-kit",
   "summary": "Find out which Korean safety assessment deadline applies to each SKU, and what to prepare now.",
@@ -292,7 +367,7 @@
  },
  {
   "slug": "budget2027",
-  "order": 16,
+  "order": 20,
   "name": "2027 Budget & Debt Payoff Planner — Hyperlinked PDF for GoodNotes & Notability",
   "url": "https://jihyunan.gumroad.com/l/budget2027",
   "summary": "32-page hyperlinked 2027 budget + debt payoff planner · EN & KR editions",
@@ -310,7 +385,7 @@
  },
  {
   "slug": "planner2027",
-  "order": 17,
+  "order": 21,
   "name": "2027 Digital Planner — Hyperlinked PDF for GoodNotes & Notability (Monday/Sunday start + Korean edition)",
   "url": "https://jihyunan.gumroad.com/l/planner2027",
   "summary": "457-page hyperlinked 2027 planner · 3 editions · GoodNotes/Notability ready",
@@ -328,7 +403,7 @@
  },
  {
   "slug": "topik54",
-  "order": 18,
+  "order": 22,
   "name": "TOPIK II Writing Q54 Practice Pack — 12 Original Prompts with Model Answers",
   "url": "https://jihyunan.gumroad.com/l/topik54",
   "summary": "12 original Q54 essay prompts, 600–700-character model answers, outline boxes and manuscript (원고지) sheets. Printable A4 PDF.",
@@ -346,7 +421,7 @@
  },
  {
   "slug": "korean-game-ui-strings-free",
-  "order": 19,
+  "order": 23,
   "name": "Free Korean Game UI Strings — 30-string sample",
   "url": "https://jihyunan.gumroad.com/l/korean-game-ui-strings-free",
   "summary": "30 free Korean game UI strings in two speech levels, JSON + CSV, with the Hangul Lint checker.",
@@ -364,7 +439,7 @@
  },
  {
   "slug": "korean-game-ui-strings",
-  "order": 20,
+  "order": 24,
   "name": "Korean Game UI Strings Pack — 183 strings (해요체 + 합니다체)",
   "url": "https://jihyunan.gumroad.com/l/korean-game-ui-strings",
   "summary": "183 ready-to-ship Korean UI strings for games, in two speech levels, with josa-safe placeholders and an offline QA checker.",
@@ -382,7 +457,7 @@
  },
  {
   "slug": "hangul-starter-workbook",
-  "order": 21,
+  "order": 25,
   "name": "Hangul Starter Workbook: Learn to Read & Write Korean in 7 Days (Printable PDF)",
   "url": "https://jihyunan.gumroad.com/l/hangul-starter-workbook",
   "summary": "A 31-page printable Hangul workbook (A4 + US Letter): all 40 letters, syllable chart, 30 first words, quizzes with answers.",
