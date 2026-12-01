@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="google-adsense-account" content="ca-pub-3460345178700798">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3460345178700798" crossorigin="anonymous"></script>
+<title>Oppa, Hyung, Unnie or Noona? – What to Call Someone in Korean</title>
+<meta name="description" content="Find the right Korean word to call someone: oppa (오빠), hyung (형), unnie (언니), noona (누나), seonbae or a name with -ssi. Enter your gender, theirs and your birth years.">
+<link rel="canonical" href="https://yeogreenji.github.io/korean-honorifics/">
+<style>
+:root{--bg:#fafaf7;--fg:#1d1d1b;--muted:#5d5d58;--card:#fff;--line:#e4e2dc;--accent:#1f5fbf}
+@media (prefers-color-scheme:dark){:root{--bg:#17181a;--fg:#ececea;--muted:#a3a39e;--card:#202124;--line:#34363a;--accent:#7fb0ff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+main{max-width:760px;margin:0 auto;padding:24px 16px 48px}h1{font-size:1.6rem;margin:8px 0}a{color:var(--accent)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin:16px 0}
+label{display:block;font-weight:600;margin:10px 0 4px}select,input{font:inherit;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg);width:100%;max-width:260px}
+.big{font-size:1.5rem;font-weight:700}.muted{color:var(--muted);font-size:.92rem}nav{font-size:.9rem}
+table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid var(--line);padding:8px;text-align:left}
+</style>
+</head>
+<body>
+<main>
+<nav><a href="/">Free Korean-language tools</a></nav>
+<h1>What Should I Call Them in Korean?</h1>
+<p>In Korean you rarely say "you". You call people by a title that depends on gender, age and setting. Fill in the form to get the usual choice.</p>
+<div class="card">
+<label for="me">I am</label><select id="me"><option value="f">Female</option><option value="m">Male</option></select>
+<label for="my">My birth year</label><input type="number" id="my" value="2000" min="1900" max="2100">
+<label for="they">They are</label><select id="they"><option value="m">Male</option><option value="f">Female</option></select>
+<label for="ty">Their birth year</label><input type="number" id="ty" value="1997" min="1900" max="2100">
+<label for="ctx">Setting</label><select id="ctx"><option value="close">Friends or family-like</option><option value="school">School or club (senior / junior)</option><option value="work">Work</option></select>
+<label for="nm">Their given name in Hangul (optional, for -아/-야 and -씨)</label><input type="text" id="nm" value="민준" autocomplete="off">
+</div>
+<div class="card">
+<p>Call them <span class="big" id="call">–</span></p>
+<p id="why"></p>
+<p class="muted" id="ex"></p>
+</div>
+<h2>The four big ones</h2>
+<table><thead><tr><th></th><th>Older man</th><th>Older woman</th></tr></thead>
+<tbody><tr><th>If you are female</th><td>오빠 (oppa)</td><td>언니 (eonni, "unnie")</td></tr>
+<tr><th>If you are male</th><td>형 (hyeong, "hyung")</td><td>누나 (nuna, "noona")</td></tr></tbody></table>
+<p>These are used for someone older and close to you, not only siblings. For someone younger or the same age, close friends use the name with -아 (after a final consonant: 민준아) or -야 (after a vowel: 지수야).</p>
+<h2>How Koreans compare age</h2>
+<p>People usually compare birth years, not exact birthdays, so someone born in the same year is a friend (친구) even if their birthday is earlier. This tool follows that custom.</p>
+<h2>FAQ</h2>
+<p><strong>What about work?</strong> Use the job title with -님 (팀장님) if they have one. For colleagues without a title, the given or full name plus -씨 is common (민준 씨), but not for a senior. When unsure, ask.</p>
+<p><strong>선배 or 후배?</strong> At school and in clubs, someone who joined earlier is 선배 (seonbae) and gets -님 in polite talk. Someone who joined later is 후배 (hubae), called by name.</p>
+<p class="muted">This is a guide to common usage, not a rule for every family or company. Nothing you type is sent anywhere.</p>
+</main>
+<script>
+function bat(n){var c=n.charCodeAt(n.length-1)-0xAC00;if(c<0||c>11171)return null;return c%28!==0}
+function voc(n){var b=bat(n);return b===null?n:n+(b?'아':'야')}
+function run(){var me=document.getElementById('me').value,they=document.getElementById('they').value,my=parseInt(document.getElementById('my').value,10),ty=parseInt(document.getElementById('ty').value,10),ctx=document.getElementById('ctx').value,nm=document.getElementById('nm').value.trim();
+var call=document.getElementById('call'),why=document.getElementById('why'),ex=document.getElementById('ex');
+if(!(my>=1900&&my<=2100&&ty>=1900&&ty<=2100)){call.textContent='–';why.textContent='Enter both birth years.';ex.textContent='';return}
+if(nm&&!/^[가-힣]+$/.test(nm))nm='';
+var older=ty<my,same=ty===my,c,w,e;
+if(ctx==='work'){if(older){c='job title + 님, or 선배님';w='They are older. At work, use their title (팀장님, 과장님) or 선배님 if they joined earlier.';e=nm?'Do not use '+nm+' 씨 for a senior.':''}
+else{c=nm?nm+' 씨':'name + 씨';w=same?'Same birth year. Colleagues of similar rank usually use the name with 씨 until you agree to speak casually.':'They are younger. Use the name with 씨, or their title if they have one.';e=nm?'Example: '+nm+' 씨, 이것 좀 봐 주실래요?':''}}
+else if(ctx==='school'){if(older){c='선배 / 선배님';w='They are older or joined earlier. Close seniors may be called '+(me==='f'?(they==='m'?'오빠':'언니'):(they==='m'?'형':'누나'))+'.';e='Example: 선배님, 안녕하세요!'}
+else{c=nm?voc(nm):'their name';w=same?'Same year, so you are friends (동기, 친구).':'They are younger (후배), so you call them by name.';e=nm?'Example: '+voc(nm)+', 같이 가자!':''}}
+else{if(older){c=me==='f'?(they==='m'?'오빠 (oppa)':'언니 (eonni)'):(they==='m'?'형 (hyeong)':'누나 (nuna)');w='They are '+(my-ty)+' year'+(my-ty>1?'s':'')+' older, and you are close.';e='Example: '+c.split(' ')[0]+', 밥 먹었어?'}
+else{c=nm?voc(nm):'their name + 아/야';w=same?'Same birth year, so you are friends (친구) and use the name.':'They are younger (동생), so you use the name. They call you '+(they==='f'?(me==='m'?'오빠':'언니'):(me==='m'?'형':'누나'))+'.';e=nm?'Example: '+voc(nm)+', 어디야?':''}}
+call.textContent=c;why.textContent=w;ex.textContent=e}
+['me','my','they','ty','ctx','nm'].forEach(function(i){var el=document.getElementById(i);el.addEventListener('input',run);el.addEventListener('change',run)});run();
+</script>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="google-adsense-account" content="ca-pub-3460345178700798">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3460345178700798" crossorigin="anonymous"></script>
+<title>Korean Keyboard Converter – English Letters to Hangul (dkssud → 안녕)</title>
+<meta name="description" content="Typed Korean with the keyboard in English mode? Paste the letters (like dkssudgktpdy) and get the Hangul (안녕하세요). Also converts Hangul back to the keys you press on a standard Korean keyboard.">
+<link rel="canonical" href="https://yeogreenji.github.io/korean-keyboard-converter/">
+<style>
+:root{--bg:#fafaf7;--fg:#1d1d1b;--muted:#5d5d58;--card:#fff;--line:#e4e2dc;--accent:#1f5fbf}
+@media (prefers-color-scheme:dark){:root{--bg:#17181a;--fg:#ececea;--muted:#a3a39e;--card:#202124;--line:#34363a;--accent:#7fb0ff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+main{max-width:760px;margin:0 auto;padding:24px 16px 48px}h1{font-size:1.6rem;margin:8px 0}a{color:var(--accent)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin:16px 0}
+label{display:block;font-weight:600;margin:8px 0 4px}textarea{font:inherit;font-size:1.15rem;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg);width:100%;min-height:84px}
+.out{font-size:1.4rem;font-weight:700;word-break:break-all;min-height:1.6em}
+table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid var(--line);padding:6px 8px;text-align:center}
+.wrap{overflow-x:auto}.muted{color:var(--muted);font-size:.92rem}nav{font-size:.9rem}button{font:inherit;padding:6px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg);cursor:pointer}
+</style>
+</head>
+<body>
+<main>
+<nav><a href="/">Free Korean-language tools</a></nav>
+<h1>Korean Keyboard Converter</h1>
+<p>Forgot to switch your keyboard to Korean? Paste the English letters and get the Hangul you meant. Works with the standard Korean layout (두벌식) used on Windows, Mac and phones.</p>
+<div class="card">
+<label for="en">English letters (keys you pressed)</label><textarea id="en" autocomplete="off" autocapitalize="off" spellcheck="false">dkssudgktpdy</textarea>
+<p class="out" id="ko"></p>
+<button id="cp1" type="button">Copy Hangul</button>
+</div>
+<div class="card">
+<label for="ko2">Hangul to keys</label><textarea id="ko2" autocomplete="off" spellcheck="false">감사합니다</textarea>
+<p class="out" id="keys"></p>
+</div>
+<h2>Key map</h2>
+<p>Consonants are on the left hand, vowels on the right. Hold Shift for the five double consonants (ㄲ ㄸ ㅃ ㅆ ㅉ) and for ㅒ and ㅖ.</p>
+<div class="wrap"><table id="map"></table></div>
+<h2>FAQ</h2>
+<p><strong>Why are there capital letters?</strong> Shift + R types ㄲ, Shift + T types ㅆ, and so on. Other capital letters are read as lower case.</p>
+<p><strong>How do I type Korean on my computer?</strong> Add the Korean keyboard in your system language settings (Windows: Settings → Time &amp; language → Language; Mac: System Settings → Keyboard → Input Sources), then switch with the 한/영 key, Right Alt or Ctrl + Space.</p>
+<p class="muted">Converted in your browser. Nothing is sent anywhere.</p>
+</main>
+<script>
+var K={q:'ㅂ',w:'ㅈ',e:'ㄷ',r:'ㄱ',t:'ㅅ',y:'ㅛ',u:'ㅕ',i:'ㅑ',o:'ㅐ',p:'ㅔ',a:'ㅁ',s:'ㄴ',d:'ㅇ',f:'ㄹ',g:'ㅎ',h:'ㅗ',j:'ㅓ',k:'ㅏ',l:'ㅣ',z:'ㅋ',x:'ㅌ',c:'ㅊ',v:'ㅍ',b:'ㅠ',n:'ㅜ',m:'ㅡ',Q:'ㅃ',W:'ㅉ',E:'ㄸ',R:'ㄲ',T:'ㅆ',O:'ㅒ',P:'ㅖ'};
+var CHO='ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ',JUNG='ㅏㅐㅑㅒㅓㅔㅕㅖㅗㅘㅙㅚㅛㅜㅝㅞㅟㅠㅡㅢㅣ',JONG=['','ㄱ','ㄲ','ㄳ','ㄴ','ㄵ','ㄶ','ㄷ','ㄹ','ㄺ','ㄻ','ㄼ','ㄽ','ㄾ','ㄿ','ㅀ','ㅁ','ㅂ','ㅄ','ㅅ','ㅆ','ㅇ','ㅈ','ㅊ','ㅋ','ㅌ','ㅍ','ㅎ'];
+var CV={'ㅗㅏ':'ㅘ','ㅗㅐ':'ㅙ','ㅗㅣ':'ㅚ','ㅜㅓ':'ㅝ','ㅜㅔ':'ㅞ','ㅜㅣ':'ㅟ','ㅡㅣ':'ㅢ'};
+var CF={'ㄱㅅ':'ㄳ','ㄴㅈ':'ㄵ','ㄴㅎ':'ㄶ','ㄹㄱ':'ㄺ','ㄹㅁ':'ㄻ','ㄹㅂ':'ㄼ','ㄹㅅ':'ㄽ','ㄹㅌ':'ㄾ','ㄹㅍ':'ㄿ','ㄹㅎ':'ㅀ','ㅂㅅ':'ㅄ'};
+function isV(j){return JUNG.indexOf(j)>=0}
+function toHangul(s){var out='',cho='',jung='',jong=[];
+function flush(){if(cho&&jung){var f=jong.length?(jong.length===2?CF[jong[0]+jong[1]]:jong[0]):'';out+=String.fromCharCode(0xAC00+(CHO.indexOf(cho)*21+JUNG.indexOf(jung))*28+JONG.indexOf(f))}else out+=cho+jung;cho='';jung='';jong=[]}
+for(var i=0;i<s.length;i++){var ch=s[i],j=K[ch]||K[ch.toLowerCase()];if(!j||(ch!==ch.toLowerCase()&&!K[ch]&&!/[A-Z]/.test(ch))){flush();out+=ch;continue}
+if(!isV(j)){
+if(cho&&jung){if(!jong.length&&JONG.indexOf(j)>0){jong=[j];continue}if(jong.length===1&&CF[jong[0]+j]){jong.push(j);continue}}
+flush();cho=j;continue}
+if(jong.length){var mv=jong.pop();flush();cho=mv;jung=j;continue}
+if(cho&&!jung){jung=j;continue}
+if(jung&&CV[jung+j]){jung=CV[jung+j];continue}
+flush();jung=j}
+flush();return out}
+var RK={};for(var k in K)RK[K[k]]=k;
+var SPLIT={'ㅘ':'ㅗㅏ','ㅙ':'ㅗㅐ','ㅚ':'ㅗㅣ','ㅝ':'ㅜㅓ','ㅞ':'ㅜㅔ','ㅟ':'ㅜㅣ','ㅢ':'ㅡㅣ','ㄳ':'ㄱㅅ','ㄵ':'ㄴㅈ','ㄶ':'ㄴㅎ','ㄺ':'ㄹㄱ','ㄻ':'ㄹㅁ','ㄼ':'ㄹㅂ','ㄽ':'ㄹㅅ','ㄾ':'ㄹㅌ','ㄿ':'ㄹㅍ','ㅀ':'ㄹㅎ','ㅄ':'ㅂㅅ'};
+function jk(j){return (SPLIT[j]||j).split('').map(function(x){return RK[x]||x}).join('')}
+function toKeys(s){var o='';for(var i=0;i<s.length;i++){var c=s.charCodeAt(i)-0xAC00;if(c>=0&&c<11172){o+=jk(CHO[Math.floor(c/588)])+jk(JUNG[Math.floor(c%588/28)])+(c%28?jk(JONG[c%28]):'')}else o+=jk(s[i])}return o}
+function run(){document.getElementById('ko').textContent=toHangul(document.getElementById('en').value);document.getElementById('keys').textContent=toKeys(document.getElementById('ko2').value)}
+var rows=['qwertyuiop','asdfghjkl','zxcvbnm'],t=document.getElementById('map');rows.forEach(function(r){var a='<tr>',b='<tr>';r.split('').forEach(function(x){a+='<th>'+x+(K[x.toUpperCase()]?' / '+x.toUpperCase():'')+'</th>';b+='<td>'+K[x]+(K[x.toUpperCase()]?' / '+K[x.toUpperCase()]:'')+'</td>'});t.innerHTML+=a+'</tr>'+b+'</tr>'});
+document.getElementById('en').addEventListener('input',run);document.getElementById('ko2').addEventListener('input',run);
+document.getElementById('cp1').addEventListener('click',function(){try{navigator.clipboard.writeText(document.getElementById('ko').textContent);this.textContent='Copied'}catch(e){}});run();
+</script>
+</body>
+</html>
