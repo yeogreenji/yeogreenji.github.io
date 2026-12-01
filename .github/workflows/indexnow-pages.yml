@@ -1,0 +1,51 @@
+name: indexnow-pages
+# Tells Bing, Naver, Yandex and other IndexNow engines about new or changed
+# content pages (everything except /shop/, which shop-sync announces itself).
+on:
+  push:
+    branches: [main]
+    paths:
+      - "**.html"
+      - "!shop/**"
+  workflow_dispatch:   # manual run announces every content page
+permissions:
+  contents: read
+jobs:
+  announce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - name: Ping IndexNow
+        run: |
+          set -eu
+          key=4cd57d19f93e07cb6425caeacbf15b77
+          if [ "${{ github.event_name }}" = "push" ]; then
+            files=$(git diff --name-only --diff-filter=AM HEAD~1 HEAD -- '*.html' | grep -v '^shop/' || true)
+          else
+            files=$(git ls-files '*.html' | grep -v '^shop/' | grep -v '^google.*\.html$' || true)
+          fi
+          [ -z "$files" ] && { echo "nothing to announce"; exit 0; }
+          python3 - "$key" $files <<'EOF'
+          import json, sys, urllib.request
+          key, files = sys.argv[1], sys.argv[2:]
+          base = "https://yeogreenji.github.io/"
+          urls = []
+          for f in files:
+              if f.startswith("google") or f == "404.html":
+                  continue
+              urls.append(base + (f[:-len("index.html")] if f.endswith("index.html") else f))
+          if not urls:
+              sys.exit(0)
+          body = json.dumps({"host": "yeogreenji.github.io", "key": key,
+                             "keyLocation": f"{base}{key}.txt", "urlList": urls}).encode()
+          req = urllib.request.Request("https://api.indexnow.org/indexnow", body,
+                                       {"Content-Type": "application/json; charset=utf-8"})
+          try:
+              print("IndexNow", urllib.request.urlopen(req, timeout=20).status, len(urls), "URLs")
+          except Exception as e:   # never fail the build over a ping
+              print("IndexNow error:", e)
+          print("\n".join(urls))
+          EOF
