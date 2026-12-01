@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="google-adsense-account" content="ca-pub-3460345178700798">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3460345178700798" crossorigin="anonymous"></script>
+<title>Korean Zodiac (띠) by Birth Year – Animal, Element and 60-Year Name</title>
+<meta name="description" content="Find your Korean zodiac animal (띠) from your birth year, with its element, color and 60-year cycle name (간지). Includes a year table and why 2026 is the year of the red horse (병오년).">
+<link rel="canonical" href="https://yeogreenji.github.io/korean-zodiac/">
+<style>
+:root{--bg:#fafaf7;--fg:#1d1d1b;--muted:#5d5d58;--card:#fff;--line:#e4e2dc;--accent:#1f5fbf}
+@media (prefers-color-scheme:dark){:root{--bg:#17181a;--fg:#ececea;--muted:#a3a39e;--card:#202124;--line:#34363a;--accent:#7fb0ff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+main{max-width:760px;margin:0 auto;padding:24px 16px 48px}h1{font-size:1.6rem;margin:8px 0}a{color:var(--accent)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin:16px 0}
+label{display:block;font-weight:600;margin:8px 0 4px}input{font:inherit;font-size:1.2rem;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg);width:100%;max-width:200px}
+table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left}td.n{font-size:1.3rem;font-weight:700}
+.wrap{overflow-x:auto}.muted{color:var(--muted);font-size:.92rem}nav{font-size:.9rem}
+</style>
+</head>
+<body>
+<main>
+<nav><a href="/">Free Korean-language tools</a></nav>
+<h1>Korean Zodiac (띠) Calculator</h1>
+<p>Enter a birth year to get the Korean zodiac animal (띠), its element and the traditional 60-year cycle name.</p>
+<div class="card">
+<label for="y">Birth year</label><input type="number" id="y" value="1995" min="1900" max="2100">
+</div>
+<div class="card">
+<table>
+<tr><th>Zodiac animal (띠)</th><td class="n" id="ani">–</td></tr>
+<tr><th>Element and color</th><td class="n" id="ele">–</td></tr>
+<tr><th>60-year cycle name (간지)</th><td class="n" id="gz">–</td></tr>
+<tr><th>Same animal years</th><td id="same">–</td></tr>
+</table>
+<p class="muted" id="note"></p>
+</div>
+<h2>Born in January or February?</h2>
+<p>Traditionally the zodiac year starts at the lunar new year (설날, late January to mid-February), and fortune tellers use 입춘 (about 4 February). If you were born before that date, your traditional animal is the previous year's. In everyday talk many Koreans simply use the calendar year.</p>
+<h2>Why is 2026 the year of the red horse?</h2>
+<p>Each year has a two-part name from the 60-year cycle. 2026 is 병오년: 병 is fire (color red) and 오 is the horse, so it is called the year of the red horse (붉은 말의 해). The cycle repeats every 60 years, which is why a 60th birthday (환갑) is special.</p>
+<h2>Year table</h2>
+<div class="wrap"><table><thead><tr><th>Animal</th><th>Recent years</th></tr></thead><tbody id="tbl"></tbody></table></div>
+<p>Asking someone's 띠 is a polite way to guess their age in Korea. To check ages, use the <a href="/korean-age-calculator/">Korean age calculator</a>.</p>
+<p class="muted">Calculated in your browser. Nothing is sent anywhere.</p>
+</main>
+<script>
+var A=[['Rat','쥐','자'],['Ox','소','축'],['Tiger','호랑이','인'],['Rabbit','토끼','묘'],['Dragon','용','진'],['Snake','뱀','사'],['Horse','말','오'],['Goat (sheep)','양','미'],['Monkey','원숭이','신'],['Rooster','닭','유'],['Dog','개','술'],['Pig','돼지','해']];
+var S=['갑','을','병','정','무','기','경','신','임','계'];
+var E=[['Wood','blue','푸른'],['Fire','red','붉은'],['Earth','yellow','황금'],['Metal','white','흰'],['Water','black','검은']];
+function m(a,b){return ((a%b)+b)%b}
+function calc(){var y=parseInt(document.getElementById('y').value,10),n=document.getElementById('note');
+if(!(y>=1900&&y<=2100)){['ani','ele','gz','same'].forEach(function(i){document.getElementById(i).textContent='–'});n.textContent='Enter a year from 1900 to 2100.';return}
+var a=A[m(y-4,12)],s=m(y-4,10),e=E[Math.floor(s/2)];
+document.getElementById('ani').textContent=a[0]+' · '+a[1]+'띠';
+document.getElementById('ele').textContent=e[0]+' · '+e[1];
+document.getElementById('gz').textContent=S[s]+a[2]+'년';
+var L=[];for(var k=-3;k<=3;k++){var t=y+12*k;if(t>=1900&&t<=2100)L.push(t)}document.getElementById('same').textContent=L.join(', ');
+n.textContent=y+' is the year of the '+e[1]+' '+a[0].split(' ')[0].toLowerCase()+' ('+e[2]+' '+a[1]+'). If born before the lunar new year, see the note below.'}
+var tb=document.getElementById('tbl'),cy=new Date().getFullYear();
+for(var i=0;i<12;i++){var ys=[];for(var t=cy-72;t<=cy+11;t++)if(m(t-4,12)===i)ys.push(t);var tr=document.createElement('tr');tr.innerHTML='<td>'+A[i][0]+' ('+A[i][1]+')</td><td>'+ys.join(', ')+'</td>';tb.appendChild(tr)}
+document.getElementById('y').addEventListener('input',calc);calc();
+</script>
+</body>
+</html>

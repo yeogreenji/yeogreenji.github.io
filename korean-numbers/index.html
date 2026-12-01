@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="google-adsense-account" content="ca-pub-3460345178700798">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3460345178700798" crossorigin="anonymous"></script>
+<title>Korean Numbers Converter – Sino-Korean and Native Korean (일이삼, 하나둘셋)</title>
+<meta name="description" content="Type any number and see how to say it in Korean: Sino-Korean (일, 이, 삼) and native Korean (하나, 둘, 셋), with romanization and when to use each system.">
+<link rel="canonical" href="https://yeogreenji.github.io/korean-numbers/">
+<style>
+:root{--bg:#fafaf7;--fg:#1d1d1b;--muted:#5d5d58;--card:#fff;--line:#e4e2dc;--accent:#1f5fbf}
+@media (prefers-color-scheme:dark){:root{--bg:#17181a;--fg:#ececea;--muted:#a3a39e;--card:#202124;--line:#34363a;--accent:#7fb0ff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+main{max-width:760px;margin:0 auto;padding:24px 16px 48px}h1{font-size:1.6rem;margin:8px 0}a{color:var(--accent)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin:16px 0}
+label{display:block;font-weight:600;margin:8px 0 4px}input[type=text]{font:inherit;font-size:1.2rem;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg);width:100%;max-width:320px}
+table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}td.n{font-size:1.3rem;font-weight:700;word-break:break-word}
+.muted{color:var(--muted);font-size:.92rem}nav{font-size:.9rem}.r{color:var(--muted);font-size:.95rem;font-weight:400;display:block}
+</style>
+</head>
+<body>
+<main>
+<nav><a href="/">Free Korean-language tools</a></nav>
+<h1>Korean Numbers Converter</h1>
+<p>Korean has two number systems. Type a number to see it in both, with romanization.</p>
+<div class="card">
+<label for="num">Number (0 to 9,999,999,999,999,999)</label><input type="text" id="num" value="12345" inputmode="numeric" autocomplete="off">
+</div>
+<div class="card">
+<table>
+<tr><th>Sino-Korean (한자어 수)</th><td class="n"><span id="sino">–</span><span class="r" id="sinor"></span></td></tr>
+<tr><th>Native Korean (고유어 수)</th><td class="n"><span id="nat">–</span><span class="r" id="natr"></span></td></tr>
+<tr><th>Before a counter (개, 명, 살…)</th><td class="n"><span id="cnt">–</span><span class="r" id="cntr"></span></td></tr>
+</table>
+<p class="muted" id="note"></p>
+</div>
+<h2>Which system do I use?</h2>
+<ul>
+<li><strong>Sino-Korean</strong> (일, 이, 삼…): money (삼천 원), dates (이월 십사일), minutes (오 분), phone numbers, floors, and any number from 100 up.</li>
+<li><strong>Native Korean</strong> (하나, 둘, 셋…): counting things and people (사과 두 개, 세 명), age (스물다섯 살) and hours (세 시). Native numbers only go up to 99.</li>
+</ul>
+<p>Before a counter word, five native numbers shorten: 하나 → 한, 둘 → 두, 셋 → 세, 넷 → 네, 스물 → 스무 (스무 살, but 스물한 살).</p>
+<h2>How big numbers work</h2>
+<p>Korean groups digits by four, not three: 만 (10,000), 억 (100,000,000) and 조 (1,000,000,000,000). So 120,000 is 12 × 만 = 십이만, and one million is 백만. 일 (one) is dropped before 십, 백, 천 and a leading 만: 10 is 십 and 10,000 is 만, but 100,000,000 is 일억.</p>
+<h2>FAQ</h2>
+<p><strong>Why are 6월 and 10월 different?</strong> June is 유월, not 육월, and October is 시월, not 십월. The other months follow the number.</p>
+<p><strong>Zero?</strong> 영 in math and prices, 공 when reading phone numbers digit by digit.</p>
+<p class="muted">The romanization is syllable by syllable. Real pronunciation changes some sounds (십육 sounds like "simnyuk"). Converted in your browser. Nothing is sent anywhere.</p>
+</main>
+<script>
+var D=['','일','이','삼','사','오','육','칠','팔','구'],U=['','십','백','천'],B=['','만','억','조'];
+var R={'일':'il','이':'i','삼':'sam','사':'sa','오':'o','육':'yuk','칠':'chil','팔':'pal','구':'gu','십':'sip','백':'baek','천':'cheon','만':'man','억':'eok','조':'jo','영':'yeong',
+'하나':'hana','둘':'dul','셋':'set','넷':'net','다섯':'daseot','여섯':'yeoseot','일곱':'ilgop','여덟':'yeodeol','아홉':'ahop','열':'yeol','스물':'seumul','서른':'seoreun','마흔':'maheun','쉰':'swin','예순':'yesun','일흔':'ilheun','여든':'yeodeun','아흔':'aheun','한':'han','두':'du','세':'se','네':'ne','스무':'seumu'};
+var N1=['','하나','둘','셋','넷','다섯','여섯','일곱','여덟','아홉'],N10=['','열','스물','서른','마흔','쉰','예순','일흔','여든','아흔'],C1=['','한','두','세','네','다섯','여섯','일곱','여덟','아홉'];
+function group(g){var s='';for(var i=0;i<4;i++){var d=+g[i];if(!d)continue;var u=3-i;s+=(d===1&&u>0?'':D[d])+U[u]}return s}
+function sino(str){str=str.replace(/^0+/,'');if(!str)return '영';while(str.length%4)str='0'+str;var n=str.length/4,parts=[];for(var k=0;k<n;k++){var g=str.substr(k*4,4),b=n-1-k,w=group(g);if(!w)continue;if(b===1&&g==='0001'&&k===0)w='';parts.push(w+B[b])}return parts.join(' ')}
+function rom(w){return w.split(' ').map(function(x){var o=[];for(var i=0;i<x.length;i++)o.push(R[x[i]]);return o.join('-')}).join(' ')}
+function nat(n,c){if(n<1||n>99)return null;var t=Math.floor(n/10),o=n%10;if(c&&n===20)return ['스무'];var a=[];if(t)a.push(N10[t]);if(o)a.push(c?C1[o]:N1[o]);return a}
+function conv(){var raw=document.getElementById('num').value.replace(/[,\s_]/g,''),note=document.getElementById('note');
+var set=function(id,a,b){document.getElementById(id).textContent=a;document.getElementById(id+'r').textContent=b||''};
+if(!/^\d+$/.test(raw)||raw.replace(/^0+/,'').length>16){set('sino','–');set('nat','–');set('cnt','–');note.textContent='Type a whole number from 0 to 9,999,999,999,999,999.';return}
+var s=sino(raw);set('sino',s,rom(s));var v=raw.replace(/^0+/,'').length<=2?+raw:1000;
+var a=nat(v,false),c=nat(v,true);
+if(a){set('nat',a.join(''),a.map(function(x){return R[x]}).join(''));set('cnt',c.join(''),c.map(function(x){return R[x]}).join(''));note.textContent=''}
+else{set('nat','–');set('cnt','–');note.textContent=v===0?'Native Korean has no word for zero; use 영.':'Native Korean numbers go only to 99. For bigger numbers Koreans use Sino-Korean, even when counting.'}}
+document.getElementById('num').addEventListener('input',conv);conv();
+</script>
+</body>
+</html>
