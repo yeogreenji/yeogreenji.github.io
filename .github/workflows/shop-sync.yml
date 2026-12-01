@@ -1,0 +1,37 @@
+name: shop-sync
+# Mirrors the public Gumroad storefront into /shop/ so the shop updates itself.
+on:
+  schedule:
+    - cron: "17 */6 * * *"   # every 6 hours
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - scripts/build_shop.py
+      - .github/workflows/shop-sync.yml
+permissions:
+  contents: write
+concurrency:
+  group: shop-sync
+  cancel-in-progress: false
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build shop from Gumroad
+        run: python3 scripts/build_shop.py
+      - name: Commit if changed
+        run: |
+          git add shop sitemap.xml
+          if git diff --cached --quiet; then
+            echo "no catalog changes"
+            exit 0
+          fi
+          git -c user.name="brie-shop-bot" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -m "shop: sync catalog from Gumroad"
+          git push
