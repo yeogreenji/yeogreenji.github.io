@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AgentLint — CLAUDE.md, settings.json &amp; .mcp.json Linter for Claude Code</title>
+<meta name="description" content="Free online linter for AI coding agent config: CLAUDE.md, AGENTS.md, .cursorrules, Claude Code settings.json hooks and permissions, and .mcp.json. Finds leaked keys, broken hooks and risky permissions. Runs in your browser.">
+<link rel="canonical" href="https://yeogreenji.github.io/agent-lint/">
+<meta property="og:title" content="AgentLint — lint your CLAUDE.md, hooks and MCP config">
+<meta property="og:description" content="Leaked keys, broken hooks, risky permissions. Free, runs in your browser.">
+<meta property="og:url" content="https://yeogreenji.github.io/agent-lint/">
+<meta property="og:image" content="https://rtekfsmupinxncwigmnf.supabase.co/functions/v1/og?title=Lint%20your%20CLAUDE.md%2C%20hooks%20and%20MCP%20config&amp;subtitle=Leaked%20keys%2C%20broken%20hooks%2C%20risky%20permissions.%20Runs%20in%20your%20browser.&amp;brand=AgentLint&amp;tag=Free%20tool&amp;theme=dark">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23151614'/%3E%3Cpath d='M9 16l5 5 9-10' stroke='%23f08a6c' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"AgentLint","applicationCategory":"DeveloperApplication","operatingSystem":"Any","url":"https://yeogreenji.github.io/agent-lint/","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<style>
+:root{--bg:#fbfaf7;--fg:#1c1b19;--muted:#5f5d57;--card:#fff;--line:#e6e2d9;--accent:#b4462b;--accent-fg:#fff;--code:#f3f1ec;--err:#b42b2b;--warn:#9a6a12;--info:#2f5f8a}
+@media (prefers-color-scheme:dark){:root{--bg:#151614;--fg:#efece6;--muted:#a8a49b;--card:#1f1f1d;--line:#36332f;--accent:#f08a6c;--accent-fg:#1b1210;--code:#232320;--err:#f08080;--warn:#e0b45a;--info:#8ec3f0}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--accent)}code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em}
+header.top{border-bottom:1px solid var(--line)}header.top div{max-width:1000px;margin:0 auto;padding:12px 16px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.brand{font-weight:700;color:var(--fg);text-decoration:none}.brand span{color:var(--accent)}header nav a{color:var(--muted);text-decoration:none;margin-left:14px;font-size:.93rem}
+main{max-width:1000px;margin:0 auto;padding:28px 16px 64px}
+h1{font-size:clamp(1.6rem,4.2vw,2.3rem);line-height:1.15;margin:0 0 10px}h2{font-size:1.25rem;margin:40px 0 10px}
+.lead{color:var(--muted);max-width:680px;margin:0 0 18px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px}
+select,input[type=text]{font:inherit;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:7px 10px}
+textarea{width:100%;min-height:280px;font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;resize:vertical}
+.drop.over textarea{border-color:var(--accent)}
+.btn{background:var(--accent);color:var(--accent-fg);border:0;border-radius:10px;padding:9px 16px;font:inherit;font-weight:600;cursor:pointer;text-decoration:none;display:inline-block}
+.btn.ghost{background:transparent;color:var(--fg);border:1px solid var(--line);font-weight:500}
+#summary{margin:16px 0 8px;font-weight:600}
+ul.res{list-style:none;padding:0;margin:0;display:grid;gap:8px;grid-template-columns:minmax(0,1fr)}
+ul.res li{overflow-wrap:anywhere}
+ul.res li{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--info);border-radius:10px;padding:10px 12px}
+ul.res li.error{border-left-color:var(--err)}ul.res li.warn{border-left-color:var(--warn)}
+.lvl{font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;margin-right:6px}.error .lvl{color:var(--err)}.warn .lvl{color:var(--warn)}.info .lvl{color:var(--info)}
+.fix{color:var(--muted);font-size:.92rem;margin-top:2px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.cta{background:var(--code);border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:20px}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:.88rem}footer div{max-width:1000px;margin:0 auto;padding:18px 16px}
+</style>
+</head>
+<body>
+<header class="top"><div><a class="brand" href="/agent-lint/">Agent<span>Lint</span></a><nav><a href="#checks">What it checks</a><a href="https://github.com/yeogreenji/claude-code-playbook">Templates</a></nav></div></header>
+<main>
+<h1>Lint your CLAUDE.md, hooks and MCP config.</h1>
+<p class="lead">Paste or drop a <code>CLAUDE.md</code>, <code>AGENTS.md</code>, <code>.cursorrules</code>, Claude Code <code>settings.json</code> or <code>.mcp.json</code>. AgentLint finds leaked keys, hooks that never fire, permissions that allow too much, and instructions the agent will ignore. Everything runs in your browser; nothing is uploaded.</p>
+
+<div class="drop" id="drop">
+<div class="bar">
+<label for="fname" class="muted" style="font-size:.9rem">File</label>
+<select id="fname"><option>CLAUDE.md</option><option>AGENTS.md</option><option>.cursorrules</option><option>.claude/settings.json</option><option>.mcp.json</option></select>
+<button class="btn ghost" id="sample">Load a broken example</button>
+<label class="btn ghost" style="cursor:pointer">Open file<input type="file" id="file" hidden accept=".md,.json,.cursorrules,.txt"></label>
+</div>
+<textarea id="src" spellcheck="false" placeholder="Paste your file here, or drop it on this box."></textarea>
+</div>
+<div class="bar" style="margin-top:10px"><button class="btn" id="run">Lint</button><span class="muted" style="font-size:.9rem">Shortcut: Ctrl/⌘ + Enter</span></div>
+<div id="summary" aria-live="polite"></div>
+<ul class="res" id="out"></ul>
+<div class="cta" id="cta" hidden>
+<b>Fix it with tested templates.</b> The free <a href="https://github.com/yeogreenji/claude-code-playbook">Claude Code Playbook</a> has copy-paste hooks that block <code>.env</code> edits and dangerous shell commands, plus <code>CLAUDE.md</code> starters. <a href="https://jihyunan.gumroad.com/l/claude-code-playbook-pro">Playbook Pro ($29)</a> adds 10 tested hooks, 12 subagents and an installer that merges into your existing <code>settings.json</code>.
+</div>
+
+<h2 id="checks">What it checks</h2>
+<div class="grid">
+<div class="card"><b>CLAUDE.md · AGENTS.md · .cursorrules</b><ul><li>API keys and tokens pasted in</li><li>Missing build and test commands</li><li>Length that wastes context every session</li><li>Vague rules (“write clean code”)</li><li>Must-never rules better enforced by a hook</li><li>Duplicate lines and machine-specific paths</li></ul></div>
+<div class="card"><b>settings.json</b><ul><li>Invalid JSON and unknown keys</li><li>Unknown hook events, wrong nesting, lower-case matchers</li><li>Relative hook paths and <code>exit 1</code> that doesn't block</li><li><code>Bash</code> allowed without limits, <code>bypassPermissions</code></li><li>No deny rule for <code>.env</code></li><li>Secrets in <code>env</code></li></ul></div>
+<div class="card"><b>.mcp.json</b><ul><li>Servers without command or url</li><li>Invalid transport type</li><li>Literal tokens instead of <code>${VAR}</code></li><li>Unpinned <code>npx</code> packages</li><li>Plain http to remote hosts</li></ul></div>
+</div>
+<p class="muted" style="margin-top:18px">AgentLint is an independent tool and is not affiliated with Anthropic, Cursor or OpenAI. Rules reflect public documentation and may lag new releases.</p>
+</main>
+<footer><div>AgentLint by Brie Lab · <a href="/cronbeat/">CronBeat</a> · <a href="/ogcard/">OGCard</a> · <a href="/privacy.html">Privacy</a></div></footer>
+<script src="lint.js"></script>
+<script>
+var S={
+"CLAUDE.md":"# My App\n\nThis is a web app.\n\n## Rules\n- Write clean code\n- Never edit .env files\n- Follow best practices\n- Deploy key: sk-ant-api03-EXAMPLEKEYexampleKEYexample00\n- Logs are in /Users/alex/projects/app/logs\n",
+"AGENTS.md":"# Agents\n- Be careful\n- Always run tests before committing\n",
+".cursorrules":"Write clean code. Follow best practices.\n",
+".claude/settings.json":JSON.stringify({permissions:{allow:["Bash","Read","Edit"],defaultMode:"bypassPermissions"},hooks:{PreToolUse:[{matcher:"bash",hooks:[{type:"command",command:".claude/hooks/block.sh"}]}],PostToolUse:[{type:"command",command:"npx prettier --write"}],BeforeCommit:[]},env:{OPENAI_API_KEY:"sk-proj-example"}},null,2),
+".mcp.json":JSON.stringify({mcpServers:{github:{command:"npx",args:["-y","@modelcontextprotocol/server-github"],env:{GITHUB_TOKEN:"ghp_exampleexampleexampleexampleexam"}},docs:{url:"http://docs.example.com/mcp"}}},null,2)};
+function $(i){return document.getElementById(i)}
+function esc(s){return String(s).replace(/[&<>]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;"}[c]})}
+function pl(n,w){return n+" "+w+(n===1?"":"s")}
+function run(){var name=$("fname").value,text=$("src").value;if(!text.trim()){$("summary").textContent="Paste a file first.";$("out").innerHTML="";return}
+ var r=AgentLint.lint(name,text),c={error:0,warn:0,info:0};r.results.forEach(function(x){c[x.level]++});
+ $("summary").textContent=r.results.length?(pl(c.error,"error")+" · "+pl(c.warn,"warning")+" · "+pl(c.info,"suggestion")):"No issues found.";
+ $("out").innerHTML=r.results.map(function(x){return '<li class="'+x.level+'"><span class="lvl">'+x.level+'</span>'+(x.line?'<span class="muted">line '+x.line+' · </span>':'')+esc(x.message)+(x.fix?'<div class="fix">'+esc(x.fix)+'</div>':'')+'</li>'}).join("");
+ $("cta").hidden=!r.results.length;}
+$("run").onclick=run;$("src").addEventListener("keydown",function(e){if(e.key==="Enter"&&(e.ctrlKey||e.metaKey))run()});
+$("sample").onclick=function(){$("src").value=S[$("fname").value];run()};
+function load(f){var rd=new FileReader();rd.onload=function(){$("src").value=rd.result;var n=f.name;[].forEach.call($("fname").options,function(o){if(o.value.split("/").pop()===n)$("fname").value=o.value});if(/\.json$/.test(n)&&!/mcp/.test(n))$("fname").value=".claude/settings.json";run()};rd.readAsText(f)}
+$("file").onchange=function(){if(this.files[0])load(this.files[0])};
+var d=$("drop");d.addEventListener("dragover",function(e){e.preventDefault();d.classList.add("over")});d.addEventListener("dragleave",function(){d.classList.remove("over")});
+d.addEventListener("drop",function(e){e.preventDefault();d.classList.remove("over");if(e.dataTransfer.files[0])load(e.dataTransfer.files[0])});
+</script>
+</body>
+</html>
