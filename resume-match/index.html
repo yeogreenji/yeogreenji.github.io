@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="google-adsense-account" content="ca-pub-3460345178700798">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3460345178700798" crossorigin="anonymous"></script>
+<title>Free Resume Keyword Checker: Match Your Resume to a Job Description (ATS)</title>
+<meta name="description" content="Paste your resume and a job description to see your keyword match score, the keywords you are missing and the ones you already have. Free, private, runs in your browser.">
+<link rel="canonical" href="https://yeogreenji.github.io/resume-match/">
+<meta property="og:title" content="Free Resume Keyword Checker (ATS match score)">
+<meta property="og:description" content="Match score, missing keywords and present keywords. Runs in your browser, nothing uploaded.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"What is a good resume match score?","acceptedAnswer":{"@type":"Answer","text":"Aim for 70% or more of the job description's key terms, added honestly where they reflect your real experience. Keyword stuffing hurts with human reviewers."}},
+{"@type":"Question","name":"Is my resume uploaded anywhere?","acceptedAnswer":{"@type":"Answer","text":"No. The check runs entirely in your browser. Nothing is sent to a server."}},
+{"@type":"Question","name":"How is this different from paid ATS scanners?","acceptedAnswer":{"@type":"Answer","text":"It focuses on keyword overlap, which is the core of most scanners, and it is free for 5 checks a month. Pro removes the limit and adds suggestions on where each missing keyword fits."}}]}</script>
+<style>
+:root{--bg:#f8f9fb;--fg:#1b1f24;--muted:#5f6670;--card:#fff;--line:#e3e6ea;--accent:#1f7a5c;--soft:#eef4f1;--warn:#b4532a}
+@media (prefers-color-scheme:dark){:root{--bg:#14171a;--fg:#e9ecef;--muted:#a1a8b0;--card:#1c2024;--line:#30363c;--accent:#5fd0a5;--soft:#1f2a26;--warn:#f09a6f}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:980px;margin:0 auto;padding:24px 16px 56px}h1{font-size:1.7rem;line-height:1.25;margin:8px 0}h2{font-size:1.2rem;margin-top:2rem}a{color:var(--accent)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}label{display:block;font-weight:600;margin-bottom:6px}
+textarea{font:inherit;font-size:.92rem;width:100%;height:280px;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--fg);resize:vertical}
+.btn{font:inherit;padding:11px 18px;border-radius:10px;border:0;background:var(--accent);color:#fff;font-weight:600;cursor:pointer;text-decoration:none;display:inline-block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:16px 0}
+.score{display:flex;align-items:center;gap:16px}.ring{font-size:2.4rem;font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums}
+.bar{height:10px;background:var(--soft);border-radius:99px;flex:1;overflow:hidden}.bar i{display:block;height:100%;background:var(--accent)}
+.chips span{display:inline-block;margin:3px 4px 3px 0;padding:3px 10px;border-radius:99px;font-size:.88rem;border:1px solid var(--line)}
+.miss span{border-color:var(--warn);color:var(--warn)}.have span{background:var(--soft)}
+.muted{color:var(--muted);font-size:.92rem}nav{font-size:.9rem}table{width:100%;border-collapse:collapse;font-size:.92rem}td,th{text-align:left;padding:6px;border-bottom:1px solid var(--line)}
+@media (max-width:720px){.two{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+<nav><a href="/">Free tools</a> · Resume keyword checker</nav>
+<h1>Free resume keyword checker: match your resume to a job description</h1>
+<p>Paste both texts. You get a match score, the keywords you are missing and the ones you already cover. It runs in your browser, so nothing is uploaded.</p>
+<div class="two">
+<div><label for="cv">Your resume</label><textarea id="cv" placeholder="Paste your resume text"></textarea></div>
+<div><label for="jd">Job description</label><textarea id="jd" placeholder="Paste the job posting"></textarea></div>
+</div>
+<p><button class="btn" id="go">Check match</button> <span class="muted" id="left"></span></p>
+<div id="res"></div>
+
+<div class="card"><b>Pro · $5/month</b> <span class="muted">Unlimited checks, and for each missing keyword a hint on which resume section it fits (skills, summary or a bullet). Cancel any time.</span><br>
+<input id="key" placeholder="Pro license key" style="font:inherit;margin-top:10px;padding:8px;border:1px solid var(--line);border-radius:8px;width:min(360px,100%);background:var(--bg);color:var(--fg)"> <a class="btn" href="https://jihyunan.gumroad.com/l/resume-match-pro" target="_blank" rel="noopener">Get Pro</a></div>
+
+<h2>Track every application too</h2>
+<p class="muted">Keep roles, follow-ups and interviews in one place with the free <a href="https://uttermost-credit-331.notion.site/Job-Application-Tracker-bd60e3ad757d4088845cad60326dd0c2">Notion Job Application Tracker</a>, or the full <a href="https://jihyunan.gumroad.com/l/job-search-os">Job Search OS</a>.</p>
+
+<h2>How the score works</h2>
+<p>We pull the important terms from the job description: skills, tools, certifications and repeated phrases, weighted by how often they appear. The score is the weighted share of those terms found in your resume. Add a missing keyword only when it is true for you; recruiters read the resume after the software does.</p>
+<p class="muted"><a href="/privacy.html">Privacy</a> · Your text never leaves this page.</p>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const STOP=new Set(`a about above across after again against all also am an and any are as at be because been before being below between both but by can could did do does doing down during each either etc ever every few for from further get gets had has have having he her here hers him his how i if in into is it its itself just least less like make makes many may me might more most must my no nor not now of off on once one only or other our ours out over own per please plus same she should so some such than that the their them then there these they this those through to too under until up upon us very was we well were what when where which while who whom why will with within without would you your yours able ability across additional apply applicant applicants candidate candidates role roles position positions company team teams work working job jobs including include includes strong excellent good great new etc years year experience experienced required requirements requirement preferred preferably plus responsibilities responsible duties looking join opportunity opportunities environment based using use used ensure help helping ideal successful within across key level related relevant knowledge understanding skills skill demonstrated proven ability day days time minimum least well also e.g i.e we're you'll you're our we'll`.split(/\s+/));
+const KNOWN=['sql','python','java','javascript','typescript','react','node.js','aws','azure','gcp','docker','kubernetes','excel','power bi','tableau','salesforce','hubspot','figma','jira','agile','scrum','seo','sem','google analytics','ga4','crm','b2b','saas','api','rest','graphql','git','ci/cd','machine learning','data analysis','project management','stakeholder management','product management','a/b testing','copywriting','content strategy','social media','customer success','account management','budgeting','budget','forecasting','financial modeling','gaap','cpa','pmp','ux','ui','user research','go','c++','c#','.net','php','ruby','swift','kotlin','r','spark','snowflake','dbt','looker','etl','linux','terraform','security','compliance','hipaa','gdpr','sales','negotiation','leadership','communication','presentation','writing','editing','research','marketing','email marketing','paid social','ppc','adobe','photoshop','illustrator','premiere','after effects','notion','asana','zendesk','shopify','wordpress'];
+const norm=s=>(' '+s.toLowerCase().replace(/[’']/g,"'").replace(/[^a-z0-9+#./\s-]/g,' ').replace(/[./-]+(\s|$)/g,' ').replace(/\s+/g,' ')+' ');
+function terms(jd){const t=norm(jd),w=t.trim().split(' ').filter(x=>x.length>1&&!STOP.has(x)&&!/^\d+$/.test(x));const f=new Map;const inc=(k,n)=>f.set(k,(f.get(k)||0)+n);
+ KNOWN.forEach(k=>{const c=t.split(' '+k+' ').length-1;if(c)inc(k,c*3)});
+ for(let i=0;i<w.length-1;i++){const b=w[i]+' '+w[i+1];if(t.split(' '+b+' ').length-1>=2)inc(b,1)}
+ w.forEach(x=>{if(x.length>2)inc(x,1)});
+ const all=[...f.entries()].filter(([k,v])=>KNOWN.includes(k)||v>=2||k.includes(' '));
+ const keep=all.filter(([k])=>!all.some(([o,ov])=>o!==k&&o.includes(' ')&&o.split(' ').includes(k)&&ov>=(f.get(k)||0)*.6));
+ return keep.sort((a,b)=>b[1]-a[1]).slice(0,30)}
+const has=(cv,k)=>{const t=norm(cv);if(t.includes(' '+k+' '))return true;const s=k.replace(/s$/,'');return s.length>3&&t.includes(' '+s)};
+function where(k){if(KNOWN.includes(k))return 'Skills section';if(k.includes(' '))return 'Summary or an achievement bullet';return 'Experience bullet'}
+function used(){try{const o=JSON.parse(localStorage.getItem('rm_use')||'{}'),m=new Date().toISOString().slice(0,7);return o.m===m?o.n:0}catch(e){return 0}}
+function bump(){try{const m=new Date().toISOString().slice(0,7);localStorage.setItem('rm_use',JSON.stringify({m,n:used()+1}))}catch(e){}}
+const PRO_ID='';async function pro(){const k=$('key').value.trim();if(!k||!PRO_ID)return false;try{const r=await fetch('https://api.gumroad.com/v2/licenses/verify',{method:'POST',body:new URLSearchParams({product_id:PRO_ID,license_key:k})}).then(r=>r.json());const p=r.purchase||{};return !!r.success&&!p.refunded&&!p.subscription_cancelled_at&&!p.subscription_failed_at&&!p.subscription_ended_at}catch(e){return false}}
+const FREE=5;const showLeft=()=>$('left').textContent=`Free checks left this month: ${Math.max(0,FREE-used())}`;showLeft();
+const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+$('go').onclick=async()=>{const cv=$('cv').value,jd=$('jd').value;if(cv.trim().length<50||jd.trim().length<50){$('res').innerHTML='<p class="muted">Paste at least a few lines in both boxes.</p>';return}
+ const isPro=await pro();if(!isPro&&used()>=FREE){$('res').innerHTML='<div class="card">You have used the 5 free checks this month. <a href="https://jihyunan.gumroad.com/l/resume-match-pro" target="_blank" rel="noopener">Pro</a> gives unlimited checks.</div>';return}
+ const T=terms(jd);if(!T.length){$('res').innerHTML='<p class="muted">Could not find keywords in the job description.</p>';return}
+ let tot=0,got=0;const H=[],M=[];T.forEach(([k,v])=>{tot+=v;if(has(cv,k)){got+=v;H.push(k)}else M.push(k)});const sc=Math.round(got/tot*100);if(!isPro)bump();showLeft();
+ const verdict=sc>=70?'Strong match. Tailor the summary and apply.':sc>=50?'Close. Add the missing terms that are true for you.':'Low match. Rework the summary and skills for this role, or skip it.';
+ $('res').innerHTML=`<div class="card"><div class="score"><div class="ring">${sc}%</div><div class="bar"><i style="width:${sc}%"></i></div></div><p>${verdict}</p>
+ <p><b>Missing (${M.length})</b></p><div class="chips miss">${M.map(k=>`<span>${esc(k)}</span>`).join('')||'<span>None</span>'}</div>
+ <p><b>Already in your resume (${H.length})</b></p><div class="chips have">${H.map(k=>`<span>${esc(k)}</span>`).join('')}</div>
+ ${isPro&&M.length?`<p><b>Where to add them</b></p><table><tr><th>Keyword</th><th>Best place</th></tr>${M.map(k=>`<tr><td>${esc(k)}</td><td>${where(k)}</td></tr>`).join('')}</table>`:(M.length?'<p class="muted">Pro shows where each missing keyword fits best.</p>':'')}</div>`};
+</script>
+</body>
+</html>
