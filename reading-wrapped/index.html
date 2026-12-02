@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="google-adsense-account" content="ca-pub-3460345178700798">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3460345178700798" crossorigin="anonymous"></script>
+<title>Reading Wrapped 2026: Your Year in Books from a Goodreads or StoryGraph Export</title>
+<meta name="description" content="Make a shareable 2026 year-in-books card from your Goodreads or StoryGraph export. Books, pages, top author, best-rated book and busiest month. Free, runs in your browser, no sign-up.">
+<link rel="canonical" href="https://yeogreenji.github.io/reading-wrapped/">
+<meta property="og:title" content="Reading Wrapped 2026: your year in books">
+<meta property="og:description" content="Drop in your Goodreads or StoryGraph export and get a shareable year-in-books card.">
+<meta property="og:image" content="https://yeogreenji.github.io/reading-wrapped/pin.png">
+<meta property="og:type" content="website">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Reading Wrapped","applicationCategory":"Lifestyle","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"url":"https://yeogreenji.github.io/reading-wrapped/"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"How do I export my Goodreads library?","acceptedAnswer":{"@type":"Answer","text":"On the Goodreads website open My Books, then Import and export in the left menu, and press Export Library. Goodreads emails or shows a link to a CSV file. Download it and drop it on this page."}},
+{"@type":"Question","name":"How do I export from StoryGraph?","acceptedAnswer":{"@type":"Answer","text":"In StoryGraph open Manage Account, then Export StoryGraph Library. When the CSV is ready, download it and drop it on this page."}},
+{"@type":"Question","name":"Is my reading data uploaded anywhere?","acceptedAnswer":{"@type":"Answer","text":"No. The file is read by JavaScript in your browser and never leaves your device."}},
+{"@type":"Question","name":"Why are some books missing?","acceptedAnswer":{"@type":"Answer","text":"Only books with a finish date in the year you pick are counted. Books marked read without a date are listed separately so you can add dates and export again."}}]}</script>
+<style>
+:root{--bg:#faf9fc;--fg:#1f1c26;--muted:#5e5a68;--card:#fff;--line:#e5e1ec;--accent:#5b4a8b;--soft:#f1edf8}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#16141b;--fg:#ecebf0;--muted:#a7a2b3;--card:#1f1c26;--line:#36323f;--accent:#b6a4ef;--soft:#26222f}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:760px;margin:0 auto;padding:24px 16px 48px}h1{font-size:1.65rem;line-height:1.3;margin:8px 0}h2{font-size:1.2rem;margin-top:2rem}a{color:var(--accent)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:16px 0}
+.drop{border:2px dashed var(--line);border-radius:12px;padding:22px;text-align:center;background:var(--soft);cursor:pointer}
+.drop.on{border-color:var(--accent)}
+button,.cta{font:inherit;display:inline-block;padding:10px 16px;border-radius:10px;border:0;background:var(--accent);color:var(--bg);font-weight:600;cursor:pointer;margin:4px 6px 4px 0;text-decoration:none}
+button.ghost{background:var(--soft);color:var(--fg);border:1px solid var(--line)}
+select{font:inherit;padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--fg)}
+canvas{width:100%;max-width:540px;height:auto;display:block;margin:12px auto;border-radius:12px;border:1px solid var(--line)}
+.muted{color:var(--muted);font-size:.92rem}nav{font-size:.9rem}.err{color:#b3261e}
+#result{display:none}ol li{margin:6px 0}
+</style>
+</head>
+<body>
+<main>
+<nav><a href="/">Free tools</a> · <a href="/reading-tracker/">Reading tracker</a> · Reading Wrapped</nav>
+<h1>Reading Wrapped 2026: Your Year in Books</h1>
+<p>Drop in your Goodreads or StoryGraph export and get a shareable card with how many books and pages you read, your top author, your best-rated book and your busiest reading month. The file is read in your browser and never uploaded.</p>
+
+<div class="card">
+<div class="drop" id="drop" tabindex="0" role="button" aria-label="Choose your Goodreads or StoryGraph CSV file">
+<strong>Drop your CSV here</strong> or click to choose a file<br>
+<span class="muted">goodreads_library_export.csv or your StoryGraph export</span>
+</div>
+<input type="file" id="file" accept=".csv,text/csv" hidden>
+<p class="muted">No export handy? <a href="#" id="sample">Try it with sample data</a>. How to export: <a href="#export">Goodreads</a> · <a href="#export">StoryGraph</a></p>
+<p class="err" id="err"></p>
+</div>
+
+<div class="card" id="result">
+<label for="year">Year </label><select id="year"></select>
+<canvas id="cv" width="1080" height="1350" aria-label="Your reading year card"></canvas>
+<button id="dl">Download image</button><button class="ghost" id="dlsq">Square version (Instagram)</button>
+<p class="muted" id="undated"></p>
+</div>
+
+<div class="card">
+<h2 style="margin-top:0">Plan 2027 so next year's card is even better</h2>
+<p>The <a href="https://jihyunan.gumroad.com/l/reading-tracker-2027?utm_source=site&utm_medium=reading-wrapped">2027 Book Tracker for Google Sheets &amp; Excel</a> logs up to 300 books with genre, format, pages and ratings, and its dashboard charts your year as you go, with a 24-prompt reading challenge built in.</p>
+<a class="cta" href="https://jihyunan.gumroad.com/l/reading-tracker-2027?utm_source=site&utm_medium=reading-wrapped">See the Book Tracker</a>
+<a class="cta" style="background:var(--soft);color:var(--fg);border:1px solid var(--line)" href="/reading-tracker/?utm_source=reading-wrapped">Free 30-book version</a>
+</div>
+
+<h2 id="export">How to export your reading data</h2>
+<h3>Goodreads</h3>
+<ol><li>On the Goodreads website (not the app) open <b>My Books</b>.</li><li>In the left menu under Tools choose <b>Import and export</b>.</li><li>Press <b>Export Library</b>, wait for the link, and download the CSV.</li></ol>
+<h3>StoryGraph</h3>
+<ol><li>Open <b>Manage Account</b> from your profile menu.</li><li>Choose <b>Export StoryGraph Library</b> and generate the export.</li><li>Download the CSV when it is ready.</li></ol>
+<p class="muted">Goodreads and StoryGraph are trademarks of their owners. This page is not affiliated with either.</p>
+
+<h2>FAQ</h2>
+<h3>Is my reading data uploaded anywhere?</h3><p>No. The file is read by JavaScript in your browser and never leaves your device.</p>
+<h3>Why are some books missing?</h3><p>Only books with a finish date in the year you pick are counted. Books marked read without a date are listed below the card so you can add dates and export again.</p>
+<h3>Why is my page count zero?</h3><p>StoryGraph exports don't always include page counts. Goodreads exports do, as long as the edition you shelved has one.</p>
+</main>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+function parseCSV(t){const rows=[];let row=[],f='',q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c=='"'){if(t[i+1]=='"'){f+='"';i++}else q=false}else f+=c}else if(c=='"')q=true;else if(c==','){row.push(f);f=''}else if(c=='\n'||c=='\r'){if(c=='\r'&&t[i+1]=='\n')i++;row.push(f);rows.push(row);row=[];f=''}else f+=c}if(f!==''||row.length){row.push(f);rows.push(row)}return rows.filter(r=>r.some(x=>x.trim()!==''))}
+function pick(h,names){for(const n of names){const i=h.findIndex(x=>x.trim().toLowerCase()==n);if(i>=0)return i}return -1}
+function pdate(s){if(!s)return null;s=s.trim();let m=s.match(/^(\d{4})[\/-](\d{1,2})[\/-](\d{1,2})/);if(m)return new Date(+m[1],+m[2]-1,+m[3]);m=s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/);if(m)return new Date(+m[3],+m[1]-1,+m[2]);const d=new Date(s);return isNaN(d)?null:d}
+let books=[],undated=[];
+function load(text){
+ $('err').textContent='';
+ const r=parseCSV(text.replace(/^﻿/,''));if(r.length<2){$('err').textContent='That file looks empty.';return}
+ const h=r[0];
+ const iT=pick(h,['title']),iA=pick(h,['author','authors']),iR=pick(h,['my rating','star rating']),iP=pick(h,['number of pages','pages']),iD=pick(h,['date read','last date read','read date']),iS=pick(h,['exclusive shelf','read status']);
+ if(iT<0||iD<0){$('err').textContent='This does not look like a Goodreads or StoryGraph export. Check you chose the CSV file.';return}
+ books=[];undated=[];
+ for(const x of r.slice(1)){
+  const st=iS>=0?(x[iS]||'').toLowerCase():'read';
+  if(st&&st!=='read')continue;
+  const d=pdate(x[iD]);
+  const b={t:(x[iT]||'').replace(/\s*\(.*?#\d+.*?\)\s*$/,'').trim(),a:(iA>=0?x[iA]:'').split(',')[0].trim(),r:iR>=0?parseFloat(x[iR])||0:0,p:iP>=0?parseInt(x[iP])||0:0,d};
+  if(!b.t)continue;
+  if(d)books.push(b);else undated.push(b);
+ }
+ const years=[...new Set(books.map(b=>b.d.getFullYear()))].sort((a,b)=>b-a);
+ if(!years.length){$('err').textContent='No finished books with dates were found.';return}
+ const sel=$('year');sel.innerHTML=years.map(y=>`<option>${y}</option>`).join('');
+ sel.value=years.includes(2026)?2026:years[0];
+ $('result').style.display='block';draw();
+ $('result').scrollIntoView({behavior:'smooth'});
+}
+const M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function stats(y){
+ const bs=books.filter(b=>b.d.getFullYear()==y);
+ const pages=bs.reduce((s,b)=>s+b.p,0);
+ const rated=bs.filter(b=>b.r>0);
+ const avg=rated.length?rated.reduce((s,b)=>s+b.r,0)/rated.length:0;
+ const best=rated.slice().sort((a,b)=>b.r-a.r||b.d-a.d)[0];
+ const longest=bs.filter(b=>b.p).sort((a,b)=>b.p-a.p)[0];
+ const ac={};bs.forEach(b=>{if(b.a)ac[b.a]=(ac[b.a]||0)+1});
+ const top=Object.entries(ac).sort((a,b)=>b[1]-a[1])[0];
+ const mon=Array(12).fill(0);bs.forEach(b=>mon[b.d.getMonth()]++);
+ const bm=mon.indexOf(Math.max(...mon));
+ return {n:bs.length,pages,avg,best,longest,top,mon,bm};
+}
+function fit(ctx,txt,max,size,weight){let s=size;do{ctx.font=`${weight} ${s}px system-ui,-apple-system,"Segoe UI",sans-serif`;s-=2}while(ctx.measureText(txt).width>max&&s>20);return txt}
+function trunc(ctx,t,max){if(ctx.measureText(t).width<=max)return t;while(t.length>1&&ctx.measureText(t+'…').width>max)t=t.slice(0,-1);return t+'…'}
+function render(cv,W,H){
+ const y=$('year').value,s=stats(y),c=cv.getContext('2d');cv.width=W;cv.height=H;
+ const g=c.createLinearGradient(0,0,W,H);g.addColorStop(0,'#2b1d4f');g.addColorStop(1,'#5b2a86');c.fillStyle=g;c.fillRect(0,0,W,H);
+ const P=80;c.fillStyle='#e9ddff';c.font='600 34px system-ui,sans-serif';c.fillText('MY READING YEAR',P,P+30);
+ c.fillStyle='#fff';c.font='800 150px system-ui,sans-serif';c.fillText(y,P-6,P+190);
+ const sq=H<=W;
+ let yy=P+300;
+ c.font='800 120px system-ui,sans-serif';c.fillStyle='#ffd66b';c.fillText(s.n,P,yy);
+ const nw=c.measureText(String(s.n)).width;c.font='600 44px system-ui,sans-serif';c.fillStyle='#fff';c.fillText(s.n==1?'book':'books',P+nw+20,yy);
+ if(s.pages){c.font='800 120px system-ui,sans-serif';const ptxt=s.pages.toLocaleString('en-US');const px=W/2+20;c.fillStyle='#ffd66b';fit(c,ptxt,W/2-P-150,120,800);c.fillText(ptxt,px,yy);const pw=c.measureText(ptxt).width;c.font='600 44px system-ui,sans-serif';c.fillStyle='#fff';c.fillText('pages',px+pw+20,yy)}
+ yy+=70;
+ const rows=[];
+ if(s.top&&s.top[1]>1)rows.push(['Top author',`${s.top[0]} (${s.top[1]} books)`]);
+ if(s.best)rows.push(['Highest rated',`${s.best.t} ${'★'.repeat(Math.round(s.best.r))}`]);
+ if(s.longest)rows.push(['Longest book',`${s.longest.t} (${s.longest.p} pages)`]);
+ if(s.n)rows.push(['Busiest month',`${M[s.bm]} (${s.mon[s.bm]} books)`]);
+ if(s.avg)rows.push(['Average rating',s.avg.toFixed(2)+' ★']);
+ const maxRows=sq?2:4;
+ for(const [k,v] of rows.slice(0,maxRows)){yy+=62;c.fillStyle='#cdb8ff';c.font='600 30px system-ui,sans-serif';c.fillText(k.toUpperCase(),P,yy);yy+=48;c.fillStyle='#fff';c.font='700 42px system-ui,sans-serif';c.fillText(trunc(c,v,W-2*P),P,yy)}
+ // month bars
+ const bh=sq?150:200,by=H-P-90,bw=(W-2*P)/12,mx=Math.max(1,...s.mon);
+ for(let i=0;i<12;i++){const h=s.mon[i]/mx*bh;c.fillStyle=(s.mon[i]==mx&&mx>0)?'#ffd66b':'rgba(255,255,255,.35)';const x=P+i*bw+bw*.18;c.beginPath();c.roundRect?c.roundRect(x,by-h,bw*.64,Math.max(h,4),8):c.rect(x,by-h,bw*.64,Math.max(h,4));c.fill();c.fillStyle='#e9ddff';c.font='500 24px system-ui,sans-serif';c.textAlign='center';c.fillText(M[i][0],x+bw*.32,by+34);c.textAlign='left'}
+ c.fillStyle='rgba(255,255,255,.7)';c.font='500 26px system-ui,sans-serif';c.fillText('yeogreenji.github.io/reading-wrapped',P,H-40);
+ return s;
+}
+function draw(){const s=render($('cv'),1080,1350);const y=$('year').value;const u=undated.length;$('undated').textContent=u?`${u} book${u>1?'s are':' is'} marked read with no finish date, so ${u>1?'they are':'it is'} not counted.`:'';
+ try{window.gtag&&gtag('event','wrapped_made',{books:s.n})}catch(e){}}
+function save(W,H,name){const cv=document.createElement('canvas');render(cv,W,H);cv.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)},'image/png')}
+$('year').onchange=draw;
+$('dl').onclick=()=>save(1080,1350,`reading-wrapped-${$('year').value}.png`);
+$('dlsq').onclick=()=>save(1080,1080,`reading-wrapped-${$('year').value}-square.png`);
+const drop=$('drop'),file=$('file');
+drop.onclick=()=>file.click();drop.onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();file.click()}};
+file.onchange=()=>{const f=file.files[0];if(f)f.text().then(load)};
+drop.ondragover=e=>{e.preventDefault();drop.classList.add('on')};drop.ondragleave=()=>drop.classList.remove('on');
+drop.ondrop=e=>{e.preventDefault();drop.classList.remove('on');const f=e.dataTransfer.files[0];if(f)f.text().then(load)};
+$('sample').onclick=e=>{e.preventDefault();
+ const T=[['The Midnight Atlas','R. Calder',5,412],['Salt and Starlight','Mina Oh',4,336],['A Quiet Year','R. Calder',4,280],['Paper Lanterns','J. Ferris',3,198],['The Long Field','Ada Brenn',5,520],['Small Hours','Mina Oh',4,244],['Northbound','T. Ivers',3,310],['The Glass Orchard','R. Calder',5,388],['Ink and Iron','L. Navarro',4,452],['Summer of Owls','J. Ferris',4,276],['The Cartographer','Ada Brenn',5,604],['Low Tide','T. Ivers',3,220],['Seven Doors','L. Navarro',4,368],['Honey and Ash','Mina Oh',5,298],['Winter Bells','R. Calder',4,256],['The Last Ferry','J. Ferris',4,330],['Wildflower Road','Ada Brenn',3,190],['Night Garden','L. Navarro',5,410],['Paper Moon','T. Ivers',4,288],['Ember Street','Mina Oh',4,340],['The Orchard Gate','R. Calder',5,372],['Snowlight','J. Ferris',4,264]];
+ const mons=[0,0,1,2,2,3,4,5,5,5,6,7,7,8,8,9,9,10,10,11,11,11];
+ let csv='Title,Author,My Rating,Number of Pages,Date Read,Exclusive Shelf\n';T.forEach((b,i)=>{csv+=`"${b[0]}",${b[1]},${b[2]},${b[3]},2026/${String(mons[i]+1).padStart(2,'0')}/${String(3+i%25).padStart(2,'0')},read\n`});load(csv)};
+})();
+</script>
+</body>
+</html>
