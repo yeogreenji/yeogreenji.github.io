@@ -46,3 +46,10 @@ jobs:
           curl -fsS "https://ntfy.sh/$T/json?poll=1" | tee /tmp/n.json
           jq -e 'select(.event=="message") | .title | test("ntfy e2e is DOWN")' /tmp/n.json
           curl -fsS -X DELETE $B/checks/$ID -H "x-account-key: $K"
+      - name: License check rejects a fake key
+        run: |
+          set -e
+          B=https://rtekfsmupinxncwigmnf.supabase.co/functions/v1/api
+          K=$(curl -fsS -X POST $B/account | jq -r .account_key)
+          R=$(curl -sS -X POST $B/license -H "x-account-key: $K" -H 'content-type: application/json' -d '{"license_key":"AAAAAAAA-BBBBBBBB-CCCCCCCC-DDDDDDDD"}')
+          echo "$R"; echo "$R" | jq -e '.error=="license not valid"'
