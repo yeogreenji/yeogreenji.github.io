@@ -31,4 +31,4 @@ jobs:
           sleep 5
           if [ -n "$HOOK" ]; then curl -fsS "https://webhook.site/token/$HOOK/requests?sorting=newest" | jq -r '.data[].content' ; fi
           curl -fsS -X DELETE $B/checks/$ID -H "x-account-key: $K"
-          for i in 1 2 3 4 5 6; do curl -fsS -X POST $B/checks -H "x-account-key: $K" -H 'content-type: application/json' -d '{"name":"lim"}' -o /dev/null -w "%{http_code} "; done; echo
+          for i in 1 2 3 4 5 6; do curl -sS -X POST $B/checks -H "x-account-key: $K" -H "content-type: application/json" -d "{\"name\":\"lim\"}" -o /dev/null -w "%{http_code} "; done; echo
