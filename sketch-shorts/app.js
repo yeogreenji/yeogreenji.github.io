@@ -17,6 +17,10 @@ const THEMES = {
   paper: {bg: '#f7f1e3', ink: '#1d2a33', accent: '#c2410c', soft: '#55606a', grain: .09},
   white: {bg: '#ffffff', ink: '#16202a', accent: '#2563eb', soft: '#5b6670', grain: .05},
   chalk: {bg: '#1f2d27', ink: '#f2f2ea', accent: '#f2c94c', soft: '#b9c7bf', grain: .14},
+  blueprint: {bg: '#16406b', ink: '#eaf3ff', accent: '#ffd166', soft: '#a9c4e4', grain: .12, dark: 1, grid: 'rgba(255,255,255,.10)'},
+  notebook: {bg: '#fbfaf5', ink: '#1d2a33', accent: '#d64545', soft: '#5b6670', grain: .06, lines: 1},
+  sunset: {bg: '#ffe1c7', ink: '#3b1f2b', accent: '#e4572e', soft: '#7a4b55', grain: .08},
+  mint: {bg: '#e6f6ef', ink: '#123b30', accent: '#0f8a68', soft: '#4c6b62', grain: .06},
 };
 // ---------- doodle icons (drawn in a 300x300 box) ----------
 const ICONS = {
@@ -115,6 +119,8 @@ function frame(T) {
   const {scenes, theme, total} = PROJ;
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   ctx.fillStyle = theme.bg; ctx.fillRect(0, 0, W, H);
+  if (theme.grid) { ctx.save(); ctx.strokeStyle = theme.grid; ctx.lineWidth = 2; for (let x = 0; x < W; x += 60) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); } for (let y = 0; y < H; y += 60) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); } ctx.restore(); }
+  if (theme.lines) { ctx.save(); ctx.strokeStyle = 'rgba(80,120,190,.22)'; ctx.lineWidth = 2; for (let y = 140; y < H; y += 64) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); } ctx.strokeStyle = 'rgba(214,69,69,.45)'; ctx.beginPath(); ctx.moveTo(110, 0); ctx.lineTo(110, H); ctx.stroke(); ctx.restore(); }
   const s = scenes.find(x => T >= x.t0 && T < x.t0 + x.dur) || scenes[scenes.length - 1];
   if (s) {
     const lt = T - s.t0, p = lt / s.dur, inP = ease(lt / 0.35), outP = T > s.t0 + s.dur - 0.25 && s !== scenes[scenes.length - 1] ? (s.t0 + s.dur - T) / 0.25 : 1;
@@ -142,7 +148,7 @@ function frame(T) {
     ctx.restore();
   }
   // paper grain
-  ctx.save(); ctx.globalAlpha = theme.grain; ctx.globalCompositeOperation = theme === THEMES.chalk ? 'screen' : 'multiply';
+  ctx.save(); ctx.globalAlpha = theme.grain; ctx.globalCompositeOperation = (theme === THEMES.chalk || theme.dark) ? 'screen' : 'multiply';
   ctx.drawImage(grainCanvas, (Math.floor(T * 7.5) % 3) * -20, 0, W + 60, H); ctx.restore();
   // progress dots
   ctx.fillStyle = theme.soft; scenes.forEach((x, k) => { ctx.globalAlpha = x === s ? .9 : .25; ctx.beginPath(); ctx.arc(W / 2 + (k - (scenes.length - 1) / 2) * 26, H - 150, 7, 0, 7); ctx.fill(); }); ctx.globalAlpha = 1;
