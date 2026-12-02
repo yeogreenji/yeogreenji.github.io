@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="google-adsense-account" content="ca-pub-3460345178700798">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3460345178700798" crossorigin="anonymous"></script>
+<title>Free Notion Widgets: Clock, Countdown, Progress Bar, Quote (No Sign-up)</title>
+<meta name="description" content="Free aesthetic Notion widgets with no sign-up: clock, countdown timer, year progress bar and daily quote. Pick a theme, copy the link, paste it into Notion with /embed.">
+<link rel="canonical" href="https://yeogreenji.github.io/widgets/">
+<meta property="og:title" content="Free Notion Widgets (No Sign-up)">
+<meta property="og:description" content="Clock, countdown, progress bar and quote widgets for Notion. Copy a link, paste with /embed.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"How do I add a widget to Notion?","acceptedAnswer":{"@type":"Answer","text":"Copy the widget link, type /embed in your Notion page, paste the link and press Embed link. Drag the corner to resize."}},
+{"@type":"Question","name":"Do I need an account?","acceptedAnswer":{"@type":"Answer","text":"No. Free widgets work without sign-up. Your settings live in the link itself."}},
+{"@type":"Question","name":"What is in Pro?","acceptedAnswer":{"@type":"Answer","text":"Weather, Pomodoro timer and a habit heatmap, plus no small credit link. Pro is a monthly or yearly Gumroad membership with a license key."}}]}</script>
+<style>
+:root{--bg:#faf9f7;--fg:#1f1d1a;--muted:#6b675f;--card:#fff;--line:#e7e4de;--accent:#2f6fde;--soft:#f1efea}
+@media (prefers-color-scheme:dark){:root{--bg:#171614;--fg:#ecebe8;--muted:#a6a29a;--card:#201f1c;--line:#36342f;--accent:#7aa7ff;--soft:#27261f}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:920px;margin:0 auto;padding:24px 16px 56px}h1{font-size:1.7rem;line-height:1.25;margin:8px 0}h2{font-size:1.2rem;margin-top:2rem}a{color:var(--accent)}
+.lay{display:grid;grid-template-columns:300px 1fr;gap:16px;margin-top:16px}.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+label{display:block;font-size:.85rem;color:var(--muted);margin:10px 0 4px}input,select{font:inherit;width:100%;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg)}
+.tabs{display:flex;flex-wrap:wrap;gap:6px}.tabs button{font:inherit;font-size:.9rem;padding:6px 10px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer}.tabs button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.tabs .p::after{content:" Pro";font-size:.7rem;opacity:.75}
+iframe{width:100%;height:260px;border:1px dashed var(--line);border-radius:10px;background:var(--soft)}
+.url{display:flex;gap:8px;margin-top:10px}.url input{font-family:ui-monospace,Menlo,monospace;font-size:.8rem}
+.btn{font:inherit;padding:9px 14px;border-radius:9px;border:0;background:var(--accent);color:#fff;font-weight:600;cursor:pointer;white-space:nowrap;text-decoration:none;display:inline-block}
+.muted{color:var(--muted);font-size:.92rem}nav{font-size:.9rem}input[type=color]{height:40px;padding:3px}.opt{display:none}.opt.on{display:block}
+.price{display:grid;grid-template-columns:1fr 1fr;gap:12px}.price .card h3{margin:0 0 6px}
+@media (max-width:720px){.lay,.price{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+<nav><a href="/">Free tools</a> · Notion widgets</nav>
+<h1>Free Notion Widgets: clock, countdown, progress bar and quote</h1>
+<p>No sign-up. Pick a widget, choose a theme, copy the link and paste it into Notion with <b>/embed</b>. Your settings are saved in the link.</p>
+
+<div class="lay">
+<div class="card">
+<div class="tabs" id="tabs"></div>
+<div class="opt" data-w="clock"><label>Time zone (optional)</label><select id="tz"><option value="">My time zone</option></select>
+<label><input type="checkbox" id="h12" style="width:auto"> 12-hour clock</label><label><input type="checkbox" id="sec" style="width:auto" checked> Show seconds</label><label>Label (optional)</label><input id="clabel" placeholder="e.g. Seoul office"></div>
+<div class="opt" data-w="countdown"><label>Count down to</label><input type="datetime-local" id="to" value="2027-01-01T00:00"><label>Label</label><input id="label" value="New Year"></div>
+<div class="opt" data-w="progress"><label>Show</label><select id="show"><option value="day,week,month,year">Day, week, month, year</option><option value="year">Year only</option><option value="month,year">Month and year</option><option value="week,month,year">Week, month, year</option></select></div>
+<div class="opt" data-w="quote"><label>Your own quote (optional, else a new one daily)</label><input id="text" placeholder="Leave empty for daily quote"><label>Author</label><input id="by"></div>
+<div class="opt" data-w="weather"><label>City</label><input id="city" placeholder="e.g. London"><button class="btn" type="button" id="find" style="margin-top:8px">Find city</button><div class="muted" id="cityout"></div><label>Unit</label><select id="unit"><option value="c">°C</option><option value="f">°F</option></select></div>
+<div class="opt" data-w="pomodoro"><label>Focus minutes</label><input type="number" id="work" value="25" min="1"><label>Break minutes</label><input type="number" id="break" value="5" min="1"></div>
+<div class="opt" data-w="habit"><label>Habit name</label><input id="name" value="Read 20 pages"></div>
+<label>Theme</label><select id="theme"><option value="light">Notion light</option><option value="dark">Notion dark</option><option value="sage">Sage</option><option value="rose">Rose</option><option value="mono">Mono</option></select>
+<label>Accent color</label><input type="color" id="accent" value="#2383e2">
+<label>Font</label><select id="font"><option value="">Sans</option><option value="serif">Serif</option><option value="mono">Mono</option></select>
+<label>Pro license key (optional)</label><input id="key" placeholder="Paste your key to unlock Pro">
+</div>
+<div>
+<iframe id="pv" title="Widget preview"></iframe>
+<div class="url"><input id="out" readonly><button class="btn" id="copy">Copy link</button></div>
+<p class="muted">In Notion: type <b>/embed</b>, paste the link, press <b>Embed link</b>, then drag the corner to resize. Background is transparent so it matches your page.</p>
+</div>
+</div>
+
+<h2>Free vs Pro</h2>
+<div class="price">
+<div class="card"><h3>Free</h3><p class="muted">Clock, countdown, progress bars, daily quote. All themes and colors. Small credit link in the corner.</p></div>
+<div class="card"><h3>Pro · $3/month or $24/year</h3><p class="muted">Adds Weather, Pomodoro timer and Habit heatmap with streaks. No credit link. Cancel any time.</p><a class="btn" href="https://jihyunan.gumroad.com/l/notion-widgets-pro" target="_blank" rel="noopener">Get Pro</a></div>
+</div>
+
+<h2>Notion templates that pair well</h2>
+<p class="muted">Free Notion templates with these widgets in mind: <a href="https://uttermost-credit-331.notion.site/Job-Application-Tracker-bd60e3ad757d4088845cad60326dd0c2">Job Application Tracker</a>, <a href="https://uttermost-credit-331.notion.site/Simple-Trip-Planner-cce9bcaf2d254e31a4e4b75ad20bbdce">Simple Trip Planner</a> (add a countdown to your trip), <a href="https://uttermost-credit-331.notion.site/Workout-Meal-Planner-ab0d44b17dda43b9add78b89e6e34331">Workout &amp; Meal Planner</a>, <a href="https://uttermost-credit-331.notion.site/Client-Invoice-Tracker-4f2bdf1e4bb6442cb663555a290d7b5d">Client &amp; Invoice Tracker</a>.</p>
+
+<h2>Questions</h2>
+<p><b>Is it really free?</b> Yes. Free widgets need no account and have no time limit.</p>
+<p><b>Does it work on Notion mobile?</b> Yes, embeds show on the Notion app.</p>
+<p><b>Where is my habit data stored?</b> In your own browser only. Nothing is sent to us. Clearing site data resets it.</p>
+<p class="muted">Weather data by <a href="https://open-meteo.com/">Open-Meteo</a>. <a href="/privacy.html">Privacy</a></p>
+</main>
+<script>
+const W=[['clock','Clock'],['countdown','Countdown'],['progress','Progress bar'],['quote','Quote'],['weather','Weather',1],['pomodoro','Pomodoro',1],['habit','Habit heatmap',1]];
+let cur='clock',geo=null;const $=id=>document.getElementById(id);
+$('tabs').innerHTML=W.map(([k,n,p])=>`<button type="button" data-k="${k}" class="${p?'p':''}">${n}</button>`).join('');
+try{Intl.supportedValuesOf('timeZone').forEach(z=>$('tz').add(new Option(z.replace(/_/g,' '),z)))}catch(e){}
+function build(){const P=new URLSearchParams({w:cur});const add=(k,v)=>{if(v!==''&&v!=null)P.set(k,v)};
+ if(cur==='clock'){add('tz',$('tz').value);if($('h12').checked)P.set('h12','1');if(!$('sec').checked)P.set('sec','0');add('label',$('clabel').value)}
+ if(cur==='countdown'){add('to',$('to').value);add('label',$('label').value)}
+ if(cur==='progress')add('show',$('show').value);
+ if(cur==='quote'){add('text',$('text').value);add('by',$('by').value)}
+ if(cur==='weather'){if(geo){P.set('lat',geo.lat);P.set('lon',geo.lon);P.set('place',geo.name)}add('unit',$('unit').value)}
+ if(cur==='pomodoro'){add('work',$('work').value);add('break',$('break').value)}
+ if(cur==='habit')add('name',$('name').value);
+ if($('theme').value!=='light')P.set('theme',$('theme').value);if($('accent').value!=='#2383e2')P.set('accent',$('accent').value.slice(1));add('font',$('font').value);add('key',$('key').value.trim());
+ const u=location.origin+'/widgets/w.html?'+P.toString();$('out').value=u;$('pv').src=u;
+ document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.k===cur));document.querySelectorAll('.opt').forEach(o=>o.classList.toggle('on',o.dataset.w===cur))}
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(b){cur=b.dataset.k;build()}};
+let tm;document.querySelectorAll('input,select').forEach(el=>el.addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(build,300)}));
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('out').value);$('copy').textContent='Copied'}catch(e){$('out').select()}setTimeout(()=>$('copy').textContent='Copy link',1500)};
+$('find').onclick=async()=>{const q=$('city').value.trim();if(!q)return;try{const r=await fetch('https://geocoding-api.open-meteo.com/v1/search?count=1&name='+encodeURIComponent(q)).then(r=>r.json());const c=r.results&&r.results[0];
+ if(!c){$('cityout').textContent='City not found';return}geo={lat:c.latitude.toFixed(2),lon:c.longitude.toFixed(2),name:c.name};$('cityout').textContent=c.name+', '+(c.country||'');build()}catch(e){$('cityout').textContent='Search failed, try again'}};
+build();
+</script>
+</body>
+</html>
