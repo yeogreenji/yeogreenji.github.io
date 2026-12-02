@@ -27,7 +27,7 @@ if(g('accent'))R.setProperty('--accent','#'+g('accent').replace('#',''));if(g('b
 if(g('font')==='serif')R.setProperty('--font','Georgia,"Times New Roman",serif');if(g('font')==='mono')R.setProperty('--font','ui-monospace,Menlo,Consolas,monospace');
 const PRO_URL='https://jihyunan.gumroad.com/l/notion-widgets-pro';
 // Pro: license verified once per browser via Gumroad, cached
-const PRO_ID='';// filled after Gumroad product exists
+const PRO_ID='3TC3mjffaENNqcmzvOvHIg==';
 async function isPro(){const k=g('key');if(!k)return false;try{const c=JSON.parse(localStorage.getItem('bl_pro')||'{}');if(c.k===k&&Date.now()-c.t<864e5)return c.ok}catch(e){}
  if(!PRO_ID)return false;try{const r=await fetch('https://api.gumroad.com/v2/licenses/verify',{method:'POST',body:new URLSearchParams({product_id:PRO_ID,license_key:k,increment_uses_count:'false'})}).then(r=>r.json());
  const p=r.purchase||{};const ok=!!r.success&&!p.refunded&&!p.subscription_cancelled_at&&!p.subscription_failed_at&&!p.subscription_ended_at;try{localStorage.setItem('bl_pro',JSON.stringify({k,ok,t:Date.now()}))}catch(e){}return ok}catch(e){return false}}
