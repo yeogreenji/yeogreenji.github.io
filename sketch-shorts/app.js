@@ -2,7 +2,7 @@
 (() => {
 'use strict';
 const W = 1080, H = 1920, FPS = 30;
-const PRO_PRODUCT_ID = window.SKETCH_PRO_PRODUCT_ID || '';   // Gumroad product id for the Pro membership
+const PRO_PRODUCT_ID = window.SKETCH_PRO_PRODUCT_ID || 'Es2yvn9PE9OAHYreUaV0Gg==';   // Gumroad product id for the Pro membership
 const FREE_EXPORTS_PER_DAY = 3;
 const $ = id => document.getElementById(id);
 const cv = $('stage'), ctx = cv.getContext('2d');
