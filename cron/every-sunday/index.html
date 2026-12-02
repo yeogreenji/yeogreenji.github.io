@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cron every Sunday (0 0 * * 0) — Cron Expression Explained</title><meta name="description" content="Runs at 00:00 every Sunday. Same as @weekly. The cron expression is 0 0 * * 0. See the next run times and how to get alerted if it stops.">
+<link rel="canonical" href="https://yeogreenji.github.io/cron/every-sunday/"><meta property="og:title" content="Cron every Sunday (0 0 * * 0) — Cron Expression Explained"><meta property="og:description" content="Runs at 00:00 every Sunday. Same as @weekly. The cron expression is 0 0 * * 0. See the next run times and how to get alerted if it stops."><meta property="og:url" content="https://yeogreenji.github.io/cron/every-sunday/">
+<meta property="og:image" content="https://rtekfsmupinxncwigmnf.supabase.co/functions/v1/og?title=Cron%20every%20Sunday&amp;subtitle=0%200%20%2A%20%2A%200&amp;brand=CronBeat&amp;tag=Cron&amp;theme=forest">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/cronbeat/logo.png">
+<style>
+:root{--bg:#fbfaf7;--fg:#1c1b19;--muted:#5f5d57;--card:#fff;--line:#e6e2d9;--accent:#2f6b4f;--accent-fg:#fff;--soft:#eef4f0;--down:#b4462b;--warn:#9a6a12;--code:#f3f1ec}
+@media (prefers-color-scheme:dark){:root{--bg:#141514;--fg:#ecefe9;--muted:#a3a89f;--card:#1d1f1d;--line:#323632;--accent:#7cc9a4;--accent-fg:#0f1a14;--soft:#1f2a24;--down:#f08a6c;--warn:#e0b45a;--code:#232623}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--accent)}
+code,pre,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88rem}
+pre{background:var(--code);border:1px solid var(--line);border-radius:10px;padding:12px 14px;overflow-x:auto;margin:8px 0}
+header.top{border-bottom:1px solid var(--line)}
+header.top div{max-width:960px;margin:0 auto;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{font-weight:700;color:var(--fg);text-decoration:none}.brand span{color:var(--accent)}
+header nav a{color:var(--muted);text-decoration:none;margin-left:14px;font-size:.93rem}
+main{max-width:960px;margin:0 auto;padding:28px 16px 64px}
+h1{font-size:clamp(1.7rem,4.4vw,2.5rem);line-height:1.15;margin:0 0 12px;letter-spacing:-.015em}
+h2{font-size:1.3rem;margin:44px 0 10px}
+.lead{color:var(--muted);max-width:640px;margin:0 0 18px;font-size:1.05rem}
+.btn{display:inline-block;background:var(--accent);color:var(--accent-fg);border:0;border-radius:10px;padding:10px 16px;font:inherit;font-weight:600;cursor:pointer;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--fg);border:1px solid var(--line)}
+.btn.small{padding:5px 10px;font-size:.85rem;font-weight:500}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.steps{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.steps b{display:block;margin-bottom:4px}
+.muted{color:var(--muted)}
+form.add{display:grid;gap:10px;grid-template-columns:2fr 1fr 1fr;align-items:end}
+form.add .wide{grid-column:1/-1}
+label{display:flex;flex-direction:column;gap:4px;font-size:.85rem;color:var(--muted)}
+input,select{font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;min-width:0}
+@media (max-width:640px){form.add{grid-template-columns:1fr}}
+ul.checks{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:10px}
+ul.checks li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;display:grid;gap:6px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+.pill{font-size:.78rem;font-weight:700;border-radius:999px;padding:2px 10px;text-transform:uppercase;letter-spacing:.04em}
+.pill.up{background:var(--soft);color:var(--accent)}.pill.down{background:color-mix(in srgb,var(--down) 15%,transparent);color:var(--down)}.pill.new{background:var(--code);color:var(--muted)}
+.url{word-break:break-all}
+.plans{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.plans h3{margin:0 0 4px}.price{font-size:1.6rem;font-weight:700}
+.plans ul{padding-left:18px;margin:8px 0 0}
+.keybox{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+#msg{min-height:1.4em;color:var(--down);font-size:.9rem}
+details{margin:8px 0}summary{cursor:pointer;font-weight:600}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:.88rem}
+footer div{max-width:960px;margin:0 auto;padding:18px 16px}
+</style>
+<style>
+.tool{display:grid;gap:10px}.tool input{font:20px/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;padding:12px 14px;width:100%}
+.fields{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;font-size:.78rem;color:var(--muted);text-align:center}
+#desc{font-size:1.25rem;font-weight:600;min-height:1.6em}#err{color:var(--down);min-height:1.2em}
+table{border-collapse:collapse;width:100%;font-size:.92rem}td,th{border-bottom:1px solid var(--line);padding:7px 6px;text-align:left}
+.cards{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));padding:0;list-style:none}
+.cards a{display:block;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;text-decoration:none;color:var(--fg)}
+.cards code{color:var(--accent)}
+.cta{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:24px}
+</style>
+</head><body>
+<header class="top"><div><a class="brand" href="/cron/">Cron<span>Explainer</span></a><nav><a href="/cronbeat/">Monitor a cron job</a></nav></div></header>
+<main>
+<h1>Cron every Sunday: <code>0 0 * * 0</code></h1>
+<p class="lead">Runs at 00:00 every Sunday. Same as @weekly.</p>
+<div class="card tool">
+<label for="expr">Cron expression (minute hour day-of-month month day-of-week)</label>
+<input id="expr" value="0 0 * * 0" spellcheck="false" autocomplete="off" aria-describedby="desc">
+<div class="fields"><span>minute</span><span>hour</span><span>day (month)</span><span>month</span><span>day (week)</span></div>
+<div id="desc" aria-live="polite"></div><div id="err"></div>
+<div><label style="flex-direction:row;align-items:center;gap:6px;display:inline-flex"><input type="checkbox" id="utc" style="width:auto"> Show times in UTC</label></div>
+<table><thead><tr><th>Next runs</th></tr></thead><tbody id="runs"></tbody></table>
+</div>
+<div class="cta"><b>Cron won't tell you when this job stops running.</b> Add one line to the end of it and <a href="/cronbeat/">CronBeat</a> alerts Slack or Discord when the ping is late. Free for 5 jobs, no signup.
+<pre>0 0 * * 0 /path/to/job.sh &amp;&amp; curl -fsS -m 10 https://rtekfsmupinxncwigmnf.supabase.co/functions/v1/api/ping/YOUR_KEY</pre></div>
+<h2>Cron syntax in one table</h2>
+<table><tr><th>Field</th><th>Allowed</th><th>Special</th></tr>
+<tr><td>Minute</td><td>0–59</td><td rowspan="5"><code>*</code> any · <code>,</code> list · <code>-</code> range · <code>/</code> step</td></tr>
+<tr><td>Hour</td><td>0–23</td></tr><tr><td>Day of month</td><td>1–31</td></tr><tr><td>Month</td><td>1–12 or JAN–DEC</td></tr><tr><td>Day of week</td><td>0–7 (0 and 7 = Sunday) or SUN–SAT</td></tr></table>
+<p class="muted">If both day-of-month and day-of-week are set, standard cron runs when <em>either</em> matches. Cron uses the server's time zone unless you set <code>CRON_TZ</code> or <code>TZ</code>.</p>
+<h2>Common cron expressions</h2>
+<ul class="cards"><li><a href="/cron/every-minute/"><code>* * * * *</code><br>every minute</a></li><li><a href="/cron/every-5-minutes/"><code>*/5 * * * *</code><br>every 5 minutes</a></li><li><a href="/cron/every-10-minutes/"><code>*/10 * * * *</code><br>every 10 minutes</a></li><li><a href="/cron/every-15-minutes/"><code>*/15 * * * *</code><br>every 15 minutes</a></li><li><a href="/cron/every-30-minutes/"><code>*/30 * * * *</code><br>every 30 minutes</a></li><li><a href="/cron/every-hour/"><code>0 * * * *</code><br>every hour</a></li><li><a href="/cron/every-2-hours/"><code>0 */2 * * *</code><br>every 2 hours</a></li><li><a href="/cron/every-6-hours/"><code>0 */6 * * *</code><br>every 6 hours</a></li><li><a href="/cron/every-12-hours/"><code>0 */12 * * *</code><br>every 12 hours</a></li><li><a href="/cron/every-day-at-midnight/"><code>0 0 * * *</code><br>every day at midnight</a></li><li><a href="/cron/every-day-at-3am/"><code>0 3 * * *</code><br>every day at 3 AM</a></li><li><a href="/cron/every-weekday/"><code>0 9 * * 1-5</code><br>every weekday at 9 AM</a></li><li><a href="/cron/every-sunday/"><code>0 0 * * 0</code><br>every Sunday</a></li><li><a href="/cron/every-month/"><code>0 0 1 * *</code><br>on the first day of every month</a></li><li><a href="/cron/every-year/"><code>0 0 1 1 *</code><br>once a year</a></li></ul>
+<p style="margin-top:24px"><a href="/cronbeat/how-to-monitor-cron-jobs/">Why cron jobs fail silently and how to catch it →</a></p>
+</main>
+<footer><div>Cron Explainer by Brie Lab · <a href="/cronbeat/">CronBeat</a> · <a href="/privacy.html">Privacy</a></div></footer>
+<script src="/cron/cron.js"></script>
+<script>
+function $(i){return document.getElementById(i)}
+function fmt(d,u){var o={weekday:"short",year:"numeric",month:"short",day:"numeric",hour:"2-digit",minute:"2-digit",hour12:false};if(u)o.timeZone="UTC";return d.toLocaleString("en-GB",o)+(u?" UTC":"")}
+function run(){var e=$("expr").value,u=$("utc").checked;$("err").textContent="";
+ try{var p=Cron.parse(e);$("desc").textContent=Cron.describe(p);var n=Cron.next(p,new Date(),6,u);
+  $("runs").innerHTML=n.length?n.map(function(d){return "<tr><td>"+fmt(d,u)+"</td></tr>"}).join(""):"<tr><td>This schedule does not run in the next year (check the day and month).</td></tr>";
+  try{history.replaceState(null,"",location.pathname+"#"+encodeURIComponent(e))}catch(x){}
+ }catch(x){$("desc").textContent="";$("err").textContent=x.message;$("runs").innerHTML=""}}
+if(location.hash.length>1){try{$("expr").value=decodeURIComponent(location.hash.slice(1))}catch(x){}}
+$("expr").addEventListener("input",run);$("utc").addEventListener("change",run);run();
+</script></body></html>
