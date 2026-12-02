@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>CronBeat — Free Cron Job Monitoring (Heartbeat Alerts to Slack & Discord)</title>
-<meta name="description" content="Free cron job and heartbeat monitoring. Add one curl to your script, get a Slack, Discord or webhook alert when it stops running. No signup, 5 checks free.">
+<meta name="description" content="Free cron job and heartbeat monitoring. Add one curl to your script, get a Slack, Discord or webhook alert when it stops running. No signup, 20 checks free.">
 <link rel="canonical" href="https://yeogreenji.github.io/cronbeat/">
 <meta property="og:title" content="CronBeat — Free Cron Job Monitoring">
 <meta property="og:description" content="Add one curl to your cron job. Get a Slack or Discord alert when it silently stops. No signup.">
@@ -61,7 +61,7 @@ footer div{max-width:960px;margin:0 auto;padding:18px 16px}
 <header class="top"><div><a class="brand" href="/cronbeat/">Cron<span>Beat</span></a><nav><a href="/cron/">Cron explainer</a><a href="/cronbeat/how-to-monitor-cron-jobs/">Guide</a><a href="#how">How it works</a><a href="#app">Dashboard</a><a href="#pricing">Pricing</a></nav></div></header>
 <main>
 <h1>Know when your cron job silently stops.</h1>
-<p class="lead">Add one <code>curl</code> to the end of your script. If CronBeat doesn't hear from it on time, you get a Slack, Discord or webhook alert. No signup, no credit card, 5 checks free.</p>
+<p class="lead">Add one <code>curl</code> to the end of your script. If CronBeat doesn't hear from it on time, you get a Slack, Discord or webhook alert. No signup, no credit card, 20 checks free.</p>
 <a class="btn" href="#app">Create a free check</a>
 
 <h2 id="how">How it works</h2>
@@ -101,7 +101,7 @@ footer div{max-width:960px;margin:0 auto;padding:18px 16px}
 
 <h2 id="pricing">Pricing</h2>
 <div class="plans">
-<div class="card"><h3>Free</h3><div class="price">$0</div><ul><li>5 checks</li><li>Slack, Discord and webhook alerts</li><li>Last 50 pings per check</li><li>Overdue checks detected every minute</li></ul></div>
+<div class="card"><h3>Free</h3><div class="price">$0</div><ul><li>20 checks</li><li>Slack, Discord and webhook alerts</li><li>Last 50 pings per check</li><li>Overdue checks detected every minute</li></ul></div>
 <div class="card"><h3>Pro</h3><div class="price">$5<span class="muted" style="font-size:1rem;font-weight:400">/month</span></div><ul><li>100 checks</li><li>Everything in Free</li><li>Support the project</li></ul>
 <p class="muted" style="margin-bottom:0" id="procta">Pro checkout opens soon. Free checks keep working either way.</p>
 <div id="licbox" hidden style="margin-top:10px" class="keybox"><input id="licin" placeholder="Gumroad license key" class="mono" style="flex:1;min-width:200px"><button class="btn ghost small" id="licbtn">Activate Pro</button></div></div>
@@ -120,6 +120,8 @@ urllib.request.urlopen("https://rtekfsmupinxncwigmnf.supabase.co/functions/v1/ap
 <h2>FAQ</h2>
 <details><summary>Do I need to sign up?</summary><p>No. You get a private account key. Anyone with the key can manage your checks, so keep it secret.</p></details>
 <details><summary>How fast are alerts?</summary><p>Overdue checks are detected every minute, so an alert arrives within about a minute after the grace period ends. A <code>/fail</code> ping alerts immediately.</p></details>
+<details><summary>How do I get a Slack or Discord webhook URL?</summary><p><b>Slack:</b> create an app at api.slack.com/apps, turn on <i>Incoming Webhooks</i>, click <i>Add New Webhook to Workspace</i>, pick a channel and copy the <code>https://hooks.slack.com/services/…</code> URL. <b>Discord:</b> open the channel's <i>Edit Channel → Integrations → Webhooks → New Webhook</i>, then <i>Copy Webhook URL</i>. Paste either URL into the check's alert webhook field. Use the <code>/fail</code> ping once to see a test alert.</p></details>
+<details><summary>What happens if I stop paying for Pro?</summary><p>Your account returns to the Free plan within a day. Existing checks keep working; you just can't add more than 20.</p></details>
 <details><summary>What does the alert look like?</summary><p>A JSON POST with <code>text</code> (Slack), <code>content</code> (Discord), <code>check</code>, <code>status</code> and <code>last_ping</code> fields.</p></details>
 </main>
 <footer><div>CronBeat by Brie Lab · <a href="/privacy.html">Privacy</a> · <a href="/shop/">More tools</a></div></footer>
@@ -147,7 +149,7 @@ $("logout").onclick=function(){try{localStorage.removeItem("cronbeat_key")}catch
 $("showkey").onclick=function(){var p=$("keyshow");p.hidden=!p.hidden;p.textContent="Account key: "+KEY};
 function alertMsg(t){$("msg").textContent=t}
 $("addform").onsubmit=function(e){e.preventDefault();var f=e.target;var b={name:f.name.value,period_s:+f.period_s.value,grace_s:+f.grace_s.value,alert_webhook:f.alert_webhook.value||null};
- req("/checks",{method:"POST",body:JSON.stringify(b)}).then(function(){f.reset();load()}).catch(function(j){alertMsg(j&&j.upgrade?"Free plan limit reached (5 checks). Upgrade to Pro for 100.":(j&&j.error)||"Could not add check.")})};
+ req("/checks",{method:"POST",body:JSON.stringify(b)}).then(function(){f.reset();load()}).catch(function(j){alertMsg(j&&j.upgrade?"Free plan limit reached (20 checks). Upgrade to Pro for 100.":(j&&j.error)||"Could not add check.")})};
 $("list").onclick=function(e){var t=e.target;if(t.dataset.copy){navigator.clipboard&&navigator.clipboard.writeText(t.dataset.copy);t.textContent="Copied"}
  if(t.dataset.del){req("/checks/"+t.dataset.del,{method:"DELETE"}).then(load)}};
 $("licbtn").onclick=function(){req("/license",{method:"POST",body:JSON.stringify({license_key:$("licin").value.trim()})}).then(load).catch(function(j){alertMsg((j&&j.error)||"License not valid")})};
