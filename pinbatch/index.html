@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PinBatch: Make Pinterest Pins in Bulk from a CSV (Free, In Browser)</title>
+<meta name="description" content="Paste rows of titles and get a batch of 1000x1500 Pinterest pin images in seconds. Four templates, your colors, download as a ZIP. Free, no sign-up, runs in your browser.">
+<link rel="canonical" href="https://yeogreenji.github.io/pinbatch/">
+<meta property="og:title" content="PinBatch: Pinterest pins in bulk from a spreadsheet">
+<meta property="og:description" content="Rows in, pins out. 1000x1500 PNGs, ZIP download, no sign-up.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"PinBatch","applicationCategory":"DesignApplication","operatingSystem":"Any","offers":[{"@type":"Offer","price":"0","priceCurrency":"USD"},{"@type":"Offer","price":"5","priceCurrency":"USD","name":"Pro (monthly)"}]}</script>
+<style>
+:root{--bg:#fbf8f6;--fg:#24191b;--muted:#6b5d60;--card:#fff;--line:#eadfdc;--accent:#c8102e;--soft:#f6ecea}
+@media (prefers-color-scheme:dark){:root{--bg:#181314;--fg:#f0e9ea;--muted:#b3a6a8;--card:#221b1c;--line:#3a3031;--accent:#ff5a6e;--soft:#2a2122}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1040px;margin:0 auto;padding:20px 16px 56px}h1{font-size:1.7rem;line-height:1.25;margin:6px 0}h2{font-size:1.15rem;margin-top:1.8rem}
+a{color:var(--accent)}.muted{color:var(--muted);font-size:.92rem}
+textarea{width:100%;min-height:180px;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--fg)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0}
+select,input,button{font:inherit;padding:8px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--fg)}
+input[type=color]{padding:2px;width:44px;height:38px}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:12px}
+.grid canvas{width:100%;height:auto;border-radius:10px;border:1px solid var(--line)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:14px 0}
+code{background:var(--soft);padding:1px 5px;border-radius:5px}
+</style>
+</head>
+<body>
+<main>
+<p class="muted"><a href="/">Brie Lab</a> · free tools</p>
+<h1>PinBatch: Pinterest pins in bulk from a spreadsheet</h1>
+<p>One row per pin: <code>title | subtitle | label</code>. Pick a template and colors, and download every pin as a 1000×1500 PNG in one ZIP. Nothing is uploaded.</p>
+<textarea id="rows">Free Habit Tracker for Google Sheets | Track 10 habits, see your monthly % | 2027 TEMPLATE
+50 Habit Tracker Ideas | Health, money, mind, home and more | FREE LIST
+How Many Books a Month? | Hit your 2027 reading goal | READING
+Debt Payoff Calculator | See your payoff date in 30 seconds | FREE TOOL
+5 Habit Rules That Actually Stick | Start small, never miss twice | HABITS
+TBR Jar: Pick Your Next Book | Let a random picker decide | BOOKS</textarea>
+<p class="muted">Tip: paste straight from Google Sheets or Excel. Tabs or <code>|</code> both work.</p>
+<div class="row">
+<label>Template <select id="tpl"><option value="block">Bold block</option><option value="split">Split band</option><option value="note">Notebook</option><option value="minimal">Minimal</option></select></label>
+<label>Background <input id="bg" type="color" value="#fff4e6"></label><label>Accent <input id="ac" type="color" value="#c2410c"></label><label>Text <input id="fg" type="color" value="#1d2a33"></label>
+<label>Footer <input id="foot" value="yoursite.com" style="width:160px"></label>
+</div>
+<div class="row"><label>Background photo (optional) <input id="photo" type="file" accept="image/*"></label></div>
+<div class="row"><button id="make">Make pins</button><button id="zip" class="primary">⬇ Download ZIP</button><span id="msg" class="muted"></span></div>
+<div id="grid" class="grid"></div>
+<div class="card"><b>Free</b>: up to 5 pins per batch with a tiny corner credit. <b>Pro ($5/month)</b>: unlimited pins, no credit, more templates.
+<div class="row"><input id="lic" placeholder="Pro licence key" style="flex:1;min-width:220px"><button id="activate">Activate</button><span id="licmsg" class="muted"></span></div></div>
+<h2>Why 1000×1500?</h2>
+<p>Pinterest recommends a 2:3 ratio for standard pins. PinBatch exports exactly 1000×1500 so pins are not cropped in the feed.</p>
+<h2>FAQ</h2>
+<p><b>Does it schedule pins?</b> No, it makes the images. Upload them with Pinterest's own bulk upload or scheduler.</p>
+<p><b>Can I use my own photo?</b> Yes. Add a background photo and every pin uses it behind the text.</p>
+<p class="muted">Made by <a href="/">Brie Lab</a>.</p>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

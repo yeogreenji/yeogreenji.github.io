@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shelf Stats: Free Reading Stats from Your Goodreads Export (Year in Books)</title>
+<meta name="description" content="Upload your Goodreads or StoryGraph CSV and see books and pages per year, ratings, top authors, monthly pace and a shareable Year in Books card. Private: runs in your browser.">
+<link rel="canonical" href="https://yeogreenji.github.io/shelf-stats/">
+<meta property="og:title" content="Shelf Stats: your reading stats from a Goodreads export">
+<meta property="og:description" content="Books per year, pages, ratings, top authors and a Year in Books card. No sign-up.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Shelf Stats","applicationCategory":"LifestyleApplication","operatingSystem":"Any","offers":[{"@type":"Offer","price":"0","priceCurrency":"USD"},{"@type":"Offer","price":"3","priceCurrency":"USD","name":"Pro (monthly)"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I export my Goodreads library?","acceptedAnswer":{"@type":"Answer","text":"On Goodreads go to My Books, then Import and export, then Export Library. Download the CSV and drop it here."}},{"@type":"Question","name":"Is my reading data uploaded?","acceptedAnswer":{"@type":"Answer","text":"No. The CSV is read in your browser and saved only in this browser."}}]}</script>
+<style>
+:root{--bg:#faf9fc;--fg:#1f1c26;--muted:#5e5a68;--card:#fff;--line:#e5e1ec;--accent:#5b4a8b;--soft:#f1edf8;--bar:#8a74c9}
+@media (prefers-color-scheme:dark){:root{--bg:#16141b;--fg:#ecebf0;--muted:#a7a2b3;--card:#1f1c26;--line:#36323f;--accent:#b6a4ef;--soft:#26222f;--bar:#9d88e0}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:860px;margin:0 auto;padding:20px 16px 56px}h1{font-size:1.7rem;line-height:1.25;margin:6px 0}h2{font-size:1.15rem;margin:1.6rem 0 .4rem}
+a{color:var(--accent)}.muted{color:var(--muted);font-size:.92rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:14px 0}
+.drop{border:2px dashed var(--line);border-radius:12px;padding:22px;text-align:center;cursor:pointer}.drop.on{border-color:var(--accent);background:var(--soft)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.kpis div{background:var(--soft);border-radius:10px;padding:10px}.kpis b{display:block;font-size:1.5rem;color:var(--accent)}
+@media (max-width:600px){.kpis{grid-template-columns:1fr 1fr}}
+canvas{width:100%;height:auto;display:block}
+button,select,input{font:inherit;padding:8px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--fg)}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;font-size:.94rem}
+.lock{opacity:.55}
+</style>
+</head>
+<body>
+<main>
+<p class="muted"><a href="/">Brie Lab</a> · <a href="/reading-tracker/">free reading tracker</a> · <a href="/reading-challenge-2027/">2027 reading challenge</a></p>
+<h1>Shelf Stats: your reading stats from a Goodreads export</h1>
+<p>Drop your Goodreads (or StoryGraph) CSV and see how much you really read: books and pages per year, monthly pace, ratings, top authors, and a <b>Year in Books</b> card you can share. Nothing is uploaded.</p>
+
+<div class="card">
+<div id="drop" class="drop" tabindex="0">📚 <b>Drop your CSV here</b> or click to choose<br><span class="muted">Goodreads: My Books → Import and export → Export Library. StoryGraph: Manage account → Export StoryGraph library.</span></div>
+<input id="file" type="file" accept=".csv,text/csv" hidden>
+<div class="row" style="margin-top:10px"><button id="demo">Try with sample data</button><span id="status" class="muted"></span></div>
+</div>
+
+<section id="out" hidden>
+<div class="row"><label>Year <select id="year"></select></label><label>Goal <input id="goal" type="number" min="1" value="24" style="width:90px"> books</label></div>
+<div class="kpis" style="margin-top:12px"><div>Books<b id="k-books">0</b></div><div>Pages<b id="k-pages">0</b></div><div>Avg rating<b id="k-rate">–</b></div><div>Goal<b id="k-goal">0%</b></div></div>
+<h2>Books per month</h2><div class="card"><canvas id="c-month" width="800" height="260"></canvas></div>
+<h2>Books per year</h2><div class="card"><canvas id="c-year" width="800" height="240"></canvas></div>
+<h2>Your ratings</h2><div class="card"><canvas id="c-rate" width="800" height="200"></canvas></div>
+<h2>Top authors</h2><div class="card"><table id="authors"></table></div>
+<h2>Longest and shortest</h2><div class="card"><table id="extremes"></table></div>
+<h2>Year in Books card</h2>
+<div class="card"><p class="muted">A 1080×1920 image for Stories and Pins. Free cards carry a small watermark.</p><canvas id="c-card" width="1080" height="1920" style="max-width:300px;border-radius:12px;border:1px solid var(--line)"></canvas>
+<div class="row" style="margin-top:10px"><button id="save" class="primary">⬇ Save card</button></div></div>
+<h2>Pro <span class="muted">($3/month)</span></h2>
+<div class="card"><p>Compare any two years side by side, stats by custom date range, genre and length breakdowns, card themes without watermark, and CSV export of your cleaned library.</p>
+<div class="row"><input id="lic" placeholder="Pro licence key" style="flex:1;min-width:220px"><button id="activate">Activate</button><span id="licmsg" class="muted"></span></div>
+<div id="pro" class="lock" style="margin-top:10px"><label>Compare <select id="y2"></select></label> <span id="cmp" class="muted">Unlock Pro to compare years.</span></div></div>
+</section>
+
+<h2>FAQ</h2>
+<p><b>Is my data private?</b> Yes. Your CSV is read in this browser only and remembered on this device.</p>
+<p><b>Why are some books missing a date?</b> Goodreads only exports a "Date Read" if you set one. Books on your read shelf without a date are counted in totals, not in monthly charts.</p>
+<p><b>Want a spreadsheet instead?</b> The <a href="/reading-tracker/">free reading tracker for Google Sheets</a> does the same for new books.</p>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
