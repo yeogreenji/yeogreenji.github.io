@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to Monitor Cron Jobs (and Get Alerted When They Fail) — CronBeat</title>
+<meta name="description" content="Cron jobs fail silently. Learn the three ways cron breaks, why exit-code logging is not enough, and how to add heartbeat monitoring with one curl line.">
+<link rel="canonical" href="https://yeogreenji.github.io/cronbeat/how-to-monitor-cron-jobs/">
+<meta property="og:title" content="CronBeat — Free Cron Job Monitoring">
+<meta property="og:description" content="Add one curl to your cron job. Get a Slack or Discord alert when it silently stops. No signup.">
+<meta property="og:url" content="https://yeogreenji.github.io/cronbeat/how-to-monitor-cron-jobs/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232f6b4f'/%3E%3Cpath d='M5 17h6l3-7 4 13 3-6h6' stroke='white' stroke-width='2.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"How to monitor cron jobs (and get alerted when they fail)","datePublished":"2026-12-02","author":{"@type":"Organization","name":"Brie Lab"}}</script>
+<style>
+:root{--bg:#fbfaf7;--fg:#1c1b19;--muted:#5f5d57;--card:#fff;--line:#e6e2d9;--accent:#2f6b4f;--accent-fg:#fff;--soft:#eef4f0;--down:#b4462b;--warn:#9a6a12;--code:#f3f1ec}
+@media (prefers-color-scheme:dark){:root{--bg:#141514;--fg:#ecefe9;--muted:#a3a89f;--card:#1d1f1d;--line:#323632;--accent:#7cc9a4;--accent-fg:#0f1a14;--soft:#1f2a24;--down:#f08a6c;--warn:#e0b45a;--code:#232623}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--accent)}
+code,pre,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88rem}
+pre{background:var(--code);border:1px solid var(--line);border-radius:10px;padding:12px 14px;overflow-x:auto;margin:8px 0}
+header.top{border-bottom:1px solid var(--line)}
+header.top div{max-width:960px;margin:0 auto;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{font-weight:700;color:var(--fg);text-decoration:none}.brand span{color:var(--accent)}
+header nav a{color:var(--muted);text-decoration:none;margin-left:14px;font-size:.93rem}
+main{max-width:960px;margin:0 auto;padding:28px 16px 64px}
+h1{font-size:clamp(1.7rem,4.4vw,2.5rem);line-height:1.15;margin:0 0 12px;letter-spacing:-.015em}
+h2{font-size:1.3rem;margin:44px 0 10px}
+.lead{color:var(--muted);max-width:640px;margin:0 0 18px;font-size:1.05rem}
+.btn{display:inline-block;background:var(--accent);color:var(--accent-fg);border:0;border-radius:10px;padding:10px 16px;font:inherit;font-weight:600;cursor:pointer;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--fg);border:1px solid var(--line)}
+.btn.small{padding:5px 10px;font-size:.85rem;font-weight:500}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.steps{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.steps b{display:block;margin-bottom:4px}
+.muted{color:var(--muted)}
+form.add{display:grid;gap:10px;grid-template-columns:2fr 1fr 1fr;align-items:end}
+form.add .wide{grid-column:1/-1}
+label{display:flex;flex-direction:column;gap:4px;font-size:.85rem;color:var(--muted)}
+input,select{font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;min-width:0}
+@media (max-width:640px){form.add{grid-template-columns:1fr}}
+ul.checks{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:10px}
+ul.checks li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;display:grid;gap:6px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+.pill{font-size:.78rem;font-weight:700;border-radius:999px;padding:2px 10px;text-transform:uppercase;letter-spacing:.04em}
+.pill.up{background:var(--soft);color:var(--accent)}.pill.down{background:color-mix(in srgb,var(--down) 15%,transparent);color:var(--down)}.pill.new{background:var(--code);color:var(--muted)}
+.url{word-break:break-all}
+.plans{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.plans h3{margin:0 0 4px}.price{font-size:1.6rem;font-weight:700}
+.plans ul{padding-left:18px;margin:8px 0 0}
+.keybox{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+#msg{min-height:1.4em;color:var(--down);font-size:.9rem}
+details{margin:8px 0}summary{cursor:pointer;font-weight:600}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:.88rem}
+footer div{max-width:960px;margin:0 auto;padding:18px 16px}
+</style>
+</head>
+<body>
+<header class="top"><div><a class="brand" href="/cronbeat/">Cron<span>Beat</span></a><nav><a href="/cronbeat/#app">Dashboard</a><a href="/cronbeat/#pricing">Pricing</a></nav></div></header>
+<main style="max-width:760px">
+<h1>How to monitor cron jobs (and get alerted when they fail)</h1>
+<p class="lead">Cron has no idea whether your job did its work. It starts the command and moves on. If the job crashes, hangs, or never starts, nobody hears about it until the backup you needed isn't there.</p>
+
+<h2>Three ways cron jobs fail silently</h2>
+<ol>
+<li><b>The job never runs.</b> The server was rebooted and crond didn't come back, the crontab was overwritten during a deploy, the container that held it was replaced, or the schedule has a typo (<code>0 0 31 2 *</code> never fires).</li>
+<li><b>The job runs but fails.</b> A missing environment variable (cron runs with a minimal <code>PATH</code>), an expired credential, a full disk. Output goes to local mail that nobody reads.</li>
+<li><b>The job hangs.</b> A network call without a timeout, a lock that never releases. No error is ever written because the process never exits.</li>
+</ol>
+<p>Logging exit codes catches the second case only. Case one produces no log line at all, and case three produces nothing until someone notices.</p>
+
+<h2>The fix: a heartbeat (dead man's switch)</h2>
+<p>Turn the check around. Instead of watching for errors, expect a signal. At the end of each successful run, the job calls a URL. A monitor knows how often that should happen. If the signal is late, the monitor alerts you. All three failure modes look the same from the outside: the ping didn't arrive.</p>
+<pre>0 3 * * * /usr/local/bin/backup.sh &amp;&amp; curl -fsS -m 10 --retry 3 https://rtekfsmupinxncwigmnf.supabase.co/functions/v1/api/ping/YOUR_KEY</pre>
+<p>The <code>&amp;&amp;</code> matters: the ping is only sent if the script exits with 0. <code>-m 10</code> stops a slow network from hanging your job, and <code>--retry 3</code> rides out a blip.</p>
+
+<h2>Choosing the period and grace time</h2>
+<ul>
+<li><b>Period</b> = how often the job is scheduled. Daily at 03:00 → 1 day.</li>
+<li><b>Grace</b> = how long a normal run can take, plus a margin. A backup that takes 20 minutes → 1 hour grace.</li>
+</ul>
+<p>Too little grace gives false alarms; too much delays real ones. Start generous and tighten after a week of data.</p>
+
+<h2>Report failures explicitly</h2>
+<p>Waiting for a missed ping can mean hours of delay for a daily job. If your script knows it failed, say so right away:</p>
+<pre>if /srv/job.sh; then curl -fsS https://rtekfsmupinxncwigmnf.supabase.co/functions/v1/api/ping/YOUR_KEY; else curl -fsS https://rtekfsmupinxncwigmnf.supabase.co/functions/v1/api/ping/YOUR_KEY/fail; fi</pre>
+
+<h2>Wrap a whole crontab line</h2>
+<pre>*/10 * * * * cd /srv/app &amp;&amp; timeout 300 ./sync.sh &gt;&gt; /var/log/sync.log 2&gt;&amp;1 &amp;&amp; curl -fsS -m 10 https://rtekfsmupinxncwigmnf.supabase.co/functions/v1/api/ping/YOUR_KEY</pre>
+<p><code>timeout 300</code> turns a hang (failure mode three) into a non-zero exit, so the ping is skipped and you get alerted.</p>
+
+<h2>Other schedulers</h2>
+<p>The same pattern works for systemd timers (<code>ExecStartPost=</code>), Kubernetes CronJobs (a final container step), GitHub Actions <code>schedule:</code> workflows (a last step with <code>if: success()</code>), Windows Task Scheduler (<code>Invoke-WebRequest</code>), and serverless schedulers.</p>
+
+<h2>Set it up in two minutes</h2>
+<p>CronBeat is a free heartbeat monitor: create a check, copy its ping URL into your job, and add a Slack or Discord webhook for alerts. Five checks are free with no signup.</p>
+<p><a class="btn" href="/cronbeat/#app">Create a free check</a></p>
+</main>
+<footer><div>CronBeat by Brie Lab · <a href="/cronbeat/">Home</a> · <a href="/privacy.html">Privacy</a></div></footer>
+</body>
+</html>
