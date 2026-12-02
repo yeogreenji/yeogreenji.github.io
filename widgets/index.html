@@ -34,7 +34,7 @@ iframe{width:100%;height:260px;border:1px dashed var(--line);border-radius:10px;
 <body>
 <main>
 <nav><a href="/">Free tools</a> · Notion widgets</nav>
-<h1>Free Notion Widgets: clock, countdown, progress bar and quote</h1>
+<h1>Free Notion Widgets: clock, countdown, progress bar, quote and freelancer badges</h1>
 <p>No sign-up. Pick a widget, choose a theme, copy the link and paste it into Notion with <b>/embed</b>. Your settings are saved in the link.</p>
 
 <div class="lay">
@@ -47,6 +47,9 @@ iframe{width:100%;height:260px;border:1px dashed var(--line);border-radius:10px;
 <div class="opt" data-w="quote"><label>Your own quote (optional, else a new one daily)</label><input id="text" placeholder="Leave empty for daily quote"><label>Author</label><input id="by"></div>
 <div class="opt" data-w="weather"><label>City</label><input id="city" placeholder="e.g. London"><button class="btn" type="button" id="find" style="margin-top:8px">Find city</button><div class="muted" id="cityout"></div><label>Unit</label><select id="unit"><option value="c">°C</option><option value="f">°F</option></select></div>
 <div class="opt" data-w="pomodoro"><label>Focus minutes</label><input type="number" id="work" value="25" min="1"><label>Break minutes</label><input type="number" id="break" value="5" min="1"></div>
+<div class="opt" data-w="status"><label>Status</label><select id="state"><option value="open">Available</option><option value="busy">Limited</option><option value="off">Fully booked</option></select><label>Custom text (optional)</label><input id="stext"><label>Available from (optional)</label><input id="until" placeholder="e.g. January 15"><label>Booking link (optional)</label><input id="slink" placeholder="https://"></div>
+<div class="opt" data-w="testimonial"><label>Quote</label><input id="ttext" value="Working with them was the easiest part of our launch."><label>Name, company</label><input id="tby" value="Client name, Company"><label>Stars</label><input type="number" id="stars" value="5" min="0" max="5"></div>
+<div class="opt" data-w="project"><label>Project name</label><input id="pname" value="Website redesign"><label>Steps (comma separated)</label><input id="steps" value="Brief,Design,Review,Revisions,Delivered"><label>Current step number</label><input type="number" id="at" value="2" min="1"><label>Due (optional)</label><input id="due"></div>
 <div class="opt" data-w="habit"><label>Habit name</label><input id="name" value="Read 20 pages"></div>
 <label>Theme</label><select id="theme"><option value="light">Notion light</option><option value="dark">Notion dark</option><option value="sage">Sage</option><option value="rose">Rose</option><option value="mono">Mono</option></select>
 <label>Accent color</label><input type="color" id="accent" value="#2383e2">
@@ -62,8 +65,8 @@ iframe{width:100%;height:260px;border:1px dashed var(--line);border-radius:10px;
 
 <h2>Free vs Pro</h2>
 <div class="price">
-<div class="card"><h3>Free</h3><p class="muted">Clock, countdown, progress bars, daily quote. All themes and colors. Small credit link in the corner.</p></div>
-<div class="card"><h3>Pro · $3/month or $24/year</h3><p class="muted">Adds Weather, Pomodoro timer and Habit heatmap with streaks. No credit link. Cancel any time.</p><a class="btn" href="https://jihyunan.gumroad.com/l/notion-widgets-pro" target="_blank" rel="noopener">Get Pro</a></div>
+<div class="card"><h3>Free</h3><p class="muted">Clock, countdown, progress bars, daily quote, availability badge and testimonial card for client portals. All themes and colors. Small credit link in the corner.</p></div>
+<div class="card"><h3>Pro · $3/month or $24/year</h3><p class="muted">Adds Weather, Pomodoro timer, Habit heatmap with streaks and a Client project tracker for client portals. No credit link. Cancel any time.</p><a class="btn" href="https://jihyunan.gumroad.com/l/notion-widgets-pro" target="_blank" rel="noopener">Get Pro</a></div>
 </div>
 
 <h2>Notion templates that pair well</h2>
@@ -76,7 +79,7 @@ iframe{width:100%;height:260px;border:1px dashed var(--line);border-radius:10px;
 <p class="muted">Weather data by <a href="https://open-meteo.com/">Open-Meteo</a>. <a href="/privacy.html">Privacy</a></p>
 </main>
 <script>
-const W=[['clock','Clock'],['countdown','Countdown'],['progress','Progress bar'],['quote','Quote'],['weather','Weather',1],['pomodoro','Pomodoro',1],['habit','Habit heatmap',1]];
+const W=[['clock','Clock'],['countdown','Countdown'],['progress','Progress bar'],['quote','Quote'],['weather','Weather',1],['pomodoro','Pomodoro',1],['habit','Habit heatmap',1],['status','Availability badge'],['testimonial','Testimonial'],['project','Client project tracker',1]];
 let cur='clock',geo=null;const $=id=>document.getElementById(id);
 $('tabs').innerHTML=W.map(([k,n,p])=>`<button type="button" data-k="${k}" class="${p?'p':''}">${n}</button>`).join('');
 try{Intl.supportedValuesOf('timeZone').forEach(z=>$('tz').add(new Option(z.replace(/_/g,' '),z)))}catch(e){}
@@ -88,6 +91,9 @@ function build(){const P=new URLSearchParams({w:cur});const add=(k,v)=>{if(v!=='
  if(cur==='weather'){if(geo){P.set('lat',geo.lat);P.set('lon',geo.lon);P.set('place',geo.name)}add('unit',$('unit').value)}
  if(cur==='pomodoro'){add('work',$('work').value);add('break',$('break').value)}
  if(cur==='habit')add('name',$('name').value);
+ if(cur==='status'){P.set('state',$('state').value);add('text',$('stext').value);add('until',$('until').value);add('link',$('slink').value)}
+ if(cur==='testimonial'){add('text',$('ttext').value);add('by',$('tby').value);add('stars',$('stars').value)}
+ if(cur==='project'){add('name',$('pname').value);add('steps',$('steps').value);add('at',$('at').value);add('due',$('due').value)}
  if($('theme').value!=='light')P.set('theme',$('theme').value);if($('accent').value!=='#2383e2')P.set('accent',$('accent').value.slice(1));add('font',$('font').value);add('key',$('key').value.trim());
  const u=location.origin+'/widgets/w.html?'+P.toString();$('out').value=u;$('pv').src=u;
  document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.k===cur));document.querySelectorAll('.opt').forEach(o=>o.classList.toggle('on',o.dataset.w===cur))}
