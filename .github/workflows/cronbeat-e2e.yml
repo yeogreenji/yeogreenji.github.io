@@ -1,0 +1,34 @@
+name: cronbeat-e2e
+on:
+  workflow_dispatch:
+jobs:
+  e2e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: End-to-end test
+        run: |
+          set -e
+          B=https://rtekfsmupinxncwigmnf.supabase.co/functions/v1/api
+          K=$(curl -fsS -X POST $B/account | jq -r .account_key)
+          test -n "$K"
+          HOOK=$(curl -fsS -X POST https://webhook.site/token | jq -r .uuid || true)
+          echo "hook=$HOOK"
+          C=$(curl -fsS -X POST $B/checks -H "x-account-key: $K" -H 'content-type: application/json' \
+              -d "{\"name\":\"e2e\",\"period_s\":60,\"grace_s\":60,\"alert_webhook\":\"https://webhook.site/$HOOK\"}")
+          echo "$C"
+          PK=$(echo "$C" | jq -r .ping_key); ID=$(echo "$C" | jq -r .id)
+          test "$(curl -fsS $B/ping/$PK)" = "OK"
+          curl -s -o /dev/null -w "%{http_code}\n" $B/ping/doesnotexist
+          curl -fsS $B/checks -H "x-account-key: $K" | jq -e '.[0].status=="up"'
+          curl -fsS $B/me -H "x-account-key: $K"
+          curl -fsS $B/ping/$PK/fail
+          curl -fsS $B/checks -H "x-account-key: $K" | jq -e '.[0].status=="down"'
+          curl -fsS $B/ping/$PK
+          sleep 135
+          curl -fsS $B/sweep
+          curl -fsS $B/checks -H "x-account-key: $K" | jq -e '.[0].status=="down"'
+          sleep 5
+          if [ -n "$HOOK" ]; then curl -fsS "https://webhook.site/token/$HOOK/requests?sorting=newest" | jq -r '.data[].content' ; fi
+          curl -fsS -X DELETE $B/checks/$ID -H "x-account-key: $K"
+          for i in 1 2 3 4 5 6; do curl -fsS -X POST $B/checks -H "x-account-key: $K" -H 'content-type: application/json' -d '{"name":"lim"}' -o /dev/null -w "%{http_code} "; done; echo

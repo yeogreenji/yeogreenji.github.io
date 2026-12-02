@@ -1,0 +1,11 @@
+name: cronbeat-sweep
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+jobs:
+  sweep:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - run: curl -fsS -m 60 --retry 2 https://rtekfsmupinxncwigmnf.supabase.co/functions/v1/api/sweep

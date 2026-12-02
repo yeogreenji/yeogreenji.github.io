@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CronBeat — Free Cron Job Monitoring (Heartbeat Alerts to Slack & Discord)</title>
+<meta name="description" content="Free cron job and heartbeat monitoring. Add one curl to your script, get a Slack, Discord or webhook alert when it stops running. No signup, 5 checks free.">
+<link rel="canonical" href="https://yeogreenji.github.io/cronbeat/">
+<meta property="og:title" content="CronBeat — Free Cron Job Monitoring">
+<meta property="og:description" content="Add one curl to your cron job. Get a Slack or Discord alert when it silently stops. No signup.">
+<meta property="og:url" content="https://yeogreenji.github.io/cronbeat/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232f6b4f'/%3E%3Cpath d='M5 17h6l3-7 4 13 3-6h6' stroke='white' stroke-width='2.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"CronBeat","applicationCategory":"DeveloperApplication","operatingSystem":"Any","url":"https://yeogreenji.github.io/cronbeat/","description":"Cron job and heartbeat monitoring with Slack, Discord and webhook alerts.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<style>
+:root{--bg:#fbfaf7;--fg:#1c1b19;--muted:#5f5d57;--card:#fff;--line:#e6e2d9;--accent:#2f6b4f;--accent-fg:#fff;--soft:#eef4f0;--down:#b4462b;--warn:#9a6a12;--code:#f3f1ec}
+@media (prefers-color-scheme:dark){:root{--bg:#141514;--fg:#ecefe9;--muted:#a3a89f;--card:#1d1f1d;--line:#323632;--accent:#7cc9a4;--accent-fg:#0f1a14;--soft:#1f2a24;--down:#f08a6c;--warn:#e0b45a;--code:#232623}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--accent)}
+code,pre,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88rem}
+pre{background:var(--code);border:1px solid var(--line);border-radius:10px;padding:12px 14px;overflow-x:auto;margin:8px 0}
+header.top{border-bottom:1px solid var(--line)}
+header.top div{max-width:960px;margin:0 auto;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{font-weight:700;color:var(--fg);text-decoration:none}.brand span{color:var(--accent)}
+header nav a{color:var(--muted);text-decoration:none;margin-left:14px;font-size:.93rem}
+main{max-width:960px;margin:0 auto;padding:28px 16px 64px}
+h1{font-size:clamp(1.7rem,4.4vw,2.5rem);line-height:1.15;margin:0 0 12px;letter-spacing:-.015em}
+h2{font-size:1.3rem;margin:44px 0 10px}
+.lead{color:var(--muted);max-width:640px;margin:0 0 18px;font-size:1.05rem}
+.btn{display:inline-block;background:var(--accent);color:var(--accent-fg);border:0;border-radius:10px;padding:10px 16px;font:inherit;font-weight:600;cursor:pointer;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--fg);border:1px solid var(--line)}
+.btn.small{padding:5px 10px;font-size:.85rem;font-weight:500}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.steps{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.steps b{display:block;margin-bottom:4px}
+.muted{color:var(--muted)}
+form.add{display:grid;gap:10px;grid-template-columns:2fr 1fr 1fr;align-items:end}
+form.add .wide{grid-column:1/-1}
+label{display:flex;flex-direction:column;gap:4px;font-size:.85rem;color:var(--muted)}
+input,select{font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;min-width:0}
+@media (max-width:640px){form.add{grid-template-columns:1fr}}
+ul.checks{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:10px}
+ul.checks li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;display:grid;gap:6px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+.pill{font-size:.78rem;font-weight:700;border-radius:999px;padding:2px 10px;text-transform:uppercase;letter-spacing:.04em}
+.pill.up{background:var(--soft);color:var(--accent)}.pill.down{background:color-mix(in srgb,var(--down) 15%,transparent);color:var(--down)}.pill.new{background:var(--code);color:var(--muted)}
+.url{word-break:break-all}
+.plans{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.plans h3{margin:0 0 4px}.price{font-size:1.6rem;font-weight:700}
+.plans ul{padding-left:18px;margin:8px 0 0}
+.keybox{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+#msg{min-height:1.4em;color:var(--down);font-size:.9rem}
+details{margin:8px 0}summary{cursor:pointer;font-weight:600}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:.88rem}
+footer div{max-width:960px;margin:0 auto;padding:18px 16px}
+</style>
+</head>
+<body>
+<header class="top"><div><a class="brand" href="/cronbeat/">Cron<span>Beat</span></a><nav><a href="#how">How it works</a><a href="#app">Dashboard</a><a href="#pricing">Pricing</a></nav></div></header>
+<main>
+<h1>Know when your cron job silently stops.</h1>
+<p class="lead">Add one <code>curl</code> to the end of your script. If CronBeat doesn't hear from it on time, you get a Slack, Discord or webhook alert. No signup, no credit card, 5 checks free.</p>
+<a class="btn" href="#app">Create a free check</a>
+
+<h2 id="how">How it works</h2>
+<div class="steps">
+<div class="card"><b>1. Create a check</b><span class="muted">Name it and say how often the job runs (every 5 minutes, hourly, daily…).</span></div>
+<div class="card"><b>2. Ping the URL</b><span class="muted">Call your unique ping URL when the job finishes. Any language, any host.</span></div>
+<div class="card"><b>3. Get alerted</b><span class="muted">Miss the window plus grace period, or report <code>/fail</code>, and the alert fires. Another alert when it recovers.</span></div>
+</div>
+<pre>0 3 * * * /usr/local/bin/backup.sh &amp;&amp; curl -fsS -m 10 --retry 3 https://rtekfsmupinxncwigmnf.supabase.co/functions/v1/api/ping/YOUR_KEY</pre>
+
+<h2 id="app">Dashboard</h2>
+<div class="card">
+  <div id="noacct">
+    <p style="margin-top:0">Your dashboard is tied to a private account key stored in this browser. Save it somewhere safe to open your checks on another device.</p>
+    <div class="keybox"><button class="btn" id="newacct">Start free (no signup)</button>
+    <span class="muted">or</span><input id="keyin" placeholder="Paste an existing account key" class="mono" style="flex:1;min-width:220px"><button class="btn ghost" id="usekey">Open</button></div>
+  </div>
+  <div id="acct" hidden>
+    <div class="row"><div><b id="planlbl">Free plan</b> <span class="muted" id="usage"></span></div>
+    <div class="keybox"><button class="btn ghost small" id="showkey">Show account key</button><button class="btn ghost small" id="logout">Forget on this device</button></div></div>
+    <pre id="keyshow" hidden class="mono"></pre>
+    <form class="add" id="addform" style="margin-top:14px">
+      <label>Check name<input name="name" required maxlength="80" placeholder="Nightly DB backup"></label>
+      <label>Runs every<select name="period_s">
+        <option value="300">5 minutes</option><option value="900">15 minutes</option><option value="1800">30 minutes</option>
+        <option value="3600" selected>1 hour</option><option value="21600">6 hours</option><option value="43200">12 hours</option>
+        <option value="86400">1 day</option><option value="604800">1 week</option></select></label>
+      <label>Grace period<select name="grace_s">
+        <option value="300" selected>5 minutes</option><option value="900">15 minutes</option><option value="3600">1 hour</option><option value="21600">6 hours</option></select></label>
+      <label class="wide">Alert webhook (Slack incoming webhook, Discord webhook, or any https URL that accepts JSON)<input name="alert_webhook" type="url" placeholder="https://hooks.slack.com/services/…"></label>
+      <div class="wide"><button class="btn" type="submit">Add check</button></div>
+    </form>
+    <div id="msg"></div>
+    <ul class="checks" id="list"></ul>
+  </div>
+</div>
+
+<h2 id="pricing">Pricing</h2>
+<div class="plans">
+<div class="card"><h3>Free</h3><div class="price">$0</div><ul><li>5 checks</li><li>Slack, Discord and webhook alerts</li><li>Last 50 pings per check</li><li>Status checked every 5 minutes</li></ul></div>
+<div class="card"><h3>Pro</h3><div class="price">$5<span class="muted" style="font-size:1rem;font-weight:400">/month</span></div><ul><li>100 checks</li><li>Everything in Free</li><li>Support the project</li></ul>
+<p class="muted" style="margin-bottom:0" id="procta">Pro checkout opens soon. Free checks keep working either way.</p>
+<div id="licbox" hidden style="margin-top:10px" class="keybox"><input id="licin" placeholder="Gumroad license key" class="mono" style="flex:1;min-width:200px"><button class="btn ghost small" id="licbtn">Activate Pro</button></div></div>
+</div>
+
+<h2>Examples</h2>
+<details open><summary>Shell / crontab</summary><pre>*/15 * * * * python3 /srv/sync.py &amp;&amp; curl -fsS -m 10 https://rtekfsmupinxncwigmnf.supabase.co/functions/v1/api/ping/YOUR_KEY</pre></details>
+<details><summary>Report failures explicitly</summary><pre>/srv/job.sh &amp;&amp; curl -fsS $PING || curl -fsS $PING/fail</pre></details>
+<details><summary>GitHub Actions scheduled workflow</summary><pre>- name: Heartbeat
+  if: success()
+  run: curl -fsS -m 10 https://rtekfsmupinxncwigmnf.supabase.co/functions/v1/api/ping/${{ secrets.CRONBEAT_KEY }}</pre></details>
+<details><summary>Python</summary><pre>import urllib.request
+urllib.request.urlopen("https://rtekfsmupinxncwigmnf.supabase.co/functions/v1/api/ping/YOUR_KEY", timeout=10)</pre></details>
+<details><summary>Node.js</summary><pre>await fetch("https://rtekfsmupinxncwigmnf.supabase.co/functions/v1/api/ping/YOUR_KEY");</pre></details>
+
+<h2>FAQ</h2>
+<details><summary>Do I need to sign up?</summary><p>No. You get a private account key. Anyone with the key can manage your checks, so keep it secret.</p></details>
+<details><summary>How fast are alerts?</summary><p>Overdue checks are swept every 5 minutes, so an alert arrives within about 5 minutes after the grace period ends. A <code>/fail</code> ping alerts immediately.</p></details>
+<details><summary>What does the alert look like?</summary><p>A JSON POST with <code>text</code> (Slack), <code>content</code> (Discord), <code>check</code>, <code>status</code> and <code>last_ping</code> fields.</p></details>
+</main>
+<footer><div>CronBeat by Brie Lab · <a href="/privacy.html">Privacy</a> · <a href="/shop/">More tools</a></div></footer>
+<script>
+var API="https://rtekfsmupinxncwigmnf.supabase.co/functions/v1/api";
+var KEY=null;try{KEY=localStorage.getItem("cronbeat_key")}catch(e){}
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function req(path,opt){opt=opt||{};opt.headers=Object.assign({"content-type":"application/json"},opt.headers||{});if(KEY)opt.headers["x-account-key"]=KEY;
+ return fetch(API+path,opt).then(function(r){return r.json().then(function(j){if(!r.ok)throw j;return j})})}
+function save(k){KEY=k;try{localStorage.setItem("cronbeat_key",k)}catch(e){}}
+function ago(t){if(!t)return"never";var s=(Date.now()-new Date(t))/1000;if(s<60)return Math.round(s)+"s ago";if(s<3600)return Math.round(s/60)+"m ago";if(s<86400)return Math.round(s/3600)+"h ago";return Math.round(s/86400)+"d ago"}
+function per(s){var m={300:"5 min",900:"15 min",1800:"30 min",3600:"1 hour",21600:"6 hours",43200:"12 hours",86400:"1 day",604800:"1 week"};return m[s]||(s+"s")}
+function show(){if(!KEY){$("noacct").hidden=false;$("acct").hidden=true;return}$("noacct").hidden=true;$("acct").hidden=false;load()}
+function load(){$("msg").textContent="";
+ req("/me").then(function(m){$("planlbl").textContent=(m.plan==="pro"?"Pro":"Free")+" plan";$("usage").textContent=m.checks+" / "+m.limit+" checks";$("licbox").hidden=m.plan==="pro"}).catch(function(e){if(e&&e.error&&/account-key/.test(e.error)){$("msg").textContent="That account key was not found.";}});
+ req("/checks").then(function(list){var ul=$("list");ul.innerHTML="";if(!list.length){ul.innerHTML='<li class="muted">No checks yet. Add your first one above.</li>';return}
+  list.forEach(function(c){var li=document.createElement("li");var u=API+"/ping/"+c.ping_key;
+   li.innerHTML='<div class="row"><div><span class="pill '+esc(c.status)+'">'+esc(c.status)+'</span> <b>'+esc(c.name)+'</b></div><div class="keybox"><button class="btn ghost small" data-copy="'+esc(u)+'">Copy ping URL</button><button class="btn ghost small" data-del="'+esc(c.id)+'">Delete</button></div></div>'+
+   '<div class="muted" style="font-size:.88rem">Every '+per(c.period_s)+' · grace '+per(c.grace_s)+' · last ping '+ago(c.last_ping)+(c.alert_webhook?' · alerts on':' · <span style="color:var(--warn)">no alert webhook</span>')+'</div>'+
+   '<code class="url">'+esc(u)+'</code>';ul.appendChild(li)})}).catch(function(){})}
+$("newacct").onclick=function(){req("/account",{method:"POST"}).then(function(j){save(j.account_key);show();$("keyshow").hidden=false;$("keyshow").textContent="Your account key (save it): "+j.account_key}).catch(function(){alertMsg("Could not create an account. Try again.")})};
+$("usekey").onclick=function(){var k=$("keyin").value.trim();if(k){save(k);show()}};
+$("logout").onclick=function(){try{localStorage.removeItem("cronbeat_key")}catch(e){}KEY=null;show()};
+$("showkey").onclick=function(){var p=$("keyshow");p.hidden=!p.hidden;p.textContent="Account key: "+KEY};
+function alertMsg(t){$("msg").textContent=t}
+$("addform").onsubmit=function(e){e.preventDefault();var f=e.target;var b={name:f.name.value,period_s:+f.period_s.value,grace_s:+f.grace_s.value,alert_webhook:f.alert_webhook.value||null};
+ req("/checks",{method:"POST",body:JSON.stringify(b)}).then(function(){f.reset();load()}).catch(function(j){alertMsg(j&&j.upgrade?"Free plan limit reached (5 checks). Upgrade to Pro for 100.":(j&&j.error)||"Could not add check.")})};
+$("list").onclick=function(e){var t=e.target;if(t.dataset.copy){navigator.clipboard&&navigator.clipboard.writeText(t.dataset.copy);t.textContent="Copied"}
+ if(t.dataset.del){req("/checks/"+t.dataset.del,{method:"DELETE"}).then(load)}};
+$("licbtn").onclick=function(){req("/license",{method:"POST",body:JSON.stringify({license_key:$("licin").value.trim()})}).then(load).catch(function(j){alertMsg((j&&j.error)||"License not valid")})};
+show();setInterval(function(){if(KEY&&!document.hidden)load()},30000);
+</script>
+</body>
+</html>
