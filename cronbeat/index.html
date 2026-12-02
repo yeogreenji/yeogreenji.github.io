@@ -101,7 +101,7 @@ footer div{max-width:960px;margin:0 auto;padding:18px 16px}
 
 <h2 id="pricing">Pricing</h2>
 <div class="plans">
-<div class="card"><h3>Free</h3><div class="price">$0</div><ul><li>5 checks</li><li>Slack, Discord and webhook alerts</li><li>Last 50 pings per check</li><li>Status checked every 5 minutes</li></ul></div>
+<div class="card"><h3>Free</h3><div class="price">$0</div><ul><li>5 checks</li><li>Slack, Discord and webhook alerts</li><li>Last 50 pings per check</li><li>Overdue checks detected every minute</li></ul></div>
 <div class="card"><h3>Pro</h3><div class="price">$5<span class="muted" style="font-size:1rem;font-weight:400">/month</span></div><ul><li>100 checks</li><li>Everything in Free</li><li>Support the project</li></ul>
 <p class="muted" style="margin-bottom:0" id="procta">Pro checkout opens soon. Free checks keep working either way.</p>
 <div id="licbox" hidden style="margin-top:10px" class="keybox"><input id="licin" placeholder="Gumroad license key" class="mono" style="flex:1;min-width:200px"><button class="btn ghost small" id="licbtn">Activate Pro</button></div></div>
@@ -119,7 +119,7 @@ urllib.request.urlopen("https://rtekfsmupinxncwigmnf.supabase.co/functions/v1/ap
 
 <h2>FAQ</h2>
 <details><summary>Do I need to sign up?</summary><p>No. You get a private account key. Anyone with the key can manage your checks, so keep it secret.</p></details>
-<details><summary>How fast are alerts?</summary><p>Overdue checks are swept every 5 minutes, so an alert arrives within about 5 minutes after the grace period ends. A <code>/fail</code> ping alerts immediately.</p></details>
+<details><summary>How fast are alerts?</summary><p>Overdue checks are detected every minute, so an alert arrives within about a minute after the grace period ends. A <code>/fail</code> ping alerts immediately.</p></details>
 <details><summary>What does the alert look like?</summary><p>A JSON POST with <code>text</code> (Slack), <code>content</code> (Discord), <code>check</code>, <code>status</code> and <code>last_ping</code> fields.</p></details>
 </main>
 <footer><div>CronBeat by Brie Lab · <a href="/privacy.html">Privacy</a> · <a href="/shop/">More tools</a></div></footer>
