@@ -117,6 +117,10 @@ footer div{max-width:960px;margin:0 auto;padding:18px 16px}
 urllib.request.urlopen("https://rtekfsmupinxncwigmnf.supabase.co/functions/v1/api/ping/YOUR_KEY", timeout=10)</pre></details>
 <details><summary>Node.js</summary><pre>await fetch("https://rtekfsmupinxncwigmnf.supabase.co/functions/v1/api/ping/YOUR_KEY");</pre></details>
 
+<h2 id="status">Status</h2>
+<p id="cbstatus" class="muted">Loading the checker's own track record…</p>
+<p class="muted" style="font-size:.88rem">This is how often CronBeat's overdue checker actually ran (it should run once a minute), measured by CronBeat itself. Raw data: <a href="https://rtekfsmupinxncwigmnf.supabase.co/functions/v1/api/status">/status</a>.</p>
+
 <h2>FAQ</h2>
 <details><summary>Do I need to sign up?</summary><p>No. You get a private account key. Anyone with the key can manage your checks, so keep it secret.</p></details>
 <details><summary>How fast are alerts?</summary><p>Overdue checks are detected every minute, so an alert arrives within about a minute after the grace period ends. A <code>/fail</code> ping alerts immediately.</p></details>
@@ -155,6 +159,14 @@ $("list").onclick=function(e){var t=e.target;if(t.dataset.copy){navigator.clipbo
  if(t.dataset.del){req("/checks/"+t.dataset.del,{method:"DELETE"}).then(load)}};
 $("licbtn").onclick=function(){req("/license",{method:"POST",body:JSON.stringify({license_key:$("licin").value.trim()})}).then(load).catch(function(j){alertMsg((j&&j.error)||"License not valid")})};
 show();setInterval(function(){if(KEY&&!document.hidden)load()},30000);
+</script>
+<script>
+fetch("https://rtekfsmupinxncwigmnf.supabase.co/functions/v1/api/status").then(function(r){return r.json()}).then(function(s){
+ var el=document.getElementById("cbstatus");if(!s||s.last_check_seconds_ago==null){el.textContent="Status data is not available yet.";return}
+ function pct(a,b){return b?Math.min(100,a/b*100).toFixed(2)+"%":"–"}
+ var since=s.tracking_since?new Date(s.tracking_since).toISOString().slice(0,10):"";
+ el.innerHTML="<b>"+(s.last_check_seconds_ago<180?"🟢 Running":"🔴 Delayed")+"</b> · last run "+s.last_check_seconds_ago+"s ago · last 24h: "+s.runs_24h+"/"+s.expected_24h+" runs ("+pct(s.runs_24h,s.expected_24h)+") · last 7 days: "+pct(s.runs_7d,s.expected_7d)+(since?" · tracking since "+since:"");
+}).catch(function(){document.getElementById("cbstatus").textContent="Status could not be loaded."});
 </script>
 </body>
 </html>
