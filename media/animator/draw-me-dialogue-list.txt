@@ -1,0 +1,41 @@
+DRAW ME — English dialogue list
+Running time 0:44. All dialogue appears as on-screen text (speech bubbles and a typed prompt bar). There is no spoken dialogue; the soundtrack is music and sound effects.
+
+00:00.1–00:01.3  Prompt (on-screen text): > draw a person
+00:02.0–00:03.1  Stick figure: Hi!
+00:03.3–00:04.3  Stick figure: ...where are my hands?
+00:04.3–00:05.5  Prompt (on-screen text): > add hands
+00:05.9–00:07.1  Stick figure: one, two, three, four... SEVEN?!
+00:07.1–00:08.3  Prompt (on-screen text): > fix hands
+00:08.0–00:09.0  Stick figure: Close enough.
+00:09.2–00:10.0  Stick figure: Make me taller?
+00:09.8–00:11.0  Prompt (on-screen text): > make taller
+00:11.3–00:12.4  Stick figure: ...too tall.
+00:12.3–00:13.5  Prompt (on-screen text): > undo
+00:13.4–00:14.6  Prompt (on-screen text): > add hair
+00:14.4–00:15.2  Stick figure: ...thanks.
+00:15.3–00:16.2  Stick figure: Can I look more... real?
+00:16.0–00:17.2  Prompt (on-screen text): > roughness = 0
+00:17.1–00:18.4  Stick figure: I feel like a logo.
+00:18.1–00:19.3  Prompt (on-screen text): > roughness = 10
+00:18.7–00:20.1  Stick figure: AAAAAAA
+00:20.2–00:21.4  Prompt (on-screen text): > roughness = 1.4
+00:20.8–00:21.6  Stick figure: Thank you.
+00:21.8–00:22.6  Stick figure: I'm lonely.
+00:22.6–00:23.8  Prompt (on-screen text): > draw a friend
+00:24.2–00:25.0  Stick figure: Mew.
+00:25.3–00:26.4  Stick figure: He's perfect.
+00:26.6–00:27.8  Prompt (on-screen text): > draw a house
+00:28.9–00:30.3  Stick figure: Wait. Who's drawing us?
+00:33.0–00:34.1  Stick figure: We're... code?
+00:34.1–00:34.7  Stick figure: My turn.
+00:34.5–00:35.7  Prompt (on-screen text): > draw the AI
+00:35.8–00:37.0  The AI (written on its blank face): I don't have a face.
+00:36.7–00:37.5  Stick figure: I'll fix that.
+00:38.1–00:38.9  The AI: Thank you!
+00:39.0–00:39.8  The AI: Can I have hands too?
+00:40.0–00:40.5  Stick figure: No.
+00:40.5–00:41.7  Prompt typed by the AI: AI> add hands
+00:41.7–00:42.4  The AI: Close enough.
+
+Closing card: "Draw Me". "Every line in this film is code written by AI. No images were generated. Roughness: 1.4." "Brie Lab".
