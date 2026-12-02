@@ -2,7 +2,7 @@ name: shop-sync
 # Mirrors the public Gumroad storefront into /shop/ so the shop updates itself.
 on:
   schedule:
-    - cron: "17 */6 * * *"   # every 6 hours
+    - cron: "23 */3 * * *"   # every 3 hours (re-registered 12/2: schedule never fired)
   workflow_dispatch:
   push:
     branches: [main]
