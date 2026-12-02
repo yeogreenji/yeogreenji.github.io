@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Open Graph Checker — Preview Link Cards for Facebook, X, LinkedIn &amp; Slack</title>
+<meta name="description" content="Check any URL's og:image, og:title and Twitter card tags. See how the link preview looks on Facebook, X, LinkedIn and Slack, and get a list of what to fix. Free.">
+<link rel="canonical" href="https://yeogreenji.github.io/ogcard/checker/">
+<meta property="og:title" content="Open Graph Checker — preview your link cards">
+<meta property="og:description" content="See your link preview on Facebook, X, LinkedIn and Slack, and what to fix.">
+<meta property="og:url" content="https://yeogreenji.github.io/ogcard/checker/">
+<meta property="og:image" content="https://rtekfsmupinxncwigmnf.supabase.co/functions/v1/og?title=Open%20Graph%20checker&amp;subtitle=Preview%20your%20link%20cards%20on%20Facebook%2C%20X%2C%20LinkedIn%20and%20Slack&amp;brand=OGCard&amp;tag=Free%20tool&amp;theme=ocean">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/ogcard/logo.png">
+<style>
+:root{--bg:#f7f9fb;--fg:#14202b;--muted:#5a6876;--card:#fff;--line:#dde4ea;--accent:#1f6fb2;--accent-fg:#fff;--code:#eef2f6}
+@media (prefers-color-scheme:dark){:root{--bg:#0f151b;--fg:#e8eef4;--muted:#9aa8b6;--card:#18212a;--line:#2b3742;--accent:#5fb3f0;--accent-fg:#06121c;--code:#1c2732}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--accent)}code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.86rem}
+pre{background:var(--code);border:1px solid var(--line);border-radius:10px;padding:12px 14px;overflow-x:auto;white-space:pre-wrap;word-break:break-all}
+header.top{border-bottom:1px solid var(--line)}header.top div{max-width:1000px;margin:0 auto;padding:12px 16px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.brand{font-weight:700;color:var(--fg);text-decoration:none}.brand span{color:var(--accent)}
+header nav a{color:var(--muted);text-decoration:none;margin-left:14px;font-size:.93rem}
+main{max-width:1000px;margin:0 auto;padding:28px 16px 64px}
+h1{font-size:clamp(1.7rem,4.4vw,2.4rem);line-height:1.15;margin:0 0 10px}h2{font-size:1.25rem;margin:40px 0 10px}
+.lead{color:var(--muted);max-width:640px;margin:0 0 20px}
+.builder{display:grid;gap:18px;grid-template-columns:1fr 1.3fr;align-items:start}
+@media (max-width:760px){.builder{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+label{display:flex;flex-direction:column;gap:4px;font-size:.85rem;color:var(--muted);margin-bottom:10px}
+input,select{font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;min-width:0}
+.prev img{width:100%;aspect-ratio:1200/630;border-radius:10px;border:1px solid var(--line);background:var(--code);display:block}
+.btn{display:inline-block;background:var(--accent);color:var(--accent-fg);border:0;border-radius:10px;padding:8px 14px;font:inherit;font-weight:600;cursor:pointer;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--fg);border:1px solid var(--line)}
+table{border-collapse:collapse;width:100%;font-size:.92rem}td,th{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+.plans{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}.price{font-size:1.5rem;font-weight:700}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:.88rem}footer div{max-width:1000px;margin:0 auto;padding:18px 16px}
+</style>
+<style>
+.row{display:flex;gap:8px;flex-wrap:wrap}.row input{flex:1;min-width:220px;font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--fg)}
+.pv{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));margin-top:18px}
+.pv h3{font-size:.85rem;color:var(--muted);margin:0 0 6px;font-weight:600}
+.cardp{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card)}
+.cardp .img{aspect-ratio:1.91/1;background:var(--code) center/cover no-repeat;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:.85rem}
+.cardp .tx{padding:10px 12px;font-size:.9rem;overflow-wrap:anywhere}.cardp .dom{color:var(--muted);font-size:.78rem;text-transform:uppercase}
+.cardp .t{font-weight:700;margin:2px 0}.cardp .d{color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.slack{border-left:4px solid var(--line);padding:2px 0 2px 12px;font-size:.9rem;overflow-wrap:anywhere}.slack .img{max-width:360px;border-radius:8px;margin-top:6px}
+ul.iss{list-style:none;padding:0;display:grid;gap:8px;grid-template-columns:minmax(0,1fr)}ul.iss li{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 12px;overflow-wrap:anywhere}
+.bad{border-left:4px solid #c0392b!important}.warn{border-left:4px solid #c08a12!important}.ok{border-left:4px solid #2f8a57!important}
+table.tags{font-size:.85rem}table.tags td{overflow-wrap:anywhere;max-width:520px}
+#status{min-height:1.4em;color:var(--muted)}
+</style></head><body>
+<header class="top"><div><a class="brand" href="/ogcard/">OG<span>Card</span></a><nav><a href="/ogcard/checker/">Checker</a><a href="/ogcard/">Image API</a></nav></div></header>
+<main>
+<h1>Open Graph checker</h1>
+<p class="lead">Enter a URL to see the link preview on Facebook, X, LinkedIn and Slack, every social meta tag on the page, and what to fix.</p>
+<form class="row" id="f"><input id="u" type="text" inputmode="url" placeholder="https://example.com/blog/post" aria-label="Page URL" required><button class="btn" type="submit">Check</button></form>
+<div id="status" aria-live="polite"></div>
+<div id="out" hidden>
+<h2>Issues</h2><ul class="iss" id="iss"></ul>
+<h2>Previews</h2>
+<div class="pv">
+<div><h3>Facebook · LinkedIn</h3><div class="cardp"><div class="img" id="fbimg"></div><div class="tx"><div class="dom" id="fbdom"></div><div class="t" id="fbt"></div><div class="d" id="fbd"></div></div></div></div>
+<div><h3>X (Twitter)</h3><div class="cardp"><div class="img" id="xim"></div><div class="tx"><div class="t" id="xt"></div><div class="d" id="xd"></div><div class="dom" id="xdom"></div></div></div></div>
+<div><h3>Slack · Discord</h3><div class="slack"><b id="sls"></b><div class="t" style="font-weight:700;color:var(--accent)" id="slt"></div><div id="sld"></div><img class="img" id="sli" alt=""></div></div>
+</div>
+<h2>Tags found</h2><table class="tags"><tbody id="tags"></tbody></table>
+</div>
+<div class="cta card" style="margin-top:26px"><b>No og:image yet?</b> <a href="/ogcard/">OGCard</a> makes a 1200×630 image from a URL: put your title in the query string and point <code>og:image</code> at it. Free, no API key.</div>
+</main>
+<footer><div>OGCard by Brie Lab · <a href="/cronbeat/">CronBeat</a> · <a href="/agent-lint/">AgentLint</a> · <a href="/privacy.html">Privacy</a></div></footer>
+<script>
+var API="https://rtekfsmupinxncwigmnf.supabase.co/functions/v1/meta?url=";
+function $(i){return document.getElementById(i)}
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function abs(u,base){try{return new URL(u,base).toString()}catch(e){return u}}
+function issues(m,r){var out=[],img=m["og:image"]||m["og:image:url"];
+ function add(l,t){out.push([l,t])}
+ if(!m["og:title"])add("bad","Missing og:title. Facebook and LinkedIn fall back to the <title> tag"+(r.title?" (\""+r.title.slice(0,60)+"\")":"")+".");
+ else if(m["og:title"].length>90)add("warn","og:title is "+m["og:title"].length+" characters; it will be cut off (aim for under 60–70).");
+ if(!m["og:description"])add("warn","Missing og:description.");else if(m["og:description"].length>200)add("warn","og:description is long ("+m["og:description"].length+" chars); about 155 shows.");
+ if(!img)add("bad","Missing og:image. Shares show no picture, which usually gets far fewer clicks.");
+ else{if(/^http:\/\//.test(abs(img,r.url)))add("warn","og:image uses http; some platforms require https.");
+  if(!/^https?:\/\//.test(img))add("warn","og:image is a relative URL (\""+img.slice(0,60)+"\"). Use an absolute https URL.");
+  if(!m["og:image:width"]||!m["og:image:height"])add("warn","No og:image:width/height. Adding them lets Facebook render the card on the first share.");
+  if(!m["og:image:alt"]&&!m["twitter:image:alt"])add("warn","No image alt text (og:image:alt).");}
+ if(!m["og:url"])add("warn","Missing og:url (the canonical address shares should point to).");
+ if(!m["twitter:card"])add("warn","Missing twitter:card. Use summary_large_image for a big image on X.");
+ if(!m["og:type"])add("warn","Missing og:type (e.g. website or article).");
+ if(!m["og:site_name"])add("warn","Missing og:site_name.");
+ if(!out.length)add("ok","All the main Open Graph and Twitter tags are present.");return out}
+function render(r){var m=r.meta,host=new URL(r.url).hostname,img=m["og:image"]||m["og:image:url"]||m["twitter:image"];img=img?abs(img,r.url):"";
+ var t=m["og:title"]||m["twitter:title"]||r.title,d=m["og:description"]||m["twitter:description"]||m["description"]||"";
+ function setImg(id){var e=$(id);if(img){e.style.backgroundImage="url(\""+img.replace(/"/g,"%22")+"\")";e.textContent=""}else{e.style.backgroundImage="";e.textContent="No image"}}
+ setImg("fbimg");setImg("xim");$("fbdom").textContent=host;$("fbt").textContent=t;$("fbd").textContent=d;$("xt").textContent=m["twitter:title"]||t;$("xd").textContent=m["twitter:description"]||d;$("xdom").textContent="From "+host;
+ $("sls").textContent=m["og:site_name"]||host;$("slt").textContent=t;$("sld").textContent=d;var si=$("sli");if(img){si.src=img;si.hidden=false}else si.hidden=true;
+ $("iss").innerHTML=issues(m,r).map(function(x){return '<li class="'+x[0]+'">'+esc(x[1])+'</li>'}).join("");
+ var keys=Object.keys(m).filter(function(k){return /^(og:|twitter:|description$|article:|fb:)/.test(k)});
+ $("tags").innerHTML=keys.length?keys.map(function(k){return "<tr><td><code>"+esc(k)+"</code></td><td>"+esc(m[k])+"</td></tr>"}).join(""):"<tr><td>No Open Graph or Twitter tags found.</td></tr>";
+ $("out").hidden=false}
+$("f").onsubmit=function(e){e.preventDefault();var u=$("u").value.trim();if(!u)return;$("status").textContent="Fetching…";$("out").hidden=true;
+ fetch(API+encodeURIComponent(u)).then(function(r){return r.json()}).then(function(r){if(r.error){$("status").textContent=r.error;return}$("status").textContent="Checked "+r.url;render(r);
+ try{history.replaceState(null,"","?url="+encodeURIComponent(u))}catch(x){}}).catch(function(){$("status").textContent="Could not reach the checker. Try again."})};
+var q=new URLSearchParams(location.search).get("url");if(q){$("u").value=q;$("f").onsubmit(new Event("submit"))}
+</script></body></html>
