@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OGCard — Free Open Graph Image Generator API (1200×630)</title>
+<meta name="description" content="Generate Open Graph and Twitter card images from a URL. Put title, subtitle and brand in query parameters and get a 1200×630 PNG. Free, no signup, no API key.">
+<link rel="canonical" href="https://yeogreenji.github.io/ogcard/">
+<meta property="og:title" content="OGCard — Open Graph images from a URL">
+<meta property="og:description" content="Title in, 1200×630 PNG out. Free, no API key.">
+<meta property="og:url" content="https://yeogreenji.github.io/ogcard/">
+<meta property="og:image" content="https://rtekfsmupinxncwigmnf.supabase.co/functions/v1/og?title=Open%20Graph%20images%20from%20a%20URL&subtitle=Title%20in%2C%201200%C3%97630%20PNG%20out.%20Free%2C%20no%20API%20key.&brand=OGCard&tag=Free%20API&theme=ocean">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230d1b2a'/%3E%3Crect x='6' y='9' width='20' height='14' rx='2' fill='none' stroke='%235fb3f0' stroke-width='2.4'/%3E%3C/svg%3E">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"OGCard","applicationCategory":"DeveloperApplication","operatingSystem":"Any","url":"https://yeogreenji.github.io/ogcard/","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<style>
+:root{--bg:#f7f9fb;--fg:#14202b;--muted:#5a6876;--card:#fff;--line:#dde4ea;--accent:#1f6fb2;--accent-fg:#fff;--code:#eef2f6}
+@media (prefers-color-scheme:dark){:root{--bg:#0f151b;--fg:#e8eef4;--muted:#9aa8b6;--card:#18212a;--line:#2b3742;--accent:#5fb3f0;--accent-fg:#06121c;--code:#1c2732}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--accent)}code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.86rem}
+pre{background:var(--code);border:1px solid var(--line);border-radius:10px;padding:12px 14px;overflow-x:auto;white-space:pre-wrap;word-break:break-all}
+header.top{border-bottom:1px solid var(--line)}header.top div{max-width:1000px;margin:0 auto;padding:12px 16px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.brand{font-weight:700;color:var(--fg);text-decoration:none}.brand span{color:var(--accent)}
+header nav a{color:var(--muted);text-decoration:none;margin-left:14px;font-size:.93rem}
+main{max-width:1000px;margin:0 auto;padding:28px 16px 64px}
+h1{font-size:clamp(1.7rem,4.4vw,2.4rem);line-height:1.15;margin:0 0 10px}h2{font-size:1.25rem;margin:40px 0 10px}
+.lead{color:var(--muted);max-width:640px;margin:0 0 20px}
+.builder{display:grid;gap:18px;grid-template-columns:1fr 1.3fr;align-items:start}
+@media (max-width:760px){.builder{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+label{display:flex;flex-direction:column;gap:4px;font-size:.85rem;color:var(--muted);margin-bottom:10px}
+input,select{font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;min-width:0}
+.prev img{width:100%;aspect-ratio:1200/630;border-radius:10px;border:1px solid var(--line);background:var(--code);display:block}
+.btn{display:inline-block;background:var(--accent);color:var(--accent-fg);border:0;border-radius:10px;padding:8px 14px;font:inherit;font-weight:600;cursor:pointer;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--fg);border:1px solid var(--line)}
+table{border-collapse:collapse;width:100%;font-size:.92rem}td,th{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+.plans{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}.price{font-size:1.5rem;font-weight:700}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:.88rem}footer div{max-width:1000px;margin:0 auto;padding:18px 16px}
+</style>
+</head>
+<body>
+<header class="top"><div><a class="brand" href="/ogcard/">OG<span>Card</span></a><nav><a href="#builder">Builder</a><a href="#api">API</a><a href="#pricing">Pricing</a></nav></div></header>
+<main>
+<h1>Open Graph images from a URL.</h1>
+<p class="lead">Every page needs a 1200×630 social image. Put the title in a query string and point your <code>og:image</code> at it. Free, no signup, no API key. Images are cached at the edge.</p>
+
+<div class="builder" id="builder">
+<div class="card">
+<label>Title<input id="title" maxlength="120" value="Ship your side project this weekend"></label>
+<label>Subtitle<input id="subtitle" maxlength="160" value="A practical checklist from idea to first user"></label>
+<label>Tag (small label above title)<input id="tag" maxlength="30" value="Blog"></label>
+<label>Brand / site name<input id="brand" maxlength="40" value="yoursite.com"></label>
+<label>Theme<select id="theme"><option>light</option><option>dark</option><option>forest</option><option selected>ocean</option><option>sand</option><option>mono</option></select></label>
+<label>Accent color (hex, optional)<input id="accent" maxlength="6" placeholder="e.g. ff5a5f"></label>
+</div>
+<div>
+<div class="prev"><img id="img" alt="Generated Open Graph image preview" width="1200" height="630"></div>
+<p style="margin:12px 0 4px"><b>Image URL</b> <button class="btn ghost" id="cpurl" style="padding:3px 10px;font-size:.82rem">Copy</button></p>
+<pre id="url"></pre>
+<p style="margin:12px 0 4px"><b>Meta tags</b> <button class="btn ghost" id="cpmeta" style="padding:3px 10px;font-size:.82rem">Copy</button></p>
+<pre id="meta"></pre>
+</div>
+</div>
+
+<h2 id="api">API</h2>
+<p><code>GET https://rtekfsmupinxncwigmnf.supabase.co/functions/v1/og</code> returns a PNG (1200×630).</p>
+<table><tr><th>Parameter</th><th>Notes</th></tr>
+<tr><td><code>title</code></td><td>Up to 120 characters. Font size adapts to length.</td></tr>
+<tr><td><code>subtitle</code></td><td>Optional, up to 160 characters.</td></tr>
+<tr><td><code>tag</code></td><td>Optional small label, e.g. Blog, Release, Docs.</td></tr>
+<tr><td><code>brand</code></td><td>Optional, bottom-left.</td></tr>
+<tr><td><code>theme</code></td><td><code>light</code> · <code>dark</code> · <code>forest</code> · <code>ocean</code> · <code>sand</code> · <code>mono</code></td></tr>
+<tr><td><code>accent</code></td><td>Optional 6-digit hex without <code>#</code>.</td></tr>
+<tr><td><code>key</code></td><td>Pro key: removes the small “made with OGCard” mark.</td></tr></table>
+
+<h2>Use it in your framework</h2>
+<p><b>Static HTML / Jekyll / Hugo</b>: build the URL in your template from the page title.</p>
+<pre>&lt;meta property="og:image" content="https://rtekfsmupinxncwigmnf.supabase.co/functions/v1/og?title={{ page.title | url_encode }}&amp;brand=yoursite.com"&gt;</pre>
+<p><b>Next.js (App Router)</b></p>
+<pre>export async function generateMetadata({ params }) {
+  const post = await getPost(params.slug);
+  const og = `https://rtekfsmupinxncwigmnf.supabase.co/functions/v1/og?title=${encodeURIComponent(post.title)}&amp;brand=yoursite.com`;
+  return { openGraph: { images: [og] }, twitter: { card: "summary_large_image", images: [og] } };
+}</pre>
+<p><b>Astro</b>: <code>&lt;meta property="og:image" content={`…/og?title=${encodeURIComponent(title)}`} /&gt;</code></p>
+
+<h2 id="pricing">Pricing</h2>
+<div class="plans">
+<div class="card"><b>Free</b><div class="price">$0</div><p class="muted" style="margin:6px 0 0">All themes and parameters. Small “made with OGCard” mark in the corner.</p></div>
+<div class="card"><b>Pro</b><div class="price">$4<span style="font-size:1rem;font-weight:400">/month</span></div><p style="margin:6px 0 0">No mark. Use your key on any number of sites.</p><p id="procta" style="margin:8px 0 0;color:var(--muted)">Pro checkout opens soon.</p></div>
+</div>
+<p style="margin-top:28px">Also from the same maker: <a href="/cronbeat/">CronBeat</a>, free cron job monitoring.</p>
+</main>
+<footer><div>OGCard by Brie Lab · <a href="/privacy.html">Privacy</a></div></footer>
+<script>
+var API="https://rtekfsmupinxncwigmnf.supabase.co/functions/v1/og";
+var ids=["title","subtitle","tag","brand","theme","accent"],t=null;
+function build(){var q=[];ids.forEach(function(i){var v=document.getElementById(i).value.trim();if(v)q.push(i+"="+encodeURIComponent(v))});return API+"?"+q.join("&")}
+function esc(s){return s.replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;")}
+function upd(){var u=build();document.getElementById("url").textContent=u;
+ document.getElementById("meta").textContent='<meta property="og:image" content="'+esc(u)+'">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n<meta name="twitter:card" content="summary_large_image">\n<meta name="twitter:image" content="'+esc(u)+'">';
+ clearTimeout(t);t=setTimeout(function(){document.getElementById("img").src=u},350)}
+ids.forEach(function(i){document.getElementById(i).addEventListener("input",upd)});
+function cp(id,b){navigator.clipboard&&navigator.clipboard.writeText(document.getElementById(id).textContent);b.textContent="Copied"}
+document.getElementById("cpurl").onclick=function(){cp("url",this)};document.getElementById("cpmeta").onclick=function(){cp("meta",this)};
+upd();
+</script>
+</body>
+</html>
