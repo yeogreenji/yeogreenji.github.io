@@ -32,3 +32,17 @@ jobs:
           if [ -n "$HOOK" ]; then curl -fsS "https://webhook.site/token/$HOOK/requests?sorting=newest" | jq -r '.data[].content' ; fi
           curl -fsS -X DELETE $B/checks/$ID -H "x-account-key: $K"
           for i in $(seq 1 21); do curl -sS -X POST $B/checks -H "x-account-key: $K" -H "content-type: application/json" -d "{\"name\":\"lim\"}" -o /dev/null -w "%{http_code} "; done; echo
+      - name: ntfy push alert
+        run: |
+          set -e
+          B=https://rtekfsmupinxncwigmnf.supabase.co/functions/v1/api
+          K=$(curl -fsS -X POST $B/account | jq -r .account_key)
+          T=cronbeat-e2e-$(openssl rand -hex 8)
+          C=$(curl -fsS -X POST $B/checks -H "x-account-key: $K" -H 'content-type: application/json' \
+              -d "{\"name\":\"ntfy e2e\",\"alert_webhook\":\"https://ntfy.sh/$T\"}")
+          PK=$(echo "$C" | jq -r .ping_key); ID=$(echo "$C" | jq -r .id)
+          curl -fsS $B/ping/$PK/fail; echo
+          sleep 3
+          curl -fsS "https://ntfy.sh/$T/json?poll=1" | tee /tmp/n.json
+          jq -e 'select(.event=="message") | .title | test("ntfy e2e is DOWN")' /tmp/n.json
+          curl -fsS -X DELETE $B/checks/$ID -H "x-account-key: $K"
