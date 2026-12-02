@@ -149,24 +149,59 @@ function frame(T) {
   if (!PROJ.pro) { ctx.font = '400 40px Patrick'; ctx.fillStyle = theme.soft; ctx.textAlign = 'center'; ctx.fillText('made with Sketch Shorts · yeogreenji.github.io/sketch-shorts', W / 2, H - 70); }
 }
 
+// ---------- sound: original music + effects, synthesized live (no samples, no licensing) ----------
+let ACTX = null, MASTER = null;
+function actx() { if (!ACTX) ACTX = new (window.AudioContext || window.webkitAudioContext)(); return ACTX; }
+const MOODS = {
+  upbeat: {bpm: 112, wave: 'triangle', prog: [[60, 64, 67], [55, 59, 62], [57, 60, 64], [53, 57, 60]]},
+  calm: {bpm: 78, wave: 'sine', prog: [[57, 60, 64], [53, 57, 60], [60, 64, 67], [55, 59, 62]]},
+  lofi: {bpm: 70, wave: 'triangle', prog: [[62, 65, 69, 72], [55, 59, 62, 65], [60, 64, 67, 71], [57, 60, 64, 67]]}
+};
+const hz = n => 440 * Math.pow(2, (n - 69) / 12);
+function tone(ctx, out, t, f, d, v, type, f2) {
+  const o = ctx.createOscillator(), g = ctx.createGain(); o.type = type; o.frequency.setValueAtTime(f, t); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + d);
+  g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(v, t + 0.008); g.gain.exponentialRampToValueAtTime(0.0001, t + d);
+  o.connect(g); g.connect(out); o.start(t); o.stop(t + d + 0.05);
+}
+function stopSound() { if (MASTER) { try { MASTER.gain.cancelScheduledValues(0); MASTER.gain.value = 0; MASTER.disconnect(); } catch (e) {} MASTER = null; } }
+function startSound(out) {
+  const mood = ($('sound') || {}).value || 'upbeat'; if (mood === 'off') return;
+  const ctx = actx(); stopSound(); const t0 = ctx.currentTime + 0.03, total = PROJ.total;
+  MASTER = ctx.createGain(); MASTER.gain.setValueAtTime(1.5, t0); MASTER.gain.setValueAtTime(1.5, t0 + Math.max(0, total - 1)); MASTER.gain.linearRampToValueAtTime(0.0001, t0 + total); MASTER.connect(out);
+  const M = MOODS[mood], step = 60 / M.bpm / 2;
+  for (let k = 0; k * step < total - 0.3; k++) {
+    const t = t0 + k * step, ch = M.prog[Math.floor(k / 8) % M.prog.length];
+    tone(ctx, MASTER, t, hz(ch[[0, 2, 1, 2][k % 4]] + 12), mood === 'calm' ? 0.6 : 0.32, k % 8 === 0 ? 0.09 : 0.06, M.wave);
+    if (k % 4 === 0) tone(ctx, MASTER, t, hz(ch[0] - 12), 0.45, 0.16, 'sine');
+    if (mood === 'lofi' && k % 2 === 1) tone(ctx, MASTER, t, 5200, 0.03, 0.02, 'square');
+  }
+  for (const sc of PROJ.scenes) {
+    const t = t0 + sc.t0;
+    if (sc.kind === 'title') { tone(ctx, MASTER, t, 520, 0.5, 0.12, 'sine', 1040); }
+    else tone(ctx, MASTER, t, 1100, 0.09, 0.12, 'sine', 500);              // pop on every new scene
+    if (sc.kind === 'number') { for (let i = 0; i < 8; i++) tone(ctx, MASTER, t + 0.15 + i * 0.07, 1800, 0.02, 0.05, 'square'); tone(ctx, MASTER, t + 0.8, 1568, 0.9, 0.1, 'sine'); }
+  }
+}
+
 // ---------- preview & export ----------
 let raf = 0, playing = false;
 function play() {
-  cancelAnimationFrame(raf); build(); const start = performance.now(); playing = true;
+  cancelAnimationFrame(raf); build(); try { const c = actx(); c.resume(); startSound(c.destination); } catch (e) {} const start = performance.now(); playing = true;
   const step = now => { const T = (now - start) / 1000; frame(Math.min(T, PROJ.total)); if (T < PROJ.total && playing) raf = requestAnimationFrame(step); else playing = false; };
   raf = requestAnimationFrame(step);
 }
-function pickMime() { return ['video/mp4;codecs=avc1', 'video/mp4', 'video/webm;codecs=vp9', 'video/webm'].find(m => window.MediaRecorder && MediaRecorder.isTypeSupported(m)) || ''; }
+function pickMime() { return ['video/mp4;codecs=avc1,mp4a.40.2', 'video/mp4;codecs=avc1,opus', 'video/mp4;codecs=avc1', 'video/mp4', 'video/webm;codecs=vp9,opus', 'video/webm;codecs=vp9', 'video/webm'].find(m => window.MediaRecorder && MediaRecorder.isTypeSupported(m)) || ''; }
 function quota() { const k = 'ss-exports-' + new Date().toISOString().slice(0, 10); let n = 0; try { n = +localStorage.getItem(k) || 0; } catch (e) {} return {k, n}; }
 async function exportVideo() {
   build();
   if (!PROJ.pro) { const q = quota(); if (q.n >= FREE_EXPORTS_PER_DAY) { $('msg').textContent = 'Free plan: ' + FREE_EXPORTS_PER_DAY + ' exports a day. Pro removes the limit and the watermark.'; return; } }
   const mime = pickMime(); if (!mime || !cv.captureStream) { $('msg').textContent = 'Your browser cannot record video. Please use a recent Chrome, Edge or Firefox.'; return; }
-  const stream = cv.captureStream(FPS), rec = new MediaRecorder(stream, {mimeType: mime, videoBitsPerSecond: 8e6}); const chunks = [];
+  let stream = cv.captureStream(FPS); let dest = null; try { const c = actx(); await c.resume(); if ((($('sound') || {}).value || 'upbeat') !== 'off') { dest = c.createMediaStreamDestination(); stream = new MediaStream([...stream.getVideoTracks(), ...dest.stream.getAudioTracks()]); } } catch (e) { dest = null; }
+  const rec = new MediaRecorder(stream, {mimeType: mime, videoBitsPerSecond: 8e6}); const chunks = [];
   rec.ondataavailable = e => e.data.size && chunks.push(e.data);
   const done = new Promise(r => rec.onstop = r);
   $('msg').textContent = 'Recording… keep this tab open (' + PROJ.total.toFixed(0) + ' s).'; $('export').disabled = true;
-  rec.start(250); cancelAnimationFrame(raf); playing = false;
+  rec.start(250); cancelAnimationFrame(raf); playing = false; stopSound(); if (dest) startSound(dest);
   const start = performance.now();
   await new Promise(r => { const step = now => { const T = (now - start) / 1000; frame(Math.min(T, PROJ.total)); if (T < PROJ.total + .2) requestAnimationFrame(step); else r(); }; requestAnimationFrame(step); });
   rec.stop(); await done; $('export').disabled = false;
