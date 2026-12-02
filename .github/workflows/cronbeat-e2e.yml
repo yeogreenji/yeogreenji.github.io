@@ -42,11 +42,11 @@ jobs:
               -d "{\"name\":\"ntfy e2e\",\"alert_webhook\":\"https://ntfy.sh/$T\"}")
           PK=$(echo "$C" | jq -r .ping_key); ID=$(echo "$C" | jq -r .id)
           curl -fsS $B/ping/$PK/fail; echo
-          sleep 3
-          curl -fsS "https://ntfy.sh/$T/json?poll=1" | tee /tmp/n.json
-          jq -e 'select(.event=="message") | .title | test("ntfy e2e is DOWN")' /tmp/n.json
+          ok=0; for i in 1 2 3 4 5 6; do sleep 5; curl -sS "https://ntfy.sh/$T/json?poll=1" | tee /tmp/n.json; if jq -e 'select(.event=="message") | .title | test("ntfy e2e is DOWN")' /tmp/n.json >/dev/null 2>&1; then ok=1; break; fi; done
+          test $ok = 1
           curl -fsS -X DELETE $B/checks/$ID -H "x-account-key: $K"
       - name: License check rejects a fake key
+        if: always()
         run: |
           set -e
           B=https://rtekfsmupinxncwigmnf.supabase.co/functions/v1/api
