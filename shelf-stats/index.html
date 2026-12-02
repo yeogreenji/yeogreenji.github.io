@@ -8,7 +8,7 @@
 <link rel="canonical" href="https://yeogreenji.github.io/shelf-stats/">
 <meta property="og:title" content="Shelf Stats: your reading stats from a Goodreads export">
 <meta property="og:description" content="Books per year, pages, ratings, top authors and a Year in Books card. No sign-up.">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Shelf Stats","applicationCategory":"LifestyleApplication","operatingSystem":"Any","offers":[{"@type":"Offer","price":"0","priceCurrency":"USD"},{"@type":"Offer","price":"3","priceCurrency":"USD","name":"Pro (monthly)"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Shelf Stats","applicationCategory":"LifestyleApplication","operatingSystem":"Any","offers":[{"@type":"Offer","price":"0","priceCurrency":"USD"},{"@type":"Offer","price":"4","priceCurrency":"USD","name":"Card Pack (one-time)"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I export my Goodreads library?","acceptedAnswer":{"@type":"Answer","text":"On Goodreads go to My Books, then Import and export, then Export Library. Download the CSV and drop it here."}},{"@type":"Question","name":"Is my reading data uploaded?","acceptedAnswer":{"@type":"Answer","text":"No. The CSV is read in your browser and saved only in this browser."}}]}</script>
 <meta property="og:image" content="https://yeogreenji.github.io/shelf-stats/pin.png">
 <style>
@@ -50,11 +50,11 @@ table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid var(--li
 <h2>Top authors</h2><div class="card"><table id="authors"></table></div>
 <h2>Longest and shortest</h2><div class="card"><table id="extremes"></table></div>
 <h2>Year in Books card</h2>
-<div class="card"><p class="muted">A 1080×1920 image for Stories and Pins. Free cards carry a small watermark.</p><canvas id="c-card" width="1080" height="1920" style="max-width:300px;border-radius:12px;border:1px solid var(--line)"></canvas>
+<div class="card"><p class="muted">Pick a theme and a size. Midnight is free (small watermark). The <b>Card Pack</b> ($4, one-time) unlocks all 6 themes, removes the watermark and adds year-vs-year compare.</p><div id="themes" class="row" style="gap:6px;flex-wrap:wrap"></div><div class="row" style="margin:8px 0"><label>Size <select id="fmt"><option value="story">Story / Pin 1080×1920</option><option value="post">Instagram post 1080×1350</option></select></label></div><canvas id="c-card" width="1080" height="1920" style="max-width:300px;border-radius:12px;border:1px solid var(--line)"></canvas>
 <div class="row" style="margin-top:10px"><button id="save" class="primary">⬇ Save card</button></div></div>
-<h2>Pro <span class="muted">($3/month)</span></h2>
-<div class="card"><p>Compare any two years side by side, stats by custom date range, genre and length breakdowns, card themes without watermark, and CSV export of your cleaned library.</p>
-<div class="row"><input id="lic" placeholder="Pro licence key" style="flex:1;min-width:220px"><button id="activate">Activate</button><span id="licmsg" class="muted"></span></div>
+<h2>Card Pack <span class="muted">($4, one-time)</span></h2>
+<div class="card"><p>All 6 card themes (Midnight, Paper, Sunset, Forest, Mint, Noir), Story and Instagram sizes, no watermark, and a side-by-side compare of any two years. Pay once, keep it. <span id="buy"></span></p>
+<div class="row"><input id="lic" placeholder="Card Pack licence key" style="flex:1;min-width:220px"><button id="activate">Activate</button><span id="licmsg" class="muted"></span></div>
 <div id="pro" class="lock" style="margin-top:10px"><label>Compare <select id="y2"></select></label> <span id="cmp" class="muted">Unlock Pro to compare years.</span></div></div>
 </section>
 

@@ -61,17 +61,44 @@ function render() {
   card(yv, L, pages, rated, au); compare();
 }
 const esc = s => s.replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+const THEMES = {
+  midnight: {name: 'Midnight', free: true, bg: ['#2b2148', '#5b4a8b'], fg: '#ffffff', accent: '#ffd36e', soft: '#e9e3ff', font: 'system-ui', deco: 'stars'},
+  paper: {name: 'Paper', bg: ['#f7f1e3', '#efe4cc'], fg: '#2b2520', accent: '#c0392b', soft: '#6b5e52', font: 'Georgia, serif', deco: 'lines'},
+  sunset: {name: 'Sunset', bg: ['#ff9a6b', '#c2477a'], fg: '#ffffff', accent: '#fff3b0', soft: '#ffe6ea', font: 'system-ui', deco: 'sun'},
+  forest: {name: 'Forest', bg: ['#1f3b2d', '#3f6b4f'], fg: '#f4f1e6', accent: '#e8c36a', soft: '#cfe3d2', font: 'Georgia, serif', deco: 'leaves'},
+  mint: {name: 'Mint', bg: ['#e9f7f1', '#d3efe4'], fg: '#14342b', accent: '#0f8a68', soft: '#4c6b62', font: 'system-ui', deco: 'dots'},
+  noir: {name: 'Noir', bg: ['#0f0f10', '#26262a'], fg: '#f5f5f5', accent: '#ff4d6d', soft: '#b5b5bd', font: 'Georgia, serif', deco: 'spines'}
+};
+let THEME = 'midnight';
+function deco(g, t, W, H) {
+  g.save(); g.globalAlpha = .18; g.fillStyle = t.accent; g.strokeStyle = t.accent; let s = 7; const r = () => (s = (s * 9301 + 49297) % 233280) / 233280;
+  if (t.deco === 'stars') for (let i = 0; i < 60; i++) { g.beginPath(); g.arc(r() * W, r() * H, 2 + r() * 4, 0, 7); g.fill(); }
+  if (t.deco === 'lines') { g.lineWidth = 2; for (let y = 120; y < H; y += 64) { g.beginPath(); g.moveTo(0, y); g.lineTo(W, y); g.stroke(); } g.globalAlpha = .35; g.strokeStyle = '#d9534f'; g.beginPath(); g.moveTo(110, 0); g.lineTo(110, H); g.stroke(); }
+  if (t.deco === 'sun') { g.globalAlpha = .22; g.beginPath(); g.arc(W / 2, H * .62, W * .55, 0, 7); g.fill(); }
+  if (t.deco === 'leaves') for (let i = 0; i < 26; i++) { g.save(); g.translate(r() * W, r() * H); g.rotate(r() * 6); g.beginPath(); g.ellipse(0, 0, 40, 16, 0, 0, 7); g.fill(); g.restore(); }
+  if (t.deco === 'dots') for (let x = 40; x < W; x += 60) for (let y = 40; y < H; y += 60) { g.beginPath(); g.arc(x, y, 3, 0, 7); g.fill(); }
+  if (t.deco === 'spines') { g.globalAlpha = .35; let x = 0; while (x < W) { const w = 30 + r() * 50, h = 50 + r() * 50; g.fillStyle = ['#ff4d6d', '#f5f5f5', '#8a8a93', '#c9a227'][Math.floor(r() * 4)]; g.fillRect(x, H - h, w - 6, h); x += w; } }
+  g.restore();
+}
 function card(yv, L, pages, rated, au) {
-  const cv = $('c-card'), g = cv.getContext('2d'), W = 1080, H = 1920;
-  const grd = g.createLinearGradient(0, 0, 0, H); grd.addColorStop(0, '#2b2148'); grd.addColorStop(1, '#5b4a8b'); g.fillStyle = grd; g.fillRect(0, 0, W, H);
-  g.fillStyle = '#fff'; g.textAlign = 'center'; g.font = '600 64px system-ui'; g.fillText('MY YEAR IN BOOKS', W / 2, 220);
-  g.font = '800 150px system-ui'; g.fillText(yv === 'all' ? 'ALL TIME' : yv, W / 2, 390);
-  const stat = (y, big, small) => { g.font = '800 200px system-ui'; g.fillStyle = '#ffd36e'; g.fillText(big, W / 2, y); g.font = '500 54px system-ui'; g.fillStyle = '#e9e3ff'; g.fillText(small, W / 2, y + 80); };
-  stat(700, String(L.length), 'books read'); stat(1020, pages.toLocaleString('en-US'), 'pages turned');
-  const avg = rated.length ? (rated.reduce((s, b) => s + b.rating, 0) / rated.length).toFixed(1) + '★' : '–'; stat(1340, avg, 'average rating');
+  const cv = $('c-card'), g = cv.getContext('2d'), post = $('fmt') && $('fmt').value === 'post', W = 1080, H = post ? 1350 : 1920;
+  cv.width = W; cv.height = H; const t = THEMES[THEME] || THEMES.midnight, k = H / 1920, F = (w, px) => `${w} ${Math.round(px)}px ${t.font}`;
+  const grd = g.createLinearGradient(0, 0, 0, H); grd.addColorStop(0, t.bg[0]); grd.addColorStop(1, t.bg[1]); g.fillStyle = grd; g.fillRect(0, 0, W, H); deco(g, t, W, H);
+  g.textAlign = 'center'; g.fillStyle = t.soft; g.font = F(600, 58 * k + 6); g.fillText('MY YEAR IN BOOKS', W / 2, 200 * k);
+  g.fillStyle = t.fg; g.font = F(800, 150 * k + 10); g.fillText(yv === 'all' ? 'ALL TIME' : yv, W / 2, 360 * k + 10);
+  const avg = rated.length ? (rated.reduce((s, b) => s + b.rating, 0) / rated.length).toFixed(1) + '★' : '–';
+  const stats = [[String(L.length), 'books read'], [pages.toLocaleString('en-US'), 'pages turned'], [avg, 'average rating']];
+  stats.forEach(([big, small], i) => { const y = (640 + i * 290) * k; g.font = F(800, 170 * k + 14); g.fillStyle = t.accent; g.fillText(big, W / 2, y); g.font = F(500, 50 * k + 4); g.fillStyle = t.soft; g.fillText(small, W / 2, y + 70 * k); });
+  // month strip
+  const m = Array(12).fill(0); L.forEach(b => b.date && m[b.date.getMonth()]++); const mx = Math.max(1, ...m), bx = 140, bw = (W - 280) / 12, by = 1470 * k, bh = 150 * k;
+  m.forEach((v, i) => { const h = bh * v / mx; g.fillStyle = t.accent; g.globalAlpha = .85; g.fillRect(bx + i * bw + bw * .2, by + bh - h, bw * .6, h); g.globalAlpha = 1; g.fillStyle = t.soft; g.font = F(500, 24 * k + 6); g.fillText(MON[i][0], bx + i * bw + bw * .5, by + bh + 34 * k + 6); });
   const top = Object.entries(au).sort((a, b) => b[1] - a[1])[0];
-  if (top) { g.font = '500 50px system-ui'; g.fillStyle = '#e9e3ff'; g.fillText('Most read author', W / 2, 1560); g.font = '700 64px system-ui'; g.fillStyle = '#fff'; g.fillText(top[0].slice(0, 28), W / 2, 1640); }
-  if (!isPro()) { g.font = '500 36px system-ui'; g.fillStyle = 'rgba(255,255,255,.75)'; g.fillText('yeogreenji.github.io/shelf-stats', W / 2, H - 80); }
+  if (top) { g.font = F(500, 42 * k + 6); g.fillStyle = t.soft; g.fillText('Most read author', W / 2, 1735 * k); g.font = F(700, 58 * k + 6); g.fillStyle = t.fg; g.fillText(top[0].slice(0, 28), W / 2, 1805 * k); }
+  if (!isPro()) {
+    g.font = F(500, 32); g.fillStyle = t.soft; g.globalAlpha = .8; g.fillText('yeogreenji.github.io/shelf-stats', W / 2, H - 40); g.globalAlpha = 1;
+    if (!t.free) { g.save(); g.translate(W / 2, H / 2); g.rotate(-.5); g.font = F(800, 140); g.fillStyle = 'rgba(0,0,0,.18)'; g.fillText('PREVIEW', 0, 0); g.restore(); }
+  }
+  document.querySelectorAll('#themes button').forEach(b => b.classList.toggle('primary', b.dataset.t === THEME));
 }
 function compare() {
   const box = $('cmp'); if (!isPro()) { box.textContent = 'Unlock Pro to compare years.'; return; }
@@ -104,7 +131,7 @@ drop.onclick = () => file.click(); drop.onkeydown = e => (e.key === 'Enter' || e
 drop.ondragover = e => { e.preventDefault(); drop.classList.add('on'); }; drop.ondragleave = () => drop.classList.remove('on');
 drop.ondrop = e => { e.preventDefault(); drop.classList.remove('on'); const f = e.dataTransfer.files[0]; f && f.text().then(load); };
 file.onchange = () => file.files[0] && file.files[0].text().then(load);
-$('demo').onclick = sample; $('year').onchange = render; $('goal').oninput = render; $('y2').onchange = compare; $('activate').onclick = activate;
-$('save').onclick = () => { const a = document.createElement('a'); a.href = $('c-card').toDataURL('image/png'); a.download = 'year-in-books.png'; a.click(); };
+$('demo').onclick = sample; $('themes').innerHTML = Object.entries(THEMES).map(([k, t]) => `<button data-t="${k}">${t.name}${t.free ? '' : ' 🔒'}</button>`).join(''); $('themes').onclick = e => { const b = e.target.closest('button'); if (b) { THEME = b.dataset.t; render(); } }; $('fmt').onchange = render; $('year').onchange = render; $('goal').oninput = render; $('y2').onchange = compare; $('activate').onclick = activate;
+$('save').onclick = () => { if (!isPro() && !THEMES[THEME].free) { $('licmsg').textContent = 'This theme is part of the Card Pack. Midnight is free.'; $('lic').focus(); return; } const a = document.createElement('a'); a.href = $('c-card').toDataURL('image/png'); a.download = 'year-in-books-' + THEME + '.png'; a.click(); };
 try { const t = localStorage.getItem('shelf-csv'); if (t) load(t); } catch (e) {}
 })();

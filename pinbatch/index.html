@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>PinBatch: Make Pinterest Pins in Bulk from a CSV (Free, In Browser)</title>
-<meta name="description" content="Paste rows of titles and get a batch of 1000x1500 Pinterest pin images in seconds. Four templates, your colors, download as a ZIP. Free, no sign-up, runs in your browser.">
+<meta name="description" content="Paste rows of titles and get a batch of 1000x1500 Pinterest pin images in seconds. Ten templates, five fonts, your colors, download as a ZIP. Free, no sign-up, runs in your browser.">
 <link rel="canonical" href="https://yeogreenji.github.io/pinbatch/">
 <meta property="og:title" content="PinBatch: Pinterest pins in bulk from a spreadsheet">
 <meta property="og:description" content="Rows in, pins out. 1000x1500 PNGs, ZIP download, no sign-up.">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"PinBatch","applicationCategory":"DesignApplication","operatingSystem":"Any","offers":[{"@type":"Offer","price":"0","priceCurrency":"USD"},{"@type":"Offer","price":"5","priceCurrency":"USD","name":"Pro (monthly)"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"PinBatch","applicationCategory":"DesignApplication","operatingSystem":"Any","offers":[{"@type":"Offer","price":"0","priceCurrency":"USD"},{"@type":"Offer","price":"9","priceCurrency":"USD","name":"Lifetime (one-time)"}]}</script>
 <meta property="og:image" content="https://yeogreenji.github.io/pinbatch/pin.png">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What size should a Pinterest pin be?", "acceptedAnswer": {"@type": "Answer", "text": "Pinterest recommends a 2:3 ratio. PinBatch exports 1000x1500 PNGs."}}, {"@type": "Question", "name": "Can I paste from Google Sheets?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Copy the rows and paste them. Tabs or the | character both separate title, subtitle and label."}}, {"@type": "Question", "name": "Is PinBatch free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, up to 5 pins per batch with a small corner credit. Pro removes the limit and the credit."}}]}</script>
-<style>
+<style>@font-face{font-family:Caveat;src:url(caveat-latin-700-normal.woff2) format("woff2");font-weight:700}
 :root{--bg:#fbf8f6;--fg:#24191b;--muted:#6b5d60;--card:#fff;--line:#eadfdc;--accent:#c8102e;--soft:#f6ecea}
 @media (prefers-color-scheme:dark){:root{--bg:#181314;--fg:#f0e9ea;--muted:#b3a6a8;--card:#221b1c;--line:#3a3031;--accent:#ff5a6e;--soft:#2a2122}}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
@@ -41,15 +41,16 @@ Debt Payoff Calculator | See your payoff date in 30 seconds | FREE TOOL
 TBR Jar: Pick Your Next Book | Let a random picker decide | BOOKS</textarea>
 <p class="muted">Tip: paste straight from Google Sheets or Excel. Tabs or <code>|</code> both work.</p>
 <div class="row">
-<label>Template <select id="tpl"><option value="block">Bold block</option><option value="split">Split band</option><option value="note">Notebook</option><option value="minimal">Minimal</option></select></label>
+<label>Template <select id="tpl"><option value="block">Bold block</option><option value="split">Split band</option><option value="note">Notebook</option><option value="minimal">Minimal</option><option value="frame">Frame 🔒</option><option value="topband">Top band 🔒</option><option value="circle">Circle 🔒</option><option value="checklist">Checklist 🔒</option><option value="magazine">Magazine 🔒</option><option value="card">Card 🔒</option></select></label>
+<label>Font <select id="font"><option value="sans">Sans</option><option value="serif">Serif</option><option value="hand">Handwritten</option><option value="condensed">Condensed</option><option value="mono">Typewriter</option></select></label>
 <label>Background <input id="bg" type="color" value="#fff4e6"></label><label>Accent <input id="ac" type="color" value="#c2410c"></label><label>Text <input id="fg" type="color" value="#1d2a33"></label>
 <label>Footer <input id="foot" value="yoursite.com" style="width:160px"></label>
 </div>
 <div class="row"><label>Background photo (optional) <input id="photo" type="file" accept="image/*"></label></div>
 <div class="row"><button id="make">Make pins</button><button id="zip" class="primary">⬇ Download ZIP</button><span id="msg" class="muted"></span></div>
 <div id="grid" class="grid"></div>
-<div class="card"><b>Free</b>: up to 5 pins per batch with a tiny corner credit. <b>Pro ($5/month)</b>: unlimited pins, no credit, more templates.
-<div class="row"><input id="lic" placeholder="Pro licence key" style="flex:1;min-width:220px"><button id="activate">Activate</button><span id="licmsg" class="muted"></span></div></div>
+<div class="card"><b>Free</b>: up to 5 pins per batch with a tiny corner credit. <b>PinBatch Lifetime ($9, one-time)</b>: unlimited pins per batch, no credit, all 10 templates. Pay once, keep it.
+<div class="row"><input id="lic" placeholder="Lifetime licence key" style="flex:1;min-width:220px"><button id="activate">Activate</button><span id="licmsg" class="muted"></span></div></div>
 <h2>Why 1000×1500?</h2>
 <p>Pinterest recommends a 2:3 ratio for standard pins. PinBatch exports exactly 1000×1500 so pins are not cropped in the feed.</p>
 <h2>FAQ</h2>
