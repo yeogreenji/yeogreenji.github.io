@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="google-adsense-account" content="ca-pub-3460345178700798">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3460345178700798" crossorigin="anonymous"></script>
+<title>미수금 관리 엑셀 양식 무료 다운로드 (잔액·경과일 자동 계산)</title>
+<meta name="description" content="청구액과 입금액만 입력하면 잔액, 경과일, 30일·60일 초과 상태, 거래처별 미수금 합계가 자동으로 계산되는 무료 미수금 관리 엑셀 양식입니다. 수식 설명 포함.">
+<link rel="canonical" href="https://yeogreenji.github.io/excel-receivables-template/">
+<meta property="og:title" content="미수금 관리 엑셀 양식 무료 다운로드 (잔액·경과일 자동 계산)">
+<meta property="og:description" content="청구액과 입금액만 입력하면 잔액, 경과일, 30일·60일 초과 상태, 거래처별 미수금 합계가 자동으로 계산되는 무료 미수금 관리 엑셀 양식입니다. 수식 설명 포함.">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ko_KR">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Article", "headline": "미수금 관리 엑셀 양식 무료 다운로드 (잔액·경과일 자동 계산)", "inLanguage": "ko", "dateModified": "2026-12-02", "url": "https://yeogreenji.github.io/excel-receivables-template/"}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "구글 스프레드시트에서도 쓸 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 파일을 구글 드라이브에 올리고 구글 스프레드시트로 열면 수식이 그대로 작동합니다."}}, {"@type": "Question", "name": "매크로가 들어 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 수식과 조건부 서식만 씁니다. 매크로 보안 경고가 뜨지 않습니다."}}, {"@type": "Question", "name": "100건이 넘으면 어떻게 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "마지막 행을 복사해 아래로 붙여 넣고, 거래처 요약 시트 수식의 103을 늘어난 마지막 행 번호로 바꾸면 됩니다."}}]}]</script>
+<style>
+:root{--bg:#fafaf7;--fg:#1d1d1b;--muted:#5d5d58;--card:#fff;--line:#e4e2dc;--accent:#1f6b3a;--soft:#eef5ef}
+@media (prefers-color-scheme:dark){:root{--bg:#17181a;--fg:#ececea;--muted:#a3a39e;--card:#202124;--line:#34363a;--accent:#7fd19a;--soft:#1d2a21}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.7 system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all}
+main{max-width:760px;margin:0 auto;padding:24px 16px 56px}h1{font-size:1.6rem;line-height:1.35;margin:8px 0 12px}h2{font-size:1.2rem;margin:2em 0 .5em}a{color:var(--accent)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin:16px 0}
+.cta{background:var(--soft);border-radius:10px;padding:16px;margin:24px 0}
+.btn{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;padding:10px 16px;border-radius:8px;margin:4px 0}
+@media (prefers-color-scheme:dark){.btn{color:#10140f}}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.95rem;background:var(--card)}td,th{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.86rem;background:var(--soft);padding:1px 5px;border-radius:4px;word-break:break-all}
+.muted{color:var(--muted);font-size:.92rem}nav{font-size:.9rem}
+</style>
+</head>
+<body>
+<main>
+<nav><a href="/">Brie Lab 무료 도구</a></nav>
+<h1>미수금 관리 엑셀 양식 (무료)</h1>
+<p>거래처별로 얼마를 아직 못 받았는지, 며칠이 지났는지 매번 계산기로 확인하고 계신가요? 이 양식은 <b>청구일, 거래처, 청구액, 입금액</b>만 적으면 나머지를 수식이 채웁니다.</p>
+<p><a class="btn" href="receivables-template.xlsx" download>엑셀 양식 받기 (.xlsx, 무료)</a></p>
+<div class="card">
+<b>자동으로 계산되는 것</b>
+<ul>
+<li>잔액: 청구액 − 입금액</li>
+<li>경과일: 기준일 − 청구일 (완납이면 비움)</li>
+<li>상태: 완납 / 정상 / 30일 초과 / 60일 초과</li>
+<li>30일이 넘은 행은 색으로 표시</li>
+<li>거래처 요약 시트: 거래처별 청구 합계, 입금 합계, 잔액, 가장 오래된 미수 경과일</li>
+</ul>
+</div>
+<h2>쓰는 법 3단계</h2>
+<ol>
+<li><b>거래</b> 시트 B1 <b>기준일</b>에 오늘 날짜를 넣습니다. 매일 자동으로 바뀌게 하려면 <code>=TODAY()</code>를 입력하세요.</li>
+<li>4행부터 청구 건을 한 줄씩 적습니다(최대 100건). 입금이 들어오면 <b>입금액</b>만 고치면 됩니다.</li>
+<li><b>거래처 요약</b> 시트 A열에 거래처 이름을 적으면 합계가 계산됩니다.</li>
+</ol>
+<h2>들어 있는 수식</h2>
+<div class="scroll"><table>
+<tr><th>칸</th><th>수식</th></tr>
+<tr><td>잔액 (F4)</td><td><code>=IF(A4="","",D4-E4)</code></td></tr>
+<tr><td>경과일 (G4)</td><td><code>=IF(OR(A4="",F4&lt;=0),"",$B$1-A4)</code></td></tr>
+<tr><td>상태 (H4)</td><td><code>=IF(A4="","",IF(F4&lt;=0,"완납",IF(G4&gt;60,"60일 초과",IF(G4&gt;30,"30일 초과","정상"))))</code></td></tr>
+<tr><td>거래처 청구 합계</td><td><code>=SUMIFS(거래!$D$4:$D$103,거래!$B$4:$B$103,A2)</code></td></tr>
+<tr><td>최장 경과일</td><td><code>=IFERROR(MAXIFS(거래!$G$4:$G$103,거래!$B$4:$B$103,A2),0)</code></td></tr>
+</table></div>
+<p class="muted">MAXIFS는 엑셀 2019 이상과 구글 스프레드시트에서 작동합니다. 엑셀 2016 이하에서는 최장 경과일 칸만 0으로 보입니다.</p>
+<div class="cta">
+<b>우리 회사 양식에 맞춰 만들고 싶다면</b>
+<p style="margin:.4em 0">거래처가 많거나 부분 입금, 세금계산서 번호, 담당자별 집계가 필요하면 기존 엑셀 양식에 맞춰 수식으로 만들어 드립니다. 매크로 없이 수식만 쓰기 때문에 회사 PC 보안 정책에 걸리지 않습니다.</p>
+<a class="btn" href="https://kmong.com/gig/885705" rel="nofollow">크몽에서 맞춤 제작 문의 (2만 원부터)</a>
+<p class="muted" style="margin:.4em 0 0">재고·발주·견적서가 필요하면 <a href="/excel-inventory-quote-template/">재고·견적서 엑셀 양식(무료)</a>도 있습니다.</p>
+</div>
+<h2>자주 묻는 질문</h2>
+<p><strong>구글 스프레드시트에서도 쓸 수 있나요?</strong> 네. 파일을 구글 드라이브에 올리고 구글 스프레드시트로 열면 수식이 그대로 작동합니다.</p>
+<p><strong>매크로가 들어 있나요?</strong> 아니요. 수식과 조건부 서식만 씁니다. 매크로 보안 경고가 뜨지 않습니다.</p>
+<p><strong>100건이 넘으면 어떻게 하나요?</strong> 마지막 행을 복사해 아래로 붙여 넣고, 거래처 요약 시트 수식의 103을 늘어난 마지막 행 번호로 바꾸면 됩니다.</p>
+<p class="muted">양식은 예시 데이터가 들어 있는 상태로 받으실 수 있습니다. 예시 행을 지우고 쓰시면 됩니다. 수식은 엑셀 2019 이상, Microsoft 365, 구글 스프레드시트에서 확인했습니다. AI 도움을 받아 만들었고, LibreOffice로 다시 계산해 값을 검증했습니다.</p>
+</main>
+</body>
+</html>

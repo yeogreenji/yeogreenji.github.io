@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="google-adsense-account" content="ca-pub-3460345178700798">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3460345178700798" crossorigin="anonymous"></script>
+<title>재고관리·발주·견적서 엑셀 양식 무료 (현재고·발주 알림 자동)</title>
+<meta name="description" content="입출고만 기록하면 품목별 현재고, 안전재고 미달 발주 알림, 권장 발주수량이 자동으로 계산되고, 코드만 입력하면 견적서 품명·단가·부가세가 채워지는 무료 엑셀 양식입니다.">
+<link rel="canonical" href="https://yeogreenji.github.io/excel-inventory-quote-template/">
+<meta property="og:title" content="재고관리·발주·견적서 엑셀 양식 무료 (현재고·발주 알림 자동)">
+<meta property="og:description" content="입출고만 기록하면 품목별 현재고, 안전재고 미달 발주 알림, 권장 발주수량이 자동으로 계산되고, 코드만 입력하면 견적서 품명·단가·부가세가 채워지는 무료 엑셀 양식입니다.">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ko_KR">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Article", "headline": "재고관리·발주·견적서 엑셀 양식 무료 (현재고·발주 알림 자동)", "inLanguage": "ko", "dateModified": "2026-12-02", "url": "https://yeogreenji.github.io/excel-inventory-quote-template/"}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "구글 스프레드시트에서도 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 구글 드라이브에 올려 스프레드시트로 열면 SUMIFS, CEILING, INDEX/MATCH가 그대로 작동합니다."}}, {"@type": "Question", "name": "품목이 50개를 넘으면요?", "acceptedAnswer": {"@type": "Answer", "text": "품목 시트 마지막 행을 아래로 복사하고, 견적서의 품목!$B$2:$B$51 범위를 늘어난 행까지 바꾸면 됩니다."}}, {"@type": "Question", "name": "부가세는 어떻게 계산되나요?", "acceptedAnswer": {"@type": "Answer", "text": "공급가액 합계의 10%를 원 단위 미만 버림으로 계산합니다."}}]}]</script>
+<style>
+:root{--bg:#fafaf7;--fg:#1d1d1b;--muted:#5d5d58;--card:#fff;--line:#e4e2dc;--accent:#1f6b3a;--soft:#eef5ef}
+@media (prefers-color-scheme:dark){:root{--bg:#17181a;--fg:#ececea;--muted:#a3a39e;--card:#202124;--line:#34363a;--accent:#7fd19a;--soft:#1d2a21}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.7 system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all}
+main{max-width:760px;margin:0 auto;padding:24px 16px 56px}h1{font-size:1.6rem;line-height:1.35;margin:8px 0 12px}h2{font-size:1.2rem;margin:2em 0 .5em}a{color:var(--accent)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin:16px 0}
+.cta{background:var(--soft);border-radius:10px;padding:16px;margin:24px 0}
+.btn{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;padding:10px 16px;border-radius:8px;margin:4px 0}
+@media (prefers-color-scheme:dark){.btn{color:#10140f}}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.95rem;background:var(--card)}td,th{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.86rem;background:var(--soft);padding:1px 5px;border-radius:4px;word-break:break-all}
+.muted{color:var(--muted);font-size:.92rem}nav{font-size:.9rem}
+</style>
+</head>
+<body>
+<main>
+<nav><a href="/">Brie Lab 무료 도구</a></nav>
+<h1>재고관리·발주·견적서 엑셀 양식 (무료)</h1>
+<p>입고와 출고만 적으면 <b>현재고</b>가 계산되고, 안전재고 밑으로 떨어진 품목에는 <b>발주</b> 표시와 <b>권장 발주수량</b>이 뜹니다. 같은 파일 안에서 품목 코드만 넣으면 <b>견적서</b>가 채워집니다.</p>
+<p><a class="btn" href="inventory-quote-template.xlsx" download>엑셀 양식 받기 (.xlsx, 무료)</a></p>
+<div class="card">
+<b>시트 구성</b>
+<ul>
+<li><b>품목</b>: 코드, 품명, 단가, 안전재고, 발주단위 → 현재고, 발주 필요, 권장 발주수량 자동 (최대 50품목)</li>
+<li><b>입출고</b>: 날짜, 코드, 입고, 출고를 한 줄씩 기록 (최대 499줄)</li>
+<li><b>견적서</b>: 코드와 수량만 입력 → 품명, 단가, 공급가, 공급가액 합계, 부가세 10%, 합계 자동</li>
+</ul>
+</div>
+<h2>발주 기준은 이렇게 계산합니다</h2>
+<ul>
+<li>현재고 = 해당 코드의 입고 합계 − 출고 합계</li>
+<li>현재고가 안전재고보다 적으면 <b>발주</b></li>
+<li>권장 발주수량 = (안전재고 × 2 − 현재고)를 발주단위로 올림. 예: 안전재고 20, 현재고 12, 발주단위 10이면 28을 10단위로 올려 <b>30개</b></li>
+</ul>
+<h2>들어 있는 수식</h2>
+<div class="scroll"><table>
+<tr><th>칸</th><th>수식</th></tr>
+<tr><td>현재고</td><td><code>=SUMIFS(입출고!$C$2:$C$500,입출고!$B$2:$B$500,A2)-SUMIFS(입출고!$D$2:$D$500,입출고!$B$2:$B$500,A2)</code></td></tr>
+<tr><td>발주 필요</td><td><code>=IF(F2&lt;D2,"발주","")</code></td></tr>
+<tr><td>권장 발주수량</td><td><code>=IF(G2="발주",CEILING(D2*2-F2,E2),"")</code></td></tr>
+<tr><td>견적서 부가세</td><td><code>=ROUNDDOWN(F17*0.1,0)</code></td></tr>
+</table></div>
+<div class="cta">
+<b>지점별 엑셀이 따로 있거나, 우리 회사 품목 구조에 맞춰야 한다면</b>
+<p style="margin:.4em 0">지점·담당자마다 형식이 다른 재고 파일을 하나로 합치거나, 기존 견적서 양식에 자동 계산을 붙이는 작업을 해 드립니다.</p>
+<a class="btn" href="https://kmong.com/gig/885709" rel="nofollow">여러 엑셀 파일 취합·정리 (크몽, 2만 원부터)</a><br>
+<a class="btn" href="https://kmong.com/gig/885705" rel="nofollow">기존 양식에 자동 계산 붙이기 (크몽, 2만 원부터)</a>
+<p class="muted" style="margin:.4em 0 0">외상 거래가 많다면 <a href="/excel-receivables-template/">미수금 관리 엑셀 양식(무료)</a>도 함께 쓰세요.</p>
+</div>
+<h2>자주 묻는 질문</h2>
+<p><strong>구글 스프레드시트에서도 되나요?</strong> 네. 구글 드라이브에 올려 스프레드시트로 열면 SUMIFS, CEILING, INDEX/MATCH가 그대로 작동합니다.</p>
+<p><strong>품목이 50개를 넘으면요?</strong> 품목 시트 마지막 행을 아래로 복사하고, 견적서의 품목!$B$2:$B$51 범위를 늘어난 행까지 바꾸면 됩니다.</p>
+<p><strong>부가세는 어떻게 계산되나요?</strong> 공급가액 합계의 10%를 원 단위 미만 버림으로 계산합니다.</p>
+<p class="muted">양식은 예시 데이터가 들어 있는 상태로 받으실 수 있습니다. 예시 행을 지우고 쓰시면 됩니다. 수식은 엑셀 2019 이상, Microsoft 365, 구글 스프레드시트에서 확인했습니다. AI 도움을 받아 만들었고, LibreOffice로 다시 계산해 값을 검증했습니다.</p>
+</main>
+</body>
+</html>
