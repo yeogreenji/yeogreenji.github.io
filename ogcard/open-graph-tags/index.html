@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Open Graph Tags and Image Size: A Practical Checklist</title>
+<meta name="description" content="Which og: and twitter: tags you need, the safe og:image size (1200×630), and the five reasons link previews break on Facebook, X, LinkedIn and Slack.">
+<link rel="canonical" href="https://yeogreenji.github.io/ogcard/open-graph-tags/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Open Graph tags and image size: a practical checklist">
+<meta property="og:description" content="The tags you need, the safe image size, and why previews break.">
+<meta property="og:url" content="https://yeogreenji.github.io/ogcard/open-graph-tags/">
+<meta property="og:image" content="https://rtekfsmupinxncwigmnf.supabase.co/functions/v1/og?title=Open%20Graph%20tags%20that%20actually%20matter&amp;subtitle=Image%20size%2C%20required%20tags%2C%20and%20why%20previews%20break&amp;brand=OGCard&amp;tag=Guide&amp;theme=ocean">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/ogcard/logo.png">
+<style>
+:root{--bg:#f7f9fb;--fg:#14202b;--muted:#5a6876;--card:#fff;--line:#dde4ea;--accent:#1f6fb2;--accent-fg:#fff;--code:#eef2f6}
+@media (prefers-color-scheme:dark){:root{--bg:#0f151b;--fg:#e8eef4;--muted:#9aa8b6;--card:#18212a;--line:#2b3742;--accent:#5fb3f0;--accent-fg:#06121c;--code:#1c2732}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--accent)}code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.86rem}
+pre{background:var(--code);border:1px solid var(--line);border-radius:10px;padding:12px 14px;overflow-x:auto;white-space:pre-wrap;word-break:break-all}
+header.top{border-bottom:1px solid var(--line)}header.top div{max-width:1000px;margin:0 auto;padding:12px 16px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.brand{font-weight:700;color:var(--fg);text-decoration:none}.brand span{color:var(--accent)}
+header nav a{color:var(--muted);text-decoration:none;margin-left:14px;font-size:.93rem}
+main{max-width:1000px;margin:0 auto;padding:28px 16px 64px}
+h1{font-size:clamp(1.7rem,4.4vw,2.4rem);line-height:1.15;margin:0 0 10px}h2{font-size:1.25rem;margin:40px 0 10px}
+.lead{color:var(--muted);max-width:640px;margin:0 0 20px}
+.builder{display:grid;gap:18px;grid-template-columns:1fr 1.3fr;align-items:start}
+@media (max-width:760px){.builder{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+label{display:flex;flex-direction:column;gap:4px;font-size:.85rem;color:var(--muted);margin-bottom:10px}
+input,select{font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;min-width:0}
+.prev img{width:100%;aspect-ratio:1200/630;border-radius:10px;border:1px solid var(--line);background:var(--code);display:block}
+.btn{display:inline-block;background:var(--accent);color:var(--accent-fg);border:0;border-radius:10px;padding:8px 14px;font:inherit;font-weight:600;cursor:pointer;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--fg);border:1px solid var(--line)}
+table{border-collapse:collapse;width:100%;font-size:.92rem}td,th{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+.plans{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}.price{font-size:1.5rem;font-weight:700}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:.88rem}footer div{max-width:1000px;margin:0 auto;padding:18px 16px}
+</style>
+<style>.guide{max-width:720px}.guide li{margin:4px 0}.cta{margin:28px 0;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--card)}</style>
+</head><body>
+<header class="top"><div><a class="brand" href="/ogcard/">OG<span>Card</span></a><nav><a href="/ogcard/checker/">Checker</a><a href="/ogcard/">Image API</a></nav></div></header>
+<main class="guide">
+<h1>Open Graph tags and image size: a practical checklist</h1>
+<p class="lead">When someone pastes your link into Slack, X, LinkedIn or Facebook, the preview card comes from a handful of meta tags in your page's &lt;head&gt;. Here is the short list that matters, and what to check when the card looks wrong.</p>
+
+<h2>The tags you need</h2>
+<pre>&lt;meta property="og:title" content="Page title"&gt;
+&lt;meta property="og:description" content="One or two sentences"&gt;
+&lt;meta property="og:image" content="https://example.com/card.png"&gt;
+&lt;meta property="og:url" content="https://example.com/page"&gt;
+&lt;meta property="og:type" content="website"&gt;
+&lt;meta name="twitter:card" content="summary_large_image"&gt;</pre>
+<ul>
+<li><b>og:title, og:description, og:image, og:url</b> are the core set. Without og:image most platforms show a plain text link.</li>
+<li><b>twitter:card</b> decides the layout on X. Use <code>summary_large_image</code> for a wide image; without it you may get a small square thumbnail. X falls back to og:title, og:description and og:image when the twitter: versions are missing, so you rarely need to duplicate them.</li>
+<li><b>og:image:width / og:image:height</b> are optional, but they help some crawlers render the card on the first share instead of after a retry.</li>
+</ul>
+
+<h2>Image size</h2>
+<ul>
+<li><b>1200×630 px</b> (about 1.91:1) is the safe default. It is the size Facebook and LinkedIn recommend, and it crops acceptably to X's 2:1 large card.</li>
+<li>Keep the file small (well under 5 MB; under 1 MB is better) and use PNG or JPG. Some platforms skip WebP or SVG images.</li>
+<li>Keep text away from the edges. Platforms crop slightly differently, so leave a margin of roughly 60 px.</li>
+</ul>
+
+<h2>Five reasons a preview breaks</h2>
+<ol>
+<li><b>Relative image URL.</b> <code>/img/card.png</code> often fails. Use an absolute <code>https://</code> URL.</li>
+<li><b>Tags injected by JavaScript.</b> Most crawlers do not run your scripts. Tags must be in the HTML the server returns, which matters for single-page apps.</li>
+<li><b>The image is blocked.</b> A login wall, a firewall rule, a bot challenge or a robots.txt rule on the image path stops the crawler from fetching it.</li>
+<li><b>Old cache.</b> Platforms cache a card after the first share. Changing the image URL (for example adding <code>?v=2</code>) or using the platform's own debugger forces a refresh.</li>
+<li><b>Wrong attribute.</b> Open Graph uses <code>property="og:…"</code>; Twitter tags use <code>name="twitter:…"</code>. Mixing them up is common.</li>
+</ol>
+
+<div class="cta">
+<p><b>Check a page now.</b> The free <a href="/ogcard/checker/">Open Graph checker</a> shows how your link looks on Facebook, X, LinkedIn and Slack and lists missing tags.</p>
+<p>Need an image for every page without designing each one? <a href="/ogcard/">OGCard</a> turns a URL like <code>…/og?title=My%20post</code> into a 1200×630 PNG. Free with a small mark; Pro removes it.</p>
+<p><a class="btn" href="/ogcard/checker/">Open the checker</a></p>
+</div>
+</main>
+<footer><div>OGCard by Brie Lab · <a href="/cronbeat/">CronBeat</a> · <a href="/agent-lint/">AgentLint</a> · <a href="/privacy.html">Privacy</a></div></footer>
+</body></html>
