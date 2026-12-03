@@ -1,7 +1,43 @@
 [
  {
-  "slug": "ogcard-pro",
+  "slug": "free-notion-trip-planner",
   "order": 0,
+  "name": "Free Notion Trip Planner (Itinerary, Packing List & Countdown)",
+  "url": "https://jihyunan.gumroad.com/l/free-notion-trip-planner",
+  "summary": "A free one-page Notion trip planner: itinerary, packing list and countdown.",
+  "description_html": "<p>Plan your next trip in one Notion page.</p><ul>\n<li>Itinerary with day, time, type, address and a Booked checkbox</li>\n<li>Packing list by category: documents, clothes, toiletries, tech, health</li>\n<li>Trip countdown widget</li>\n<li>Works on the Notion Free plan</li>\n</ul><p><strong>Want more?</strong> <a href=\"https://jihyunan.gumroad.com/l/travel-planner-os\" target=\"_blank\" rel=\"noopener noreferrer nofollow\">Travel Planner OS ($9)</a> adds bookings with an unpaid flag, a budget with a per-person split, packing progress and multiple trips.</p>",
+  "price_cents": 0,
+  "price_formatted": "$0+",
+  "currency": "USD",
+  "pay_what_you_want": true,
+  "suggested_price_cents": null,
+  "recurring": false,
+  "recurrences": [],
+  "image": "https://public-files.gumroad.com/du6a6t6yb3lrulw9smrqoq23soig",
+  "thumbnail": null,
+  "updated_at": "2026-12-03T06:56:19Z"
+ },
+ {
+  "slug": "free-notion-job-tracker",
+  "order": 1,
+  "name": "Free Notion Job Application Tracker (Board, Follow-up Dates & Pipeline)",
+  "url": "https://jihyunan.gumroad.com/l/free-notion-job-tracker",
+  "summary": "A free Notion board for every job you apply to, with follow-up dates.",
+  "description_html": "<p>Applying to a lot of jobs? Keep every application in one Notion board instead of a messy spreadsheet.</p><ul>\n<li>Board by stage: Wishlist, Applied, Interviewing, Offer, Rejected</li>\n<li>Table view of all applications</li>\n<li>Follow-up date with a countdown so you know when to check in</li>\n<li>Works on the Notion Free plan</li>\n</ul><p><strong>Want more?</strong> <a href=\"https://jihyunan.gumroad.com/l/job-search-os\" target=\"_blank\" rel=\"noopener noreferrer nofollow\">Job Search OS ($7)</a> adds a Today view of who to follow up with, a 14-day no-reply flag, interview rate by resume version, contacts and referrals, and 5 message templates.</p><p>Free tool: check your resume against a job description at <a href=\"http://yeogreenji.github.io/resume-match\" target=\"_blank\" rel=\"noopener noreferrer nofollow\">yeogreenji.github.io/resume-matc</a>h.</p>",
+  "price_cents": 0,
+  "price_formatted": "$0+",
+  "currency": "USD",
+  "pay_what_you_want": true,
+  "suggested_price_cents": null,
+  "recurring": false,
+  "recurrences": [],
+  "image": "https://public-files.gumroad.com/6rpz9h6z0w5wjzymexaew3p6hdcm",
+  "thumbnail": null,
+  "updated_at": "2026-12-03T06:52:14Z"
+ },
+ {
+  "slug": "ogcard-pro",
+  "order": 2,
   "name": "OGCard Pro — Open Graph Image API (no watermark)",
   "url": "https://jihyunan.gumroad.com/l/ogcard-pro",
   "summary": "",
@@ -21,7 +57,7 @@
  },
  {
   "slug": "cronbeat-pro",
-  "order": 1,
+  "order": 3,
   "name": "CronBeat Pro — Cron Job Monitoring (100 checks)",
   "url": "https://jihyunan.gumroad.com/l/cronbeat-pro",
   "summary": "",
@@ -41,7 +77,7 @@
  },
  {
   "slug": "invoice-pro",
-  "order": 2,
+  "order": 4,
   "name": "Invoice Generator Pro: Logo, Saved Clients, No Credit Line",
   "url": "https://jihyunan.gumroad.com/l/invoice-pro",
   "summary": "Add your logo, save clients and remove the credit line from your PDF invoices. Works with the free invoice generator.",
@@ -62,7 +98,7 @@
  },
  {
   "slug": "resume-match-pro",
-  "order": 3,
+  "order": 5,
   "name": "Resume Keyword Checker Pro (Unlimited ATS Match)",
   "url": "https://jihyunan.gumroad.com/l/resume-match-pro",
   "summary": "Unlimited resume vs job description checks, plus where each missing keyword fits best.",
@@ -82,7 +118,7 @@
  },
  {
   "slug": "notion-widgets-pro",
-  "order": 4,
+  "order": 6,
   "name": "Notion Widgets Pro: Weather, Pomodoro, Habit Heatmap & Client Tracker",
   "url": "https://jihyunan.gumroad.com/l/notion-widgets-pro",
   "summary": "Unlock Weather, Pomodoro, Habit heatmap and Client project tracker widgets for Notion, and remove the credit link. Works with the free widget builder.",
@@ -103,7 +139,7 @@
  },
  {
   "slug": "fitness-meal-planner-os",
-  "order": 5,
+  "order": 7,
   "name": "Fitness Tracker OS — Notion Workout Log, Personal Bests, Macros & Body Log",
   "url": "https://jihyunan.gumroad.com/l/fitness-meal-planner-os",
   "summary": "Log workouts and sets, see your personal bests, track calories and protein per meal, and check in on your body weekly. One Notion page.",
@@ -121,7 +157,7 @@
  },
  {
   "slug": "travel-planner-os",
-  "order": 6,
+  "order": 8,
   "name": "Travel Planner OS — Notion Trip Planner with Itinerary, Budget, Bookings & Packing List",
   "url": "https://jihyunan.gumroad.com/l/travel-planner-os",
   "summary": "Plan every trip in one Notion page: day-by-day itinerary, bookings, budget with per-person split, and a packing list with progress.",
@@ -139,7 +175,7 @@
  },
  {
   "slug": "job-search-os",
-  "order": 7,
+  "order": 9,
   "name": "Job Search OS — Notion Job Application Tracker with Interviews, Referrals & Follow-ups",
   "url": "https://jihyunan.gumroad.com/l/job-search-os",
   "summary": "Track every application, contact and interview in one Notion page, with follow-up reminders and your real interview rate.",
@@ -157,7 +193,7 @@
  },
  {
   "slug": "sketch-shorts-pro",
-  "order": 8,
+  "order": 10,
   "name": "Sketch Shorts Pro: Unlimited Hand-Drawn Video Exports, No Watermark",
   "url": "https://jihyunan.gumroad.com/l/sketch-shorts-pro",
   "summary": "",
@@ -177,7 +213,7 @@
  },
  {
   "slug": "tracker-bundle-2027",
-  "order": 9,
+  "order": 11,
   "name": "2027 Reading + Habit Tracker Bundle for Google Sheets & Excel",
   "url": "https://jihyunan.gumroad.com/l/tracker-bundle-2027",
   "summary": "Both 2027 trackers for Google Sheets and Excel: a 300-book reading log with goal dashboard and challenge, plus a 12-month habit tracker. Save $7.",
@@ -195,7 +231,7 @@
  },
  {
   "slug": "sponsorship-kit-2027",
-  "order": 10,
+  "order": 12,
   "name": "Creator Sponsorship Kit — Rate Card Calculator, Brand Pitch Emails & Deal Tracker (Excel + PDF)",
   "url": "https://jihyunan.gumroad.com/l/sponsorship-kit-2027",
   "summary": "7 files · rate workbook with live formulas, 26-page pitch playbook, 42 prompts, media kit, rate card, deal checklist. Instant download.",
@@ -213,7 +249,7 @@
  },
  {
   "slug": "free-notion-client-invoice-tracker",
-  "order": 11,
+  "order": 13,
   "name": "Free Notion Client & Invoice Tracker for Freelancers",
   "url": "https://jihyunan.gumroad.com/l/free-notion-client-invoice-tracker",
   "summary": "",
@@ -231,7 +267,7 @@
  },
  {
   "slug": "auhncp",
-  "order": 12,
+  "order": 14,
   "name": "Fan Event Desk — Free Cupsleeve Stock Planner",
   "url": "https://jihyunan.gumroad.com/l/auhncp",
   "summary": "Free offline stock planner for K-pop cupsleeve and birthday café organizers.",
@@ -249,7 +285,7 @@
  },
  {
   "slug": "pagesnap-pro",
-  "order": 13,
+  "order": 15,
   "name": "PageSnap Pro – Full Page Screenshot & PDF (Firefox · Edge)",
   "url": "https://jihyunan.gumroad.com/l/pagesnap-pro",
   "summary": "Full-page screenshots plus A4 PDF, annotations and blur. Monthly or yearly, cancel any time.",
@@ -270,7 +306,7 @@
  },
  {
   "slug": "habit-tracker-lite",
-  "order": 14,
+  "order": 16,
   "name": "Free 2027 Habit Tracker Lite for Google Sheets & Excel (5 Habits)",
   "url": "https://jihyunan.gumroad.com/l/habit-tracker-lite",
   "summary": "A free habit tracker for Google Sheets and Excel: 5 habits, any month, automatic dates and scores.",
@@ -288,7 +324,7 @@
  },
  {
   "slug": "habit-tracker-2027",
-  "order": 15,
+  "order": 17,
   "name": "2027 Habit Tracker Spreadsheet for Google Sheets + Excel | Checkboxes & Best Streaks, 30 Habits, Mood + Sleep Log, Year Dashboard | New Year Goal Tracker",
   "url": "https://jihyunan.gumroad.com/l/habit-tracker-2027",
   "summary": "Tick off up to 15 daily habits for all 12 months of 2027, with mood, sleep and a year dashboard. Google Sheets + Excel.",
@@ -306,7 +342,7 @@
  },
  {
   "slug": "reading-tracker-lite",
-  "order": 16,
+  "order": 18,
   "name": "Free 2027 Reading Tracker Lite for Google Sheets & Excel (30 Books)",
   "url": "https://jihyunan.gumroad.com/l/reading-tracker-lite",
   "summary": "A free reading log for Google Sheets and Excel: 30 books, goal progress and a simple dashboard.",
@@ -324,7 +360,7 @@
  },
  {
   "slug": "reading-tracker-2027",
-  "order": 17,
+  "order": 19,
   "name": "2027 Book Tracker Spreadsheet: Reading Journal & Log for Google Sheets + Excel | Bookshelf Cover Wall, Spice Rating, Trope Tracker, TBR Picker",
   "url": "https://jihyunan.gumroad.com/l/reading-tracker-2027",
   "summary": "Log every book, hit your 2027 reading goal and see your year at a glance. Google Sheets + Excel.",
@@ -342,7 +378,7 @@
  },
  {
   "slug": "free-budget-mini",
-  "order": 18,
+  "order": 20,
   "name": "Free Monthly Budget Spreadsheet (Mini) – Excel & Google Sheets",
   "url": "https://jihyunan.gumroad.com/l/free-budget-mini",
   "summary": "",
@@ -356,11 +392,11 @@
   "recurrences": [],
   "image": "https://public-files.gumroad.com/yrc8kuj882llg0j4c750u3ow6iwc",
   "thumbnail": "https://public-files.gumroad.com/gsq7kt1hdds6tkx527cz9o9bzyzy",
-  "updated_at": "2026-12-03T04:34:32Z"
+  "updated_at": "2026-12-03T06:29:31Z"
  },
  {
   "slug": "freelance-client-os",
-  "order": 19,
+  "order": 21,
   "name": "Freelance Client OS — Notion CRM, Projects, Time Tracking & Invoices",
   "url": "https://jihyunan.gumroad.com/l/freelance-client-os",
   "summary": "Run your freelance business from one Notion page: clients, projects, hours, invoices and expenses, with overdue alerts and your real hourly rate.",
@@ -378,11 +414,11 @@
  },
  {
   "slug": "claude-code-playbook-pro",
-  "order": 20,
+  "order": 22,
   "name": "Claude Code Playbook Pro: Tested Hooks, Subagents & CLAUDE.md Templates",
   "url": "https://jihyunan.gumroad.com/l/claude-code-playbook-pro",
-  "summary": "One-command install: 10 tested hooks, 12 subagents, 10 skills, 8 stack templates, 12-page guide.",
-  "description_html": "<p>Stop babysitting your AI coding agent. This pack gives Claude Code the guardrails and workflows that make it ship correct changes: one command installs it.</p><p>What's inside (57 files)</p><p>• One-command installer. ./install.sh /path/to/project detects your stack (Next.js, React + Vite, Django, FastAPI, Go, Rust, Java/Spring, monorepo) and test command, and merges into your existing settings.json without touching your own hooks or permissions (backup kept). Run it twice, nothing duplicates.</p><p>• Setup doctor. ./doctor.sh --run-tests finds broken hook paths, non-executable scripts, invalid JSON, tracked .env files, and slow or failing test commands.</p><p>• 10 hooks with a test suite (41 checks). Block edits to .env files, lockfiles and committed migrations; block rm -rf, force-push to main, --no-verify and commits on main; scan staged diffs for API keys before every commit; run your tests when the agent tries to finish and send it back if they fail; auto-format on edit; desktop notifications.</p><p>• 8 <a target=\"_blank\" rel=\"noopener noreferrer nofollow\" href=\"http://CLAUDE.md\">CLAUDE.md</a> templates: Next.js, React + Vite, Django, FastAPI, Go, Rust, Java/Spring Boot, monorepo.</p><p>• 12 subagents: code reviewer, test writer, debugger, security reviewer, migration planner, performance profiler, docs writer, refactorer, dependency upgrader, API designer, incident investigator, UI reviewer.</p><p>• 10 skills: PR review, release notes, flaky-test triage, API change review, incident write-up, codebase tour, commit messages, ADRs, tests for your diff, pre-release security checklist.</p><p>• 6 slash commands: /plan, /tdd, /fix-issue, /ship, /explain, /catchup.</p><p>• The Agent Workflow Guide (12-page PDF): the explore → plan → test-first → review → hand-off loop, context management, permissions, team setup, troubleshooting.</p><p>Why it's different from free config collections: it installs and verifies itself. 65 automated checks ship with the pack (41 on the hooks, 24 on the installer and doctor). Run them before you trust it with your repo.</p><p>Requirements: Claude Code, bash, jq, git (macOS, Linux, or WSL on Windows). Templates and prompts also work with other agents that read AGENTS.md.</p><p>Free updates for every 1.x version. Try the free edition first: <a target=\"_blank\" rel=\"noopener noreferrer nofollow\" href=\"https://github.com/yeogreenji/claude-code-playbook\">https://github.com/yeogreenji/claude-code-playbook</a></p><p>Unofficial. Not affiliated with or endorsed by Anthropic. \"Claude\" and \"Claude Code\" are trademarks of Anthropic.</p><p>License: use in unlimited personal and work projects; no resale or redistribution.</p>",
+  "summary": "One-command install: 11 tested hooks, 12 subagents, 10 skills, 8 stack templates, 12-page guide.",
+  "description_html": "<p>Stop babysitting your AI coding agent. This pack gives Claude Code the guardrails and workflows that make it ship correct changes: one command installs it.</p><p>What's inside (57 files)</p><p>• One-command installer. ./install.sh /path/to/project detects your stack (Next.js, React + Vite, Django, FastAPI, Go, Rust, Java/Spring, monorepo) and test command, and merges into your existing settings.json without touching your own hooks or permissions (backup kept). Run it twice, nothing duplicates.</p><p>• Setup doctor. ./doctor.sh --run-tests finds broken hook paths, non-executable scripts, invalid JSON, tracked .env files, and slow or failing test commands.</p><p>• 11 hooks with a test suite (43 checks). Block reads of .env and key files; block edits to .env files, lockfiles and committed migrations; block rm -rf, force-push to main, --no-verify and commits on main; scan staged diffs for API keys before every commit; run your tests when the agent tries to finish and send it back if they fail; auto-format on edit; desktop notifications.</p><p>• 8 <a href=\"http://CLAUDE.md\" target=\"_blank\" rel=\"noopener noreferrer nofollow\">CLAUDE.md</a> templates: Next.js, React + Vite, Django, FastAPI, Go, Rust, Java/Spring Boot, monorepo.</p><p>• 12 subagents: code reviewer, test writer, debugger, security reviewer, migration planner, performance profiler, docs writer, refactorer, dependency upgrader, API designer, incident investigator, UI reviewer.</p><p>• 10 skills: PR review, release notes, flaky-test triage, API change review, incident write-up, codebase tour, commit messages, ADRs, tests for your diff, pre-release security checklist.</p><p>• 6 slash commands: /plan, /tdd, /fix-issue, /ship, /explain, /catchup.</p><p>• The Agent Workflow Guide (12-page PDF): the explore → plan → test-first → review → hand-off loop, context management, permissions, team setup, troubleshooting.</p><p>Why it's different from free config collections: it installs and verifies itself. 65 automated checks ship with the pack (41 on the hooks, 24 on the installer and doctor). Run them before you trust it with your repo.</p><p>Requirements: Claude Code, bash, jq, git (macOS, Linux, or WSL on Windows). Templates and prompts also work with other agents that read AGENTS.md.</p><p>Free updates for every 1.x version. Try the free edition first: <a href=\"https://github.com/yeogreenji/claude-code-playbook\" target=\"_blank\" rel=\"noopener noreferrer nofollow\">https://github.com/yeogreenji/claude-code-playbook</a></p><p>Unofficial. Not affiliated with or endorsed by Anthropic. \"Claude\" and \"Claude Code\" are trademarks of Anthropic.</p><p>License: use in unlimited personal and work projects; no resale or redistribution.</p>",
   "price_cents": 2900,
   "price_formatted": "$29",
   "currency": "USD",
@@ -392,11 +428,11 @@
   "recurrences": [],
   "image": "https://public-files.gumroad.com/k6ukqztuw930wiqgerrk614tqfe6",
   "thumbnail": "https://public-files.gumroad.com/piyqisfycmx2thrdq89acqcraxph",
-  "updated_at": "2026-12-01T17:02:36Z"
+  "updated_at": "2026-12-03T06:36:22Z"
  },
  {
   "slug": "hangul-desde-cero",
-  "order": 21,
+  "order": 23,
   "name": "Hangul desde cero: aprende a leer y escribir coreano en 7 días (PDF imprimible, 31 páginas)",
   "url": "https://jihyunan.gumroad.com/l/hangul-desde-cero",
   "summary": "Aprende el alfabeto coreano en 7 días con trazos guiados y pronunciación explicada en español.",
@@ -414,7 +450,7 @@
  },
  {
   "slug": "budget-sheet",
-  "order": 22,
+  "order": 24,
   "name": "2027 Annual Budget Spreadsheet — Google Sheets & Excel Budget Planner with Debt Payoff Tracker + Printable PDF",
   "url": "https://jihyunan.gumroad.com/l/budget-sheet",
   "summary": "Debt payoff calculator (Snowball/Avalanche), monthly budget, transactions log and dashboard. Google Sheets + Excel, plus a Korean edition.",
@@ -432,7 +468,7 @@
  },
  {
   "slug": "hangul-lint-pro",
-  "order": 23,
+  "order": 25,
   "name": "Hangul Lint Pro — Korean Localization & Subtitle QA",
   "url": "https://jihyunan.gumroad.com/l/hangul-lint-pro",
   "summary": "Unlimited Korean localization and subtitle QA in your browser: XLIFF, PO, Android, iOS, JSON, CSV and SRT/VTT.",
@@ -453,7 +489,7 @@
  },
  {
   "slug": "korean-game-localization-kit",
-  "order": 24,
+  "order": 26,
   "name": "Korean Game Localization Kit — UI strings, 168-term glossary, store & patch-note templates",
   "url": "https://jihyunan.gumroad.com/l/korean-game-localization-kit",
   "summary": "The full Korean launch kit for indie games: 183 UI strings, 168 game terms, and ready-to-fill store, patch-note and notice templates.",
@@ -471,7 +507,7 @@
  },
  {
   "slug": "topik-checker",
-  "order": 25,
+  "order": 27,
   "name": "Free TOPIK II Writing Checker (Q53/Q54) — Manuscript Grid, Formal Endings, Spoken Words",
   "url": "https://jihyunan.gumroad.com/l/topik-checker",
   "summary": "Paste your Q53 or Q54 answer and instantly see your manuscript-cell count, polite endings that should be ‑다, spoken words to replace, and paragraph structure. English, Vietnamese, Japanese, Korean.",
@@ -489,7 +525,7 @@
  },
  {
   "slug": "korea-cosmetics-ad-checklist",
-  "order": 26,
+  "order": 28,
   "name": "Korea Cosmetics Advertising Compliance Checklist",
   "url": "https://jihyunan.gumroad.com/l/korea-cosmetics-ad-checklist",
   "summary": "Check every cosmetics ad shown in Korea against 12 legal rules, including the new ban on AI-generated expert endorsements.",
@@ -507,7 +543,7 @@
  },
  {
   "slug": "bpkzyk",
-  "order": 27,
+  "order": 29,
   "name": "CSV Audit — Offline Duplicate & Conflict Checker",
   "url": "https://jihyunan.gumroad.com/l/bpkzyk",
   "summary": "Don't silently discard conflicting IDs. Audit UTF-8 CSV imports locally with a Linux-tested Python CLI. One-time $9.",
@@ -525,7 +561,7 @@
  },
  {
   "slug": "cjzrkw",
-  "order": 28,
+  "order": 30,
   "name": "Weekly Decision Brief — Offline KPI Report Builder (Source Edition)",
   "url": "https://jihyunan.gumroad.com/l/cjzrkw",
   "summary": "See a free worked KPI report before buying the offline CSV report builder.",
@@ -543,7 +579,7 @@
  },
  {
   "slug": "free-hangul-sample",
-  "order": 29,
+  "order": 31,
   "name": "Free Hangul Practice Sheets: Korean Alphabet Sample (Printable PDF)",
   "url": "https://jihyunan.gumroad.com/l/free-hangul-sample",
   "summary": "Free 3-page printable sample of the Hangul Starter Workbook.",
@@ -561,7 +597,7 @@
  },
  {
   "slug": "hangul-workbook-ja",
-  "order": 30,
+  "order": 32,
   "name": "はじめてのハングル練習帳｜7日間で読み書き（印刷用PDF・31ページ）",
   "url": "https://jihyunan.gumroad.com/l/hangul-workbook-ja",
   "summary": "7日間でハングルの読み書きを。日本語の発音のコツ付き、印刷して使える31ページ。",
@@ -579,7 +615,7 @@
  },
  {
   "slug": "kbeauty-reg-watch-000",
-  "order": 31,
+  "order": 33,
   "name": "K-Beauty Reg Watch: Issue 000 (Free)",
   "url": "https://jihyunan.gumroad.com/l/kbeauty-reg-watch-000",
   "summary": "Six changes to Korea's Cosmetics Act, sorted by the day they take effect. Free.",
@@ -597,7 +633,7 @@
  },
  {
   "slug": "korea-safety-assessment-kit",
-  "order": 32,
+  "order": 34,
   "name": "Korea Cosmetics Safety Assessment Readiness Kit",
   "url": "https://jihyunan.gumroad.com/l/korea-safety-assessment-kit",
   "summary": "Find out which Korean safety assessment deadline applies to each SKU, and what to prepare now.",
@@ -615,7 +651,7 @@
  },
  {
   "slug": "budget2027",
-  "order": 33,
+  "order": 35,
   "name": "2027 Budget & Debt Payoff Planner — Hyperlinked PDF for GoodNotes & Notability",
   "url": "https://jihyunan.gumroad.com/l/budget2027",
   "summary": "32-page hyperlinked 2027 budget + debt payoff planner · EN & KR editions",
@@ -633,7 +669,7 @@
  },
  {
   "slug": "planner2027",
-  "order": 34,
+  "order": 36,
   "name": "2027 Digital Planner — Hyperlinked PDF for GoodNotes & Notability (Monday/Sunday start + Korean edition)",
   "url": "https://jihyunan.gumroad.com/l/planner2027",
   "summary": "457-page hyperlinked 2027 planner · 3 editions · GoodNotes/Notability ready",
@@ -651,7 +687,7 @@
  },
  {
   "slug": "topik54",
-  "order": 35,
+  "order": 37,
   "name": "TOPIK II Writing Q54 Practice Pack — 12 Original Prompts with Model Answers",
   "url": "https://jihyunan.gumroad.com/l/topik54",
   "summary": "12 original Q54 essay prompts, 600–700-character model answers, outline boxes and manuscript (원고지) sheets. Printable A4 PDF.",
@@ -669,7 +705,7 @@
  },
  {
   "slug": "korean-game-ui-strings-free",
-  "order": 36,
+  "order": 38,
   "name": "Free Korean Game UI Strings — 30-string sample",
   "url": "https://jihyunan.gumroad.com/l/korean-game-ui-strings-free",
   "summary": "30 free Korean game UI strings in two speech levels, JSON + CSV, with the Hangul Lint checker.",
@@ -687,7 +723,7 @@
  },
  {
   "slug": "korean-game-ui-strings",
-  "order": 37,
+  "order": 39,
   "name": "Korean Game UI Strings Pack — 183 strings (해요체 + 합니다체)",
   "url": "https://jihyunan.gumroad.com/l/korean-game-ui-strings",
   "summary": "183 ready-to-ship Korean UI strings for games, in two speech levels, with josa-safe placeholders and an offline QA checker.",
@@ -705,7 +741,7 @@
  },
  {
   "slug": "hangul-starter-workbook",
-  "order": 38,
+  "order": 40,
   "name": "Hangul Starter Workbook: Learn to Read & Write Korean in 7 Days (Printable PDF)",
   "url": "https://jihyunan.gumroad.com/l/hangul-starter-workbook",
   "summary": "A 31-page printable Hangul workbook (A4 + US Letter): all 40 letters, syllable chart, 30 first words, quizzes with answers.",
