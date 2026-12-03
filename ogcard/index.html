@@ -56,6 +56,7 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:.88rem}foot
 <label>Theme<select id="theme"><option>light</option><option>dark</option><option>forest</option><option selected>ocean</option><option>sand</option><option>mono</option></select></label>
 <label>Accent color (hex, optional)<input id="accent" maxlength="6" placeholder="e.g. ff5a5f"></label>
 <label>Logo URL (https PNG or JPG, optional)<input id="logo" maxlength="400" placeholder="https://yoursite.com/logo.png"></label>
+<label>Pro license key (optional, removes the mark)<input id="key" maxlength="64" placeholder="from your Gumroad receipt" class="mono"></label>
 <label>Background / text color (hex, optional)<span class="row" style="display:flex;gap:8px"><input id="bg" maxlength="6" placeholder="bg e.g. 1e1e2e" style="flex:1"><input id="fg" maxlength="6" placeholder="text e.g. f5f5f5" style="flex:1"></span></label>
 </div>
 <div>
@@ -78,7 +79,7 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:.88rem}foot
 <tr><td><code>accent</code></td><td>Optional 6-digit hex without <code>#</code>.</td></tr>
 <tr><td><code>bg</code>, <code>fg</code></td><td>Optional background and text colors (6-digit hex) to match your brand.</td></tr>
 <tr><td><code>logo</code></td><td>Optional public <code>https</code> PNG or JPG, up to 400 KB, shown bottom-left. Fetched once and cached for an hour.</td></tr>
-<tr><td><code>key</code></td><td>Pro key: removes the small “made with OGCard” mark.</td></tr></table>
+<tr><td><code>key</code></td><td>Pro license key from your <a href="https://jihyunan.gumroad.com/l/ogcard-pro" rel="noopener">Gumroad receipt</a>: removes the small “made with OGCard” mark.</td></tr></table>
 
 <h2>Use it in your framework</h2>
 <p><b>Static HTML / Jekyll / Hugo</b>: build the URL in your template from the page title (<a href="/ogcard/hugo-jekyll/">Hugo and Jekyll guide</a>).</p>
@@ -95,14 +96,14 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:.88rem}foot
 <h2 id="pricing">Pricing</h2>
 <div class="plans">
 <div class="card"><b>Free</b><div class="price">$0</div><p class="muted" style="margin:6px 0 0">All themes, your logo and brand colors. Small “made with OGCard” mark in the corner.</p></div>
-<div class="card"><b>Pro</b><div class="price">$4<span style="font-size:1rem;font-weight:400">/month</span></div><p style="margin:6px 0 0">Your logo and colors with no OGCard mark, so every card looks like your own. Use your key on any number of sites.</p><p id="procta" style="margin:8px 0 0;color:var(--muted)">Pro checkout opens soon.</p></div>
+<div class="card"><b>Pro</b><div class="price">$4<span style="font-size:1rem;font-weight:400">/month</span></div><p style="margin:6px 0 0">Your logo and colors with no OGCard mark, so every card looks like your own. Use your key on any number of sites.</p><p id="procta" style="margin:10px 0 0"><a class="btn" href="https://jihyunan.gumroad.com/l/ogcard-pro" rel="noopener">Get Pro ($4/month)</a><br><span style="font-size:.88rem;color:var(--muted)">After checkout, paste the license key from your Gumroad receipt into <b>Pro license key</b> in the builder (or add <code>&amp;key=</code> to your image URL). Cancel anytime; cards fall back to the free version.</span></p></div>
 </div>
 <p style="margin-top:28px">Also from the same maker: <a href="/cronbeat/">CronBeat</a>, free cron job monitoring.</p>
 </main>
 <footer><div>OGCard by Brie Lab · <a href="/privacy.html">Privacy</a></div></footer>
 <script>
 var API="https://rtekfsmupinxncwigmnf.supabase.co/functions/v1/og";
-var ids=["title","subtitle","tag","brand","theme","accent","logo","bg","fg"],t=null;
+var ids=["title","subtitle","tag","brand","theme","accent","logo","bg","fg","key"],t=null;
 function build(){var q=[];ids.forEach(function(i){var v=document.getElementById(i).value.trim();if(v)q.push(i+"="+encodeURIComponent(v))});return API+"?"+q.join("&")}
 function esc(s){return s.replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;")}
 function upd(){var u=build();document.getElementById("url").textContent=u;
