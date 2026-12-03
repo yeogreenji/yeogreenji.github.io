@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Automatic Open Graph Images for Hugo and Jekyll (No Build Plugin)</title>
+<meta name="description" content="Give every Hugo or Jekyll post its own social preview image with one line in your head template. No Node, no build step, no image files to commit.">
+<link rel="canonical" href="https://yeogreenji.github.io/ogcard/hugo-jekyll/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Automatic Open Graph images for Hugo and Jekyll">
+<meta property="og:description" content="One template line, a unique preview card for every post.">
+<meta property="og:url" content="https://yeogreenji.github.io/ogcard/hugo-jekyll/">
+<meta property="og:image" content="https://rtekfsmupinxncwigmnf.supabase.co/functions/v1/og?title=Open%20Graph%20images%20for%20Hugo%20and%20Jekyll&amp;subtitle=One%20template%20line%2C%20a%20unique%20card%20for%20every%20post&amp;brand=OGCard&amp;tag=Guide&amp;theme=ocean">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/ogcard/logo.png">
+<style>
+:root{--bg:#f7f9fb;--fg:#14202b;--muted:#5a6876;--card:#fff;--line:#dde4ea;--accent:#1f6fb2;--accent-fg:#fff;--code:#eef2f6}
+@media (prefers-color-scheme:dark){:root{--bg:#0f151b;--fg:#e8eef4;--muted:#9aa8b6;--card:#18212a;--line:#2b3742;--accent:#5fb3f0;--accent-fg:#06121c;--code:#1c2732}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--accent)}code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.86rem}
+pre{background:var(--code);border:1px solid var(--line);border-radius:10px;padding:12px 14px;overflow-x:auto;white-space:pre-wrap;word-break:break-all}
+header.top{border-bottom:1px solid var(--line)}header.top div{max-width:1000px;margin:0 auto;padding:12px 16px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.brand{font-weight:700;color:var(--fg);text-decoration:none}.brand span{color:var(--accent)}
+header nav a{color:var(--muted);text-decoration:none;margin-left:14px;font-size:.93rem}
+main{max-width:1000px;margin:0 auto;padding:28px 16px 64px}
+h1{font-size:clamp(1.7rem,4.4vw,2.4rem);line-height:1.15;margin:0 0 10px}h2{font-size:1.25rem;margin:40px 0 10px}
+.lead{color:var(--muted);max-width:640px;margin:0 0 20px}
+.builder{display:grid;gap:18px;grid-template-columns:1fr 1.3fr;align-items:start}
+@media (max-width:760px){.builder{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+label{display:flex;flex-direction:column;gap:4px;font-size:.85rem;color:var(--muted);margin-bottom:10px}
+input,select{font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;min-width:0}
+.prev img{width:100%;aspect-ratio:1200/630;border-radius:10px;border:1px solid var(--line);background:var(--code);display:block}
+.btn{display:inline-block;background:var(--accent);color:var(--accent-fg);border:0;border-radius:10px;padding:8px 14px;font:inherit;font-weight:600;cursor:pointer;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--fg);border:1px solid var(--line)}
+table{border-collapse:collapse;width:100%;font-size:.92rem}td,th{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+.plans{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}.price{font-size:1.5rem;font-weight:700}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:.88rem}footer div{max-width:1000px;margin:0 auto;padding:18px 16px}
+</style>
+<style>.guide{max-width:720px}.guide li{margin:4px 0}.cta{margin:28px 0;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--card)}</style>
+</head><body>
+<header class="top"><div><a class="brand" href="/ogcard/">OG<span>Card</span></a><nav><a href="/ogcard/checker/">Checker</a><a href="/ogcard/">Image API</a></nav></div></header>
+<main class="guide">
+<h1>Automatic Open Graph images for Hugo and Jekyll</h1>
+<p class="lead">Static site generators make it easy to forget social images: every post shares the same logo, or no image at all. Generating images at build time usually means Node, Puppeteer or a plugin. With an image URL that renders on request, you only change one line in your <code>&lt;head&gt;</code>.</p>
+
+<h2>Hugo</h2>
+<p>In <code>layouts/partials/head.html</code> (or wherever your theme writes meta tags):</p>
+<pre>{{ $img := printf "https://rtekfsmupinxncwigmnf.supabase.co/functions/v1/og?title=%s&amp;subtitle=%s&amp;brand=%s&amp;theme=ocean" (.Title | urlquery) (.Description | urlquery) (.Site.Title | urlquery) }}
+&lt;meta property="og:image" content="{{ $img }}"&gt;
+&lt;meta property="og:image:width" content="1200"&gt;
+&lt;meta property="og:image:height" content="630"&gt;
+&lt;meta name="twitter:card" content="summary_large_image"&gt;</pre>
+<p>Hugo escapes the <code>&amp;</code> inside the attribute for you. If a post has its own image in front matter, keep it: wrap the block in <code>{{ if not .Params.images }} … {{ end }}</code>.</p>
+
+<h2>Jekyll</h2>
+<p>In <code>_includes/head.html</code>:</p>
+<pre>&lt;meta property="og:image" content="https://rtekfsmupinxncwigmnf.supabase.co/functions/v1/og?title={{ page.title | url_encode }}&amp;amp;subtitle={{ page.description | url_encode }}&amp;amp;brand={{ site.title | url_encode }}&amp;amp;theme=ocean"&gt;
+&lt;meta property="og:image:width" content="1200"&gt;
+&lt;meta property="og:image:height" content="630"&gt;
+&lt;meta name="twitter:card" content="summary_large_image"&gt;</pre>
+<p>If you use <code>jekyll-seo-tag</code>, set the image per page instead: <code>image: path</code> in front matter takes precedence, so add the tag above only to layouts where no image is set.</p>
+
+<h2>Make it look like your brand</h2>
+<p>Add <code>&amp;logo=https://yoursite.com/logo.png</code> (PNG or JPG), and <code>&amp;bg=</code>, <code>&amp;fg=</code>, <code>&amp;accent=</code> with 6-digit hex colors. Try combinations in the <a href="/ogcard/">builder</a> and copy the URL pattern.</p>
+
+<h2>Check the result</h2>
+<p>After deploying, paste a post URL into the <a href="/ogcard/checker/">Open Graph checker</a> to see the Facebook, X, LinkedIn and Slack previews. Platforms cache cards, so a post shared before the change may keep its old preview for a while.</p>
+
+<div class="cta">
+<p><b>Free</b> with a small "made with OGCard" mark. <b>Pro</b> removes the mark so every card carries only your brand.</p>
+<p><a class="btn" href="/ogcard/">Open the builder</a> · <a href="/ogcard/open-graph-tags/">Open Graph tag checklist</a></p>
+</div>
+</main>
+<footer><div>OGCard by Brie Lab · <a href="/cronbeat/">CronBeat</a> · <a href="/agent-lint/">AgentLint</a> · <a href="/privacy.html">Privacy</a></div></footer>
+</body></html>

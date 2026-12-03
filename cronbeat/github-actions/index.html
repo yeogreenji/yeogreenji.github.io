@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GitHub Actions Scheduled Workflow Not Running? Get Alerted When It's Skipped — CronBeat</title>
+<meta name="description" content="GitHub Actions cron schedules can be delayed, dropped or auto-disabled after 60 days without activity. Add one heartbeat step and get a Slack, Discord or phone alert when a scheduled workflow doesn't run.">
+<link rel="canonical" href="https://yeogreenji.github.io/cronbeat/github-actions/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="GitHub Actions schedule didn't run? Get alerted">
+<meta property="og:description" content="One heartbeat step tells you when a scheduled workflow is skipped, delayed or failing.">
+<meta property="og:url" content="https://yeogreenji.github.io/cronbeat/github-actions/">
+<meta property="og:image" content="https://rtekfsmupinxncwigmnf.supabase.co/functions/v1/og?title=GitHub%20Actions%20schedule%20didn%E2%80%99t%20run%3F&amp;subtitle=Get%20alerted%20when%20a%20scheduled%20workflow%20is%20skipped%20or%20fails&amp;brand=CronBeat&amp;tag=Guide&amp;theme=forest">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/cronbeat/logo.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232f6b4f'/%3E%3Cpath d='M5 17h6l3-7 4 13 3-6h6' stroke='white' stroke-width='2.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"How to monitor cron jobs (and get alerted when they fail)","datePublished":"2026-12-02","author":{"@type":"Organization","name":"Brie Lab"}}</script>
+<style>
+:root{--bg:#fbfaf7;--fg:#1c1b19;--muted:#5f5d57;--card:#fff;--line:#e6e2d9;--accent:#2f6b4f;--accent-fg:#fff;--soft:#eef4f0;--down:#b4462b;--warn:#9a6a12;--code:#f3f1ec}
+@media (prefers-color-scheme:dark){:root{--bg:#141514;--fg:#ecefe9;--muted:#a3a89f;--card:#1d1f1d;--line:#323632;--accent:#7cc9a4;--accent-fg:#0f1a14;--soft:#1f2a24;--down:#f08a6c;--warn:#e0b45a;--code:#232623}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--accent)}
+code,pre,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88rem}
+pre{background:var(--code);border:1px solid var(--line);border-radius:10px;padding:12px 14px;overflow-x:auto;margin:8px 0}
+header.top{border-bottom:1px solid var(--line)}
+header.top div{max-width:960px;margin:0 auto;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{font-weight:700;color:var(--fg);text-decoration:none}.brand span{color:var(--accent)}
+header nav a{color:var(--muted);text-decoration:none;margin-left:14px;font-size:.93rem}
+main{max-width:960px;margin:0 auto;padding:28px 16px 64px}
+h1{font-size:clamp(1.7rem,4.4vw,2.5rem);line-height:1.15;margin:0 0 12px;letter-spacing:-.015em}
+h2{font-size:1.3rem;margin:44px 0 10px}
+.lead{color:var(--muted);max-width:640px;margin:0 0 18px;font-size:1.05rem}
+.btn{display:inline-block;background:var(--accent);color:var(--accent-fg);border:0;border-radius:10px;padding:10px 16px;font:inherit;font-weight:600;cursor:pointer;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--fg);border:1px solid var(--line)}
+.btn.small{padding:5px 10px;font-size:.85rem;font-weight:500}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.steps{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.steps b{display:block;margin-bottom:4px}
+.muted{color:var(--muted)}
+form.add{display:grid;gap:10px;grid-template-columns:2fr 1fr 1fr;align-items:end}
+form.add .wide{grid-column:1/-1}
+label{display:flex;flex-direction:column;gap:4px;font-size:.85rem;color:var(--muted)}
+input,select{font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;min-width:0}
+@media (max-width:640px){form.add{grid-template-columns:1fr}}
+ul.checks{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:10px}
+ul.checks li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;display:grid;gap:6px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+.pill{font-size:.78rem;font-weight:700;border-radius:999px;padding:2px 10px;text-transform:uppercase;letter-spacing:.04em}
+.pill.up{background:var(--soft);color:var(--accent)}.pill.down{background:color-mix(in srgb,var(--down) 15%,transparent);color:var(--down)}.pill.new{background:var(--code);color:var(--muted)}
+.url{word-break:break-all}
+.plans{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.plans h3{margin:0 0 4px}.price{font-size:1.6rem;font-weight:700}
+.plans ul{padding-left:18px;margin:8px 0 0}
+.keybox{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+#msg{min-height:1.4em;color:var(--down);font-size:.9rem}
+details{margin:8px 0}summary{cursor:pointer;font-weight:600}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:.88rem}
+</head>
+<body>
+</head>
+<main style="max-width:760px">
+<h1>GitHub Actions scheduled workflow not running? Get alerted when it's skipped</h1>
+<p class="lead">A failed workflow sends you an email. A workflow that <em>never starts</em> sends nothing. If you use <code>on: schedule</code> for backups, syncs, reports or cleanup jobs, here is why runs go missing and how to find out within minutes instead of weeks.</p>
+
+<h2>Why scheduled runs go missing</h2>
+<ul>
+<li><b>Delays and dropped runs under load.</b> GitHub's documentation notes that scheduled workflows can be delayed during periods of high load, and some queued runs may be dropped. Runs at the top of the hour are the most affected.</li>
+<li><b>Auto-disabled after 60 days.</b> In public repositories, scheduled workflows are disabled automatically when there has been no repository activity for 60 days. Nothing fails, so nothing alerts.</li>
+<li><b>Only the default branch counts.</b> A <code>schedule</code> trigger defined on another branch never runs.</li>
+<li><b>It just never fires.</b> We saw this ourselves: a <code>*/5 * * * *</code> schedule in one of our repositories produced zero scheduled runs, while manual and push-triggered runs worked fine. Without a heartbeat we would not have noticed.</li>
+</ul>
+
+<h2>The fix: a heartbeat as the last step</h2>
+<p>Create a free check in <a href="/cronbeat/">CronBeat</a> (no signup) with the same period as your schedule, then add one step at the end of the job. If the ping doesn't arrive on time, you get an alert.</p>
+<pre>on:
+  schedule:
+    - cron: "17 3 * * *"     # daily at 03:17 UTC (avoid :00)
+  workflow_dispatch:
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    steps:
+      - run: ./backup.sh
+      - name: Heartbeat
+        if: success()
+        run: curl -fsS -m 10 --retry 3 https://rtekfsmupinxncwigmnf.supabase.co/functions/v1/api/ping/${{ secrets.CRONBEAT_KEY }}
+      - name: Report failure
+        if: failure()
+        run: curl -fsS -m 10 --retry 3 https://rtekfsmupinxncwigmnf.supabase.co/functions/v1/api/ping/${{ secrets.CRONBEAT_KEY }}/fail</pre>
+<p>Store the ping key as a repository secret named <code>CRONBEAT_KEY</code> (Settings → Secrets and variables → Actions). With this setup:</p>
+<ul>
+<li>the run is <b>skipped, dropped or disabled</b> → no ping arrives → CronBeat alerts after the grace period;</li>
+<li>the job <b>fails</b> → the <code>/fail</code> ping alerts immediately;</li>
+<li>the job <b>recovers</b> → you get an "UP" message.</li>
+</ul>
+
+<h2>Choosing period and grace</h2>
+<p>Set the period to your schedule interval (for the daily example, 1 day). Because GitHub can start scheduled runs late, give a generous grace time: 30–60 minutes for hourly or daily jobs. Check the <a href="/cron/">cron explainer</a> if you're unsure what your expression means; note that GitHub schedules always use UTC.</p>
+
+<h2>Where alerts go</h2>
+<p>Slack or Discord webhooks, or a push notification to your phone through the free <a href="https://ntfy.sh/" rel="noopener">ntfy</a> app. Setup steps are in the <a href="/cronbeat/#app">CronBeat FAQ</a>.</p>
+
+<div style="margin:28px 0;padding:16px;border:1px solid var(--line);border-radius:14px">
+<p style="margin-top:0"><b>Free:</b> 20 checks, no signup, checked every minute. <a href="/cronbeat/#status">Public status</a> shows how reliably the checker itself runs.</p>
+<p style="margin-bottom:0"><a class="btn" href="/cronbeat/#app">Create a check</a> · <a href="/cronbeat/how-to-monitor-cron-jobs/">Monitoring regular cron jobs</a></p>
+</div>
+</main>
+<footer><div>CronBeat by Brie Lab · <a href="/cronbeat/">Home</a> · <a href="/privacy.html">Privacy</a></div></footer>
+</body>
+</html>
