@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kubernetes CronJob Monitoring: Get Alerted When a CronJob Fails or Doesn't Run — CronBeat</title>
+<meta name="description" content="A Kubernetes CronJob can stop creating Jobs without any error you would notice: missed start deadlines, too many missed schedules, a suspended CronJob, or a Job that never succeeds. Add a heartbeat and get a Slack, Discord or phone alert.">
+<link rel="canonical" href="https://yeogreenji.github.io/cronbeat/kubernetes-cronjob/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Kubernetes CronJob didn't run? Get alerted">
+<meta property="og:description" content="One heartbeat line tells you when a CronJob is skipped, stuck or failing.">
+<meta property="og:url" content="https://yeogreenji.github.io/cronbeat/kubernetes-cronjob/">
+<meta property="og:image" content="https://rtekfsmupinxncwigmnf.supabase.co/functions/v1/og?title=Kubernetes%20CronJob%20didn%E2%80%99t%20run%3F&amp;subtitle=Get%20alerted%20when%20a%20CronJob%20is%20skipped%2C%20stuck%20or%20failing&amp;brand=CronBeat&amp;tag=Guide&amp;theme=forest">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/cronbeat/logo.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232f6b4f'/%3E%3Cpath d='M5 17h6l3-7 4 13 3-6h6' stroke='white' stroke-width='2.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Kubernetes CronJob monitoring: get alerted when a CronJob fails or doesn't run","datePublished":"2026-12-03","author":{"@type":"Organization","name":"Brie Lab"}}</script>
+<style>
+:root{--bg:#fbfaf7;--fg:#1c1b19;--muted:#5f5d57;--card:#fff;--line:#e6e2d9;--accent:#2f6b4f;--accent-fg:#fff;--soft:#eef4f0;--down:#b4462b;--warn:#9a6a12;--code:#f3f1ec}
+@media (prefers-color-scheme:dark){:root{--bg:#141514;--fg:#ecefe9;--muted:#a3a89f;--card:#1d1f1d;--line:#323632;--accent:#7cc9a4;--accent-fg:#0f1a14;--soft:#1f2a24;--down:#f08a6c;--warn:#e0b45a;--code:#232623}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--accent)}
+code,pre,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88rem}
+pre{background:var(--code);border:1px solid var(--line);border-radius:10px;padding:12px 14px;overflow-x:auto;margin:8px 0}
+header.top{border-bottom:1px solid var(--line)}
+header.top div{max-width:960px;margin:0 auto;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{font-weight:700;color:var(--fg);text-decoration:none}.brand span{color:var(--accent)}
+header nav a{color:var(--muted);text-decoration:none;margin-left:14px;font-size:.93rem}
+main{max-width:960px;margin:0 auto;padding:28px 16px 64px}
+h1{font-size:clamp(1.7rem,4.4vw,2.5rem);line-height:1.15;margin:0 0 12px;letter-spacing:-.015em}
+h2{font-size:1.3rem;margin:44px 0 10px}
+.lead{color:var(--muted);max-width:640px;margin:0 0 18px;font-size:1.05rem}
+.btn{display:inline-block;background:var(--accent);color:var(--accent-fg);border:0;border-radius:10px;padding:10px 16px;font:inherit;font-weight:600;cursor:pointer;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--fg);border:1px solid var(--line)}
+.btn.small{padding:5px 10px;font-size:.85rem;font-weight:500}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.steps{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.steps b{display:block;margin-bottom:4px}
+.muted{color:var(--muted)}
+form.add{display:grid;gap:10px;grid-template-columns:2fr 1fr 1fr;align-items:end}
+form.add .wide{grid-column:1/-1}
+label{display:flex;flex-direction:column;gap:4px;font-size:.85rem;color:var(--muted)}
+input,select{font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;min-width:0}
+@media (max-width:640px){form.add{grid-template-columns:1fr}}
+ul.checks{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:10px}
+ul.checks li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;display:grid;gap:6px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+.pill{font-size:.78rem;font-weight:700;border-radius:999px;padding:2px 10px;text-transform:uppercase;letter-spacing:.04em}
+.pill.up{background:var(--soft);color:var(--accent)}.pill.down{background:color-mix(in srgb,var(--down) 15%,transparent);color:var(--down)}.pill.new{background:var(--code);color:var(--muted)}
+.url{word-break:break-all}
+.plans{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.plans h3{margin:0 0 4px}.price{font-size:1.6rem;font-weight:700}
+.plans ul{padding-left:18px;margin:8px 0 0}
+.keybox{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+#msg{min-height:1.4em;color:var(--down);font-size:.9rem}
+details{margin:8px 0}summary{cursor:pointer;font-weight:600}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:.88rem}
+</style>
+</head>
+<body>
+<header class="top"><div><a class="brand" href="/cronbeat/">Cron<span>Beat</span></a><nav><a href="/cronbeat/#app">Dashboard</a><a href="/cronbeat/#pricing">Pricing</a></nav></div></header>
+<main style="max-width:760px">
+<h1>Kubernetes CronJob monitoring: get alerted when a CronJob fails or doesn't run</h1>
+<p class="lead">kubectl shows you what happened if you go and look. Nobody goes and looks at a nightly backup CronJob until the day they need the backup. Here is how CronJobs go quiet, and a one-line heartbeat that tells you within minutes.</p>
+
+<h2>How a CronJob goes quiet</h2>
+<ul>
+<li><b>The start deadline passes.</b> With <code>startingDeadlineSeconds</code> set, a run that can't start in time (controller down, cluster busy, node pressure) is skipped and counted as missed.</li>
+<li><b>Too many missed schedules.</b> If the controller counts more than 100 missed schedules, it stops starting the CronJob and only logs an error event (see the Kubernetes CronJob docs).</li>
+<li><b>Overlapping runs are skipped.</b> With <code>concurrencyPolicy: Forbid</code>, a long run silently swallows the next one.</li>
+<li><b>Someone set <code>suspend: true</code></b> during an incident and forgot to undo it.</li>
+<li><b>The Job keeps failing.</b> Image pull errors, bad credentials or a full disk; after <code>backoffLimit</code> retries the Job is marked failed, and old failures are cleaned up by <code>failedJobsHistoryLimit</code>.</li>
+</ul>
+<p>In all of these cases nothing pages you unless you already run alerting on Kubernetes events or kube-state-metrics. A heartbeat covers them all from outside the cluster: if the "it worked" ping doesn't arrive on time, you get an alert.</p>
+
+<h2>Add a heartbeat to the CronJob</h2>
+<p>Create a free check in <a href="/cronbeat/#app">CronBeat</a> with the same period as your schedule, then ping it at the end of the command. Success pings the plain URL; a failure pings <code>/fail</code> for an immediate alert.</p>
+<pre>apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: nightly-backup
+spec:
+  schedule: "0 3 * * *"
+  timeZone: "Etc/UTC"
+  startingDeadlineSeconds: 600
+  concurrencyPolicy: Forbid
+  jobTemplate:
+    spec:
+      backoffLimit: 2
+      template:
+        spec:
+          restartPolicy: Never
+          containers:
+            - name: backup
+              image: your-backup-image
+              env:
+                - name: CRONBEAT_KEY
+                  valueFrom:
+                    secretKeyRef: { name: cronbeat, key: ping-key }
+              command: ["/bin/sh", "-c"]
+              args:
+                - |
+                  if /usr/local/bin/backup.sh; then
+                    curl -fsS -m 10 --retry 3 https://rtekfsmupinxncwigmnf.supabase.co/functions/v1/api/ping/$CRONBEAT_KEY
+                  else
+                    curl -fsS -m 10 --retry 3 https://rtekfsmupinxncwigmnf.supabase.co/functions/v1/api/ping/$CRONBEAT_KEY/fail
+                    exit 1
+                  fi</pre>
+<p>Store the key once: <code>kubectl create secret generic cronbeat --from-literal=ping-key=YOUR_KEY</code>. If your image has no <code>curl</code>, <code>wget -q -O- URL</code> works the same way.</p>
+<p>What you get:</p>
+<ul>
+<li>the run is <b>skipped, suspended or never scheduled</b> → no ping → alert after the grace period;</li>
+<li>the script <b>fails</b> → the <code>/fail</code> ping alerts at once;</li>
+<li>the next run <b>succeeds</b> → an "UP" message.</li>
+</ul>
+<p class="muted">Note: if a pod is killed before the <code>if</code> finishes (OOMKilled, evicted), neither ping is sent and the missed heartbeat catches it.</p>
+
+<h2>Choosing period and grace</h2>
+<p>Set the period to the schedule interval and give a grace time longer than your slowest normal run plus <code>startingDeadlineSeconds</code>. For a nightly backup that takes 20 minutes, a 1-day period with 45 minutes of grace is a sensible start. Not sure what an expression means? Use the <a href="/cron/">cron explainer</a>.</p>
+
+<h2>Where alerts go</h2>
+<p>Slack or Discord webhooks, or a push notification to your phone through the free <a href="https://ntfy.sh/" rel="noopener">ntfy</a> app. Setup steps are in the <a href="/cronbeat/#app">CronBeat FAQ</a>.</p>
+
+<div style="margin:28px 0;padding:16px;border:1px solid var(--line);border-radius:14px">
+<p style="margin-top:0"><b>Free:</b> 20 checks, no signup, checked every minute. <a href="/cronbeat/#status">Public status</a> shows how reliably the checker itself runs.</p>
+<p style="margin-bottom:0"><a class="btn" href="/cronbeat/#app">Create a check</a> · <a href="/cronbeat/github-actions/">GitHub Actions schedules</a> · <a href="/cronbeat/how-to-monitor-cron-jobs/">Regular cron jobs</a></p>
+</div>
+</main>
+<footer><div>CronBeat by Brie Lab · <a href="/cronbeat/">Home</a> · <a href="/privacy.html">Privacy</a></div></footer>
+</body>
+</html>

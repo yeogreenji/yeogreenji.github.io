@@ -28,6 +28,8 @@ h1{font-size:clamp(1.7rem,4.4vw,2.4rem);line-height:1.15;margin:0 0 10px}h2{font
 .lead{color:var(--muted);max-width:640px;margin:0 0 20px}
 .builder{display:grid;gap:18px;grid-template-columns:1fr 1.3fr;align-items:start}
 @media (max-width:760px){.builder{grid-template-columns:1fr}}
+.builder>*{min-width:0}.builder input,.builder select{width:100%;min-width:0}.builder pre,.builder code{white-space:pre-wrap;overflow-wrap:anywhere}
+p code{overflow-wrap:anywhere}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
 label{display:flex;flex-direction:column;gap:4px;font-size:.85rem;color:var(--muted);margin-bottom:10px}
 input,select{font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;min-width:0}
@@ -79,7 +81,8 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:.88rem}foot
 <tr><td><code>key</code></td><td>Pro key: removes the small “made with OGCard” mark.</td></tr></table>
 
 <h2>Use it in your framework</h2>
-<p><b>Static HTML / Jekyll / Hugo</b>: build the URL in your template from the page title.</p>
+<p><b>Static HTML / Jekyll / Hugo</b>: build the URL in your template from the page title (<a href="/ogcard/hugo-jekyll/">Hugo and Jekyll guide</a>).</p>
+<p><b>Ghost / WordPress</b>: upload the card as the post's social image, or add it from your theme (<a href="/ogcard/ghost-wordpress/">guide</a>).</p>
 <pre>&lt;meta property="og:image" content="https://rtekfsmupinxncwigmnf.supabase.co/functions/v1/og?title={{ page.title | url_encode }}&amp;brand=yoursite.com"&gt;</pre>
 <p><b>Next.js (App Router)</b></p>
 <pre>export async function generateMetadata({ params }) {

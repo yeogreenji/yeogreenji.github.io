@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Social Preview Images for Ghost and WordPress Posts (No Design Tool)</title>
+<meta name="description" content="Give every Ghost or WordPress post a branded link preview image: make it from a URL, upload it in the post's social settings, or add it automatically from your theme.">
+<link rel="canonical" href="https://yeogreenji.github.io/ogcard/ghost-wordpress/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Social preview images for Ghost and WordPress">
+<meta property="og:description" content="A branded preview card for every post, no design tool.">
+<meta property="og:url" content="https://yeogreenji.github.io/ogcard/ghost-wordpress/">
+<meta property="og:image" content="https://rtekfsmupinxncwigmnf.supabase.co/functions/v1/og?title=Preview%20images%20for%20Ghost%20and%20WordPress&amp;subtitle=A%20branded%20card%20for%20every%20post%2C%20no%20design%20tool&amp;brand=OGCard&amp;tag=Guide&amp;theme=ocean">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/ogcard/logo.png">
+<style>
+:root{--bg:#f7f9fb;--fg:#14202b;--muted:#5a6876;--card:#fff;--line:#dde4ea;--accent:#1f6fb2;--accent-fg:#fff;--code:#eef2f6}
+@media (prefers-color-scheme:dark){:root{--bg:#0f151b;--fg:#e8eef4;--muted:#9aa8b6;--card:#18212a;--line:#2b3742;--accent:#5fb3f0;--accent-fg:#06121c;--code:#1c2732}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--accent)}code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.86rem}
+pre{background:var(--code);border:1px solid var(--line);border-radius:10px;padding:12px 14px;overflow-x:auto;white-space:pre-wrap;word-break:break-all}
+header.top{border-bottom:1px solid var(--line)}header.top div{max-width:1000px;margin:0 auto;padding:12px 16px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.brand{font-weight:700;color:var(--fg);text-decoration:none}.brand span{color:var(--accent)}
+header nav a{color:var(--muted);text-decoration:none;margin-left:14px;font-size:.93rem}
+main{max-width:1000px;margin:0 auto;padding:28px 16px 64px}
+h1{font-size:clamp(1.7rem,4.4vw,2.4rem);line-height:1.15;margin:0 0 10px}h2{font-size:1.25rem;margin:40px 0 10px}
+.lead{color:var(--muted);max-width:640px;margin:0 0 20px}
+.builder{display:grid;gap:18px;grid-template-columns:1fr 1.3fr;align-items:start}
+@media (max-width:760px){.builder{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+label{display:flex;flex-direction:column;gap:4px;font-size:.85rem;color:var(--muted);margin-bottom:10px}
+input,select{font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;min-width:0}
+.prev img{width:100%;aspect-ratio:1200/630;border-radius:10px;border:1px solid var(--line);background:var(--code);display:block}
+.btn{display:inline-block;background:var(--accent);color:var(--accent-fg);border:0;border-radius:10px;padding:8px 14px;font:inherit;font-weight:600;cursor:pointer;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--fg);border:1px solid var(--line)}
+table{border-collapse:collapse;width:100%;font-size:.92rem}td,th{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+.plans{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}.price{font-size:1.5rem;font-weight:700}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:.88rem}footer div{max-width:1000px;margin:0 auto;padding:18px 16px}
+</style>
+<style>.guide{max-width:720px}.guide li{margin:4px 0}.cta{margin:28px 0;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--card)}</style>
+</head><body>
+<header class="top"><div><a class="brand" href="/ogcard/">OG<span>Card</span></a><nav><a href="/ogcard/checker/">Checker</a><a href="/ogcard/">Image API</a></nav></div></header>
+<main class="guide">
+<h1>Social preview images for Ghost and WordPress posts</h1>
+<p class="lead">When a post has no feature image, Ghost and WordPress fall back to a site-wide image or none at all, so every link you share looks the same. You can give each post its own card with your title, logo and colors, without opening a design tool.</p>
+
+<h2>Option 1: no code (Ghost or WordPress)</h2>
+<ol>
+<li>Open the <a href="/ogcard/">OGCard builder</a>, type the post title and a short subtitle, add your logo URL and brand colors.</li>
+<li>Click <b>Copy</b> next to <b>Image URL</b>, open it in a new tab and save the PNG (1200×630).</li>
+<li>Upload it as the post's social image:
+<ul>
+<li><b>Ghost:</b> post settings → <b>Facebook card</b> and <b>X card</b> → upload the image.</li>
+<li><b>WordPress with Yoast SEO:</b> edit the post → Yoast panel → <b>Social</b> → Social image.</li>
+<li><b>WordPress with Rank Math:</b> Rank Math panel → <b>Social</b> → Facebook / X image.</li>
+</ul></li>
+</ol>
+<p>This takes about a minute per post and works on hosted Ghost(Pro) and WordPress.com plans that allow SEO plugins.</p>
+
+<h2>Option 2: automatic in a Ghost theme</h2>
+<p>If you edit your theme, generate the card for posts without a feature image. In <code>default.hbs</code>, put this <b>above</b> <code>{{ghost_head}}</code>:</p>
+<pre>{{#is "post"}}{{#post}}{{#unless feature_image}}
+&lt;meta property="og:image" content="https://rtekfsmupinxncwigmnf.supabase.co/functions/v1/og?title={{encode title}}&amp;amp;subtitle={{encode custom_excerpt}}&amp;amp;brand={{encode @site.title}}&amp;amp;theme=ocean"&gt;
+&lt;meta name="twitter:image" content="https://rtekfsmupinxncwigmnf.supabase.co/functions/v1/og?title={{encode title}}&amp;amp;brand={{encode @site.title}}&amp;amp;theme=ocean"&gt;
+{{/unless}}{{/post}}{{/is}}</pre>
+<p class="muted">If your site has a default social image set in Ghost settings, <code>ghost_head</code> will print a second <code>og:image</code>. Most platforms read the first one, but check a post in the <a href="/ogcard/checker/">checker</a> after deploying.</p>
+
+<h2>Option 3: automatic in WordPress</h2>
+<p>With Yoast SEO, add a fallback in your child theme's <code>functions.php</code> (or a code snippets plugin). It only applies when the post has no social or featured image:</p>
+<pre>add_filter( 'wpseo_opengraph_image', function ( $image ) {
+    if ( $image || ! is_singular( 'post' ) ) {
+        return $image;
+    }
+    return add_query_arg( array(
+        'title' =&gt; rawurlencode( get_the_title() ),
+        'brand' =&gt; rawurlencode( get_bloginfo( 'name' ) ),
+        'theme' =&gt; 'ocean',
+    ), 'https://rtekfsmupinxncwigmnf.supabase.co/functions/v1/og' );
+} );</pre>
+<p>Without an SEO plugin, print the tag yourself on <code>wp_head</code> in the same way. Add <code>logo</code>, <code>bg</code>, <code>fg</code> and <code>accent</code> parameters to match your brand; the <a href="/ogcard/">builder</a> shows the exact names.</p>
+
+<h2>Check the result</h2>
+<p>Paste a post URL into the <a href="/ogcard/checker/">Open Graph checker</a> to see the Facebook, X, LinkedIn and Slack previews. Platforms cache cards, so a link shared before the change may keep its old preview for a while.</p>
+
+<div class="cta">
+<p><b>Free</b> with a small "made with OGCard" mark. <b>Pro</b> removes the mark so every card carries only your brand.</p>
+<p><a class="btn" href="/ogcard/">Open the builder</a> · <a href="/ogcard/hugo-jekyll/">Hugo and Jekyll guide</a> · <a href="/ogcard/open-graph-tags/">Open Graph tag checklist</a></p>
+</div>
+</main>
+<footer><div>OGCard by Brie Lab · <a href="/cronbeat/">CronBeat</a> · <a href="/agent-lint/">AgentLint</a> · <a href="/privacy.html">Privacy</a></div></footer>
+</body></html>

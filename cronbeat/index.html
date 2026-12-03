@@ -113,7 +113,7 @@ footer div{max-width:960px;margin:0 auto;padding:18px 16px}
 <details><summary>GitHub Actions scheduled workflow</summary><pre>- name: Heartbeat
   if: success()
   run: curl -fsS -m 10 https://rtekfsmupinxncwigmnf.supabase.co/functions/v1/api/ping/${{ secrets.CRONBEAT_KEY }}</pre></details>
-<p class="muted" style="font-size:.9rem">Full guide: <a href="/cronbeat/github-actions/">alerts when a GitHub Actions schedule is skipped</a>.</p>
+<p class="muted" style="font-size:.9rem">Guides: <a href="/cronbeat/github-actions/">GitHub Actions schedules</a> · <a href="/cronbeat/kubernetes-cronjob/">Kubernetes CronJobs</a>.</p>
 <details><summary>Python</summary><pre>import urllib.request
 urllib.request.urlopen("https://rtekfsmupinxncwigmnf.supabase.co/functions/v1/api/ping/YOUR_KEY", timeout=10)</pre></details>
 <details><summary>Node.js</summary><pre>await fetch("https://rtekfsmupinxncwigmnf.supabase.co/functions/v1/api/ping/YOUR_KEY");</pre></details>
