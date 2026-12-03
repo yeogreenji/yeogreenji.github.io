@@ -89,6 +89,7 @@ jobs:
       - name: Report failure
         if: failure()
         run: curl -fsS -m 10 --retry 3 https://rtekfsmupinxncwigmnf.supabase.co/functions/v1/api/ping/${{ secrets.CRONBEAT_KEY }}/fail</pre>
+<p>Prefer a ready-made step? The <a href="https://github.com/marketplace/actions/cronbeat-heartbeat" rel="noopener">CronBeat Heartbeat action</a> on GitHub Marketplace does the same: <code>uses: yeogreenji/cronbeat-action@v1</code> with <code>key: ${{ secrets.CRONBEAT_KEY }}</code> (add <code>status: fail</code> in an <code>if: failure()</code> step).</p>
 <p>Store the ping key as a repository secret named <code>CRONBEAT_KEY</code> (Settings → Secrets and variables → Actions). With this setup:</p>
 <ul>
 <li>the run is <b>skipped, dropped or disabled</b> → no ping arrives → CronBeat alerts after the grace period;</li>
