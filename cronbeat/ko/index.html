@@ -86,7 +86,7 @@ footer div{max-width:960px;margin:0 auto;padding:18px 16px}
 <ul>
 <li><b>슬랙:</b> api.slack.com/apps에서 앱을 만들고 Incoming Webhooks를 켠 뒤 채널을 골라 웹훅 주소를 복사합니다.</li>
 <li><b>디스코드:</b> 채널 설정 → 연동 → 웹후크 → 새 웹후크 → 웹후크 URL 복사.</li>
-<li><b>휴대폰 푸시:</b> 무료 앱 <a href="https://ntfy.sh/" rel="noopener">ntfy</a>를 설치하고 남이 짐작하기 어려운 토픽 이름(예: <code>cronbeat-7f3k9q</code>)을 구독한 뒤, <code>https://ntfy.sh/cronbeat-7f3k9q</code>를 알림 주소로 넣습니다. 계정이 필요 없고, 토픽 이름을 아는 사람은 누구나 볼 수 있으니 무작위로 정하세요.</li>
+<li><b>휴대폰 푸시:</b> 무료 앱 <a href="https://ntfy.sh/" rel="noopener">ntfy</a>를 설치하고 남이 짐작하기 어려운 토픽 이름(예: <code>cronbeat-7f3k9q</code>)을 구독한 뒤, <code>https://ntfy.sh/cronbeat-7f3k9q</code>를 알림 주소로 넣습니다. 토픽 이름을 아는 사람은 누구나 볼 수 있으니 무작위로 정하세요. <b>꼭 확인:</b> ntfy.sh는 계정 없는 발송을 IP별로 제한하고, CronBeat는 공용 클라우드 서버에서 보내므로 계정 없이 쓰면 알림이 거절될 수 있습니다. ntfy.sh 무료 계정을 만들고 접근 토큰(Account → Access tokens)을 발급해 <code>https://ntfy.sh/cronbeat-7f3k9q?token=tk_…</code>처럼 주소 뒤에 붙이세요. 그러면 내 계정 한도로 발송됩니다. 슬랙·디스코드 웹훅은 이런 제한이 없습니다.</li>
 </ul>
 <p>설정 후 <code>/fail</code> 주소를 한 번 호출하면 테스트 알림이 옵니다.</p>
 
