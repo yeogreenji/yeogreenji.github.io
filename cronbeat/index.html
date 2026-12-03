@@ -110,9 +110,14 @@ footer div{max-width:960px;margin:0 auto;padding:18px 16px}
 <h2>Examples</h2>
 <details open><summary>Shell / crontab</summary><pre>*/15 * * * * python3 /srv/sync.py &amp;&amp; curl -fsS -m 10 https://rtekfsmupinxncwigmnf.supabase.co/functions/v1/api/ping/YOUR_KEY</pre></details>
 <details><summary>Report failures explicitly</summary><pre>/srv/job.sh &amp;&amp; curl -fsS $PING || curl -fsS $PING/fail</pre></details>
-<details><summary>GitHub Actions scheduled workflow</summary><pre>- name: Heartbeat
-  if: success()
-  run: curl -fsS -m 10 https://rtekfsmupinxncwigmnf.supabase.co/functions/v1/api/ping/${{ secrets.CRONBEAT_KEY }}</pre></details>
+<details><summary>GitHub Actions scheduled workflow</summary><pre>- uses: yeogreenji/cronbeat-action@v1
+  with:
+    key: ${{ secrets.CRONBEAT_KEY }}
+- if: failure()
+  uses: yeogreenji/cronbeat-action@v1
+  with:
+    key: ${{ secrets.CRONBEAT_KEY }}
+    status: fail</pre><p class="muted" style="font-size:.88rem;margin:4px 0 0">Save the check's ping key (<b>Copy key</b> in the dashboard) as the repository secret <code>CRONBEAT_KEY</code>. <a href="https://github.com/marketplace/actions/cronbeat-heartbeat" rel="noopener">CronBeat Heartbeat on GitHub Marketplace</a>.</p></details>
 <p class="muted" style="font-size:.9rem">Guides: <a href="/cronbeat/github-actions/">GitHub Actions schedules</a> · <a href="/cronbeat/kubernetes-cronjob/">Kubernetes CronJobs</a> · <a href="/cronbeat/laravel-scheduler/">Laravel scheduler</a>.</p>
 <details><summary>Python</summary><pre>import urllib.request
 urllib.request.urlopen("https://rtekfsmupinxncwigmnf.supabase.co/functions/v1/api/ping/YOUR_KEY", timeout=10)</pre></details>
@@ -146,7 +151,7 @@ function load(){$("msg").textContent="";
  req("/me").then(function(m){$("planlbl").textContent=(m.plan==="pro"?"Pro":"Free")+" plan";$("usage").textContent=m.checks+" / "+m.limit+" checks";$("licbox").hidden=m.plan==="pro"}).catch(function(e){if(e&&e.error&&/account-key/.test(e.error)){$("msg").textContent="That account key was not found.";}});
  req("/checks").then(function(list){var ul=$("list");ul.innerHTML="";if(!list.length){ul.innerHTML='<li class="muted">No checks yet. Add your first one above.</li>';return}
   list.forEach(function(c){var li=document.createElement("li");var u=API+"/ping/"+c.ping_key;
-   li.innerHTML='<div class="row"><div><span class="pill '+esc(c.status)+'">'+esc(c.status)+'</span> <b>'+esc(c.name)+'</b></div><div class="keybox"><button class="btn ghost small" data-copy="'+esc(u)+'">Copy ping URL</button><button class="btn ghost small" data-del="'+esc(c.id)+'">Delete</button></div></div>'+
+   li.innerHTML='<div class="row"><div><span class="pill '+esc(c.status)+'">'+esc(c.status)+'</span> <b>'+esc(c.name)+'</b></div><div class="keybox"><button class="btn ghost small" data-copy="'+esc(u)+'">Copy ping URL</button><button class="btn ghost small" data-copy="'+esc(c.ping_key)+'">Copy key</button><button class="btn ghost small" data-del="'+esc(c.id)+'">Delete</button></div></div>'+
    '<div class="muted" style="font-size:.88rem">Every '+per(c.period_s)+' · grace '+per(c.grace_s)+' · last ping '+ago(c.last_ping)+(c.alert_webhook?' · alerts on':' · <span style="color:var(--warn)">no alert webhook</span>')+'</div>'+
    '<code class="url">'+esc(u)+'</code>';ul.appendChild(li)})}).catch(function(){})}
 $("newacct").onclick=function(){req("/account",{method:"POST"}).then(function(j){save(j.account_key);show();$("keyshow").hidden=false;$("keyshow").textContent="Your account key (save it): "+j.account_key}).catch(function(){alertMsg("Could not create an account. Try again.")})};
