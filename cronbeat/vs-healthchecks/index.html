@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CronBeat vs Healthchecks.io: 100 cron checks for $5 instead of $20</title>
+<meta name="description" content="An honest comparison of CronBeat and Healthchecks.io for cron job monitoring: prices, limits, alerts, and when Healthchecks.io is still the better choice.">
+<link rel="canonical" href="https://yeogreenji.github.io/cronbeat/vs-healthchecks/">
+<meta property="og:title" content="CronBeat vs Healthchecks.io">
+<meta property="og:description" content="Prices, limits and alerts side by side, including where Healthchecks.io is the better pick.">
+<meta property="og:url" content="https://yeogreenji.github.io/cronbeat/vs-healthchecks/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232f6b4f'/%3E%3Cpath d='M5 17h6l3-7 4 13 3-6h6' stroke='white' stroke-width='2.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f4ef;--fg:#16181a;--muted:#5b5f62;--card:#fff;--line:#dedad1;--line2:#ebe8e1;--accent:#1f5f45;--accent-fg:#fff;--soft:#e7f0ea;--code:#11161a;--code-fg:#d9e2dc;--r:6px}
+@media (prefers-color-scheme:dark){:root{--bg:#101312;--fg:#e9ece9;--muted:#9aa29d;--card:#171b19;--line:#2a302d;--line2:#222825;--accent:#6fc79c;--accent-fg:#0b1510;--soft:#1a2a22;--code:#0b0e0d}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 "IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--accent);text-underline-offset:3px;text-decoration-thickness:1px}
+code,pre{font-family:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;font-size:.86rem}
+p code,li code,td code{background:var(--line2);padding:1px 5px;border-radius:3px}
+pre{background:var(--code);color:var(--code-fg);border-radius:var(--r);padding:14px 16px;overflow-x:auto}
+header{border-bottom:1px solid var(--line)}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+header .wrap{display:flex;justify-content:space-between;align-items:center;min-height:58px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:700;color:var(--fg);text-decoration:none}
+.brand svg{width:22px;height:22px}
+header a.go{font-size:.93rem}
+h1{font-size:clamp(1.7rem,4.4vw,2.35rem);line-height:1.18;letter-spacing:-.02em;margin:44px 0 12px}
+h2{font-size:1.25rem;margin:40px 0 8px;letter-spacing:-.01em}
+.lede{color:var(--muted);font-size:1.06rem;margin:0 0 8px}
+.date{color:var(--muted);font-size:.85rem;margin:0 0 28px}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r);background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:.92rem;min-width:520px}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line2);vertical-align:top}
+tr:last-child td{border-bottom:0}
+th{font-weight:600;background:var(--soft)}
+td:first-child{color:var(--muted);width:34%}
+.note{font-size:.85rem;color:var(--muted)}
+.cta{margin:36px 0 10px;padding:20px;border:1px solid var(--line);border-radius:var(--r);background:var(--card);display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.cta p{margin:0}
+.btn{display:inline-flex;align-items:center;min-height:44px;background:var(--accent);color:var(--accent-fg);border-radius:var(--r);padding:10px 18px;font-weight:600;text-decoration:none}
+footer{margin:48px 0 40px;color:var(--muted);font-size:.85rem}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="brand" href="../"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#1f5f45"/><path d="M5 17h6l3-7 4 13 3-6h6" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>CronBeat</a><a class="go" href="../#app">Open dashboard</a></div></header>
+<main class="wrap">
+<h1>CronBeat vs Healthchecks.io</h1>
+<p class="lede">Both tools do the same core job: your cron job pings a URL when it finishes, and you get an alert when the ping stops arriving. The differences are price at 100 jobs, sign-up, and how many alert channels you need.</p>
+<p class="date">Prices checked on healthchecks.io/pricing on 4 December 2026.</p>
+
+<div class="tbl"><table>
+<tr><th></th><th>CronBeat</th><th>Healthchecks.io</th></tr>
+<tr><td>Free plan</td><td>20 checks</td><td>20 checks, 100 log entries per check</td></tr>
+<tr><td>100 checks</td><td><b>$5 / month</b> (Pro)</td><td>$20 / month (Business), $16 billed yearly</td></tr>
+<tr><td>Sign-up</td><td>None. You get a private account key.</td><td>Email account</td></tr>
+<tr><td>Cron expressions and time zones</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>Exit codes and job output</td><td>Yes. <code>/ping/KEY/3</code> marks a failure; the POST body is kept and its last lines go into the alert.</td><td>Yes</td></tr>
+<tr><td>Run duration</td><td>Yes, plus a warning when a run takes 3&times; its usual time</td><td>Yes</td></tr>
+<tr><td>Pause a check</td><td>Yes. The next ping resumes it.</td><td>Yes</td></tr>
+<tr><td>Alert channels</td><td>Slack, Discord, Telegram, ntfy phone push, any JSON webhook</td><td>Email, SMS, phone calls, WhatsApp and many more integrations</td></tr>
+<tr><td>Shareable status page</td><td>Pro: one link with each job's last 30 runs</td><td>README badges</td></tr>
+<tr><td>Teams</td><td>Share the account key</td><td>Team members and projects</td></tr>
+<tr><td>Self-hosting</td><td>No</td><td>Yes, open source</td></tr>
+</table></div>
+<p class="note">If something here is out of date, the vendor's own page is the source of truth.</p>
+
+<h2>When Healthchecks.io is the better choice</h2>
+<p>Pick Healthchecks.io if you need email, SMS or phone-call alerts, separate logins for each team member, or want to run the monitor on your own servers. It has also been running since 2015, which matters if you need a long operating history before trusting a monitor.</p>
+
+<h2>When CronBeat is the better choice</h2>
+<p>CronBeat fits if your alerts already go to Slack, Discord, Telegram or your phone through ntfy, and you have more than 20 jobs: 100 checks cost $5 a month instead of $20. It also suits quick setups where you don't want another account, and teams that want a status link to hand to a client.</p>
+
+<h2>Moving a job over</h2>
+<p>Replace the ping URL in your crontab. The same patterns work, including start signals and exit codes:</p>
+<pre>out=$(/srv/backup.sh 2&gt;&amp;1); code=$?
+curl -fsS -m 10 --data-raw "$out" https://rtekfsmupinxncwigmnf.supabase.co/functions/v1/api/ping/YOUR_KEY/$code</pre>
+<p>You can keep both monitors running for a week and compare before you switch.</p>
+
+<div class="cta"><p><b>Try it on one job.</b> No sign-up, 20 checks free.</p><a class="btn" href="../#app">Add your first check</a></div>
+<footer><a href="../">CronBeat</a> · <a href="../how-to-monitor-cron-jobs/">How to monitor cron jobs</a></footer>
+</main>
+</body>
+</html>
