@@ -29,7 +29,7 @@ main{max-width:760px;margin:0 auto;padding:24px 16px 48px}h1,h2{font-family:Geor
 button,.cta{font:inherit;display:inline-block;padding:10px 16px;border-radius:4px;border:0;background:var(--accent);color:var(--bg);font-weight:600;cursor:pointer;margin:4px 6px 4px 0;text-decoration:none}
 button.ghost{background:var(--soft);color:var(--fg);border:1px solid var(--line)}
 select{font:inherit;padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--fg)}
-canvas{width:100%;max-width:540px;height:auto;display:block;margin:12px auto;border-radius:12px;border:1px solid var(--line)}
+canvas{width:100%;max-width:540px;height:auto;display:block;margin:12px auto;border-radius:2px;border:1px solid var(--line)}
 .muted{color:var(--muted);font-size:.92rem}nav{font-size:.9rem}.err{color:#b3261e}
 #result{display:none}ol li{margin:6px 0}
 </style>
@@ -120,18 +120,18 @@ function stats(y){
  const bm=mon.indexOf(Math.max(...mon));
  return {n:bs.length,pages,avg,best,longest,top,mon,bm};
 }
-function fit(ctx,txt,max,size,weight){let s=size;do{ctx.font=`${weight} ${s}px system-ui,-apple-system,"Segoe UI",sans-serif`;s-=2}while(ctx.measureText(txt).width>max&&s>20);return txt}
+function fit(ctx,txt,max,size,weight){let s=size;do{ctx.font=`${weight} ${s}px Georgia,"Times New Roman",serif`;s-=2}while(ctx.measureText(txt).width>max&&s>20);return txt}
 function trunc(ctx,t,max){if(ctx.measureText(t).width<=max)return t;while(t.length>1&&ctx.measureText(t+'…').width>max)t=t.slice(0,-1);return t+'…'}
 function render(cv,W,H){
  const y=$('year').value,s=stats(y),c=cv.getContext('2d');cv.width=W;cv.height=H;
- const g=c.createLinearGradient(0,0,W,H);g.addColorStop(0,'#2b1d4f');g.addColorStop(1,'#5b2a86');c.fillStyle=g;c.fillRect(0,0,W,H);
- const P=80;c.fillStyle='#e9ddff';c.font='600 34px system-ui,sans-serif';c.fillText('MY READING YEAR',P,P+30);
- c.fillStyle='#fff';c.font='800 150px system-ui,sans-serif';c.fillText(y,P-6,P+190);
+ c.fillStyle='#f3eee4';c.fillRect(0,0,W,H);c.strokeStyle='#d9d0c0';c.lineWidth=2;c.strokeRect(40,40,W-80,H-80);
+ const P=80;c.fillStyle='#a8452e';c.font='600 30px system-ui,sans-serif';c.fillText('M Y   R E A D I N G   Y E A R',P,P+30);
+ c.fillStyle='#2f4a3a';c.font='600 160px Georgia,"Times New Roman",serif';c.fillText(y,P-6,P+190);
  const sq=H<=W;
- let yy=P+300;
- c.font='800 120px system-ui,sans-serif';c.fillStyle='#ffd66b';c.fillText(s.n,P,yy);
- const nw=c.measureText(String(s.n)).width;c.font='600 44px system-ui,sans-serif';c.fillStyle='#fff';c.fillText(s.n==1?'book':'books',P+nw+20,yy);
- if(s.pages){c.font='800 120px system-ui,sans-serif';const ptxt=s.pages.toLocaleString('en-US');const px=W/2+20;c.fillStyle='#ffd66b';fit(c,ptxt,W/2-P-150,120,800);c.fillText(ptxt,px,yy);const pw=c.measureText(ptxt).width;c.font='600 44px system-ui,sans-serif';c.fillStyle='#fff';c.fillText('pages',px+pw+20,yy)}
+ let yy=P+330;
+ c.font='600 120px Georgia,serif';c.fillStyle='#a8452e';c.fillText(s.n,P,yy);
+ const nw=c.measureText(String(s.n)).width;c.font='500 40px system-ui,sans-serif';c.fillStyle='#55504a';c.fillText(s.n==1?'book':'books',P+nw+20,yy);
+ if(s.pages){c.font='600 120px Georgia,serif';const ptxt=s.pages.toLocaleString('en-US');const px=W/2+20;c.fillStyle='#a8452e';fit(c,ptxt,W/2-P-150,120,600);c.fillText(ptxt,px,yy);const pw=c.measureText(ptxt).width;c.font='500 40px system-ui,sans-serif';c.fillStyle='#55504a';c.fillText('pages',px+pw+20,yy)}
  yy+=70;
  const rows=[];
  if(s.top&&s.top[1]>1)rows.push(['Top author',`${s.top[0]} (${s.top[1]} books)`]);
@@ -140,11 +140,11 @@ function render(cv,W,H){
  if(s.n)rows.push(['Busiest month',`${M[s.bm]} (${s.mon[s.bm]} books)`]);
  if(s.avg)rows.push(['Average rating',s.avg.toFixed(2)+' ★']);
  const maxRows=sq?2:4;
- for(const [k,v] of rows.slice(0,maxRows)){yy+=62;c.fillStyle='#cdb8ff';c.font='600 30px system-ui,sans-serif';c.fillText(k.toUpperCase(),P,yy);yy+=48;c.fillStyle='#fff';c.font='700 42px system-ui,sans-serif';c.fillText(trunc(c,v,W-2*P),P,yy)}
+ for(const [k,v] of rows.slice(0,maxRows)){yy+=62;c.fillStyle='#8a847b';c.font='600 26px system-ui,sans-serif';c.fillText(k.toUpperCase(),P,yy);yy+=48;c.fillStyle='#24211e';c.font='500 44px Georgia,serif';c.fillText(trunc(c,v,W-2*P),P,yy)}
  // month bars
  const bh=sq?150:200,by=H-P-90,bw=(W-2*P)/12,mx=Math.max(1,...s.mon);
- for(let i=0;i<12;i++){const h=s.mon[i]/mx*bh;c.fillStyle=(s.mon[i]==mx&&mx>0)?'#ffd66b':'rgba(255,255,255,.35)';const x=P+i*bw+bw*.18;c.beginPath();c.roundRect?c.roundRect(x,by-h,bw*.64,Math.max(h,4),8):c.rect(x,by-h,bw*.64,Math.max(h,4));c.fill();c.fillStyle='#e9ddff';c.font='500 24px system-ui,sans-serif';c.textAlign='center';c.fillText(M[i][0],x+bw*.32,by+34);c.textAlign='left'}
- c.fillStyle='rgba(255,255,255,.7)';c.font='500 26px system-ui,sans-serif';c.fillText('yeogreenji.github.io/reading-wrapped',P,H-40);
+ for(let i=0;i<12;i++){const h=s.mon[i]/mx*bh;c.fillStyle=(s.mon[i]==mx&&mx>0)?'#c4703f':'#d9cdb8';const x=P+i*bw+bw*.18;c.beginPath();c.roundRect?c.roundRect(x,by-h,bw*.64,Math.max(h,4),2):c.rect(x,by-h,bw*.64,Math.max(h,4));c.fill();c.fillStyle='#8a847b';c.font='500 24px system-ui,sans-serif';c.textAlign='center';c.fillText(M[i][0],x+bw*.32,by+34);c.textAlign='left'}
+ c.fillStyle='#8a847b';c.font='500 26px system-ui,sans-serif';c.fillText('yeogreenji.github.io/reading-wrapped',P,H-40);
  return s;
 }
 function draw(){const s=render($('cv'),1080,1350);const y=$('year').value;const u=undated.length;$('undated').textContent=u?`${u} book${u>1?'s are':' is'} marked read with no finish date, so ${u>1?'they are':'it is'} not counted.`:'';
