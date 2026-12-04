@@ -101,7 +101,7 @@ footer div{max-width:960px;margin:0 auto;padding:18px 16px}
 
 <h2 id="pricing">Pricing</h2>
 <div class="plans">
-<div class="card"><h3>Free</h3><div class="price">$0</div><ul><li>20 checks</li><li>Slack, Discord and webhook alerts</li><li>Last 50 pings per check</li><li>Overdue checks detected every minute</li></ul></div>
+<div class="card"><h3>Free</h3><div class="price">$0</div><ul><li>20 checks</li><li>Slack, Discord and webhook alerts</li><li>Run history with durations and success rate</li><li>Overdue checks detected every minute</li></ul></div>
 <div class="card"><h3>Pro</h3><div class="price">$5<span class="muted" style="font-size:1rem;font-weight:400">/month</span></div><ul><li>100 checks</li><li>Everything in Free</li><li>Support the project</li></ul>
 <p style="margin-bottom:0" id="procta"><a class="btn" href="https://jihyunan.gumroad.com/l/cronbeat-pro" rel="noopener">Get Pro ($5/month)</a><br><span class="muted" style="font-size:.88rem">After checkout, paste the license key from your Gumroad receipt into <b>Activate Pro</b> in the dashboard. Cancel anytime; free checks keep working.</span></p>
 <div id="licbox" hidden style="margin-top:10px" class="keybox"><input id="licin" placeholder="Gumroad license key" class="mono" style="flex:1;min-width:200px"><button class="btn ghost small" id="licbtn">Activate Pro</button></div></div>
@@ -109,6 +109,8 @@ footer div{max-width:960px;margin:0 auto;padding:18px 16px}
 
 <h2>Examples</h2>
 <details open><summary>Shell / crontab</summary><pre>*/15 * * * * python3 /srv/sync.py &amp;&amp; curl -fsS -m 10 https://rtekfsmupinxncwigmnf.supabase.co/functions/v1/api/ping/YOUR_KEY</pre></details>
+<details><summary>Track how long each run takes</summary><pre>curl -fsS $PING/start
+/srv/job.sh &amp;&amp; curl -fsS $PING || curl -fsS $PING/fail</pre><p class="muted">Click <b>History</b> on a check to see recent runs, success rate, average and longest duration.</p></details>
 <details><summary>Report failures explicitly</summary><pre>/srv/job.sh &amp;&amp; curl -fsS $PING || curl -fsS $PING/fail</pre></details>
 <details><summary>GitHub Actions scheduled workflow</summary><pre>- uses: yeogreenji/cronbeat-action@v1
   with:
@@ -152,17 +154,27 @@ function load(){$("msg").textContent="";
  req("/me").then(function(m){$("planlbl").textContent=(m.plan==="pro"?"Pro":"Free")+" plan";$("usage").textContent=m.checks+" / "+m.limit+" checks";$("licbox").hidden=m.plan==="pro"}).catch(function(e){if(e&&e.error&&/account-key/.test(e.error)){$("msg").textContent="That account key was not found.";}});
  req("/checks").then(function(list){var ul=$("list");ul.innerHTML="";if(!list.length){ul.innerHTML='<li class="muted">No checks yet. Add your first one above.</li>';return}
   list.forEach(function(c){var li=document.createElement("li");var u=API+"/ping/"+c.ping_key;
-   li.innerHTML='<div class="row"><div><span class="pill '+esc(c.status)+'">'+esc(c.status)+'</span> <b>'+esc(c.name)+'</b></div><div class="keybox"><button class="btn ghost small" data-copy="'+esc(u)+'">Copy ping URL</button><button class="btn ghost small" data-copy="'+esc(c.ping_key)+'">Copy key</button><button class="btn ghost small" data-copy="'+esc('[![cronbeat]('+API+'/badge/'+c.id+'.svg)](https://yeogreenji.github.io/cronbeat/)')+'" title="Markdown status badge for your README">Copy badge</button><button class="btn ghost small" data-del="'+esc(c.id)+'">Delete</button></div></div>'+
+   li.innerHTML='<div class="row"><div><span class="pill '+esc(c.status)+'">'+esc(c.status)+'</span> <b>'+esc(c.name)+'</b></div><div class="keybox"><button class="btn ghost small" data-copy="'+esc(u)+'">Copy ping URL</button><button class="btn ghost small" data-copy="'+esc(c.ping_key)+'">Copy key</button><button class="btn ghost small" data-copy="'+esc('[![cronbeat]('+API+'/badge/'+c.id+'.svg)](https://yeogreenji.github.io/cronbeat/)')+'" title="Markdown status badge for your README">Copy badge</button><button class="btn ghost small" data-hist="'+esc(c.id)+'">History</button><button class="btn ghost small" data-del="'+esc(c.id)+'">Delete</button></div></div>'+
    '<div class="muted" style="font-size:.88rem">Every '+per(c.period_s)+' · grace '+per(c.grace_s)+' · last ping '+ago(c.last_ping)+(c.alert_webhook?' · alerts on':' · <span style="color:var(--warn)">no alert webhook</span>')+'</div>'+
-   '<code class="url">'+esc(u)+'</code>';ul.appendChild(li)})}).catch(function(){})}
+   '<code class="url">'+esc(u)+'</code><div class="hist" id="h_'+esc(c.id)+'" hidden></div>';ul.appendChild(li)})}).catch(function(){})}
 $("newacct").onclick=function(){req("/account",{method:"POST"}).then(function(j){save(j.account_key);show();$("keyshow").hidden=false;$("keyshow").textContent="Your account key (save it): "+j.account_key}).catch(function(){alertMsg("Could not create an account. Try again.")})};
 $("usekey").onclick=function(){var k=$("keyin").value.trim();if(k){save(k);show()}};
 $("logout").onclick=function(){try{localStorage.removeItem("cronbeat_key")}catch(e){}KEY=null;show()};
 $("showkey").onclick=function(){var p=$("keyshow");p.hidden=!p.hidden;p.textContent="Account key: "+KEY};
+function dur(ms){var s=Math.round(ms/1000);if(s<60)return s+"s";if(s<3600)return Math.floor(s/60)+"m "+(s%60)+"s";return Math.floor(s/3600)+"h "+Math.round(s%3600/60)+"m"}
+function hist(ev){if(!ev.length)return'<p class="muted">No pings yet. Send one to the ping URL to see run history here.</p>';
+ var runs=[],open=null;ev.slice().reverse().forEach(function(e){if(e.kind==="start"){open=e;return}runs.push({at:e.at,ok:e.kind!=="fail",ms:open?new Date(e.at)-new Date(open.at):null});open=null});
+ runs.reverse();var ok=runs.filter(function(r){return r.ok}).length,d=runs.filter(function(r){return r.ms!=null&&r.ms>=0}).map(function(r){return r.ms});
+ var avg=d.length?d.reduce(function(a,b){return a+b},0)/d.length:null,mx=d.length?Math.max.apply(null,d):null;
+ var dots=runs.slice(0,30).reverse().map(function(r){return'<span title="'+esc(new Date(r.at).toLocaleString()+(r.ms!=null?" · "+dur(r.ms):""))+'" style="display:inline-block;width:9px;height:18px;margin-right:2px;border-radius:2px;background:'+(r.ok?"#2f9e44":"#d9480f")+'"></span>'}).join("");
+ var sum=runs.length+" recent runs · "+(runs.length?Math.round(ok/runs.length*100):0)+"% succeeded"+(avg!=null?" · avg duration "+dur(avg)+" · longest "+dur(mx):" · send /start before the job to track duration");
+ var rows=runs.slice(0,10).map(function(r){return"<tr><td>"+esc(new Date(r.at).toLocaleString())+"</td><td>"+(r.ok?"✓ success":"✗ failed")+"</td><td>"+(r.ms!=null&&r.ms>=0?dur(r.ms):"–")+"</td></tr>"}).join("");
+ return'<div style="margin:8px 0 4px">'+dots+'</div><p class="muted" style="font-size:.85rem;margin:4px 0">'+sum+'</p><table style="font-size:.85rem;border-collapse:collapse;width:100%"><tr class="muted"><td>When</td><td>Result</td><td>Duration</td></tr>'+rows+'</table>'}
 function alertMsg(t){$("msg").textContent=t}
 $("addform").onsubmit=function(e){e.preventDefault();var f=e.target;var b={name:f.name.value,period_s:+f.period_s.value,grace_s:+f.grace_s.value,alert_webhook:f.alert_webhook.value||null};
  req("/checks",{method:"POST",body:JSON.stringify(b)}).then(function(){f.reset();load()}).catch(function(j){(j&&j.upgrade)?(alertMsg("Free plan limit reached (20 checks). Pro ($5/month) gives you 100: see Get Pro below, then paste your license key into Activate Pro."),document.getElementById("procta")&&document.getElementById("procta").scrollIntoView({behavior:"smooth",block:"center"})):alertMsg((j&&j.error)||"Could not add check.")})};
 $("list").onclick=function(e){var t=e.target;if(t.dataset.copy){navigator.clipboard&&navigator.clipboard.writeText(t.dataset.copy);t.textContent="Copied"}
+ if(t.dataset.hist){var box=$("h_"+t.dataset.hist);if(!box.hidden){box.hidden=true;return}box.hidden=false;box.textContent="Loading…";req("/checks/"+t.dataset.hist+"/pings").then(function(ev){box.innerHTML=hist(ev)}).catch(function(){box.textContent="Could not load history."})}
  if(t.dataset.del){req("/checks/"+t.dataset.del,{method:"DELETE"}).then(load)}};
 $("licbtn").onclick=function(){req("/license",{method:"POST",body:JSON.stringify({license_key:$("licin").value.trim()})}).then(load).catch(function(j){alertMsg((j&&j.error)||"License not valid")})};
 show();setInterval(function(){if(KEY&&!document.hidden)load()},30000);
