@@ -15,6 +15,8 @@
 <link rel="icon" href="/cronbeat/logo.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232f6b4f'/%3E%3Cpath d='M5 17h6l3-7 4 13 3-6h6' stroke='white' stroke-width='2.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"How to monitor cron jobs (and get alerted when they fail)","datePublished":"2026-12-02","author":{"@type":"Organization","name":"Brie Lab"}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#fbfaf7;--fg:#1c1b19;--muted:#5f5d57;--card:#fff;--line:#e6e2d9;--accent:#2f6b4f;--accent-fg:#fff;--soft:#eef4f0;--down:#b4462b;--warn:#9a6a12;--code:#f3f1ec}
 @media (prefers-color-scheme:dark){:root{--bg:#141514;--fg:#ecefe9;--muted:#a3a89f;--card:#1d1f1d;--line:#323632;--accent:#7cc9a4;--accent-fg:#0f1a14;--soft:#1f2a24;--down:#f08a6c;--warn:#e0b45a;--code:#232623}}
@@ -56,10 +58,31 @@ ul.checks li{background:var(--card);border:1px solid var(--line);border-radius:1
 #msg{min-height:1.4em;color:var(--down);font-size:.9rem}
 details{margin:8px 0}summary{cursor:pointer;font-weight:600}
 footer{border-top:1px solid var(--line);color:var(--muted);font-size:.88rem}
+
+/* v2 brand */
+:root{--bg:#f6f4ef;--fg:#16181a;--muted:#5b5f62;--card:#fff;--line:#dedad1;--accent:#1f5f45;--accent-fg:#fff;--soft:#e7f0ea;--down:#b3402a;--code:#11161a}
+@media (prefers-color-scheme:dark){:root{--bg:#101312;--fg:#e9ece9;--muted:#9aa29d;--card:#171b19;--line:#2a302d;--accent:#6fc79c;--accent-fg:#0b1510;--soft:#1a2a22;--down:#ef8a6f;--code:#0b0e0d}}
+body{font-family:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI","Apple SD Gothic Neo","Malgun Gothic",sans-serif!important;background:var(--bg)!important;color:var(--fg)}
+h1,h2{font-family:"IBM Plex Sans Condensed","IBM Plex Sans","Apple SD Gothic Neo","Malgun Gothic",sans-serif!important;font-weight:700!important;letter-spacing:-.01em!important;text-wrap:balance}
+h1{line-height:1.08!important}
+code,pre,kbd{font-family:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace!important}
+pre{background:var(--code)!important;color:#d9e2dc!important;border:0!important;border-radius:6px!important}
+pre code{background:none!important;color:inherit!important}
+header.top{border-bottom:1px solid var(--line);background:var(--bg)}
+header.top .hw{max-width:1120px;margin:0 auto;padding:0 24px;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:60px}
+header.top .brand{display:flex;align-items:center;gap:9px;font-weight:700;color:var(--fg)!important;text-decoration:none;font-size:1rem}
+header.top .brand svg{width:24px;height:24px}
+header.top nav{display:flex;gap:22px;align-items:center}
+header.top nav a{color:var(--muted);text-decoration:none;font-size:.93rem}
+header.top nav a.nb{background:var(--accent);color:var(--accent-fg);border-radius:6px;padding:7px 14px;font-weight:600}
+footer{border-top:1px solid var(--line);margin-top:56px}
+footer .fw{max-width:1120px;margin:0 auto;padding:22px 24px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:.88rem}
+footer nav{display:flex;gap:16px;flex-wrap:wrap}footer a{color:var(--muted)}
+@media (max-width:640px){header.top .hw{padding:0 16px}header.top nav{gap:14px}header.top nav a.opt{display:none}footer .fw{padding:20px 16px}}
 </style>
 </head>
 <body>
-<header class="top"><div><a class="brand" href="/cronbeat/">Cron<span>Beat</span></a><nav><a href="/cronbeat/#app">Dashboard</a><a href="/cronbeat/#pricing">Pricing</a></nav></div></header>
+<header class="top"><div class="hw"><a class="brand" href="/cronbeat/"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#1f5f45"/><path d="M5 17h6l3-7 4 13 3-6h6" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>CronBeat</a><nav aria-label="Main"><a href="/cronbeat/#features" class="opt">Features</a><a href="/cronbeat/#pricing">Pricing</a><a href="/cronbeat/how-to-monitor-cron-jobs/" class="opt">Docs</a><a href="/cronbeat/#app" class="nb">Open dashboard</a></nav></div></header>
 <main style="max-width:760px">
 <h1>GitHub Actions scheduled workflow not running? Get alerted when it's skipped</h1>
 <p class="lead">A failed workflow sends you an email. A workflow that <em>never starts</em> sends nothing. If you use <code>on: schedule</code> for backups, syncs, reports or cleanup jobs, here is why runs go missing and how to find out within minutes instead of weeks.</p>
@@ -109,6 +132,6 @@ jobs:
 <p style="margin-bottom:0"><a class="btn" href="/cronbeat/#app">Create a check</a> · <a href="/cronbeat/how-to-monitor-cron-jobs/">Monitoring regular cron jobs</a></p>
 </div>
 </main>
-<footer><div>CronBeat by Brie Lab · <a href="/cronbeat/">Home</a> · <a href="/privacy.html">Privacy</a></div></footer>
+<footer><div class="fw"><span>CronBeat</span><nav><a href="/cronbeat/how-to-monitor-cron-jobs/">Docs</a><a href="/cronbeat/github-actions/">GitHub Actions</a><a href="/cronbeat/kubernetes-cronjob/">Kubernetes</a><a href="/cronbeat/laravel-scheduler/">Laravel</a><a href="/cronbeat/vs-healthchecks/">vs Healthchecks.io</a><a href="/cronbeat/ko/" hreflang="ko">한국어</a><a href="/privacy.html">Privacy</a></nav></div></footer>
 </body>
 </html>
