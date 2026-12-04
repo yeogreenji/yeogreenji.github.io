@@ -4,102 +4,295 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sketch Shorts: Turn a Script into a Hand-Drawn Vertical Video (Free)</title>
-<meta name="description" content="Paste a short script and get a hand-drawn, whiteboard-style vertical video for YouTube Shorts, TikTok and Reels. Runs in your browser. Free with a small watermark.">
+<meta name="description" content="Paste a short script and get a hand-drawn, whiteboard-style video for YouTube Shorts, TikTok and Reels. Runs in your browser. Free with a small watermark.">
 <link rel="canonical" href="https://yeogreenji.github.io/sketch-shorts/">
 <meta property="og:title" content="Sketch Shorts: script in, hand-drawn Short out">
-<meta property="og:description" content="Whiteboard-style 9:16 videos from a few lines of text. In your browser, no sign-up.">
+<meta property="og:description" content="Whiteboard-style videos from a few lines of text. In your browser, no sign-up.">
 <meta property="og:type" content="website">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Sketch Shorts","applicationCategory":"MultimediaApplication","operatingSystem":"Any","offers":[{"@type":"Offer","price":"0","priceCurrency":"USD","name":"Free"},{"@type":"Offer","price":"7","priceCurrency":"USD","name":"Pro (monthly)"}]}</script>
 <meta property="og:image" content="https://yeogreenji.github.io/sketch-shorts/pin.png">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is Sketch Shorts free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. You can export 3 videos a day for free with a small watermark. Pro removes the limit and the watermark."}}, {"@type": "Question", "name": "What size are the videos?", "acceptedAnswer": {"@type": "Answer", "text": "1080x1920 MP4, the 9:16 size used by YouTube Shorts, TikTok and Reels."}}, {"@type": "Question", "name": "Is the background music copyright-free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The music and sound effects are generated in your browser from code, not taken from a library."}}, {"@type": "Question", "name": "Is my script uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "No. The video is drawn and recorded in your browser."}}]}</script>
+<meta name="theme-color" content="#f4eee2">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Sketch Shorts","applicationCategory":"MultimediaApplication","operatingSystem":"Any","offers":[{"@type":"Offer","price":"0","priceCurrency":"USD","name":"Free"},{"@type":"Offer","price":"7","priceCurrency":"USD","name":"Pro (monthly)"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is Sketch Shorts free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. You can export 3 videos a day for free with a small watermark. Pro removes the limit and the watermark and adds other sizes, an end card, batch export, thumbnails and captions."}}, {"@type": "Question", "name": "What size are the videos?", "acceptedAnswer": {"@type": "Answer", "text": "1080x1920 (9:16) for YouTube Shorts, TikTok and Reels. Pro also exports 1:1, 4:5 and 16:9."}}, {"@type": "Question", "name": "Is the background music copyright-free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The music and sound effects are generated in your browser from code, not taken from a library."}}, {"@type": "Question", "name": "Is my script uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "No. The video is drawn and recorded in your browser."}}]}</script>
 <style>
 @font-face{font-family:Caveat;src:url(caveat-latin-700-normal.woff2) format('woff2');font-weight:700;font-display:block}
 @font-face{font-family:Patrick;src:url(patrick-hand-latin-400-normal.woff2) format('woff2');font-display:block}
-:root{--bg:#faf7f0;--fg:#1d2a33;--muted:#5b6670;--card:#fff;--line:#e6dfd2;--accent:#c2410c;--soft:#f3ece0}
-@media (prefers-color-scheme:dark){:root{--bg:#15191c;--fg:#ecebe6;--muted:#a3abb1;--card:#1d2226;--line:#333a40;--accent:#f08a4b;--soft:#22282d}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
-main{max-width:1040px;margin:0 auto;padding:20px 16px 56px}h1{font-family:Caveat;font-size:2.6rem;line-height:1.1;margin:6px 0}h2{font-size:1.15rem;margin-top:2rem}
-a{color:var(--accent)}.muted{color:var(--muted);font-size:.93rem}
-.app{display:grid;grid-template-columns:1fr 340px;gap:20px;align-items:start}
-@media (max-width:820px){.app{grid-template-columns:1fr}}
-textarea{width:100%;min-height:300px;font:15px/1.5 ui-monospace,Menlo,Consolas,monospace;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--fg)}
-.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0}
-select,input{font:inherit;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg)}
-button{font:inherit;font-weight:600;padding:10px 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer}
-button.primary{background:var(--accent);border-color:var(--accent);color:#fff}button:disabled{opacity:.5}
-canvas{width:100%;max-width:340px;aspect-ratio:9/16;border-radius:16px;border:1px solid var(--line);background:#f7f1e3;display:block}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:14px 0}
-.chips button{padding:6px 10px;font-weight:500;font-size:.9rem}
-table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid var(--line);padding:8px;text-align:left;font-size:.95rem}
-code{background:var(--soft);padding:1px 5px;border-radius:5px}
+:root{--bg:#f4eee2;--paper:#fbf8f1;--fg:#1f2a30;--muted:#5d666c;--line:#ddd3c1;--line2:#cbbfa9;--accent:#c2410c;--accent-ink:#fff;--soft:#ebe3d3;--screen:#232a2e;--focus:#1d4ed8}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#171b1d;--paper:#1f2427;--fg:#ecebe6;--muted:#a5adb2;--line:#323a3f;--line2:#435057;--accent:#f0864a;--accent-ink:#1b1206;--soft:#262c30;--screen:#0d1012;--focus:#93c5fd}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+@media (max-width:600px){.wrap{padding:0 16px}}
+/* top bar */
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:18px;padding-bottom:18px}
+.brand{display:flex;align-items:baseline;gap:10px;text-decoration:none}
+.brand b{font:700 2rem/1 Caveat,cursive;letter-spacing:.2px}
+.brand small{color:var(--muted);font-size:.85rem}
+.top nav{display:flex;gap:22px;font-size:.95rem}
+.top nav a{text-decoration:none;color:var(--muted);background:linear-gradient(currentColor,currentColor) 0 100%/0 1.5px no-repeat;transition:background-size .2s,color .2s}
+.top nav a:hover{color:var(--fg);background-size:100% 1.5px}
+@media (max-width:600px){.top nav{display:none}}
+/* hero = the tool */
+.hero{padding-top:8px;padding-bottom:56px}
+.lede h1{padding-bottom:.18em}.lede{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 32px;margin-bottom:22px}
+h1{font:700 clamp(2.4rem,5.2vw,4.2rem)/1.02 Caveat,cursive;margin:0;max-width:24ch}
+h1 em{font-style:normal;color:var(--accent);position:relative;white-space:nowrap}
+h1 em svg{position:absolute;left:0;bottom:-.16em;width:100%;height:.35em;overflow:visible}
+.facts{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--muted);font-size:.92rem}
+.facts li::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--accent);margin-right:8px;vertical-align:2px}
+.studio{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:28px;align-items:start}
+@media (max-width:900px){.studio{grid-template-columns:1fr}}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:14px}
+.editor{padding:0;overflow:hidden}
+.editor-head{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.editor-head .label{font-size:.8rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-right:auto}
+textarea{display:block;width:100%;min-height:290px;resize:vertical;border:0;padding:16px 18px;background:repeating-linear-gradient(var(--paper) 0 31px,var(--line) 31px 32px);background-attachment:local;background-position:0 12px;color:var(--fg);font:17px/32px Patrick,"Comic Sans MS",cursive;outline:none}
+textarea:focus-visible{box-shadow:inset 0 0 0 2px var(--focus)}
+.samples{display:flex;gap:6px;overflow-x:auto;padding:10px 12px;border-top:1px solid var(--line);scrollbar-width:thin}
+.samples span{font-size:.8rem;color:var(--muted);align-self:center;white-space:nowrap;margin-right:2px}
+.chip{flex:none;font:inherit;font-size:.85rem;padding:5px 11px;border-radius:999px;border:1px solid var(--line2);background:transparent;color:var(--fg);cursor:pointer;transition:background .15s,border-color .15s}
+.chip:hover{background:var(--soft)}
+.chip:active{transform:translateY(1px)}
+.controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 22px;padding:16px 18px;border-top:1px solid var(--line)}
+@media (max-width:600px){.controls{grid-template-columns:1fr}}
+.field>.fl{display:block;font-size:.78rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:7px}
+.swatches{display:flex;flex-wrap:wrap;gap:8px}
+.sw{width:34px;height:34px;border-radius:50%;border:1px solid var(--line2);padding:0;cursor:pointer;position:relative;background:var(--b);transition:transform .12s}
+.sw::after{content:"";position:absolute;inset:9px;border-radius:50%;background:var(--i);box-shadow:5px 5px 0 -2px var(--a)}
+.sw:hover{transform:translateY(-1px)}
+.sw[aria-pressed=true]{outline:2px solid var(--fg);outline-offset:2px}
+.seg{display:inline-flex;border:1px solid var(--line2);border-radius:9px;overflow:hidden;flex-wrap:wrap}
+.seg button{font:inherit;font-size:.88rem;padding:7px 12px;border:0;border-right:1px solid var(--line2);background:transparent;color:var(--fg);cursor:pointer;min-height:36px}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed=true]{background:var(--fg);color:var(--bg)}
+.seg button:hover:not([aria-pressed=true]){background:var(--soft)}
+.tag{font-size:.64rem;font-weight:700;letter-spacing:.05em;color:var(--accent);margin-left:4px;vertical-align:1px}
+.seg button[aria-pressed=true] .tag{color:inherit;opacity:.8}
+select,input[type=text]{font:inherit;font-size:.92rem;padding:8px 10px;border:1px solid var(--line2);border-radius:8px;background:var(--paper);color:var(--fg);min-height:38px;width:100%}
+.brandkit{padding:14px 18px 16px;border-top:1px solid var(--line)}
+.brandkit summary{cursor:pointer;font-weight:600;font-size:.95rem;list-style:none;display:flex;align-items:center;gap:8px}
+.brandkit summary::-webkit-details-marker{display:none}
+.brandkit summary::before{content:"+";font:700 1.1rem/1 ui-monospace,monospace;color:var(--muted);width:14px}
+.brandkit[open] summary::before{content:"–"}
+.bk{display:grid;grid-template-columns:1fr 1fr auto;gap:10px;margin-top:12px;align-items:end}
+@media (max-width:600px){.bk{grid-template-columns:1fr}}
+.bk label{font-size:.8rem;color:var(--muted);display:block}
+.color{display:flex;align-items:center;gap:8px;font-size:.85rem;color:var(--muted);white-space:nowrap}
+input[type=color]{width:38px;height:38px;border:1px solid var(--line2);border-radius:8px;padding:2px;background:var(--paper)}
+/* preview */
+.preview{position:sticky;top:16px}
+.screen{background:var(--screen);border-radius:30px;padding:12px;box-shadow:0 1px 0 rgba(0,0,0,.04),0 18px 40px -24px rgba(31,42,48,.55)}
+canvas{display:block;width:100%;aspect-ratio:9/16;border-radius:20px;background:#f7f1e3;cursor:pointer}
+.meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 8px;font-size:.82rem;color:var(--muted);margin:10px 4px 0}
+.actions{display:grid;grid-template-columns:1fr 1.4fr;gap:10px;margin-top:12px}
+.btn{font:inherit;font-weight:600;font-size:.95rem;padding:11px 16px;border-radius:10px;border:1px solid var(--line2);background:var(--paper);color:var(--fg);cursor:pointer;text-decoration:none;text-align:center;min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:background .15s,transform .06s}
+.btn:hover{background:var(--soft)}
+.btn:active{transform:translateY(1px)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.primary:hover{filter:brightness(1.06);background:var(--accent)}
+.btn:disabled{opacity:.5;cursor:progress}
+.more{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.more .chip{font-size:.82rem}
+#msg{min-height:1.4em;font-size:.88rem;color:var(--muted);margin:10px 2px 0}
+#msg a{color:var(--accent);font-weight:600}
+#prohint{font-size:.82rem;color:var(--accent);margin:6px 2px 0;min-height:1.2em}
+#kitwrap textarea{min-height:170px;font:13px/1.5 ui-monospace,Menlo,monospace;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px;margin-top:8px}
+/* sections */
+section{padding:72px 0;border-top:1px solid var(--line)}
+h2{font:700 clamp(2rem,3.6vw,2.8rem)/1.05 Caveat,cursive;margin:0 0 10px}
+.sub{color:var(--muted);max-width:60ch;margin:0 0 30px}
+.syntax{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}@media (max-width:860px){.syntax{grid-template-columns:repeat(2,minmax(0,1fr))}}@media (max-width:560px){.syntax{grid-template-columns:1fr}}
+.rule{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px}
+.rule code{display:block;font:15px/1.4 ui-monospace,Menlo,monospace;background:var(--soft);border-radius:7px;padding:8px 10px;margin-bottom:10px;white-space:pre-wrap}
+.rule p{margin:0;font-size:.93rem;color:var(--muted)}
+.rule b{color:var(--fg);font-weight:600}
+.doodles{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:10px;margin-top:30px}
+.doodle{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:10px 6px 8px;text-align:center;transition:transform .15s,border-color .15s}
+.doodle:hover{transform:translateY(-2px);border-color:var(--line2)}
+.doodle canvas{width:56px;height:56px;aspect-ratio:auto;background:none;border-radius:0;margin:0 auto;cursor:default}
+.doodle code{font:12px ui-monospace,Menlo,monospace;color:var(--muted)}
+.pro{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px;align-items:start}
+@media (max-width:860px){.pro{grid-template-columns:1fr}}
+.plist{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:18px 26px}
+@media (max-width:600px){.plist{grid-template-columns:1fr}}
+.plist b{display:block;font-weight:650}
+.plist span{color:var(--muted);font-size:.93rem}
+.price{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:22px}
+.price .amt{font:700 3.4rem/1 Caveat,cursive}
+.price .amt small{font:500 1rem system-ui,sans-serif;color:var(--muted)}
+.price .row{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.price .row input{flex:1;min-width:180px}
+#licmsg{font-size:.88rem;color:var(--muted);display:block;margin-top:8px;min-height:1.3em}
+.is-pro .price .amt::after{content:" · active";font:600 1rem system-ui,sans-serif;color:var(--accent)}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+th,td{border-bottom:1px solid var(--line);padding:11px 8px;text-align:left;vertical-align:top}
+th{font-weight:600}
+td:nth-child(2){font-weight:600}
+.faq{display:grid;grid-template-columns:1fr 1fr;gap:6px 40px}
+@media (max-width:760px){.faq{grid-template-columns:1fr}}
+.faq details{border-bottom:1px solid var(--line);padding:14px 0}
+.faq summary{cursor:pointer;font-weight:600}
+.faq p{color:var(--muted);margin:8px 0 0}
+footer{border-top:1px solid var(--line);padding:28px 0 48px;color:var(--muted);font-size:.85rem}
+footer a{color:var(--muted)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-<main>
-<p class="muted"><a href="/">Brie Lab</a> · free tools</p>
-<h1>Sketch Shorts</h1>
-<p>Paste a few lines and get a hand-drawn, whiteboard-style <b>9:16 video</b> for YouTube Shorts, TikTok and Reels. Each line becomes a scene with a doodle that draws itself, with original background music and sound effects built in. Everything runs in your browser.</p>
+<header class="wrap top">
+  <a class="brand" href="./"><b>Sketch Shorts</b><small>by <span>Brie Lab</span></small></a>
+  <nav aria-label="Page"><a href="#how">How to write</a><a href="#pro">Pro</a><a href="#faq">FAQ</a><a href="/">More tools</a></nav>
+</header>
 
-<div class="app">
-<div>
-<div class="row chips"><span class="muted">Try:</span>
-<button data-sample="# The minimum payment trap\n$3,000 on a card at 22% APR\nThe minimum looks easy: $85\nPay only that and it takes 15 years\n$4,433 in interest\nPay $100 a month instead\n44 months. Done.\nKnow your number before you pay">Debt</button>
-<button data-sample="# 3 habits that stick\nStart so small it feels silly\nStack it on something you already do\nNever miss twice\n66 days to make it automatic\nWhich one will you try?">Habits</button>
-<button data-sample="# How to read 24 books a year\nThat is only 2 books a month\n20 minutes a day is enough\nKeep a book where your phone is\nQuit books you do not love\nTrack it and watch it grow">Reading</button>
-<button data-sample="# The $5 a day question\nSkip one $5 coffee a day\nThat is $1,825 a year\nInvest it at 7% for 30 years\nAbout $172,000\nSmall leaks sink big ships">Savings</button>
-<button data-sample="# Build a $1,000 buffer\n$1,000 covers most surprise bills\nSave $20 a week\nYou get there in 50 weeks\nKeep it in a separate account\nDo not touch it for wants">Buffer</button>
-<button data-sample="# The 50/30/20 budget\n50% for needs\n30% for wants\n20% for savings and debt\nOn $3,000 a month that is $600 saved\nAdjust it, but keep the 20">Budget</button>
-<button data-sample="# Start a side hustle this week\nList 3 skills people pay for\nPick the one you can start today\nFind 1 paying customer first\nCharge before you build\nThen do it again">Side hustle</button>
-<button data-sample="# Study smarter, not longer\n25 minutes of focus\n5 minute break\nTest yourself, do not reread\nReview after 1 day, 1 week, 1 month\nSleep locks it in">Study</button>
-<button data-sample="# Myth vs fact: credit scores\nMyth: checking your own score hurts it\nFact: a self-check is a soft inquiry\nMyth: carry a balance to build credit\nFact: paying in full works too\nKnow the rules, keep the points">Myth vs fact</button>
-<button data-sample="# The 2-minute rule\nUnder 2 minutes? Do it now\nReply, file, wash the cup\nBig task? Just do 2 minutes\nStarting is the hard part\nTry it on one task today">2-min rule</button>
-</div>
+<main>
+<div class="wrap hero">
+  <div class="lede">
+    <h1>Type a few lines. Get a <em>hand-drawn<svg viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path d="M2 8 C40 2 90 3 130 6 S185 9 198 4" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/></svg></em> Short.</h1>
+    <ul class="facts"><li>1080×1920 video</li><li>No sign-up, nothing uploaded</li><li>Original music built in</li></ul>
+  </div>
+
+  <div class="studio">
+    <div class="panel editor">
+      <div class="editor-head">
+        <span class="label">Script</span>
+        <select id="library" aria-label="My scripts" style="width:auto;min-height:32px;padding:4px 8px;font-size:.85rem"><option value="">My scripts (0)</option></select>
+        <button class="chip" id="save" type="button">Save</button>
+      </div>
+      <label for="script" class="sr" style="position:absolute;left:-9999px">Script, one line per scene</label>
 <textarea id="script" spellcheck="true"># The minimum payment trap
 $3,000 on a card at 22% APR
-The minimum looks easy: $85
+The minimum looks *easy*: $85
 Pay only that and it takes 15 years
 $4,433 in interest
 Pay $100 a month instead
-44 months. Done.
+44 months. *Done.*
 Know your number before you pay</textarea>
-<p class="muted">One line = one scene. Start a line with <code>#</code> for a title card. A line that starts with a number (<code>$4,433</code>, <code>66 days</code>, <code>72%</code>) gets a big counting number. Doodles are picked from your words (money, time, calendar, heart, book, home, idea, up, down, warning, check, person, star).</p>
-<div class="row">
-<label>Style <select id="theme"><option value="paper">Paper</option><option value="white">Clean white</option><option value="chalk">Chalkboard</option><option value="blueprint">Blueprint</option><option value="notebook">Notebook</option><option value="sunset">Sunset</option><option value="mint">Mint</option></select></label>
-<label>Pace <select id="speed"><option value="0.8">Relaxed</option><option value="1" selected>Normal</option><option value="1.3">Fast</option><option value="1.6">Very fast</option></select></label>
-<label>Sound <select id="sound"><option value="upbeat" selected>Upbeat</option><option value="calm">Calm</option><option value="lofi">Lo-fi</option><option value="off">Off</option></select></label>
-<span id="dur" class="muted"></span>
-</div>
-<div class="row"><button id="play">▶ Preview</button><button id="export" class="primary">⬇ Export video</button></div>
-<p id="msg" class="muted" role="status"></p>
-</div>
-<div><canvas id="stage" aria-label="Video preview"></canvas></div>
+      <div class="samples" aria-label="Example scripts"><span>Start from</span>
+        <button class="chip" data-sample="# The minimum payment trap\n$3,000 on a card at 22% APR\nThe minimum looks *easy*: $85\nPay only that and it takes 15 years\n$4,433 in interest\nPay $100 a month instead\n44 months. *Done.*\nKnow your number before you pay">Debt</button>
+        <button class="chip" data-sample="# 3 habits that stick\nStart so small it feels *silly*\nStack it on something you already do\n*Never* miss twice\n66 days to make it automatic\nWhich one will you try?">Habits</button>
+        <button class="chip" data-sample="# How to read 24 books a year\nThat is only *2 books* a month\n20 minutes a day is enough\nKeep a book where your phone is\nQuit books you do not love\nTrack it and watch it grow">Reading</button>
+        <button class="chip" data-sample="# The $5 a day question ☕\nSkip one $5 coffee a day\n$1,825 a year\nInvest it at 7% for 30 years\n$172,000 (about)\nSmall leaks sink *big ships*">Savings</button>
+        <button class="chip" data-sample="# The 50/30/20 budget\n50% for needs\n30% for wants\n20% for savings and debt\n$600 saved on a $3,000 month\nAdjust it, but *keep the 20*">Budget</button>
+        <button class="chip" data-sample="# Start a side hustle this week [rocket]\nList 3 skills people pay for\nPick the one you can start *today*\nFind 1 paying customer first [target]\nCharge before you build\nThen do it again">Side hustle</button>
+        <button class="chip" data-sample="# Study smarter, not longer\n25 minutes of focus [clock]\n5 minute break [coffee]\nTest yourself, do *not* reread\nReview after 1 day, 1 week, 1 month\nSleep locks it in [leaf]">Study</button>
+        <button class="chip" data-sample="# Myth vs fact: credit scores\nMyth: checking your own score hurts it\nFact: a self-check is a *soft* inquiry\nMyth: carry a balance to build credit\nFact: paying in full works too\nKnow the rules, keep the points [trophy]">Myth vs fact</button>
+        <button class="chip" data-sample="# The 2-minute rule\nUnder 2 minutes? *Do it now*\nReply, file, wash the cup\nBig task? Just do 2 minutes\nStarting is the hard part\nTry it on one task today">2-min rule</button>
+        <button class="chip" data-sample="# Morning routine, part 1\nWake up at the same time [clock]\nWater before coffee\n10 minutes outside [leaf]\n---\n# Morning routine, part 2\nWrite 3 lines in a journal [pencil]\nOne task before your phone [phone]\nThen *go*">Series (2 videos)</button>
+      </div>
+      <div class="controls">
+        <div class="field"><span class="fl">Style</span>
+          <div class="swatches" id="swatches" role="group" aria-label="Style"></div>
+          <select id="theme" hidden><option value="paper">Paper</option><option value="white">Clean white</option><option value="chalk">Chalkboard</option><option value="blueprint">Blueprint</option><option value="notebook">Notebook</option><option value="sunset">Sunset</option><option value="mint">Mint</option><option value="night">Night</option></select>
+        </div>
+        <div class="field"><span class="fl">Size</span>
+          <div class="seg" id="sizes" role="group" aria-label="Size"><button type="button" data-v="9:16" aria-pressed="true">9:16</button><button type="button" data-v="1:1">1:1<span class="tag">PRO</span></button><button type="button" data-v="4:5">4:5<span class="tag">PRO</span></button><button type="button" data-v="16:9">16:9<span class="tag">PRO</span></button></div>
+          <select id="size" hidden><option>9:16</option><option>1:1</option><option>4:5</option><option>16:9</option></select>
+        </div>
+        <div class="field"><label class="fl" for="speed">Pace</label><select id="speed"><option value="0.8">Relaxed</option><option value="1" selected>Normal</option><option value="1.3">Fast</option><option value="1.6">Very fast</option></select></div>
+        <div class="field"><label class="fl" for="sound">Music</label><select id="sound"><option value="upbeat" selected>Upbeat</option><option value="calm">Calm</option><option value="lofi">Lo-fi</option><option value="suspense">Suspense</option><option value="off">Off</option></select></div>
+      </div>
+      <details class="brandkit">
+        <summary>Brand kit <span class="tag">PRO</span></summary>
+        <div class="bk">
+          <div><label for="handle">Your handle (end card)</label><input type="text" id="handle" placeholder="@yourchannel" maxlength="30"></div>
+          <div><label for="cta">Closing line</label><input type="text" id="cta" placeholder="Save this for payday" maxlength="60"></div>
+          <div class="color"><input type="checkbox" id="accentOn" aria-label="Use my colour"><input type="color" id="accent" value="#c2410c" aria-label="Accent colour"> My colour</div>
+        </div>
+      </details>
+    </div>
+
+    <div class="preview">
+      <div class="screen"><canvas id="stage" aria-label="Video preview. Click to play or stop."></canvas></div>
+      <div class="meta"><span id="dur"></span><span>Ctrl+Enter plays</span></div>
+      <div class="actions"><button class="btn" id="play" type="button">▶ Preview</button><button class="btn primary" id="export" type="button">Export video</button></div>
+      <p id="prohint" role="status"></p>
+      <div class="more"><button class="chip" id="kitbtn" type="button">Copy title + hashtags</button><button class="chip" id="thumb" type="button">Thumbnail PNG <span class="tag">PRO</span></button><button class="chip" id="srt" type="button">Captions .srt <span class="tag">PRO</span></button></div>
+      <p id="msg" role="status"></p>
+      <div id="kitwrap" hidden><span id="kitmsg" style="font-size:.85rem;color:var(--muted)"></span><textarea id="kit" aria-label="Upload text" readonly></textarea></div>
+    </div>
+  </div>
 </div>
 
-<div class="card">
-<b>Free</b>: 3 exports a day, small watermark, all styles. <b>Pro ($7/month)</b>: no watermark, unlimited exports, longer scripts.
-<div class="row"><a class="primary" style="display:inline-block;padding:8px 14px;border-radius:8px;background:var(--accent);color:#fff;text-decoration:none;font-weight:600" href="https://jihyunan.gumroad.com/l/sketch-shorts-pro?wanted=true">Get Pro – $7/month</a></div>
-<div class="row"><input id="lic" placeholder="Pro licence key" style="flex:1;min-width:220px"><button id="activate">Activate</button><span id="licmsg" class="muted"></span></div>
-</div>
+<section id="how"><div class="wrap">
+  <h2>How to write a script</h2>
+  <p class="sub">Each line becomes one scene. A few marks change how a line is drawn.</p>
+  <div class="syntax">
+    <div class="rule"><code># Your title</code><p><b>Title card.</b> Big handwriting with an underline that draws itself.</p></div>
+    <div class="rule"><code>$4,433 in interest</code><p><b>Counting number.</b> A line that starts with a number counts up, with a ticking sound.</p></div>
+    <div class="rule"><code>It looks *easy*</code><p><b>Highlight.</b> Words between stars get a marker stroke in your accent colour.</p></div>
+    <div class="rule"><code>Find a customer [target]</code><p><b>Pick the doodle.</b> Otherwise one is chosen from your words.</p></div>
+    <div class="rule"><code>Skip one coffee ☕</code><p><b>Emoji.</b> Put an emoji in the line and it pops in instead of a doodle.</p></div>
+    <div class="rule"><code>---</code><p><b>Next video.</b> Split a series with three dashes. Pro exports them all in one go.</p></div>
+  </div>
+  <div class="doodles" id="doodles" aria-label="Doodles you can use"></div>
+</div></section>
 
-<h2>How does it compare?</h2>
-<table><tr><th></th><th>Sketch Shorts</th><th>Typical whiteboard apps</th></tr>
-<tr><td>Made for vertical Shorts</td><td>Yes, 9:16 only</td><td>Mostly landscape first</td></tr>
-<tr><td>Install / sign-up</td><td>None</td><td>Account, desktop app</td></tr>
-<tr><td>Price</td><td>Free, Pro $7/month</td><td>From about $12.50 to $49+/month</td></tr></table>
-<p class="muted">Competitor prices from their public pricing pages in December 2026; check current offers.</p>
+<section id="pro"><div class="wrap">
+  <h2>Pro</h2>
+  <p class="sub">Everything in the free version, plus the parts you need when you post every day.</p>
+  <div class="pro">
+    <ul class="plist">
+      <li><b>No watermark, no daily limit</b><span>Free is 3 exports a day with a small credit line.</span></li>
+      <li><b>Four sizes</b><span>9:16 for Shorts, 1:1 and 4:5 for feeds, 16:9 for YouTube.</span></li>
+      <li><b>Your end card</b><span>Your handle in a hand-drawn box and a closing line.</span></li>
+      <li><b>Your colour</b><span>Set the accent to your brand colour on any style.</span></li>
+      <li><b>A whole series at once</b><span>Split scripts with <code>---</code> and export every video in one click.</span></li>
+      <li><b>Thumbnail and captions</b><span>A PNG of the title scene and a timed .srt file for each video.</span></li>
+      <li><b>Longer scripts</b><span>Up to 60 scenes instead of 12.</span></li>
+      <li><b>Try before you buy</b><span>Every Pro option works in the preview, so you can see it first.</span></li>
+    </ul>
+    <div class="price">
+      <div class="amt">$7 <small>a month · cancel any time</small></div>
+      <div class="row"><a class="btn primary" href="https://jihyunan.gumroad.com/l/sketch-shorts-pro?wanted=true" style="flex:1">Get Pro</a></div>
+      <div class="row"><input type="text" id="lic" placeholder="Paste your licence key" aria-label="Pro licence key" autocomplete="off"><button class="btn" id="activate" type="button">Activate</button></div>
+      <span id="licmsg" role="status"></span>
+      <p style="font-size:.85rem;color:var(--muted);margin:10px 0 0">The key is in your Gumroad receipt. Pro is saved in this browser.</p>
+    </div>
+  </div>
+</div></section>
 
-<h2>FAQ</h2>
-<p><b>What file do I get?</b> An MP4 in recent Chrome and Edge, otherwise WebM. Both upload fine to YouTube Shorts and TikTok.</p>
-<p><b>Is my script uploaded anywhere?</b> No. The video is drawn and recorded in your browser.</p>
-<p><b>Can I use the videos commercially?</b> Yes, the videos you make are yours.</p>
-<p><b>Is the background music copyright-free?</b> Yes. The music and sound effects are generated in your browser from code, not taken from a library, so there is nothing to claim. Pick Upbeat, Calm, Lo-fi or Off.</p>
-<p><b>Do I need ideas to start?</b> No. Tap one of the 10 ready-made scripts (debt, savings, budget, side hustle, study, habits and more), edit the lines, and export.</p>
-<p><b>Why does export take as long as the video?</b> It records the animation in real time, so keep the tab open until it finishes.</p>
-<p class="muted">Made by <a href="/">Brie Lab</a>. Fonts: Caveat and Patrick Hand (SIL Open Font License). Drawing: Rough.js (MIT).</p>
-<section style="margin-top:2rem"><h2>Save it for later</h2>
-<p><img src="pin.png" alt="Sketch Shorts: turn a script into a hand-drawn vertical video" width="500" height="750" loading="lazy" style="max-width:48%;height:auto"> <img src="pin-2.png" alt="Hand-drawn explainer Shorts from text, free in your browser" width="500" height="750" loading="lazy" style="max-width:48%;height:auto"></p></section>
+<section id="compare"><div class="wrap">
+  <h2>Compared with whiteboard apps</h2>
+  <p class="sub">Prices from public pricing pages in December 2026. Check current offers.</p>
+  <table><thead><tr><th></th><th>Sketch Shorts</th><th>Typical whiteboard apps</th></tr></thead><tbody>
+  <tr><td>Made for vertical video</td><td>Yes, 9:16 first</td><td>Mostly landscape first</td></tr>
+  <tr><td>Install or account</td><td>None</td><td>Account, often a desktop app</td></tr>
+  <tr><td>Time to a first video</td><td>Paste lines, press Export</td><td>Place each asset on a timeline</td></tr>
+  <tr><td>Price</td><td>Free, Pro $7/month</td><td>About $12.50 to $49+ a month</td></tr></tbody></table>
+</div></section>
+
+<section id="faq"><div class="wrap">
+  <h2>Questions</h2>
+  <div class="faq">
+    <details><summary>What file do I get?</summary><p>An MP4 in recent Chrome and Edge, otherwise WebM. Both upload to YouTube Shorts, TikTok and Reels.</p></details>
+    <details><summary>Is my script uploaded anywhere?</summary><p>No. The video is drawn and recorded in your browser. Saved scripts stay in this browser too.</p></details>
+    <details><summary>Can I use the videos commercially?</summary><p>Yes, the videos you make are yours.</p></details>
+    <details><summary>Is the music copyright-free?</summary><p>Yes. It is generated in your browser from code, not taken from a library, so there is nothing to claim.</p></details>
+    <details><summary>Why does export take as long as the video?</summary><p>It records the animation in real time. Keep the tab open until it finishes.</p></details>
+    <details><summary>Where is my Pro licence key?</summary><p>In the Gumroad receipt email and in your Gumroad library. Paste it into the Pro box above.</p></details>
+  </div>
+</div></section>
 </main>
+
+<footer><div class="wrap">Made by <a href="/">Brie Lab</a>. Fonts: Caveat and Patrick Hand (SIL Open Font License). Drawing: Rough.js (MIT).</div></footer>
+
 <script src="rough.js"></script>
 <script src="app.js"></script>
+<script>
+(() => {
+  const SW = {paper:['#f7f1e3','#1d2a33','#c2410c','Paper'],white:['#ffffff','#16202a','#2563eb','Clean white'],chalk:['#1f2d27','#f2f2ea','#f2c94c','Chalkboard'],blueprint:['#16406b','#eaf3ff','#ffd166','Blueprint'],notebook:['#fbfaf5','#1d2a33','#d64545','Notebook'],sunset:['#ffe1c7','#3b1f2b','#e4572e','Sunset'],mint:['#e6f6ef','#123b30','#0f8a68','Mint'],night:['#111827','#f9fafb','#f472b6','Night']};
+  const sel = document.getElementById('theme'), box = document.getElementById('swatches');
+  const setTheme = v => { sel.value = v; box.querySelectorAll('.sw').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === v)); sel.dispatchEvent(new Event('change')); try { localStorage.setItem('ss-theme', v); } catch (e) {} };
+  Object.entries(SW).forEach(([k, [b, i, a, n]]) => { const el = document.createElement('button'); el.type = 'button'; el.className = 'sw'; el.dataset.v = k; el.title = n; el.setAttribute('aria-label', n); el.style.cssText = `--b:${b};--i:${i};--a:${a}`; el.setAttribute('aria-pressed', k === sel.value); el.onclick = () => setTheme(k); box.appendChild(el); });
+  const sz = document.getElementById('size');
+  document.querySelectorAll('#sizes button').forEach(b => b.onclick = () => { sz.value = b.dataset.v; document.querySelectorAll('#sizes button').forEach(x => x.setAttribute('aria-pressed', x === b)); sz.dispatchEvent(new Event('change')); });
+  try { const t = localStorage.getItem('ss-theme'); if (t && SW[t]) setTheme(t); } catch (e) {}
+  const ink = getComputedStyle(document.documentElement).getPropertyValue('--fg').trim() || '#1f2a30';
+  const g = document.getElementById('doodles');
+  document.fonts.ready.then(() => (window.SketchShorts.icons || []).forEach(n => { const d = document.createElement('div'); d.className = 'doodle'; const c = document.createElement('canvas'); c.width = 112; c.height = 112; c.setAttribute('aria-hidden', 'true'); d.appendChild(c); const code = document.createElement('code'); code.textContent = '[' + n + ']'; d.appendChild(code); g.appendChild(d); window.SketchShorts.drawIcon(n, c, ink); }));
+})();
+</script>
 </body>
 </html>
