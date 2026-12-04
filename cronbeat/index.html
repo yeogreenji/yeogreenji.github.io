@@ -107,6 +107,7 @@ ul.checks li.muted{display:block}
 .url{word-break:break-all;font-size:.8rem;color:var(--muted)}
 .keybox{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 #msg{min-height:1.4em;color:var(--down);font-size:.9rem;margin-top:10px}
+.cronrow{display:grid;grid-template-columns:2fr 1fr;gap:12px}.cronrow p{grid-column:1/-1;margin:0;font-size:.86rem}@media (max-width:640px){.cronrow{grid-template-columns:1fr}}
 .hist table td{padding:4px 10px 4px 0;border-top:1px solid var(--line2)}
 /* pricing */
 .plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-top:28px;background:var(--card)}
@@ -186,6 +187,7 @@ footer .wrap{padding:22px 24px}
 </div>
 <ul class="flist panel">
 <li><h3>Slow-run warnings</h3><p>When a run takes three times its usual time, you get a message before it turns into a timeout.</p></li>
+<li><h3>Cron expressions, any time zone</h3><p>Use the exact schedule from your crontab, like <code>0 3 * * 1-5</code> in Asia/Seoul, and see the next runs before you save.</p></li>
 <li><h3>Alerts where you already look</h3><p>Slack, Discord, phone push through ntfy, or any HTTPS webhook that accepts JSON.</p></li>
 <li><h3>Status badges</h3><p>Paste a live up/down badge into a README. It uses the check ID, so nobody can send fake pings with it.</p></li>
 <li><h3>GitHub Action</h3><p><a href="https://github.com/marketplace/actions/cronbeat-heartbeat" rel="noopener">CronBeat Heartbeat</a> on the Marketplace for scheduled workflows.</p></li>
@@ -210,9 +212,10 @@ footer .wrap{padding:22px 24px}
       <label>Runs every<select name="period_s">
         <option value="300">5 minutes</option><option value="900">15 minutes</option><option value="1800">30 minutes</option>
         <option value="3600" selected>1 hour</option><option value="21600">6 hours</option><option value="43200">12 hours</option>
-        <option value="86400">1 day</option><option value="604800">1 week</option></select></label>
+        <option value="86400">1 day</option><option value="604800">1 week</option><option value="cron">Cron expression…</option></select></label>
       <label>Grace period<select name="grace_s">
         <option value="300" selected>5 minutes</option><option value="900">15 minutes</option><option value="3600">1 hour</option><option value="21600">6 hours</option></select></label>
+      <div class="wide cronrow" id="cronrow" hidden><label>Cron expression<input name="schedule" class="mono" placeholder="0 3 * * *" autocomplete="off"></label><label>Time zone<select name="tz" id="tzsel"></select></label><p class="muted" id="cronprev" aria-live="polite"></p></div>
       <label class="wide">Alert webhook: Slack, Discord, ntfy.sh (phone push), or any HTTPS URL that accepts JSON<input name="alert_webhook" type="url" placeholder="https://hooks.slack.com/services/…"></label>
       <div class="wide"><button class="btn" type="submit">Add check</button></div>
     </form>
@@ -259,6 +262,7 @@ urllib.request.urlopen("https://rtekfsmupinxncwigmnf.supabase.co/functions/v1/ap
 <h2>Questions</h2>
 <details><summary>Do I need to sign up?</summary><p>No. You get a private account key. Anyone with the key can manage your checks, so keep it secret.</p></details>
 <details><summary>How fast are alerts?</summary><p>Overdue checks are detected every minute, so an alert arrives within about a minute after the grace period ends. A <code>/fail</code> ping alerts immediately.</p></details>
+<details><summary>Can I use a cron expression and my own time zone?</summary><p>Yes. Choose <b>Cron expression…</b> under <i>Runs every</i>, paste the same five-field expression as your crontab (for example <code>0 3 * * 1-5</code>) and pick a time zone. The dashboard shows the next three run times so you can confirm it before saving, and daylight saving changes are handled.</p></details>
 <details><summary>How does the slow-run warning work?</summary><p>Ping <code>/start</code> before the job and the normal URL after it. Once a check has at least five timed runs, a run that takes three times the usual (median) time and at least 30 seconds sends a warning to the same webhook.</p></details>
 <details><summary>How do I get a Slack or Discord webhook URL?</summary><p><b>Slack:</b> create an app at api.slack.com/apps, turn on <i>Incoming Webhooks</i>, click <i>Add New Webhook to Workspace</i>, pick a channel and copy the <code>https://hooks.slack.com/services/…</code> URL. <b>Discord:</b> open the channel's <i>Edit Channel → Integrations → Webhooks → New Webhook</i>, then <i>Copy Webhook URL</i>. Paste either URL into the check's alert webhook field. Use the <code>/fail</code> ping once to see a test alert.</p></details>
 <details><summary>Can I show the status in my README?</summary><p>Yes. Click <b>Copy badge</b> next to a check and paste the Markdown into your README or status page. The badge shows <i>up</i>, <i>down</i> or <i>new</i>, refreshes about every minute and uses the check ID, not the ping key, so nobody can send pings with it.</p></details>
@@ -285,7 +289,7 @@ function load(){$("msg").textContent="";
  req("/checks").then(function(list){var ul=$("list");ul.innerHTML="";if(!list.length){ul.innerHTML='<li class="muted">No checks yet. Add your first one above.</li>';return}
   list.forEach(function(c){var li=document.createElement("li");var u=API+"/ping/"+c.ping_key;
    li.innerHTML='<div class="row"><div><span class="pill '+esc(c.status)+'">'+esc(c.status)+'</span> <b>'+esc(c.name)+'</b></div><div class="keybox"><button class="btn ghost small" data-copy="'+esc(u)+'">Copy ping URL</button><button class="btn ghost small" data-copy="'+esc(c.ping_key)+'">Copy key</button><button class="btn ghost small" data-copy="'+esc('[![cronbeat]('+API+'/badge/'+c.id+'.svg)](https://yeogreenji.github.io/cronbeat/)')+'" title="Markdown status badge for your README">Copy badge</button><button class="btn ghost small" data-hist="'+esc(c.id)+'">History</button><button class="btn ghost small" data-del="'+esc(c.id)+'">Delete</button></div></div>'+
-   '<div class="muted" style="font-size:.88rem">Every '+per(c.period_s)+' · grace '+per(c.grace_s)+' · last ping '+ago(c.last_ping)+(c.alert_webhook?' · alerts on':' · <span style="color:var(--warn)">no alert webhook</span>')+'</div>'+
+   '<div class="muted" style="font-size:.88rem">'+(c.schedule?'<code>'+esc(c.schedule)+'</code> '+esc(c.tz||'UTC'):'Every '+per(c.period_s))+' · grace '+per(c.grace_s)+' · last ping '+ago(c.last_ping)+(c.alert_webhook?' · alerts on':' · <span style="color:var(--warn)">no alert webhook</span>')+'</div>'+
    '<code class="url">'+esc(u)+'</code><div class="hist" id="h_'+esc(c.id)+'" hidden></div>';ul.appendChild(li)})}).catch(function(){})}
 $("newacct").onclick=function(){req("/account",{method:"POST"}).then(function(j){save(j.account_key);show();$("keyshow").hidden=false;$("keyshow").textContent="Your account key (save it): "+j.account_key}).catch(function(){alertMsg("Could not create an account. Try again.")})};
 $("usekey").onclick=function(){var k=$("keyin").value.trim();if(k){save(k);show()}};
@@ -300,9 +304,17 @@ function hist(ev){if(!ev.length)return'<p class="muted">No pings yet. Send one t
  var sum=runs.length+" recent runs · "+(runs.length?Math.round(ok/runs.length*100):0)+"% succeeded"+(avg!=null?" · avg duration "+dur(avg)+" · longest "+dur(mx):" · send /start before the job to track duration");
  var rows=runs.slice(0,10).map(function(r){return"<tr><td>"+esc(new Date(r.at).toLocaleString())+"</td><td>"+(r.ok?"✓ success":"✗ failed")+"</td><td>"+(r.ms!=null&&r.ms>=0?dur(r.ms):"–")+"</td></tr>"}).join("");
  return'<div style="margin:8px 0 4px">'+dots+'</div><p class="muted" style="font-size:.85rem;margin:4px 0">'+sum+'</p><table style="font-size:.85rem;border-collapse:collapse;width:100%"><tr class="muted"><td>When</td><td>Result</td><td>Duration</td></tr>'+rows+'</table>'}
+(function(){var f=$("addform"),sel=$("tzsel"),here="UTC";try{here=Intl.DateTimeFormat().resolvedOptions().timeZone||"UTC"}catch(e){}
+ var zs=["UTC"];try{zs=zs.concat(Intl.supportedValuesOf("timeZone"))}catch(e){zs.push(here)}
+ sel.innerHTML=zs.filter(function(z,i){return zs.indexOf(z)===i}).map(function(z){return'<option'+(z===here?' selected':'')+'>'+esc(z)+'</option>'}).join("");
+ var t;function prev(){clearTimeout(t);var e=f.schedule.value.trim(),out=$("cronprev");if(!e){out.textContent="Five fields: minute, hour, day of month, month, day of week.";return}
+  t=setTimeout(function(){fetch(API+"/cron?expr="+encodeURIComponent(e)+"&tz="+encodeURIComponent(sel.value)).then(function(r){return r.json()}).then(function(j){
+   out.textContent=j.next?"Next runs: "+j.next.map(function(d){return new Date(d).toLocaleString([], {timeZone:sel.value,weekday:"short",month:"short",day:"numeric",hour:"2-digit",minute:"2-digit"})}).join(" · ")+" ("+sel.value+")":(j.error||"Invalid expression")}).catch(function(){})},350)}
+ f.period_s.addEventListener("change",function(){var on=f.period_s.value==="cron";$("cronrow").hidden=!on;f.schedule.required=on;if(on){prev();f.schedule.focus()}});
+ f.schedule.addEventListener("input",prev);sel.addEventListener("change",prev)})();
 function alertMsg(t){$("msg").textContent=t}
-$("addform").onsubmit=function(e){e.preventDefault();var f=e.target;var b={name:f.name.value,period_s:+f.period_s.value,grace_s:+f.grace_s.value,alert_webhook:f.alert_webhook.value||null};
- req("/checks",{method:"POST",body:JSON.stringify(b)}).then(function(){f.reset();load()}).catch(function(j){(j&&j.upgrade)?(alertMsg("Free plan limit reached (20 checks). Pro ($5/month) gives you 100: see Get Pro below, then paste your license key into Activate Pro."),document.getElementById("procta")&&document.getElementById("procta").scrollIntoView({behavior:"smooth",block:"center"})):alertMsg((j&&j.error)||"Could not add check.")})};
+$("addform").onsubmit=function(e){e.preventDefault();var f=e.target;var cr=f.period_s.value==="cron";var b={name:f.name.value,period_s:cr?86400:+f.period_s.value,grace_s:+f.grace_s.value,alert_webhook:f.alert_webhook.value||null};if(cr){b.schedule=f.schedule.value.trim();b.tz=f.tz.value}
+ req("/checks",{method:"POST",body:JSON.stringify(b)}).then(function(){f.reset();$("cronrow").hidden=true;load()}).catch(function(j){(j&&j.upgrade)?(alertMsg("Free plan limit reached (20 checks). Pro ($5/month) gives you 100: see Get Pro below, then paste your license key into Activate Pro."),document.getElementById("procta")&&document.getElementById("procta").scrollIntoView({behavior:"smooth",block:"center"})):alertMsg((j&&j.error)||"Could not add check.")})};
 $("list").onclick=function(e){var t=e.target;if(t.dataset.copy){navigator.clipboard&&navigator.clipboard.writeText(t.dataset.copy);t.textContent="Copied"}
  if(t.dataset.hist){var box=$("h_"+t.dataset.hist);if(!box.hidden){box.hidden=true;return}box.hidden=false;box.textContent="Loading…";req("/checks/"+t.dataset.hist+"/pings").then(function(ev){box.innerHTML=hist(ev)}).catch(function(){box.textContent="Could not load history."})}
  if(t.dataset.del){req("/checks/"+t.dataset.del,{method:"DELETE"}).then(load)}};
