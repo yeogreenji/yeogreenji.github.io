@@ -8,7 +8,7 @@
 <meta name="description" content="Live status of scheduled jobs, monitored by CronBeat.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f5f45'/%3E%3Cpath d='M5 17h6l3-7 4 13 3-6h6' stroke='white' stroke-width='2.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#f6f4ef;--fg:#16181a;--muted:#5b5f62;--card:#fff;--line:#dedad1;--line2:#ebe8e1;--ok:#2f7d5b;--down:#b3402a;--empty:#d9d5cc}
 @media (prefers-color-scheme:dark){:root{--bg:#101312;--fg:#e9ece9;--muted:#9aa29d;--card:#171b19;--line:#2a302d;--line2:#222825;--ok:#6fc79c;--down:#ef8a6f;--empty:#2c322f}}
@@ -19,7 +19,7 @@ header{padding:48px 0 24px}
 h1{font-size:clamp(1.6rem,3.6vw,2.2rem);letter-spacing:-.02em;margin:0 0 6px;line-height:1.15}
 .sum{display:flex;align-items:center;gap:10px;margin:22px 0 0;padding:16px 18px;border-radius:8px;background:var(--card);border:1px solid var(--line);font-weight:600}
 .sum.bad{border-color:color-mix(in srgb,var(--down) 45%,var(--line))}
-.dot{flex:none;width:10px;height:10px;border-radius:50%;background:var(--ok)}.dot.down{background:var(--down)}.dot.new{background:var(--empty)}
+.dot{flex:none;width:10px;height:10px;border-radius:50%;background:var(--ok)}.dot.down{background:var(--down)}.dot.new,.dot.paused{background:var(--empty)}
 .muted{color:var(--muted)}
 ul{list-style:none;margin:16px 0 0;padding:0;border:1px solid var(--line);border-radius:8px;background:var(--card);overflow:hidden}
 li{padding:16px 18px;border-top:1px solid var(--line2)}li:first-child{border-top:0}
@@ -31,6 +31,7 @@ li{padding:16px 18px;border-top:1px solid var(--line2)}li:first-child{border-top
 .meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:.82rem;color:var(--muted)}
 footer{padding:28px 0 48px;font-size:.85rem;color:var(--muted)}
 footer a{color:inherit}
+h1,h2{font-family:"IBM Plex Sans Condensed","IBM Plex Sans",system-ui,sans-serif;font-weight:700;letter-spacing:-.01em}
 </style>
 </head>
 <body>
@@ -56,8 +57,8 @@ function load(){if(!/^[0-9a-f]{16}$/.test(slug)){document.getElementById("msg").
   ul.innerHTML=d.checks.map(function(c){var r=c.runs.slice().reverse(),pad=30-r.length,bars="";for(var i=0;i<pad;i++)bars+='<i class="e"></i>';
    bars+=r.map(function(x){return'<i'+(x?'':' class="f"')+'></i>'}).join("");
    var ok=c.runs.filter(function(x){return x}).length,pct=c.runs.length?Math.round(ok/c.runs.length*1000)/10+"% of the last "+c.runs.length+" runs succeeded":"waiting for the first run";
-   var st=c.status==="down"?"down":c.status==="up"?"up":"new";
-   return'<li><div class="top"><span class="nm"><span class="dot '+st+'"></span>'+esc(c.name)+'</span><span class="st '+st+'">'+(st==="up"?"On schedule":st==="down"?"Missed or failed":"Waiting")+'</span></div><div class="strip" aria-hidden="true">'+bars+'</div><div class="meta"><span>'+esc(per(c.every))+' · '+ago(c.last_ping)+'</span><span>'+pct+'</span></div></li>'}).join("");
+   var st=c.status==="down"?"down":c.status==="up"?"up":c.status==="paused"?"paused":"new";
+   return'<li><div class="top"><span class="nm"><span class="dot '+st+'"></span>'+esc(c.name)+'</span><span class="st '+st+'">'+(st==="up"?"On schedule":st==="down"?"Missed or failed":st==="paused"?"Paused for maintenance":"Waiting")+'</span></div><div class="strip" aria-hidden="true">'+bars+'</div><div class="meta"><span>'+esc(per(c.every))+' · '+ago(c.last_ping)+'</span><span>'+pct+'</span></div></li>'}).join("");
   document.getElementById("gen").textContent="updated "+new Date(d.generated_at).toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"});
  }).catch(function(e){document.getElementById("msg").textContent=(e&&e.error)==="status page not found"?"This status page is not available.":"Could not load the status. Retrying in a minute."})}
 load();setInterval(function(){if(!document.hidden)load()},60000);

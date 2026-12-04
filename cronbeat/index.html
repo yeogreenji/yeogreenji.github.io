@@ -14,7 +14,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232f6b4f'/%3E%3Cpath d='M5 17h6l3-7 4 13 3-6h6' stroke='white' stroke-width='2.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"CronBeat","applicationCategory":"DeveloperApplication","operatingSystem":"Any","url":"https://yeogreenji.github.io/cronbeat/","description":"Cron job and heartbeat monitoring with Slack, Discord and webhook alerts.","offers":[{"@type":"Offer","price":"0","priceCurrency":"USD","name":"Free"},{"@type":"Offer","price":"5","priceCurrency":"USD","name":"Pro (monthly)","url":"https://jihyunan.gumroad.com/l/cronbeat-pro"}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#f6f4ef;--fg:#16181a;--muted:#5b5f62;--card:#fff;--line:#dedad1;--line2:#ebe8e1;--accent:#1f5f45;--accent-2:#2f7d5b;--accent-fg:#fff;--soft:#e7f0ea;--down:#b3402a;--slow:#a46a06;--code:#11161a;--code-fg:#d9e2dc;--code-dim:#7f8a84;--r:6px}
 @media (prefers-color-scheme:dark){:root{--bg:#101312;--fg:#e9ece9;--muted:#9aa29d;--card:#171b19;--line:#2a302d;--line2:#222825;--accent:#6fc79c;--accent-2:#8ad6ae;--accent-fg:#0b1510;--soft:#1a2a22;--down:#ef8a6f;--slow:#e3b04f;--code:#0b0e0d;--code-fg:#d9e2dc;--code-dim:#6f7a74}}
@@ -103,7 +103,8 @@ ul.checks li:first-child{border-top:0}
 ul.checks li.muted{display:block}
 .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:space-between}
 .pill{font:600 .72rem/1 "IBM Plex Mono",monospace;border-radius:3px;padding:4px 7px;text-transform:uppercase;letter-spacing:.05em}
-.pill.up{background:var(--soft);color:var(--accent)}.pill.down{background:color-mix(in srgb,var(--down) 14%,transparent);color:var(--down)}.pill.new{background:var(--line2);color:var(--muted)}
+.pill.up{background:var(--soft);color:var(--accent)}.pill.down{background:color-mix(in srgb,var(--down) 14%,transparent);color:var(--down)}.pill.new,.pill.paused{background:var(--line2);color:var(--muted)}
+.hist tr.out td{border-top:0;padding-top:0}.hist pre{max-height:220px;overflow:auto;white-space:pre-wrap;word-break:break-word;font-size:.8rem;margin:6px 0 4px}.hist summary{cursor:pointer;color:var(--muted)}
 .url{word-break:break-all;font-size:.8rem;color:var(--muted)}
 .keybox{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 #msg{min-height:1.4em;color:var(--down);font-size:.9rem;margin-top:10px}
@@ -132,77 +133,166 @@ footer .wrap{padding:22px 24px}
 @media (max-width:960px){.hero .wrap,.how,.feat,.cols{grid-template-columns:minmax(0,1fr);gap:36px}section{padding:64px 0}}
 @media (max-width:640px){.wrap{padding:0 16px}form.add{grid-template-columns:1fr}.plans{grid-template-columns:1fr}.plans>div+div{border-left:0;border-top:1px solid var(--line)}header nav{gap:14px}header nav a.opt{display:none}.cta .btn{width:100%}section.hero{padding:44px 0 64px}.app,.panel{padding:18px}}
 .sp{margin-top:12px;font-size:.9rem;display:flex;flex-wrap:wrap;align-items:center;gap:8px}.sp a{word-break:break-all}
+/* v2: board, timeline, chart */
+h1,h2{font-family:"IBM Plex Sans Condensed","IBM Plex Sans",system-ui,sans-serif;font-weight:700;letter-spacing:-.01em}
+h1{font-size:clamp(2.3rem,4.6vw,3.5rem);line-height:1.02}
+h2{font-size:clamp(1.8rem,3vw,2.4rem);line-height:1.08}
+.sub{max-width:640px;margin:0 0 32px}
+.navbtn{min-height:36px;padding:6px 14px;color:var(--accent-fg)!important;font-weight:600}
+.navbtn:hover{color:var(--accent-fg)}
+section.hero{padding:64px 0 96px}
+.hero .wrap{grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);gap:48px}
+.board{background:#121719;color:#d5ddd8;border-radius:8px;padding:18px 18px 16px;box-shadow:0 30px 60px -34px rgba(10,20,15,.6);font:13px/1.45 "IBM Plex Mono",ui-monospace,monospace;animation:rise .6s ease-out both}
+.bhead{display:flex;justify-content:space-between;color:#7f8c86;font-size:12px;padding-bottom:10px;border-bottom:1px solid #263033}
+.clock{color:#e8c46a}
+.btab{width:100%;border-collapse:collapse}
+.btab th{font-weight:500;color:#6f7c76;text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.06em;padding:10px 8px 6px 0}
+.btab td{padding:7px 8px 7px 0;border-top:1px solid #1f282b;white-space:nowrap}
+.btab td:first-child{color:#f1f4f2}
+.btab td:nth-child(2){color:#8d9b95}
+.st{display:inline-block;padding:1px 7px;border-radius:3px;font-size:12px}
+.st.ok{color:#7fd6a5;background:rgba(127,214,165,.1)}.st.slow{color:#f0c062;background:rgba(240,192,98,.12)}.st.bad{color:#ff8f78;background:rgba(255,143,120,.12)}.st.off{color:#8d9b95;background:#1f282b}
+.note{margin-top:14px;background:#f8f7f3;color:#16181a;border-radius:6px;padding:12px 14px;font:14px/1.5 "IBM Plex Sans",system-ui,sans-serif;border-left:3px solid var(--down)}
+.note .nhead{font-size:12px;color:#5b5f62}.note .nhead b{color:#16181a}
+.note p{margin:4px 0 6px;font-weight:600}
+.note pre{margin:0;background:#eceae4;color:#2a2f31;padding:8px 10px;font-size:12px;white-space:pre-wrap}
+.how2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:start}
+.tl{list-style:none;margin:0;padding:0;border-left:2px solid var(--line);}
+.tl li{display:grid;grid-template-columns:84px minmax(0,1fr);gap:12px;padding:0 0 22px 18px;position:relative}
+.tl li::before{content:"";position:absolute;left:-6px;top:6px;width:10px;height:10px;border-radius:50%;background:var(--accent-2)}
+.tl li:has(.bad)::before{background:var(--down)}
+.tl time{font:500 .85rem "IBM Plex Mono",monospace;color:var(--muted);padding-top:2px}
+.tl b{display:block}.tl span{color:var(--muted);font-size:.94rem}
+.tl .bad b{color:var(--down)}
+.dchart{margin:0 0 44px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px 22px 14px}
+.dtop{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:.9rem}.dtop b{font-family:"IBM Plex Mono",monospace;font-weight:500}.dtop span{color:var(--muted)}
+.dplot{display:grid;grid-template-columns:38px minmax(0,1fr);gap:8px;margin-top:16px}
+.yax{display:flex;flex-direction:column;justify-content:space-between;font:.72rem "IBM Plex Mono",monospace;color:var(--muted);height:200px;text-align:right}
+.bars2{position:relative;display:flex;gap:4px;align-items:flex-end;height:200px;border-bottom:1px solid var(--line);background:repeating-linear-gradient(to top,transparent 0 49px,var(--line2) 49px 50px)}
+.bars2 i{flex:1;height:calc(var(--h)*1%);background:var(--accent-2);opacity:.75;border-radius:2px 2px 0 0;transition:opacity .15s}
+.bars2 i:hover{opacity:1}
+.bars2 i.s{background:var(--slow);opacity:1}.bars2 i.f{background:var(--down);opacity:1}
+.med{position:absolute;left:0;right:0;bottom:calc(var(--h)*1%);border-top:1px dashed var(--fg);opacity:.45}
+.tag{position:absolute;right:0;top:-2px;transform:translateY(-100%);font:500 .78rem "IBM Plex Mono",monospace;color:var(--slow);white-space:nowrap}
+.xax{display:flex;justify-content:space-between;margin-left:46px;font:.72rem "IBM Plex Mono",monospace;color:var(--muted);padding-top:6px}
+.fgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 40px}
+.fgrid>div{border-top:2px solid var(--fg);padding-top:14px}
+.fgrid p{margin:0;color:var(--muted);font-size:.95rem}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer nav{display:flex;gap:18px;flex-wrap:wrap}footer a{color:var(--muted)}
+ul.checks li .acts{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.more{position:relative;border:0;padding:0}.more summary{font-weight:500;font-size:.84rem;min-height:32px;padding:4px 10px;border:1px solid var(--line);border-radius:var(--r);align-items:center}
+details.more summary::after,details.more[open] summary::after{content:none}details.more,details.more:last-of-type{border:0;padding:0}.more[open] summary{border-color:var(--fg)}
+.more .menu{position:absolute;right:0;top:calc(100% + 4px);z-index:3;background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:0 12px 28px -16px rgba(0,0,0,.4);padding:4px;min-width:170px;display:grid}
+.more .menu button{all:unset;cursor:pointer;padding:8px 10px;border-radius:4px;font-size:.88rem}.more .menu button:hover,.more .menu button:focus-visible{background:var(--line2)}
+.more .menu button.danger{color:var(--down)}
+.cname{font-weight:600}.cmeta{font-size:.86rem;color:var(--muted)}
+.plans>div.pro{box-shadow:inset 0 3px 0 var(--accent)}
+.vs{font-size:.86rem;color:var(--muted);margin:-8px 0 16px}
+@media (max-width:960px){.hide-s{display:none}.how2,.fgrid{grid-template-columns:minmax(0,1fr)}.fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.fgrid{grid-template-columns:1fr}.hide-s,.sch{display:none}.btab td{white-space:normal}.board{padding:14px 12px;font-size:12px}.btab td,.btab th{padding-right:6px}.tl li{grid-template-columns:1fr;gap:2px}header nav a.navbtn{display:inline-flex}.tag{font-size:.7rem}.bars2{gap:2px}}
+@media (prefers-reduced-motion:reduce){.board{animation:none}}
+header nav{align-items:center}
+h1,h2{text-wrap:balance}
+h1{font-size:clamp(2.3rem,4.2vw,3.25rem)}
+.plans ul{list-style:none;padding:0;margin:16px 0 20px;border-top:1px solid var(--line2)}
+.plans li{margin:0;padding:9px 0 9px 24px;border-bottom:1px solid var(--line2);position:relative}
+.plans li::before{content:"";position:absolute;left:2px;top:15px;width:10px;height:6px;border-left:2px solid var(--accent);border-bottom:2px solid var(--accent);transform:rotate(-45deg)}
+.start{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:center}
+.start h3{font-size:1.15rem;margin:0 0 6px}.start p{margin:0;color:var(--muted);font-size:.95rem}
+.start .keybox{justify-content:flex-start}
+@media (max-width:760px){.start{grid-template-columns:1fr;gap:18px}}
+.dtop{padding-right:0}.tag{top:-6px}
+@media (max-width:960px){.hero .wrap{grid-template-columns:minmax(0,1fr);gap:36px}}
+@media (max-width:640px){.note pre{font-size:11px}.bhead{flex-wrap:wrap;gap:4px}}
 </style>
 </head>
 <body>
-<header class="top"><div class="wrap"><a class="brand" href="/cronbeat/"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#1f5f45"/><path d="M5 17h6l3-7 4 13 3-6h6" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>CronBeat</a><nav aria-label="Main"><a href="#how" class="opt">How it works</a><a href="#features" class="opt">Features</a><a href="#pricing">Pricing</a><a href="/cronbeat/how-to-monitor-cron-jobs/" class="opt">Guide</a><a href="#app">Dashboard</a></nav></div></header>
+<header class="top"><div class="wrap"><a class="brand" href="/cronbeat/"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#1f5f45"/><path d="M5 17h6l3-7 4 13 3-6h6" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>CronBeat</a><nav aria-label="Main"><a href="#how" class="opt">How it works</a><a href="#features" class="opt">Features</a><a href="#pricing">Pricing</a><a href="/cronbeat/how-to-monitor-cron-jobs/" class="opt">Docs</a><a href="#app" class="btn small navbtn">Open dashboard</a></nav></div></header>
 <main>
 <section class="hero"><div class="wrap">
-<div>
-<p class="eyebrow">Cron job monitoring</p>
+<div class="hcopy">
 <h1>Know when a cron job stops running, or starts running slow.</h1>
-<p class="lead">Add one <code>curl</code> to the end of your job. If CronBeat doesn't hear from it on time, you get a Slack, Discord or phone alert. If it suddenly takes three times longer than usual, you hear about that too.</p>
+<p class="lead">Add one <code>curl</code> to the end of a job. If CronBeat doesn't hear from it on schedule, or it fails, or it takes three times longer than usual, you get a message in Slack, Discord, Telegram or on your phone.</p>
 <div class="cta"><a class="btn" href="#app">Create a free check</a><a class="btn ghost" href="#how">See how it works</a></div>
-<p class="fact"><b>20 checks free.</b> No signup, no card. Overdue jobs are detected every minute.</p>
+<p class="fact"><b>20 checks free, no signup.</b> 100 checks for $5 a month.</p>
 </div>
-<div class="win" aria-label="Example CronBeat dashboard">
-<div class="win-bar"><b>Checks</b><span>3 jobs · updated 12s ago</span></div>
-<div class="chk"><span class="dot" title="up"></span><span class="nm">nightly-db-backup</span><span class="bars" aria-hidden="true"><i style="height:60%"></i><i style="height:58%"></i><i style="height:64%"></i><i style="height:61%"></i><i style="height:59%"></i><i style="height:66%"></i><i style="height:62%"></i><i style="height:60%"></i><i style="height:63%"></i><i style="height:61%"></i><i style="height:58%"></i><i style="height:64%"></i></span><span class="meta">daily at 03:00 · last run 4m 12s · 100% of last 30 runs succeeded</span></div>
-<div class="chk"><span class="dot slow" title="slow"></span><span class="nm">invoice-sync</span><span class="bars" aria-hidden="true"><i style="height:30%"></i><i style="height:28%"></i><i style="height:33%"></i><i style="height:29%"></i><i style="height:31%"></i><i style="height:30%"></i><i style="height:27%"></i><i style="height:32%"></i><i style="height:30%"></i><i style="height:29%"></i><i style="height:31%"></i><i class="s" style="height:100%"></i></span><span class="meta">every 15 min · last run 14m 2s, usually 4m 10s</span></div>
-<div class="chk"><span class="dot down" title="down"></span><span class="nm">cleanup-tmp</span><span class="bars" aria-hidden="true"><i style="height:40%"></i><i style="height:42%"></i><i style="height:39%"></i><i style="height:41%"></i><i style="height:40%"></i><i style="height:43%"></i><i style="height:38%"></i><i style="height:41%"></i><i style="height:40%"></i><i class="f" style="height:20%"></i><i class="f" style="height:20%"></i><i class="f" style="height:20%"></i></span><span class="meta">hourly · no ping for 2h 6m · alert sent to #ops</span></div>
-<div class="msg"><div class="who">CronBeat<span>#ops · 09:14</span></div>"invoice-sync" ran much slower than usual (took 14m 2s, usually 4m 10s)</div>
+<div class="board" aria-label="Example: a CronBeat board on a Tuesday morning">
+<div class="bhead"><span>prod-eu · 7 jobs</span><span class="clock">Tue 09:14 KST</span></div>
+<table class="btab">
+<thead><tr><th>Job</th><th class="sch">Schedule</th><th class="hide-s">Last run</th><th class="hide-s">Took</th><th>Status</th></tr></thead>
+<tbody>
+<tr><td>nightly-db-backup</td><td class="sch">0 3 * * *</td><td class="hide-s">03:00</td><td class="hide-s">4m 12s</td><td><span class="st ok">On time</span></td></tr>
+<tr><td>invoice-sync</td><td class="sch">*/15 * * * *</td><td class="hide-s">09:00</td><td class="hide-s">14m 02s</td><td><span class="st slow">Slow 3.4×</span></td></tr>
+<tr><td>sitemap-rebuild</td><td class="sch">30 */6 * * *</td><td class="hide-s">06:30</td><td class="hide-s">48s</td><td><span class="st ok">On time</span></td></tr>
+<tr><td>cleanup-tmp</td><td class="sch">0 * * * *</td><td class="hide-s">07:00</td><td class="hide-s">–</td><td><span class="st bad">Missed 08:00</span></td></tr>
+<tr><td>stripe-payouts</td><td class="sch">10 2 * * 1-5</td><td class="hide-s">02:10</td><td class="hide-s">1m 37s</td><td><span class="st ok">On time</span></td></tr>
+<tr><td>report-weekly</td><td class="sch">0 8 * * 1</td><td class="hide-s">Mon 08:00</td><td class="hide-s">2m 55s</td><td><span class="st bad">Failed, exit 1</span></td></tr>
+<tr><td>cert-renew</td><td class="sch">0 4 1 * *</td><td class="hide-s">Dec 1</td><td class="hide-s">12s</td><td><span class="st off">Paused</span></td></tr>
+</tbody></table>
+<div class="note"><div class="nhead"><b>CronBeat</b> in #ops · 09:14</div>
+<p>"report-weekly" failed (exit code 1)</p>
+<pre>Rendering 412 accounts…
+psycopg.errors.QueryCanceled: canceling statement due to statement timeout</pre></div>
 </div>
 </div></section>
 
-<section id="how"><div class="wrap how">
-<div>
-<h2>One line at the end of your job</h2>
-<p class="muted">Works from crontab, systemd timers, Kubernetes CronJobs, GitHub Actions, Laravel, or anything that can make an HTTPS request.</p>
-<ol class="steps">
-<li><b>Create a check</b><span class="muted">Name it and say how often the job runs.</span></li>
-<li><b>Ping its URL when the job finishes</b><span class="muted">Optionally ping <code>/start</code> first to measure duration, and <code>/fail</code> when it errors.</span></li>
-<li><b>Get told when something is off</b><span class="muted">Missed window, explicit failure, or a run far slower than normal. Another message when it recovers.</span></li>
+<section id="how"><div class="wrap">
+<h2>One line at the end of the job</h2>
+<p class="muted sub">Crontab, systemd timers, Kubernetes CronJobs, GitHub Actions, Laravel or anything that can make an HTTPS request.</p>
+<div class="how2">
+<pre><span class="c"># crontab</span>
+0 3 * * * curl -fsS -m 10 $PING/start; \
+  out=$(/usr/local/bin/backup.sh 2&gt;&amp;1); \
+  curl -fsS -m 10 --data-raw "$out" $PING/$?</pre>
+<ol class="tl">
+<li><time>03:00:00</time><div><b>Job starts</b><span>The <code>/start</code> ping starts the clock.</span></div></li>
+<li><time>03:04:12</time><div><b>Job ends, exit code 0</b><span>Run recorded: 4m 12s, output saved. No message, nothing to do.</span></div></li>
+<li><time>03:10:00</time><div class="bad"><b>Next day, no ping by 03:10</b><span>Schedule plus a 10-minute grace has passed, so an alert goes to your channel.</span></div></li>
+<li><time>03:41:30</time><div><b>Job back</b><span>A second message says it recovered.</span></div></li>
 </ol>
-</div>
-<div>
-<pre><span class="c"># crontab: back up at 03:00, report start, success or failure</span>
-0 3 * * * curl -fsS -m 10 $PING/start; /usr/local/bin/backup.sh \
-  &amp;&amp; curl -fsS -m 10 --retry 3 $PING \
-  || curl -fsS -m 10 $PING/fail</pre>
-<pre><span class="c"># GitHub Actions</span>
-- uses: <span class="k">yeogreenji/cronbeat-action@v1</span>
-  with:
-    key: ${{ secrets.CRONBEAT_KEY }}</pre>
 </div>
 </div></section>
 
 <section id="features"><div class="wrap">
-<h2>More than a missed-run alarm</h2>
-<p class="muted" style="max-width:620px">Most monitors only tell you a job didn't run. CronBeat also keeps the history, so you can see a job getting slower before it starts failing.</p>
-<div class="feat">
-<div class="panel big">
-<h3>Run history for every check</h3>
-<p class="muted" style="margin:0;font-size:.92rem">Duration of each run, success rate, average and longest run. Open it from the dashboard with one click.</p>
-<div class="chart" aria-hidden="true"><i style="height:34%"></i><i style="height:36%"></i><i style="height:33%"></i><i style="height:35%"></i><i style="height:38%"></i><i style="height:36%"></i><i style="height:40%"></i><i style="height:39%"></i><i style="height:42%"></i><i style="height:41%"></i><i style="height:44%"></i><i style="height:43%"></i><i class="f" style="height:8%"></i><i style="height:45%"></i><i style="height:47%"></i><i style="height:46%"></i><i style="height:49%"></i><i style="height:51%"></i><i style="height:50%"></i><i style="height:53%"></i><i style="height:55%"></i><i style="height:54%"></i><i style="height:58%"></i><i style="height:57%"></i><i style="height:60%"></i><i style="height:62%"></i><i style="height:61%"></i><i style="height:64%"></i><i style="height:66%"></i><i class="s" style="height:100%"></i></div>
-<div class="stats"><span><b>96%</b>succeeded</span><span><b>4m 51s</b>average</span><span><b>14m 2s</b>longest</span></div>
+<h2>It tells you why, not only that</h2>
+<p class="muted sub">Every run is kept with its duration, exit code and output, so a job that is getting slower shows up before it times out.</p>
+<figure class="dchart" aria-label="Example: run duration of invoice-sync over 30 days">
+<div class="dtop"><b>invoice-sync</b><span>run time, last 30 days · median 4m 10s</span></div>
+<div class="dplot">
+<div class="yax"><span>15m</span><span>10m</span><span>5m</span><span>0</span></div>
+<div class="bars2"><i style="--h:26"></i><i style="--h:27"></i><i style="--h:25"></i><i style="--h:28"></i><i style="--h:27"></i><i style="--h:29"></i><i style="--h:26"></i><i style="--h:28"></i><i style="--h:27"></i><i style="--h:30"></i><i style="--h:28"></i><i style="--h:29"></i><i class="f" style="--h:6"></i><i style="--h:28"></i><i style="--h:30"></i><i style="--h:29"></i><i style="--h:31"></i><i style="--h:28"></i><i style="--h:30"></i><i style="--h:29"></i><i style="--h:32"></i><i style="--h:30"></i><i style="--h:31"></i><i style="--h:29"></i><i style="--h:33"></i><i style="--h:30"></i><i style="--h:32"></i><i style="--h:31"></i><i style="--h:30"></i><i class="s" style="--h:94"></i>
+<span class="med" style="--h:28"></span><span class="tag">14m 02s · 3.4× median · alert sent</span></div>
 </div>
-<ul class="flist panel">
-<li><h3>Slow-run warnings</h3><p>When a run takes three times its usual time, you get a message before it turns into a timeout.</p></li>
-<li><h3>Cron expressions, any time zone</h3><p>Use the exact schedule from your crontab, like <code>0 3 * * 1-5</code> in Asia/Seoul, and see the next runs before you save.</p></li>
-<li><h3>Alerts where you already look</h3><p>Slack, Discord, Telegram, phone push through ntfy, or any HTTPS webhook that accepts JSON. A <b>Test alert</b> button confirms the channel works before you need it.</p></li>
-<li><h3>Status badges</h3><p>Paste a live up/down badge into a README. It uses the check ID, so nobody can send fake pings with it.</p></li>
-<li><h3>GitHub Action</h3><p><a href="https://github.com/marketplace/actions/cronbeat-heartbeat" rel="noopener">CronBeat Heartbeat</a> on the Marketplace for scheduled workflows.</p></li>
-</ul>
+<div class="xax"><span>Nov 5</span><span>Nov 20</span><span>Dec 4</span></div>
+</figure>
+<div class="fgrid">
+<div><h3>Slow-run warnings</h3><p>A run that takes three times its median, and at least 30 seconds, sends a warning while there is still time to look.</p></div>
+<div><h3>Exit codes and output</h3><p>Ping <code>/$?</code> and post the job's output. The last lines arrive in the alert; the full log stays in history.</p></div>
+<div><h3>Your crontab schedule</h3><p>Paste <code>0 3 * * 1-5</code>, pick a time zone, see the next three runs before you save. Daylight saving is handled.</p></div>
+<div><h3>Alerts where you already are</h3><p>Slack, Discord, Telegram, ntfy phone push or any JSON webhook, with a <b>Test alert</b> button.</p></div>
+<div><h3>Pause for maintenance</h3><p>A paused check stays quiet. The next ping turns it back on, so it can't be forgotten.</p></div>
+<div><h3>Status page and badges</h3><p>Give a client one link with every job's last 30 runs (Pro), or put a live badge in a README.</p></div>
+</div>
+</div></section>
+<section id="pricing"><div class="wrap">
+<h2>Pricing</h2>
+<div class="plans">
+<div><h3>Free</h3><div class="price">$0</div><p class="vs">For side projects and small servers.</p><ul><li>20 checks</li><li>Slack, Discord, Telegram, ntfy and webhook alerts</li><li>Run history and slow-run warnings</li><li>Exit codes and job output in every failure alert</li><li>Overdue checks detected every minute</li></ul></div>
+<div class="pro"><h3>Pro</h3><div class="price">$5<span> / month</span></div><p class="vs">100 checks cost $20 a month at Healthchecks.io. <a href="/cronbeat/vs-healthchecks/">Compare</a></p><ul><li>100 checks</li><li>Shareable status page for your team or clients</li><li>Everything in Free</li></ul>
+<p style="margin-bottom:0" id="procta"><a class="btn" href="https://jihyunan.gumroad.com/l/cronbeat-pro" rel="noopener">Get Pro</a><br><span class="muted" style="font-size:.86rem;display:block;margin-top:10px">After checkout, paste the license key from your Gumroad receipt into <b>Activate Pro</b> below. Cancel anytime; free checks keep working.</span></p>
+<div id="licbox" hidden style="margin-top:12px" class="keybox"><input id="licin" placeholder="Gumroad license key" aria-label="Gumroad license key" class="mono" style="flex:1;min-width:200px"><button class="btn ghost small" id="licbtn">Activate Pro</button></div></div>
 </div>
 </div></section>
 
 <section id="app"><div class="wrap">
-<h2>Dashboard</h2>
-<p class="muted" style="max-width:620px">Your checks live under a private account key stored in this browser. Save the key somewhere safe to open your checks on another device.</p>
+<h2>Your checks</h2>
+<p class="muted sub">No email or password. Your checks live under a private key kept in this browser; save it to open them on another device.</p>
 <div class="app">
-  <div id="noacct">
-    <div class="keybox"><button class="btn" id="newacct">Start free, no signup</button>
-    <span class="muted">or</span><input id="keyin" placeholder="Paste an existing account key" aria-label="Existing account key" class="mono" style="flex:1;min-width:220px"><button class="btn ghost" id="usekey">Open</button></div>
+  <div id="noacct" class="start">
+    <div><h3>Start with one job</h3><p>Click once to get a private account key, add a check, and paste its ping URL into your crontab. Most people are done in under two minutes.</p></div>
+    <div><button class="btn" id="newacct">Create my account key</button>
+    <div class="keybox" style="margin-top:12px"><input id="keyin" placeholder="or paste an existing key" aria-label="Existing account key" class="mono" style="flex:1;min-width:180px"><button class="btn ghost" id="usekey">Open</button></div></div>
   </div>
   <div id="acct" hidden>
     <div class="row"><div><b id="planlbl">Free plan</b> <span class="muted" id="usage"></span></div>
@@ -227,16 +317,6 @@ footer .wrap{padding:22px 24px}
 </div>
 </div></section>
 
-<section id="pricing"><div class="wrap">
-<h2>Pricing</h2>
-<div class="plans">
-<div><h3>Free</h3><div class="price">$0</div><ul><li>20 checks</li><li>Slack, Discord, ntfy and webhook alerts</li><li>Run history and slow-run warnings</li><li>Overdue checks detected every minute</li></ul></div>
-<div><h3>Pro</h3><div class="price">$5<span> / month</span></div><ul><li>100 checks</li><li>Public status page to share with your team or clients</li><li>Everything in Free</li></ul>
-<p style="margin-bottom:0" id="procta"><a class="btn" href="https://jihyunan.gumroad.com/l/cronbeat-pro" rel="noopener">Get Pro</a><br><span class="muted" style="font-size:.86rem;display:block;margin-top:10px">After checkout, paste the license key from your Gumroad receipt into <b>Activate Pro</b> below. Cancel anytime; free checks keep working.</span></p>
-<div id="licbox" hidden style="margin-top:12px" class="keybox"><input id="licin" placeholder="Gumroad license key" aria-label="Gumroad license key" class="mono" style="flex:1;min-width:200px"><button class="btn ghost small" id="licbtn">Activate Pro</button></div></div>
-</div>
-</div></section>
-
 <section id="examples"><div class="wrap cols">
 <div>
 <h2>Examples</h2>
@@ -244,6 +324,8 @@ footer .wrap{padding:22px 24px}
 <details><summary>Track how long each run takes</summary><pre>curl -fsS $PING/start
 /srv/job.sh &amp;&amp; curl -fsS $PING || curl -fsS $PING/fail</pre><p class="muted">Click <b>History</b> on a check to see recent runs, success rate, average and longest duration. Runs three times slower than usual send a warning.</p></details>
 <details><summary>Report failures explicitly</summary><pre>/srv/job.sh &amp;&amp; curl -fsS $PING || curl -fsS $PING/fail</pre></details>
+<details><summary>Send the exit code and the job's output</summary><pre>out=$(/srv/backup.sh 2&gt;&amp;1); code=$?
+curl -fsS -m 10 --data-raw "$out" $PING/$code</pre></details>
 <details><summary>GitHub Actions scheduled workflow</summary><pre>- uses: yeogreenji/cronbeat-action@v1
   with:
     key: ${{ secrets.CRONBEAT_KEY }}
@@ -271,12 +353,15 @@ urllib.request.urlopen("https://rtekfsmupinxncwigmnf.supabase.co/functions/v1/ap
 <details><summary>Can I get alerts in Telegram?</summary><p>Yes, through your own bot, so messages come from a bot you control. Message <a href="https://t.me/BotFather" rel="noopener">@BotFather</a>, send <code>/newbot</code> and copy the token. Send any message to your new bot, then open <code>https://api.telegram.org/bot&lt;TOKEN&gt;/getUpdates</code> and copy <code>chat.id</code>. Use <code>https://api.telegram.org/bot&lt;TOKEN&gt;/sendMessage?chat_id=&lt;ID&gt;</code> as the alert webhook and press <b>Test alert</b>. For a group, add the bot to the group and use the group's chat id.</p></details>
 <details><summary>Can I get alerts on my phone?</summary><p>Yes, free: install the <a href="https://ntfy.sh/" rel="noopener">ntfy</a> app, subscribe to a hard-to-guess topic name (for example <code>cronbeat-7f3k9q</code>), and use <code>https://ntfy.sh/cronbeat-7f3k9q</code> as the alert webhook. Anyone who knows the topic name can read it, so keep it random.</p><p>ntfy.sh limits anonymous messages per IP address, and CronBeat sends from shared cloud servers, so anonymous pushes can be rejected on busy days. Create a free ntfy.sh account, make an access token (Account → Access tokens), and add it to the URL: <code>https://ntfy.sh/cronbeat-7f3k9q?token=tk_…</code>. CronBeat sends the token as an Authorization header, so the limit applies to your own account.</p></details>
 <details><summary>Can I share a status page?</summary><p>On Pro, click <b>Create status page</b> in the dashboard. You get a private link that shows each job's state, its last 30 runs and success rate, refreshed every minute. It never shows ping keys or webhooks. Click <b>Turn off</b> to disable the link; creating it again gives a new address.</p></details>
+<details><summary>How does CronBeat compare to Healthchecks.io?</summary><p>The core checks are the same. CronBeat costs $5 a month for 100 checks where Healthchecks.io charges $20, and needs no sign-up; Healthchecks.io has email, SMS and phone alerts and team logins. See the <a href="/cronbeat/vs-healthchecks/">full comparison</a>, including when Healthchecks.io is the better pick.</p></details>
+<details><summary>Can I see why a job failed?</summary><p>Yes. Append the exit code to the ping URL (<code>/ping/KEY/0</code> is success, any other number is a failure) and POST the job's output as the request body. The last lines of the output are included in the failure alert, and the full output (up to 4,000 characters) is kept in the check's history.</p></details>
+<details><summary>How do I silence a check during maintenance?</summary><p>Click <b>Pause</b>. A paused check never alerts for missed runs. The next ping resumes it automatically, so you can't forget to turn it back on.</p></details>
 <details><summary>What happens if I stop paying for Pro?</summary><p>Your account returns to the Free plan within a day. Existing checks keep working; you just can't add more than 20.</p></details>
 <details><summary>What does the alert look like?</summary><p>A JSON POST with <code>text</code> (Slack), <code>content</code> (Discord), <code>check</code>, <code>status</code> (<code>down</code>, <code>up</code> or <code>slow</code>) and <code>last_ping</code> fields.</p></details>
 </div>
 </div></section>
 </main>
-<footer><div class="wrap">CronBeat by Brie Lab · <a href="/privacy.html">Privacy</a> · <a href="/shop/">More tools</a></div></footer>
+<footer><div class="wrap"><span>CronBeat</span><nav><a href="/cronbeat/how-to-monitor-cron-jobs/">Docs</a><a href="/cronbeat/vs-healthchecks/">vs Healthchecks.io</a><a href="https://github.com/marketplace/actions/cronbeat-heartbeat" rel="noopener">GitHub Action</a><a href="/privacy.html">Privacy</a></nav></div></footer>
 <script>
 var API="https://rtekfsmupinxncwigmnf.supabase.co/functions/v1/api";
 var KEY=null;try{KEY=localStorage.getItem("cronbeat_key")}catch(e){}
@@ -286,7 +371,7 @@ function req(path,opt){opt=opt||{};opt.headers=Object.assign({"content-type":"ap
  return fetch(API+path,opt).then(function(r){return r.json().then(function(j){if(!r.ok)throw j;return j})})}
 function save(k){KEY=k;try{localStorage.setItem("cronbeat_key",k)}catch(e){}}
 function ago(t){if(!t)return"never";var s=(Date.now()-new Date(t))/1000;if(s<60)return Math.round(s)+"s ago";if(s<3600)return Math.round(s/60)+"m ago";if(s<86400)return Math.round(s/3600)+"h ago";return Math.round(s/86400)+"d ago"}
-function per(s){var m={300:"5 min",900:"15 min",1800:"30 min",3600:"1 hour",21600:"6 hours",43200:"12 hours",86400:"1 day",604800:"1 week"};return m[s]||(s+"s")}
+function per(s){if(s%604800===0)return s/604800===1?"1 week":s/604800+" weeks";if(s%86400===0)return s/86400===1?"1 day":s/86400+" days";if(s%3600===0)return s/3600===1?"1 hour":s/3600+" hours";if(s%60===0)return s/60+" min";return s+"s"}
 function show(){if(!KEY){$("noacct").hidden=false;$("acct").hidden=true;return}$("noacct").hidden=true;$("acct").hidden=false;load()}
 var SPURL="https://yeogreenji.github.io/cronbeat/status/?s=";
 function sp(m){var pro=m.plan==="pro",on=pro&&m.status_slug;$("sptxt").innerHTML=on?'Status page: <a class="mono" target="_blank" rel="noopener" href="'+SPURL+m.status_slug+'">'+SPURL+m.status_slug+'</a>':pro?"Share a read-only status page of your checks. No keys are shown.":"Public status page for your team or clients is a Pro feature.";$("spon").textContent=pro?"Create status page":"See Pro";$("spon").hidden=!!on;$("spcopy").hidden=!on;$("spoff").hidden=!on;$("spon").onclick=pro?function(){req("/status-page",{method:"POST"}).then(load).catch(function(j){alertMsg((j&&j.error)||"Could not create the page.")})}:function(){var e=document.getElementById("procta");e&&e.scrollIntoView({behavior:"smooth",block:"center"})};$("spcopy").onclick=function(){navigator.clipboard&&navigator.clipboard.writeText(SPURL+m.status_slug);$("spcopy").textContent="Copied";setTimeout(function(){$("spcopy").textContent="Copy link"},1500)};$("spoff").onclick=function(){req("/status-page",{method:"DELETE"}).then(load)}}
@@ -294,8 +379,8 @@ function load(){$("msg").textContent="";
  req("/me").then(function(m){$("planlbl").textContent=(m.plan==="pro"?"Pro":"Free")+" plan";$("usage").textContent=m.checks+" / "+m.limit+" checks";$("licbox").hidden=m.plan==="pro";sp(m)}).catch(function(e){if(e&&e.error&&/account-key/.test(e.error)){$("msg").textContent="That account key was not found.";}});
  req("/checks").then(function(list){var ul=$("list");ul.innerHTML="";if(!list.length){ul.innerHTML='<li class="muted">No checks yet. Add your first one above.</li>';return}
   list.forEach(function(c){var li=document.createElement("li");var u=API+"/ping/"+c.ping_key;
-   li.innerHTML='<div class="row"><div><span class="pill '+esc(c.status)+'">'+esc(c.status)+'</span> <b>'+esc(c.name)+'</b></div><div class="keybox"><button class="btn ghost small" data-copy="'+esc(u)+'">Copy ping URL</button><button class="btn ghost small" data-copy="'+esc(c.ping_key)+'">Copy key</button><button class="btn ghost small" data-copy="'+esc('[![cronbeat]('+API+'/badge/'+c.id+'.svg)](https://yeogreenji.github.io/cronbeat/)')+'" title="Markdown status badge for your README">Copy badge</button><button class="btn ghost small" data-hist="'+esc(c.id)+'">History</button>'+(c.alert_webhook?'<button class="btn ghost small" data-test="'+esc(c.id)+'">Test alert</button>':'')+'<button class="btn ghost small" data-del="'+esc(c.id)+'">Delete</button></div></div>'+
-   '<div class="muted" style="font-size:.88rem">'+(c.schedule?'<code>'+esc(c.schedule)+'</code> '+esc(c.tz||'UTC'):'Every '+per(c.period_s))+' · grace '+per(c.grace_s)+' · last ping '+ago(c.last_ping)+(c.alert_webhook?' · alerts on':' · <span style="color:var(--warn)">no alert webhook</span>')+'</div>'+
+   li.innerHTML='<div class="row"><div><span class="pill '+esc(c.status)+'">'+esc(c.status)+'</span> <span class="cname">'+esc(c.name)+'</span></div><div class="acts"><button class="btn ghost small" data-copy="'+esc(u)+'">Copy ping URL</button><button class="btn ghost small" data-hist="'+esc(c.id)+'">History</button><details class="more"><summary>More</summary><div class="menu">'+(c.alert_webhook?'<button data-test="'+esc(c.id)+'">Send test alert</button>':'')+'<button data-pause="'+esc(c.id)+'" data-p="'+(c.status==="paused"?"0":"1")+'">'+(c.status==="paused"?"Resume":"Pause")+'</button><button data-copy="'+esc('[![cronbeat]('+API+'/badge/'+c.id+'.svg)](https://yeogreenji.github.io/cronbeat/)')+'">Copy README badge</button><button data-copy="'+esc(c.ping_key)+'">Copy ping key only</button><button class="danger" data-del="'+esc(c.id)+'">Delete check</button></div></details></div></div>'+
+   '<div class="cmeta">'+(c.schedule?'<code>'+esc(c.schedule)+'</code> '+esc(c.tz||'UTC'):'Every '+per(c.period_s))+' · grace '+per(c.grace_s)+' · last ping '+ago(c.last_ping)+(c.alert_webhook?' · alerts on':' · <span style="color:var(--down)">no alert webhook</span>')+'</div>'+
    '<code class="url">'+esc(u)+'</code><div class="hist" id="h_'+esc(c.id)+'" hidden></div>';ul.appendChild(li)})}).catch(function(){})}
 $("newacct").onclick=function(){req("/account",{method:"POST"}).then(function(j){save(j.account_key);show();$("keyshow").hidden=false;$("keyshow").textContent="Your account key (save it): "+j.account_key}).catch(function(){alertMsg("Could not create an account. Try again.")})};
 $("usekey").onclick=function(){var k=$("keyin").value.trim();if(k){save(k);show()}};
@@ -303,12 +388,12 @@ $("logout").onclick=function(){try{localStorage.removeItem("cronbeat_key")}catch
 $("showkey").onclick=function(){var p=$("keyshow");p.hidden=!p.hidden;p.textContent="Account key: "+KEY};
 function dur(ms){var s=Math.round(ms/1000);if(s<60)return s+"s";if(s<3600)return Math.floor(s/60)+"m "+(s%60)+"s";return Math.floor(s/3600)+"h "+Math.round(s%3600/60)+"m"}
 function hist(ev){if(!ev.length)return'<p class="muted">No pings yet. Send one to the ping URL to see run history here.</p>';
- var runs=[],open=null;ev.slice().reverse().forEach(function(e){if(e.kind==="start"){open=e;return}runs.push({at:e.at,ok:e.kind!=="fail",ms:open?new Date(e.at)-new Date(open.at):null});open=null});
+ var runs=[],open=null;ev.slice().reverse().forEach(function(e){if(e.kind==="start"){open=e;return}runs.push({at:e.at,ok:e.kind!=="fail",ms:open?new Date(e.at)-new Date(open.at):null,code:e.exit_code,body:e.body});open=null});
  runs.reverse();var ok=runs.filter(function(r){return r.ok}).length,d=runs.filter(function(r){return r.ms!=null&&r.ms>=0}).map(function(r){return r.ms});
  var avg=d.length?d.reduce(function(a,b){return a+b},0)/d.length:null,mx=d.length?Math.max.apply(null,d):null;
  var dots=runs.slice(0,30).reverse().map(function(r){return'<span title="'+esc(new Date(r.at).toLocaleString()+(r.ms!=null?" · "+dur(r.ms):""))+'" style="display:inline-block;width:9px;height:18px;margin-right:2px;border-radius:2px;background:'+(r.ok?"var(--accent-2)":"var(--down)")+'"></span>'}).join("");
  var sum=runs.length+" recent runs · "+(runs.length?Math.round(ok/runs.length*100):0)+"% succeeded"+(avg!=null?" · avg duration "+dur(avg)+" · longest "+dur(mx):" · send /start before the job to track duration");
- var rows=runs.slice(0,10).map(function(r){return"<tr><td>"+esc(new Date(r.at).toLocaleString())+"</td><td>"+(r.ok?"✓ success":"✗ failed")+"</td><td>"+(r.ms!=null&&r.ms>=0?dur(r.ms):"–")+"</td></tr>"}).join("");
+ var rows=runs.slice(0,10).map(function(r){return"<tr><td>"+esc(new Date(r.at).toLocaleString())+"</td><td>"+(r.ok?"✓ success":"✗ failed")+(r.code!=null?' <span class="mono">exit '+r.code+'</span>':"")+"</td><td>"+(r.ms!=null&&r.ms>=0?dur(r.ms):"–")+"</td></tr>"+(r.body?'<tr class="out"><td colspan="3"><details'+(r.ok?"":" open")+'><summary>Output</summary><pre class="mono">'+esc(r.body)+'</pre></details></td></tr>':"")}).join("");
  return'<div style="margin:8px 0 4px">'+dots+'</div><p class="muted" style="font-size:.85rem;margin:4px 0">'+sum+'</p><table style="font-size:.85rem;border-collapse:collapse;width:100%"><tr class="muted"><td>When</td><td>Result</td><td>Duration</td></tr>'+rows+'</table>'}
 (function(){var f=$("addform"),sel=$("tzsel"),here="UTC";try{here=Intl.DateTimeFormat().resolvedOptions().timeZone||"UTC"}catch(e){}
  var zs=["UTC"];try{zs=zs.concat(Intl.supportedValuesOf("timeZone"))}catch(e){zs.push(here)}
@@ -323,10 +408,11 @@ $("addform").onsubmit=function(e){e.preventDefault();var f=e.target;var cr=f.per
  req("/checks",{method:"POST",body:JSON.stringify(b)}).then(function(){f.reset();$("cronrow").hidden=true;load()}).catch(function(j){(j&&j.upgrade)?(alertMsg("Free plan limit reached (20 checks). Pro ($5/month) gives you 100: see Get Pro below, then paste your license key into Activate Pro."),document.getElementById("procta")&&document.getElementById("procta").scrollIntoView({behavior:"smooth",block:"center"})):alertMsg((j&&j.error)||"Could not add check.")})};
 $("list").onclick=function(e){var t=e.target;if(t.dataset.copy){navigator.clipboard&&navigator.clipboard.writeText(t.dataset.copy);t.textContent="Copied"}
  if(t.dataset.test){t.textContent="Sending…";req("/checks/"+t.dataset.test+"/test",{method:"POST"}).then(function(){t.textContent="Sent. Check your channel"}).catch(function(j){t.textContent="Test alert";var e=(j&&j.error)||"";alertMsg("Test alert failed. "+(/Telegram answered 401|Telegram answered 404/.test(e)?"Telegram rejected the bot token; copy it again from @BotFather.":/Telegram answered 400/.test(e)?"Telegram could not find that chat_id; send your bot a message first, then check getUpdates.":e||"Could not reach the webhook."))})}
+ if(t.dataset.pause){req("/checks/"+t.dataset.pause,{method:"PATCH",body:JSON.stringify({paused:t.dataset.p==="1"})}).then(load).catch(function(){alertMsg("Could not change the check.")});return}
  if(t.dataset.hist){var box=$("h_"+t.dataset.hist);if(!box.hidden){box.hidden=true;return}box.hidden=false;box.textContent="Loading…";req("/checks/"+t.dataset.hist+"/pings").then(function(ev){box.innerHTML=hist(ev)}).catch(function(){box.textContent="Could not load history."})}
- if(t.dataset.del){req("/checks/"+t.dataset.del,{method:"DELETE"}).then(load)}};
+ if(t.dataset.del){var li=t.closest("li"),nm=li&&li.querySelector(".cname");if(confirm("Delete "+(nm?nm.textContent:"this check")+" and its history?"))req("/checks/"+t.dataset.del,{method:"DELETE"}).then(load)}};
 $("licbtn").onclick=function(){req("/license",{method:"POST",body:JSON.stringify({license_key:$("licin").value.trim()})}).then(load).catch(function(j){alertMsg((j&&j.error)||"License not valid")})};
-show();setInterval(function(){if(KEY&&!document.hidden)load()},30000);
+show();setInterval(function(){if(KEY&&!document.hidden&&!document.querySelector(".hist:not([hidden]),details.more[open]"))load()},30000);
 </script>
 <script>
 fetch("https://rtekfsmupinxncwigmnf.supabase.co/functions/v1/api/status").then(function(r){return r.json()}).then(function(s){
