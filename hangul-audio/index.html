@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hangul Audio Companion: Hear Every Letter, Syllable and Word</title>
+<meta name="description" content="Tap any Korean letter, syllable or word to hear it, at normal or slow speed. Follows the 7-day Hangul Starter Workbook, with listening quizzes for the sounds learners mix up (가 카 까, 어 오) and a daily streak.">
+<link rel="canonical" href="https://yeogreenji.github.io/hangul-audio/">
+<meta property="og:title" content="Hangul Audio Companion">
+<meta property="og:description" content="Hear every Hangul letter, syllable and first word, then test your ear with a 10-question listening quiz.">
+<style>
+:root{--bg:#fafaf7;--fg:#1d1d1b;--muted:#5d5d58;--card:#fff;--line:#e4e2dc;--accent:#1f5fbf;--ok:#1d7a3e;--bad:#b3261e;--soft:#eef3fb}
+@media (prefers-color-scheme:dark){:root{--bg:#17181a;--fg:#ececea;--muted:#a3a39e;--card:#202124;--line:#34363a;--accent:#7fb0ff;--ok:#6fd08f;--bad:#ff8a80;--soft:#1f2a3a}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+main{max-width:820px;margin:0 auto;padding:20px 16px 56px}h1{font-size:1.6rem;margin:8px 0 4px}h2{font-size:1.2rem;margin:28px 0 8px}a{color:var(--accent)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:12px 0}
+.muted{color:var(--muted);font-size:.92rem}nav{font-size:.9rem}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:8px 0;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.seg button,.btn{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:999px;padding:6px 12px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--accent);color:#fff;border-color:var(--accent)}
+.btn.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.tabs a{text-decoration:none;font-size:.9rem;border:1px solid var(--line);border-radius:999px;padding:4px 10px;color:var(--fg)}
+.tabs a.done::after{content:" ✓";color:var(--ok)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.tile{font:inherit;text-align:left;background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:10px;padding:10px;cursor:pointer;display:flex;gap:10px;align-items:center}
+.tile:hover,.tile:focus-visible{border-color:var(--accent)}.tile.on{background:var(--soft);border-color:var(--accent)}
+.tile .k{font-size:1.9rem;font-weight:700;line-height:1;min-width:1.4em;text-align:center}.tile .r{font-weight:700}.tile .t{font-size:.8rem;color:var(--muted);line-height:1.35}
+.wrap{overflow-x:auto}.chart{border-collapse:collapse;width:100%}.chart td,.chart th{border:1px solid var(--line);text-align:center;padding:0}
+.chart th{padding:6px 4px;font-size:1rem}.chart small{display:block;font-size:.7rem;color:var(--muted);font-weight:400}
+.chart button{font:inherit;font-size:1.15rem;width:100%;min-width:2.4em;padding:7px 2px;border:0;background:transparent;color:var(--fg);cursor:pointer}.chart button:hover,.chart button.on{background:var(--soft)}
+.rowplay{font-size:.75rem!important;color:var(--accent)!important}
+.mark{margin-top:10px;font-size:.9rem}
+.quiz .q{font-size:1.05rem;margin:6px 0 10px}.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px}
+.opts button{font:inherit;font-size:1.4rem;padding:12px 6px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--fg);cursor:pointer}
+.opts button.small{font-size:1rem}.opts button.right{border-color:var(--ok);color:var(--ok);font-weight:700}.opts button.wrong{border-color:var(--bad);color:var(--bad)}
+.stats{display:flex;gap:16px;flex-wrap:wrap;font-size:.92rem}.stats b{font-size:1.1rem}
+.warn{border-left:4px solid var(--bad);padding:8px 12px;background:var(--card);display:none}
+.cta{border-left:4px solid var(--accent)}
+.feedback{min-height:1.6em;font-weight:600;margin-top:8px}
+@media print{.bar,.quiz,.cta,nav{display:none}}
+</style>
+</head>
+<body>
+<main>
+<nav><a href="/">Brie Lab</a> · <a href="/hangul-chart/">Hangul chart</a></nav>
+<h1>Hangul Audio Companion</h1>
+<p>Tap any letter, syllable or word to hear it. The pages follow the 7 days of the <a href="https://jihyunan.gumroad.com/l/hangul-starter-workbook?utm_source=site&amp;utm_medium=hangul-audio&amp;utm_campaign=companion">Hangul Starter Workbook</a>, so you can keep this open next to your printout: say it, hear it, write it.</p>
+<p id="warn" class="warn">Your browser has no Korean voice, so it can't play sounds. On Windows add Korean under Settings › Time &amp; language › Speech. On Android install Korean in Google speech services. Chrome, Edge and Safari on iPhone usually have one already.</p>
+
+<div class="bar">
+  <span class="seg" role="group" aria-label="Speed"><button id="spN" aria-pressed="true">Normal</button> <button id="spS" aria-pressed="false">Slow</button></span>
+  <span class="stats" id="streakBox"></span>
+</div>
+
+<div class="tabs" id="tabs"></div>
+
+<h2 id="d1">Day 1 · Basic vowels</h2>
+<p class="muted">A vowel is always written with the silent ㅇ in front, so you hear 아 for ㅏ.</p>
+<div class="tiles" data-set="d1"></div>
+<div class="mark"><label><input type="checkbox" data-day="d1"> I can say all of these</label></div>
+
+<h2 id="d2">Day 2 · Basic consonants</h2>
+<p class="muted">Each consonant plays with ㅏ (가, 나, 다 …), because a consonant on its own has no sound.</p>
+<div class="tiles" data-set="d2"></div>
+<div class="mark"><label><input type="checkbox" data-day="d2"> I can say all of these</label></div>
+
+<h2 id="d3">Day 3 · Tense consonants</h2>
+<div class="tiles" data-set="d3"></div>
+<div class="card"><b>Hear the difference: plain, breathy, tense.</b> This is the sound beginners mix up most, and paper can't teach it. Tap a row to hear all three in order.
+<div class="opts" id="pairs" style="margin-top:10px"></div></div>
+<div class="mark"><label><input type="checkbox" data-day="d3"> I can hear 가 / 카 / 까 apart</label></div>
+
+<h2 id="d4">Day 4 · Combined vowels</h2>
+<p class="muted">ㅐ and ㅔ sound the same in today's Seoul Korean, and so do ㅙ, ㅚ and ㅞ. You are not imagining it.</p>
+<div class="tiles" data-set="d4"></div>
+<div class="mark"><label><input type="checkbox" data-day="d4"> I can say all of these</label></div>
+
+<h2 id="d5">Day 5 · Syllable chart</h2>
+<p class="muted">Tap a block to hear it, or ▶ to hear the whole row (가 갸 거 겨 …).</p>
+<div class="card wrap"><table class="chart" id="chart"></table></div>
+<div class="mark"><label><input type="checkbox" data-day="d5"> I read every row aloud</label></div>
+
+<h2 id="d6">Day 6 · Final consonants (batchim)</h2>
+<p class="muted">Every final consonant ends in one of 7 sounds. Tap an example to hear where the word stops.</p>
+<div class="tiles" data-set="d6"></div>
+<div class="mark"><label><input type="checkbox" data-day="d6"> I can hear the 7 endings</label></div>
+
+<h2 id="d7">Day 7 · First words</h2>
+<div class="tiles" data-set="d7"></div>
+<div class="mark"><label><input type="checkbox" data-day="d7"> I can read all 30 words</label></div>
+
+<h2 id="quiz">Listening quiz</h2>
+<div class="card quiz">
+  <div class="seg" role="group" aria-label="Quiz type">
+    <button data-mode="letters" aria-pressed="true">Letters</button>
+    <button data-mode="tricky" aria-pressed="false">Tricky pairs</button>
+    <button data-mode="words" aria-pressed="false">Words</button>
+  </div>
+  <p class="q" id="qText">Press Start. You will hear a sound; pick what you heard. 10 questions.</p>
+  <div class="opts" id="qOpts"></div>
+  <div class="feedback" id="qFb" aria-live="polite"></div>
+  <p><button class="btn primary" id="qStart">Start</button> <button class="btn" id="qAgain" disabled>Play again ↻</button></p>
+  <p class="muted" id="qBest"></p>
+</div>
+
+<div class="card cta">
+  <b>Learning to write it too?</b> The <a href="https://jihyunan.gumroad.com/l/hangul-starter-workbook?utm_source=site&amp;utm_medium=hangul-audio&amp;utm_campaign=companion">Hangul Starter Workbook</a> is the printable half of this page: tracing grids for every letter, the same 7-day plan, quizzes with answers, A4 and US Letter. Not sure yet? Try the <a href="https://jihyunan.gumroad.com/l/free-hangul-sample?utm_source=site&amp;utm_medium=hangul-audio">free practice sheets</a>.
+</div>
+<p class="muted">Audio is your device's built-in Korean voice (text-to-speech), so it varies a little by device. Romanization follows the Revised Romanization of Korean. Your progress and streak are saved only in this browser.</p>
+</main>
+<script>
+const D={"d1": [["ㅏ", "a", "like 'a' in father", "아"], ["ㅑ", "ya", "like 'ya' in yacht", "야"], ["ㅓ", "eo", "like 'u' in up, mouth more open", "어"], ["ㅕ", "yeo", "like 'yu' in yummy", "여"], ["ㅗ", "o", "like 'o' in go, lips rounded, no glide", "오"], ["ㅛ", "yo", "like 'yo' in yoga", "요"], ["ㅜ", "u", "like 'oo' in moon", "우"], ["ㅠ", "yu", "like 'you'", "유"], ["ㅡ", "eu", "lips flat, tongue back; no English equivalent", "으"], ["ㅣ", "i", "like 'ee' in see", "이"]], "d2": [["ㄱ", "g / k", "between g and k; k at the end of a syllable", "가"], ["ㄴ", "n", "like n in no", "나"], ["ㄷ", "d / t", "between d and t; t at the end", "다"], ["ㄹ", "r / l", "light flap r between vowels; l at the end", "라"], ["ㅁ", "m", "like m in mom", "마"], ["ㅂ", "b / p", "between b and p; p at the end", "바"], ["ㅅ", "s", "like s in sun; sh before ㅣ", "사"], ["ㅇ", "silent / ng", "silent at the start; ng at the end", "아"], ["ㅈ", "j", "like j in jam, softer", "자"], ["ㅊ", "ch", "like ch in church, with a puff of air", "차"], ["ㅋ", "k", "strong k with a puff of air", "카"], ["ㅌ", "t", "strong t with a puff of air", "타"], ["ㅍ", "p", "strong p with a puff of air", "파"], ["ㅎ", "h", "like h in hat", "하"]], "d3": [["ㄲ", "kk", "tense k, no air: like k in skip", "까"], ["ㄸ", "tt", "tense t, no air: like t in stop", "따"], ["ㅃ", "pp", "tense p, no air: like p in spin", "빠"], ["ㅆ", "ss", "tense, sharp s", "싸"], ["ㅉ", "jj", "tense j, no air", "짜"]], "d4": [["ㅐ", "ae", "like 'e' in bed", "애"], ["ㅒ", "yae", "like 'ye' in yes", "얘"], ["ㅔ", "e", "like 'e' in bed (today sounds the same as ㅐ)", "에"], ["ㅖ", "ye", "like 'ye' in yes", "예"], ["ㅘ", "wa", "ㅗ+ㅏ: like 'wa' in wasp", "와"], ["ㅙ", "wae", "ㅗ+ㅐ: like 'we' in wet", "왜"], ["ㅚ", "oe", "ㅗ+ㅣ: today usually 'we' as in wet", "외"], ["ㅝ", "wo", "ㅜ+ㅓ: like 'wo' in wonder", "워"], ["ㅞ", "we", "ㅜ+ㅔ: like 'we' in wet", "웨"], ["ㅟ", "wi", "ㅜ+ㅣ: like 'wee'", "위"], ["ㅢ", "ui", "ㅡ+ㅣ: glide from eu to i", "의"]], "chartC": ["ㄱ", "ㄴ", "ㄷ", "ㄹ", "ㅁ", "ㅂ", "ㅅ", "ㅇ", "ㅈ", "ㅊ", "ㅋ", "ㅌ", "ㅍ", "ㅎ"], "chartV": [["ㅏ", "a"], ["ㅑ", "ya"], ["ㅓ", "eo"], ["ㅕ", "yeo"], ["ㅗ", "o"], ["ㅛ", "yo"], ["ㅜ", "u"], ["ㅠ", "yu"], ["ㅡ", "eu"], ["ㅣ", "i"]], "chart": [["가", "갸", "거", "겨", "고", "교", "구", "규", "그", "기"], ["나", "냐", "너", "녀", "노", "뇨", "누", "뉴", "느", "니"], ["다", "댜", "더", "뎌", "도", "됴", "두", "듀", "드", "디"], ["라", "랴", "러", "려", "로", "료", "루", "류", "르", "리"], ["마", "먀", "머", "며", "모", "묘", "무", "뮤", "므", "미"], ["바", "뱌", "버", "벼", "보", "뵤", "부", "뷰", "브", "비"], ["사", "샤", "서", "셔", "소", "쇼", "수", "슈", "스", "시"], ["아", "야", "어", "여", "오", "요", "우", "유", "으", "이"], ["자", "쟈", "저", "져", "조", "죠", "주", "쥬", "즈", "지"], ["차", "챠", "처", "쳐", "초", "쵸", "추", "츄", "츠", "치"], ["카", "캬", "커", "켜", "코", "쿄", "쿠", "큐", "크", "키"], ["타", "탸", "터", "텨", "토", "툐", "투", "튜", "트", "티"], ["파", "퍄", "퍼", "펴", "포", "표", "푸", "퓨", "프", "피"], ["하", "햐", "허", "혀", "호", "효", "후", "휴", "흐", "히"]], "d6": [["ㄱ", "k", "ㄱ ㅋ ㄲ", [["책", "chaek"], ["부엌", "bueok"]]], ["ㄴ", "n", "ㄴ", [["눈", "nun"], ["산", "san"]]], ["ㄷ", "t", "ㄷ ㅌ ㅅ ㅆ ㅈ ㅊ ㅎ", [["옷", "ot"], ["꽃", "kkot"], ["낮", "nat"]]], ["ㄹ", "l", "ㄹ", [["물", "mul"], ["말", "mal"]]], ["ㅁ", "m", "ㅁ", [["밤", "bam"], ["김", "gim"]]], ["ㅂ", "p", "ㅂ ㅍ", [["밥", "bap"], ["앞", "ap"]]], ["ㅇ", "ng", "ㅇ", [["강", "gang"], ["방", "bang"]]]], "d7": [["아이", "ai", "child"], ["우유", "uyu", "milk"], ["오이", "oi", "cucumber"], ["나무", "namu", "tree"], ["바다", "bada", "sea"], ["모자", "moja", "hat"], ["가방", "gabang", "bag"], ["사과", "sagwa", "apple"], ["학교", "hakgyo", "school"], ["친구", "chingu", "friend"], ["물", "mul", "water"], ["밥", "bap", "rice, meal"], ["김치", "gimchi", "kimchi"], ["한국", "hanguk", "Korea"], ["사랑", "sarang", "love"], ["커피", "keopi", "coffee"], ["노래", "norae", "song"], ["시계", "sigye", "clock, watch"], ["의자", "uija", "chair"], ["고양이", "goyangi", "cat"], ["강아지", "gangaji", "puppy"], ["엄마", "eomma", "mom"], ["아빠", "appa", "dad"], ["사람", "saram", "person"], ["눈", "nun", "eye; snow"], ["책", "chaek", "book"], ["꽃", "kkot", "flower"], ["빵", "ppang", "bread"], ["안녕하세요", "annyeonghaseyo", "hello"], ["감사합니다", "gamsahamnida", "thank you"]], "pairs": [["가", "카", "까"], ["다", "타", "따"], ["바", "파", "빠"], ["자", "차", "짜"], ["사", "싸", null]], "vpairs": [["어", "오"], ["우", "으"], ["여", "요"], ["애", "얘"], ["의", "이"], ["워", "와"]]};
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const store={get(k,d){try{const v=localStorage.getItem("ha:"+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem("ha:"+k,JSON.stringify(v))}catch(e){}}};
+let rate=store.get("rate",0.9),voice=null;
+function pickVoice(){const vs=speechSynthesis.getVoices().filter(v=>/^ko/i.test(v.lang));voice=vs.find(v=>/google|yuna|sora|heami|sunhi|natural/i.test(v.name))||vs[0]||null;$("#warn").style.display=(speechSynthesis.getVoices().length&&!voice)?"block":"none"}
+if("speechSynthesis" in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}else{$("#warn").style.display="block"}
+function say(text,el){if(!("speechSynthesis" in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang="ko-KR";if(voice)u.voice=voice;u.rate=rate;if(el){el.classList.add("on");u.onend=u.onerror=()=>el.classList.remove("on")}speechSynthesis.speak(u);tick()}
+function sayList(arr,el){if(!("speechSynthesis" in window))return;speechSynthesis.cancel();arr.forEach((t,i)=>{const u=new SpeechSynthesisUtterance(t);u.lang="ko-KR";if(voice)u.voice=voice;u.rate=rate;if(el&&i==arr.length-1)u.onend=()=>el.classList.remove("on");speechSynthesis.speak(u)});if(el)el.classList.add("on");tick()}
+function setRate(r){rate=r;store.set("rate",r);$("#spN").setAttribute("aria-pressed",r>0.7);$("#spS").setAttribute("aria-pressed",r<=0.7)}
+$("#spN").onclick=()=>setRate(0.9);$("#spS").onclick=()=>setRate(0.55);setRate(rate);
+// streak: days you used the page
+function today(){const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+let ticked=false;function tick(){if(ticked)return;ticked=true;const t=today(),last=store.get("last",null);let s=store.get("streak",0);if(last!==t){const y=new Date();y.setDate(y.getDate()-1);const ys=y.getFullYear()+"-"+String(y.getMonth()+1).padStart(2,"0")+"-"+String(y.getDate()).padStart(2,"0");s=(last===ys)?s+1:1;store.set("streak",s);store.set("last",t);store.set("best",Math.max(s,store.get("best",0)))}renderStreak()}
+function renderStreak(){const s=store.get("streak",0),last=store.get("last",null),alive=last===today();$("#streakBox").innerHTML=`<span>🔥 Streak <b>${alive||s==0?s:s}</b> day${s==1?"":"s"}${alive?"":" · listen today to keep it"}</span><span>Best <b>${store.get("best",0)}</b></span><span>Days done <b>${$$("[data-day]").filter(c=>c.checked).length}</b>/7</span>`}
+function tile(k,r,t,speak){const b=document.createElement("button");b.className="tile";b.type="button";b.innerHTML=`<span class="k" lang="ko">${k}</span><span><span class="r">${r}</span><br><span class="t">${t}</span></span>`;b.onclick=()=>say(speak,b);b.setAttribute("aria-label",`Play ${speak} (${r})`);return b}
+const sets={d1:D.d1.map(x=>tile(x[0],x[1],x[2]+" · "+x[3],x[3])),d2:D.d2.map(x=>tile(x[0],x[1],x[2]+" · "+x[3],x[3])),d3:D.d3.map(x=>tile(x[0],x[1],x[2]+" · "+x[3],x[3])),d4:D.d4.map(x=>tile(x[0],x[1],x[2]+" · "+x[3],x[3])),
+d6:D.d6.flatMap(x=>x[3].map(e=>tile(e[0],e[1],"ends in "+x[1]+" ("+x[2]+")",e[0]))),d7:D.d7.map(x=>tile(x[0],x[1],x[2],x[0]))};
+$$(".tiles").forEach(el=>sets[el.dataset.set].forEach(t=>el.appendChild(t)));
+$$("#d7 ~ .tiles .tile .k").forEach(k=>{if(k.textContent.length>2)k.style.fontSize="1.2rem"});
+// pairs
+D.pairs.forEach(p=>{const arr=p.filter(Boolean);const b=document.createElement("button");b.type="button";b.textContent=arr.join(" · ");b.onclick=()=>sayList(arr,b);$("#pairs").appendChild(b)});
+D.vpairs.forEach(p=>{const b=document.createElement("button");b.type="button";b.textContent=p.join(" · ");b.onclick=()=>sayList(p,b);$("#pairs").appendChild(b)});
+// chart
+{const t=$("#chart");let h="<tr><th></th>"+D.chartV.map(v=>`<th>${v[0]}<small>${v[1]}</small></th>`).join("")+"<th></th></tr>";D.chart.forEach((row,i)=>{h+=`<tr><th>${D.chartC[i]}</th>`+row.map(s=>`<td><button type="button" lang="ko">${s}</button></td>`).join("")+`<td><button type="button" class="rowplay" data-row="${i}" aria-label="Play row ${D.chartC[i]}">▶ row</button></td></tr>`});t.innerHTML=h;
+t.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.row!=null)sayList(D.chart[+b.dataset.row],b);else say(b.textContent,b)})}
+// day checkboxes + tabs
+const done=store.get("done",{});
+$("#tabs").innerHTML=["d1","d2","d3","d4","d5","d6","d7"].map((d,i)=>`<a href="#${d}" data-tab="${d}">Day ${i+1}</a>`).join("")+`<a href="#quiz">Quiz</a>`;
+$$("[data-day]").forEach(c=>{c.checked=!!done[c.dataset.day];c.onchange=()=>{done[c.dataset.day]=c.checked;store.set("done",done);syncTabs();renderStreak()}});
+function syncTabs(){$$("[data-tab]").forEach(a=>a.classList.toggle("done",!!done[a.dataset.tab]))}syncTabs();renderStreak();
+// quiz
+let mode="letters",qs=[],qi=0,score=0,cur=null;
+$$("[data-mode]").forEach(b=>b.onclick=()=>{mode=b.dataset.mode;$$("[data-mode]").forEach(x=>x.setAttribute("aria-pressed",x===b));showBest();$("#qOpts").innerHTML="";$("#qFb").textContent="";$("#qText").textContent="Press Start. 10 questions.";$("#qAgain").disabled=true});
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function bank(){if(mode==="letters"){const pools=[D.d1.map(x=>x[3]),D.d2.map(x=>x[3]),D.d3.map(x=>x[3]),D.d4.map(x=>x[3]).filter(s=>!["에","예","왜","외","웨"].includes(s))];return shuf(pools.flat()).slice(0,10).map(a=>{const pool=pools.find(p=>p.includes(a));return{a,opts:shuf([a,...shuf(pool.filter(x=>x!==a)).slice(0,3)])}})}
+if(mode==="tricky"){const groups=[...D.pairs.map(p=>p.filter(Boolean)),...D.vpairs];const out=[];for(let i=0;i<10;i++){const g=groups[Math.floor(Math.random()*groups.length)];out.push({a:g[Math.floor(Math.random()*g.length)],opts:g.slice()})}return out}
+const W=D.d7;return shuf(W).slice(0,10).map(w=>({a:w[0],label:w[2],opts:shuf([w,...shuf(W.filter(x=>x!==w)).slice(0,3)]).map(x=>x[2]),ans:w[2]}))}
+function showBest(){const b=store.get("qbest:"+mode,null);$("#qBest").textContent=b==null?"":`Your best in this quiz: ${b}/10 · played ${store.get("qplays:"+mode,0)} time(s)`}showBest();
+function ask(){cur=qs[qi];$("#qFb").textContent="";$("#qText").textContent=`Question ${qi+1} of 10 · score ${score}. Listen, then pick.`;const o=$("#qOpts");o.innerHTML="";const isW=mode==="words";cur.opts.forEach(v=>{const b=document.createElement("button");b.type="button";b.textContent=v;if(isW)b.className="small";else b.lang="ko";b.onclick=()=>answer(b,v);o.appendChild(b)});say(cur.a);$("#qAgain").disabled=false}
+function answer(b,v){if(cur.done)return;cur.done=true;const ok=(mode==="words"?v===cur.ans:v===cur.a);if(ok)score++;$$("#qOpts button").forEach(x=>{if(x.textContent===(mode==="words"?cur.ans:cur.a))x.classList.add("right")});if(!ok)b.classList.add("wrong");$("#qFb").textContent=ok?"Correct":`It was ${cur.a}${mode==="words"?" ("+cur.ans+")":""}`;$("#qFb").style.color=ok?"var(--ok)":"var(--bad)";setTimeout(()=>{qi++;qi<10?ask():finish()},ok?800:1600)}
+function finish(){const best=Math.max(score,store.get("qbest:"+mode,0));store.set("qbest:"+mode,best);store.set("qplays:"+mode,store.get("qplays:"+mode,0)+1);$("#qOpts").innerHTML="";$("#qText").textContent=`Done: ${score}/10.`+(score>=9?" Your ear is ready for the next set.":score>=6?" Good. Replay the tiles you missed, then try again.":" Go back to the tiles for this day and listen a few times at Slow speed.");$("#qFb").textContent="";$("#qAgain").disabled=true;$("#qStart").textContent="Try again";showBest()}
+$("#qStart").onclick=()=>{qs=bank();qi=0;score=0;ask()};$("#qAgain").onclick=()=>cur&&say(cur.a);
+</script>
+</body>
+</html>
