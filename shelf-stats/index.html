@@ -4,67 +4,182 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Shelf Stats: Free Reading Stats from Your Goodreads Export (Year in Books)</title>
-<meta name="description" content="Upload your Goodreads or StoryGraph CSV and see books and pages per year, ratings, top authors, monthly pace and a shareable Year in Books card. Private: runs in your browser.">
+<meta name="description" content="Drop your Goodreads or StoryGraph CSV and see every book you read as a cover shelf, month by month, plus pages, ratings, top authors and a shareable Year in Books card. Private: runs in your browser.">
 <link rel="canonical" href="https://yeogreenji.github.io/shelf-stats/">
-<meta property="og:title" content="Shelf Stats: your reading stats from a Goodreads export">
-<meta property="og:description" content="Books per year, pages, ratings, top authors and a Year in Books card. No sign-up.">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Shelf Stats","applicationCategory":"LifestyleApplication","operatingSystem":"Any","offers":[{"@type":"Offer","price":"0","priceCurrency":"USD"},{"@type":"Offer","price":"4","priceCurrency":"USD","name":"Card Pack (one-time)"}]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I export my Goodreads library?","acceptedAnswer":{"@type":"Answer","text":"On Goodreads go to My Books, then Import and export, then Export Library. Download the CSV and drop it here."}},{"@type":"Question","name":"Is my reading data uploaded?","acceptedAnswer":{"@type":"Answer","text":"No. The CSV is read in your browser and saved only in this browser."}}]}</script>
+<meta property="og:title" content="Shelf Stats: every book you read, on one shelf">
+<meta property="og:description" content="Your Goodreads export as a cover shelf, month by month. Pages, ratings, top authors and a Year in Books card. No sign-up.">
 <meta property="og:image" content="https://yeogreenji.github.io/shelf-stats/pin.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Shelf Stats","applicationCategory":"LifestyleApplication","operatingSystem":"Any","offers":[{"@type":"Offer","price":"0","priceCurrency":"USD"},{"@type":"Offer","price":"4","priceCurrency":"USD","name":"Card Pack (one-time)"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I export my Goodreads library?","acceptedAnswer":{"@type":"Answer","text":"On Goodreads go to My Books, then Import and export, then Export Library. Download the CSV and drop it here."}},{"@type":"Question","name":"Is my reading data uploaded?","acceptedAnswer":{"@type":"Answer","text":"No. The CSV is read in your browser and saved only in this browser. Covers are looked up by ISBN from Open Library."}}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#faf9fc;--fg:#1f1c26;--muted:#5e5a68;--card:#fff;--line:#e5e1ec;--accent:#5b4a8b;--soft:#f1edf8;--bar:#8a74c9}
-@media (prefers-color-scheme:dark){:root{--bg:#16141b;--fg:#ecebf0;--muted:#a7a2b3;--card:#1f1c26;--line:#36323f;--accent:#b6a4ef;--soft:#26222f;--bar:#9d88e0}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
-main{max-width:860px;margin:0 auto;padding:20px 16px 56px}h1{font-size:1.7rem;line-height:1.25;margin:6px 0}h2{font-size:1.15rem;margin:1.6rem 0 .4rem}
-a{color:var(--accent)}.muted{color:var(--muted);font-size:.92rem}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:14px 0}
-.drop{border:2px dashed var(--line);border-radius:12px;padding:22px;text-align:center;cursor:pointer}.drop.on{border-color:var(--accent);background:var(--soft)}
-.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.kpis div{background:var(--soft);border-radius:10px;padding:10px}.kpis b{display:block;font-size:1.5rem;color:var(--accent)}
-@media (max-width:600px){.kpis{grid-template-columns:1fr 1fr}}
-canvas{width:100%;height:auto;display:block}
-button,select,input{font:inherit;padding:8px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--fg)}
-button.primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
-.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;font-size:.94rem}
+:root{--bg:#f7f6f2;--paper:#fffefb;--ink:#17150f;--muted:#6d6a61;--line:#e2ded3;--ox:#8c2232;--ox-soft:#f3e3e3;--shelf:#c9b89a;--shadow:0 1px 0 rgba(0,0,0,.04),0 8px 20px -12px rgba(23,21,15,.35)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121110;--paper:#1b1a17;--ink:#efece4;--muted:#a19d92;--line:#2e2c27;--ox:#e07a86;--ox-soft:#2b1b1d;--shelf:#4a4234}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;overflow-x:hidden;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans",system-ui,sans-serif}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:18px 0;font-size:14px}
+nav .brand{font:600 19px/1 Fraunces,serif;letter-spacing:-.01em;text-decoration:none}
+nav .brand i{font-style:normal;color:var(--ox)}
+nav .links a{margin-left:20px;color:var(--muted);text-decoration:none}nav .links a:hover{color:var(--ink)}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:56px;align-items:center;padding:36px 0 56px}
+h1{font:800 clamp(40px,5.6vw,72px)/.98 Fraunces,serif;letter-spacing:-.035em;margin:0 0 22px}
+h1 em{font-style:italic;font-weight:400;color:var(--ox)}
+.lede{font-size:18px;color:var(--muted);max-width:30em;margin:0 0 28px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.btn{font:500 15px/1 "IBM Plex Sans",sans-serif;padding:14px 20px;border-radius:999px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn:focus-visible{outline:2px solid var(--ox);outline-offset:3px}
+.how{font-size:13px;color:var(--muted);margin-top:18px;max-width:34em}
+.how code{font:12px "IBM Plex Mono",monospace;background:var(--paper);border:1px solid var(--line);padding:1px 5px;border-radius:4px}
+.drop-hint{margin-top:10px;font-size:13px;color:var(--muted)}
+body.dragging::after{content:"Drop your CSV anywhere";position:fixed;inset:12px;border:2px dashed var(--ox);border-radius:18px;display:grid;place-items:center;font:600 28px Fraunces,serif;color:var(--ox);background:color-mix(in srgb,var(--bg) 85%,transparent);z-index:9}
+/* hero shelf */
+.stage{position:relative}
+.wall{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;transform:rotate(-2deg)}
+.wall .cv{aspect-ratio:2/3}
+.stage .tag{position:absolute;right:-6px;bottom:-22px;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 16px;box-shadow:var(--shadow);font-size:13px;color:var(--muted)}
+.stage .tag b{display:block;font:800 30px/1 Fraunces,serif;color:var(--ink)}
+/* covers */
+.cv{position:relative;border-radius:3px 5px 5px 3px;overflow:hidden;background:var(--c,#555);box-shadow:var(--shadow)}
+.cv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .4s}
+.cv img.ok{opacity:1}
+.cv::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6%;background:linear-gradient(90deg,rgba(0,0,0,.25),rgba(255,255,255,.08));z-index:2}
+.cv .t{position:absolute;inset:12% 10% auto 14%;font:600 clamp(9px,1.1vw,14px)/1.15 Fraunces,serif;color:#fff;text-wrap:balance}
+.cv .a{position:absolute;left:14%;right:10%;bottom:8%;font:500 clamp(7px,.75vw,10px)/1.2 "IBM Plex Sans",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.75)}
+/* results */
+section.res{border-top:1px solid var(--line);padding:44px 0}
+.res-head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:28px}
+.res-head h2{font:800 clamp(28px,3.4vw,40px)/1.05 Fraunces,serif;letter-spacing:-.02em;margin:0}
+.res-head .src{font-size:13px;color:var(--muted)}
+.res-head .src b{color:var(--ox);font-weight:600}
+.controls{display:flex;gap:14px;flex-wrap:wrap;align-items:center;font-size:14px;color:var(--muted)}
+select,input{font:inherit;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+.nums{display:grid;grid-template-columns:repeat(5,1fr);border-top:2px solid var(--ink);border-bottom:1px solid var(--line);margin-bottom:44px}
+.nums>div{padding:18px 16px 20px 0}
+.nums>div+div{padding-left:18px;border-left:1px solid var(--line)}
+.nums b{display:block;font:800 clamp(30px,3.6vw,48px)/1 Fraunces,serif;letter-spacing:-.02em;margin-bottom:6px;font-variant-numeric:lining-nums}
+.nums span{font-size:13px;color:var(--muted)}
+.nums .bar{height:4px;background:var(--line);border-radius:2px;margin-top:10px;overflow:hidden}.nums .bar i{display:block;height:100%;background:var(--ox)}
+h3{font:600 22px/1.2 Fraunces,serif;margin:0 0 4px}
+.sub{font-size:14px;color:var(--muted);margin:0 0 18px}
+.timeline{display:grid;gap:0;margin-bottom:48px}
+.mrow{display:grid;grid-template-columns:72px 1fr;align-items:end;gap:16px;padding:14px 0 0}
+.mrow .m{font:500 12px "IBM Plex Mono",monospace;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;padding-bottom:12px}
+.mrow .m b{display:block;font:800 22px/1 Fraunces,serif;color:var(--ink);letter-spacing:0}
+.mrow .books{display:flex;gap:8px;align-items:flex-end;padding:0 0 0 4px;border-bottom:6px solid var(--shelf);min-height:72px;flex-wrap:wrap}
+.mrow .books .cv{width:52px;aspect-ratio:2/3;margin-bottom:-1px;cursor:default}
+.mrow .books .cv .t{font-size:7px}.mrow .books .cv .a{display:none}
+.mrow .books .empty{font-size:12px;color:var(--muted);padding:0 0 10px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-bottom:48px}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:22px}
+canvas.chart{width:100%;height:auto;display:block}
+.alist{list-style:none;margin:0;padding:0}
+.alist li{display:grid;grid-template-columns:28px 1fr auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.alist li:last-child{border:0}
+.alist .n{font:600 13px "IBM Plex Mono",monospace;color:var(--muted)}
+.alist .c{font:500 13px "IBM Plex Mono",monospace;color:var(--muted)}
+.ext{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.ext .x{display:grid;grid-template-columns:64px 1fr;gap:14px;align-items:center}
+.ext .x .cv{width:64px;aspect-ratio:2/3}
+.ext .x small{display:block;font:500 11px "IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.08em;color:var(--ox)}
+.ext .x strong{font:600 16px/1.2 Fraunces,serif;display:block}
+.ext .x span{font-size:13px;color:var(--muted)}
+.cardzone{display:grid;grid-template-columns:320px 1fr;gap:44px;align-items:start}
+#c-card{width:100%;border-radius:14px;box-shadow:var(--shadow);display:block}
+.themes{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 18px}
+.themes button{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);cursor:pointer;position:relative;padding:0}
+.themes button.on{border-color:var(--ink);box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--ink)}
+.themes button .lk{position:absolute;right:-4px;bottom:-4px;width:18px;height:18px;border-radius:50%;background:var(--ink);color:var(--bg);font-size:10px;display:grid;place-items:center}
+.price{border:1px solid var(--line);background:var(--paper);border-radius:14px;padding:20px;margin-top:22px}
+.price h4{font:600 20px Fraunces,serif;margin:0 0 6px}.price p{margin:0 0 12px;font-size:14px;color:var(--muted)}
+.price .row{display:flex;gap:8px;flex-wrap:wrap}
+.price input{flex:1;min-width:200px}
 .lock{opacity:.55}
+.faq{border-top:1px solid var(--line);padding:44px 0 70px;display:grid;grid-template-columns:1fr 2fr;gap:40px}
+.faq h2{font:800 34px/1 Fraunces,serif;margin:0}
+.faq details{border-bottom:1px solid var(--line);padding:14px 0}
+.faq summary{cursor:pointer;font-weight:500}
+.faq p{color:var(--muted);margin:10px 0 0}
+footer{font-size:13px;color:var(--muted);padding:24px 0 40px;border-top:1px solid var(--line)}
+footer a{margin-right:16px}
+#status{font-size:13px;color:var(--ox)}
+@media (max-width:900px){.hero{grid-template-columns:1fr;gap:40px;padding-top:12px}.wall{grid-template-columns:repeat(5,1fr)}.wall .cv:nth-child(n+16){display:none}.nums{grid-template-columns:repeat(2,1fr)}.nums>div{border-left:0!important;padding-left:0!important;border-bottom:1px solid var(--line)}.grid2,.cardzone,.faq{grid-template-columns:1fr}.ext{grid-template-columns:1fr}nav .links a:not(:last-child){display:none}}
+@media (max-width:520px){.wrap{padding:0 16px}.mrow{grid-template-columns:48px 1fr;gap:10px}.mrow .books .cv{width:40px}.cardzone{gap:24px}}
 </style>
 </head>
 <body>
-<main>
-<p class="muted"><a href="/">Brie Lab</a> · <a href="/reading-tracker/">free reading tracker</a> · <a href="/reading-challenge-2027/">2027 reading challenge</a> · <a href="/reading-wrapped/">Reading Wrapped</a></p>
-<h1>Shelf Stats: your reading stats from a Goodreads export</h1>
-<p>Drop your Goodreads (or StoryGraph) CSV and see how much you really read: books and pages per year, monthly pace, ratings, top authors, and a <b>Year in Books</b> card you can share. Nothing is uploaded.</p>
+<div class="wrap">
+<nav><a class="brand" href="/shelf-stats/">Shelf<i>.</i>Stats</a><div class="links"><a href="#shelf">Your shelf</a><a href="#card">Year in Books</a><a href="#faq">FAQ</a><a href="/">Brie Lab</a></div></nav>
 
-<div class="card">
-<div id="drop" class="drop" tabindex="0">📚 <b>Drop your CSV here</b> or click to choose<br><span class="muted">Goodreads: My Books → Import and export → Export Library. StoryGraph: Manage account → Export StoryGraph library.</span></div>
+<header class="hero">
+<div>
+<h1>Every book you read, <em>on one shelf.</em></h1>
+<p class="lede">Drop your Goodreads or StoryGraph export. See your year as real covers, month by month, with pages, ratings, your most-read authors and a card worth posting.</p>
+<div class="cta"><button class="btn" id="pick">Open my export (.csv)</button><a class="btn ghost" href="#shelf">See an example</a></div>
+<p class="drop-hint">Or drag the file anywhere on this page. Nothing is uploaded.</p>
+<p class="how">Goodreads: <code>My Books → Import and export → Export Library</code><br>StoryGraph: <code>Manage account → Export StoryGraph library</code></p>
+<span id="status" role="status"></span>
 <input id="file" type="file" accept=".csv,text/csv" hidden>
-<div class="row" style="margin-top:10px"><button id="demo">Try with sample data</button><span id="status" class="muted"></span></div>
+</div>
+<div class="stage" aria-hidden="true"><div class="wall" id="wall"></div><div class="tag"><b id="tag-n">45</b>books on the example shelf</div></div>
+</header>
 </div>
 
-<section id="out" hidden>
-<div class="row"><label>Year <select id="year"></select></label><label>Goal <input id="goal" type="number" min="1" value="24" style="width:90px"> books</label></div>
-<div class="kpis" style="margin-top:12px"><div>Books<b id="k-books">0</b></div><div>Pages<b id="k-pages">0</b></div><div>Avg rating<b id="k-rate">–</b></div><div>Goal<b id="k-goal">0%</b></div></div>
-<h2>Books per month</h2><div class="card"><canvas id="c-month" width="800" height="260"></canvas></div>
-<h2>Books per year</h2><div class="card"><canvas id="c-year" width="800" height="240"></canvas></div>
-<h2>Your ratings</h2><div class="card"><canvas id="c-rate" width="800" height="200"></canvas></div>
-<h2>Top authors</h2><div class="card"><table id="authors"></table></div>
-<h2>Longest and shortest</h2><div class="card"><table id="extremes"></table></div>
-<h2>Year in Books card</h2>
-<div class="card"><p class="muted">Pick a theme and a size. Midnight is free (small watermark). The <b>Card Pack</b> ($4, one-time) unlocks all 6 themes, removes the watermark and adds year-vs-year compare.</p><div id="themes" class="row" style="gap:6px;flex-wrap:wrap"></div><div class="row" style="margin:8px 0"><label>Size <select id="fmt"><option value="story">Story / Pin 1080×1920</option><option value="post">Instagram post 1080×1350</option></select></label></div><canvas id="c-card" width="1080" height="1920" style="max-width:300px;border-radius:12px;border:1px solid var(--line)"></canvas>
-<div class="row" style="margin-top:10px"><button id="save" class="primary">⬇ Save card</button></div></div>
-<h2>Card Pack <span class="muted">($4, one-time)</span></h2>
-<div class="card"><p>All 6 card themes (Midnight, Paper, Sunset, Forest, Mint, Noir), Story and Instagram sizes, no watermark, and a side-by-side compare of any two years. Pay once, keep it. <span id="buy"></span></p>
-<div class="row"><input id="lic" placeholder="Card Pack licence key" style="flex:1;min-width:220px"><button id="activate">Activate</button><span id="licmsg" class="muted"></span></div>
-<div id="pro" class="lock" style="margin-top:10px"><label>Compare <select id="y2"></select></label> <span id="cmp" class="muted">Unlock Pro to compare years.</span></div></div>
-</section>
+<section class="res" id="shelf"><div class="wrap">
+<div class="res-head"><div><h2 id="res-title">The shelf</h2><div class="src" id="src">Showing an <b>example library</b> of 45 classics. Open your export to see yours.</div></div>
+<div class="controls"><label>Year <select id="year"></select></label><label>Goal <input id="goal" type="number" min="1" value="24" style="width:76px"> books</label></div></div>
 
-<h2>FAQ</h2>
-<p><b>Is my data private?</b> Yes. Your CSV is read in this browser only and remembered on this device.</p>
-<p><b>Why are some books missing a date?</b> Goodreads only exports a "Date Read" if you set one. Books on your read shelf without a date are counted in totals, not in monthly charts.</p>
-<p><b>Want a spreadsheet instead?</b> The <a href="/reading-tracker/">free reading tracker for Google Sheets</a> does the same for new books.</p>
-<section style="margin-top:2rem"><h2>Save it for later</h2>
-<p><img src="pin.png" alt="Shelf Stats: your Goodreads reading stats and Year in Books card" width="500" height="750" loading="lazy" style="max-width:48%;height:auto"> <img src="pin-2.png" alt="Free Goodreads CSV reading stats, no signup" width="500" height="750" loading="lazy" style="max-width:48%;height:auto"></p></section>
-</main>
+<div class="nums">
+<div><b id="k-books">0</b><span>books read</span></div>
+<div><b id="k-pages">0</b><span>pages turned</span></div>
+<div><b id="k-day">0</b><span>pages a day</span></div>
+<div><b id="k-rate">–</b><span>average rating</span></div>
+<div><b id="k-goal">0%</b><span>of your goal</span><div class="bar"><i id="k-goalbar" style="width:0"></i></div></div>
+</div>
+
+<h3>Month by month</h3><p class="sub">Each shelf is one month. Covers come from Open Library by ISBN.</p>
+<div class="timeline" id="timeline"></div>
+
+<div class="grid2">
+<div class="panel"><h3>Books per year</h3><p class="sub" id="yr-note"></p><canvas class="chart" id="c-year" width="760" height="300"></canvas></div>
+<div class="panel"><h3>How you rated them</h3><p class="sub" id="rt-note"></p><canvas class="chart" id="c-rate" width="760" height="300"></canvas></div>
+</div>
+
+<div class="grid2">
+<div><h3>Most-read authors</h3><p class="sub">Who you kept coming back to.</p><ol class="alist" id="authors"></ol></div>
+<div><h3>Longest and shortest</h3><p class="sub">The doorstopper and the quick one.</p><div class="ext" id="extremes"></div></div>
+</div>
+
+<div id="card" class="cardzone">
+<canvas id="c-card" width="1080" height="1920"></canvas>
+<div>
+<h3>Your Year in Books card</h3><p class="sub">Your covers, your numbers, sized for Stories and Pinterest (1080×1920) or an Instagram post (1080×1350).</p>
+<div class="controls"><label>Size <select id="fmt"><option value="story">Story / Pin 1080×1920</option><option value="post">Instagram post 1080×1350</option></select></label></div>
+<div class="themes" id="themes"></div>
+<button class="btn" id="save">Save card as PNG</button>
+<div class="price">
+<h4>Card Pack · $4 once</h4>
+<p>All 6 themes, no watermark, and a side-by-side compare of any two years. Pay once, keep it. <span id="buy"></span></p>
+<div class="row"><input id="lic" placeholder="Card Pack licence key"><button class="btn ghost" id="activate">Activate</button></div>
+<p id="licmsg" style="margin:10px 0 0"></p>
+<div id="pro" class="lock" style="margin-top:12px;font-size:14px"><label>Compare with <select id="y2"></select></label> <span id="cmp" style="color:var(--muted)">Unlock the Card Pack to compare years.</span></div>
+</div>
+</div>
+</div>
+</div></section>
+
+<div class="wrap">
+<section class="faq" id="faq"><h2>Questions</h2><div>
+<details><summary>Is my reading data uploaded?</summary><p>No. Your CSV is read in this browser and remembered only on this device. To show covers, the page asks Open Library for each book's cover by ISBN, the same way a library catalogue would.</p></details>
+<details><summary>Why are some books missing from the monthly shelves?</summary><p>Goodreads only exports a "Date Read" if you set one. Books without a date still count in all-time totals.</p></details>
+<details><summary>Some covers are plain colour blocks. Why?</summary><p>That book has no ISBN in your export, or Open Library has no cover for it. The block keeps the title and author so the shelf still reads well.</p></details>
+<details><summary>Can I track new books in a spreadsheet instead?</summary><p>Yes. The <a href="/reading-tracker/">free reading tracker for Google Sheets</a> does the same for books you add by hand.</p></details>
+</div></section>
+<footer><a href="/">Brie Lab</a><a href="/reading-tracker/">Reading tracker</a><a href="/reading-challenge-2027/">2027 reading challenge</a><a href="/reading-wrapped/">Reading Wrapped</a><span>Covers: Open Library.</span></footer>
+</div>
 <script src="app.js"></script>
 </body>
 </html>
