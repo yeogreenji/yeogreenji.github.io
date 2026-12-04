@@ -219,6 +219,7 @@ function build(scriptText, forExport) {
   scenes.forEach((s, k) => {
     s.iconPaths = s.kind === 'title' || s.emoji ? [] : iconPaths(s.icon, 40 + k * 13, theme);
     s.underline = roughPaths(gen.line(300, 0, 780, 6, {seed: 99 + k, roughness: 2, stroke: theme.accent, strokeWidth: 8}));
+    if (s.kind === 'number') s.ring = roughPaths(gen.ellipse(540, 1060, 760, 250, {seed: 21 + k, roughness: 2.2, stroke: theme.accent, strokeWidth: 7}));
     if (!(s.kind === 'title' || s.emoji)) { const o = {seed: 7 + k * 5, roughness: 1.6, stroke: theme.accent, strokeWidth: 9}, side = k % 2 ? 1 : -1;
       s.marks = [...roughPaths(gen.line(side * 330, -250, side * 390, -300, o)), ...roughPaths(gen.line(side * 350, -190, side * 425, -195, o)), ...roughPaths(gen.line(side * 330, -130, side * 390, -90, o)),
         ...roughPaths(gen.line(-side * 360, 230, -side * 300, 250, o))]; }
@@ -262,7 +263,7 @@ function frame(T) {
       if (s.kind === 'number') {
         const n = s.num, v = n.val * ease(lt / Math.min(1.4, s.dur * .6));
         const txt = n.pre + v.toLocaleString('en-US', {minimumFractionDigits: n.dec, maximumFractionDigits: n.dec}) + n.suf;
-        ctx.font = '700 230px Caveat'; ctx.fillStyle = theme.accent; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic'; ctx.fillText(txt, DW / 2, 1130);
+        ctx.font = '700 230px Caveat'; ctx.fillStyle = theme.accent; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic'; ctx.fillText(txt, DW / 2, 1130); if (s.ring) drawProgressive(s.ring, Math.min(1, Math.max(0, (lt - Math.min(1.4, s.dur * .6)) / .5)), theme.accent, 7);
         if (n.rest) { const font = '400 84px Patrick', lines = wrap(n.rest, font, 900); writeText(lines, DW / 2, 1290, 100, font, theme.ink, theme.accent, Math.min(1, Math.max(0, (lt - .4) / (s.dur * .5)))); }
       } else {
         const big = s.text.replace(/\*/g, '').length < 40, font = big ? '700 128px Caveat' : '400 86px Patrick', lh = big ? 140 : 104;
