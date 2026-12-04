@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Job status</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Live status of scheduled jobs, monitored by CronBeat.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f5f45'/%3E%3Cpath d='M5 17h6l3-7 4 13 3-6h6' stroke='white' stroke-width='2.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f4ef;--fg:#16181a;--muted:#5b5f62;--card:#fff;--line:#dedad1;--line2:#ebe8e1;--ok:#2f7d5b;--down:#b3402a;--empty:#d9d5cc}
+@media (prefers-color-scheme:dark){:root{--bg:#101312;--fg:#e9ece9;--muted:#9aa29d;--card:#171b19;--line:#2a302d;--line2:#222825;--ok:#6fc79c;--down:#ef8a6f;--empty:#2c322f}}
+[hidden]{display:none!important}*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 "IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:820px;margin:0 auto;padding:0 20px}
+header{padding:48px 0 24px}
+h1{font-size:clamp(1.6rem,3.6vw,2.2rem);letter-spacing:-.02em;margin:0 0 6px;line-height:1.15}
+.sum{display:flex;align-items:center;gap:10px;margin:22px 0 0;padding:16px 18px;border-radius:8px;background:var(--card);border:1px solid var(--line);font-weight:600}
+.sum.bad{border-color:color-mix(in srgb,var(--down) 45%,var(--line))}
+.dot{flex:none;width:10px;height:10px;border-radius:50%;background:var(--ok)}.dot.down{background:var(--down)}.dot.new{background:var(--empty)}
+.muted{color:var(--muted)}
+ul{list-style:none;margin:16px 0 0;padding:0;border:1px solid var(--line);border-radius:8px;background:var(--card);overflow:hidden}
+li{padding:16px 18px;border-top:1px solid var(--line2)}li:first-child{border-top:0}
+.top{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+.nm{display:flex;align-items:center;gap:10px;font:500 .95rem "IBM Plex Mono",ui-monospace,monospace;min-width:0;overflow-wrap:anywhere}
+.st{font:600 .72rem/1 "IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.05em;color:var(--ok)}.st.down{color:var(--down)}.st.new{color:var(--muted)}
+.strip{display:flex;gap:2px;margin:12px 0 6px;height:26px}
+.strip i{flex:1;border-radius:2px;background:var(--ok);opacity:.85}.strip i.f{background:var(--down);opacity:1}.strip i.e{background:var(--empty);opacity:1}
+.meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:.82rem;color:var(--muted)}
+footer{padding:28px 0 48px;font-size:.85rem;color:var(--muted)}
+footer a{color:inherit}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><h1 id="title">Job status</h1><p class="muted" id="sub" style="margin:0">Scheduled jobs and their last 30 runs. Updates every minute.</p>
+<div class="sum" id="sum" hidden><span class="dot" id="sumdot"></span><span id="sumtxt"></span></div></header>
+<main><p class="muted" id="msg">Loading…</p><ul id="list" hidden></ul></main>
+<footer>Monitored by <a href="https://yeogreenji.github.io/cronbeat/">CronBeat</a> · <span id="gen"></span></footer>
+</div>
+<script>
+var API="https://rtekfsmupinxncwigmnf.supabase.co/functions/v1/api";
+var slug=new URLSearchParams(location.search).get("s")||"";
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function ago(t){if(!t)return"no runs yet";var s=(Date.now()-new Date(t))/1000;if(s<60)return"last run "+Math.round(s)+"s ago";if(s<3600)return"last run "+Math.round(s/60)+"m ago";if(s<86400)return"last run "+Math.round(s/3600)+"h ago";return"last run "+Math.round(s/86400)+"d ago"}
+function per(e){if(typeof e==="string")return e;var m={300:"every 5 min",900:"every 15 min",1800:"every 30 min",3600:"hourly",21600:"every 6 hours",43200:"every 12 hours",86400:"daily",604800:"weekly"};return m[e]||("every "+e+"s")}
+function load(){if(!/^[0-9a-f]{16}$/.test(slug)){document.getElementById("msg").textContent="This status page link is not valid.";return}
+ fetch(API+"/page/"+slug).then(function(r){return r.json().then(function(j){if(!r.ok)throw j;return j})}).then(function(d){
+  var down=d.checks.filter(function(c){return c.status==="down"}).length;
+  document.getElementById("msg").hidden=true;var ul=document.getElementById("list");ul.hidden=false;
+  var sum=document.getElementById("sum");sum.hidden=false;sum.className="sum"+(down?" bad":"");
+  document.getElementById("sumdot").className="dot"+(down?" down":"");
+  document.getElementById("sumtxt").textContent=!d.checks.length?"No jobs on this page yet":down?(down+" of "+d.checks.length+" jobs need attention"):"All "+d.checks.length+" jobs are running on schedule";
+  ul.innerHTML=d.checks.map(function(c){var r=c.runs.slice().reverse(),pad=30-r.length,bars="";for(var i=0;i<pad;i++)bars+='<i class="e"></i>';
+   bars+=r.map(function(x){return'<i'+(x?'':' class="f"')+'></i>'}).join("");
+   var ok=c.runs.filter(function(x){return x}).length,pct=c.runs.length?Math.round(ok/c.runs.length*1000)/10+"% of the last "+c.runs.length+" runs succeeded":"waiting for the first run";
+   var st=c.status==="down"?"down":c.status==="up"?"up":"new";
+   return'<li><div class="top"><span class="nm"><span class="dot '+st+'"></span>'+esc(c.name)+'</span><span class="st '+st+'">'+(st==="up"?"On schedule":st==="down"?"Missed or failed":"Waiting")+'</span></div><div class="strip" aria-hidden="true">'+bars+'</div><div class="meta"><span>'+esc(per(c.every))+' · '+ago(c.last_ping)+'</span><span>'+pct+'</span></div></li>'}).join("");
+  document.getElementById("gen").textContent="updated "+new Date(d.generated_at).toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"});
+ }).catch(function(e){document.getElementById("msg").textContent=(e&&e.error)==="status page not found"?"This status page is not available.":"Could not load the status. Retrying in a minute."})}
+load();setInterval(function(){if(!document.hidden)load()},60000);
+</script>
+</body>
+</html>
