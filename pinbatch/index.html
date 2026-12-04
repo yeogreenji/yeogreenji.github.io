@@ -11,55 +11,120 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"PinBatch","applicationCategory":"DesignApplication","operatingSystem":"Any","offers":[{"@type":"Offer","price":"0","priceCurrency":"USD"},{"@type":"Offer","price":"9","priceCurrency":"USD","name":"Lifetime (one-time)"}]}</script>
 <meta property="og:image" content="https://yeogreenji.github.io/pinbatch/pin.png">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What size should a Pinterest pin be?", "acceptedAnswer": {"@type": "Answer", "text": "Pinterest recommends a 2:3 ratio. PinBatch exports 1000x1500 PNGs."}}, {"@type": "Question", "name": "Can I paste from Google Sheets?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Copy the rows and paste them. Tabs or the | character both separate title, subtitle and label."}}, {"@type": "Question", "name": "Is PinBatch free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, up to 5 pins per batch with a small corner credit. Pro removes the limit and the credit."}}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700;9..40,800&family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,800;1,9..144,500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>@font-face{font-family:Caveat;src:url(caveat-latin-700-normal.woff2) format("woff2");font-weight:700}
-:root{--bg:#fbf8f6;--fg:#24191b;--muted:#6b5d60;--card:#fff;--line:#eadfdc;--accent:#c8102e;--soft:#f6ecea}
-@media (prefers-color-scheme:dark){:root{--bg:#181314;--fg:#f0e9ea;--muted:#b3a6a8;--card:#221b1c;--line:#3a3031;--accent:#ff5a6e;--soft:#2a2122}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
-main{max-width:1040px;margin:0 auto;padding:20px 16px 56px}h1{font-size:1.7rem;line-height:1.25;margin:6px 0}h2{font-size:1.15rem;margin-top:1.8rem}
-a{color:var(--accent)}.muted{color:var(--muted);font-size:.92rem}
-textarea{width:100%;min-height:180px;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--fg)}
-.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0}
-select,input,button{font:inherit;padding:8px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--fg)}
-input[type=color]{padding:2px;width:44px;height:38px}
-button.primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:12px}
-.grid canvas{width:100%;height:auto;border-radius:10px;border:1px solid var(--line)}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:14px 0}
-code{background:var(--soft);padding:1px 5px;border-radius:5px}
+:root{--bg:#f4f1ec;--paper:#fff;--ink:#1a1a1a;--muted:#6f6a63;--line:#e3ddd3;--red:#e60023;--shadow:0 1px 0 rgba(0,0,0,.04),0 14px 30px -18px rgba(0,0,0,.45)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141414;--paper:#1d1d1d;--ink:#f1efe9;--muted:#a29d95;--line:#2f2f2f;--red:#ff4d63}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;overflow-x:hidden;background:var(--bg);color:var(--ink);font:16px/1.55 "DM Sans",system-ui,sans-serif}
+a{color:inherit}.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:18px 0;font-size:14px}
+nav .brand{font:400 26px/1 Anton,Impact,sans-serif;letter-spacing:.01em;text-decoration:none;text-transform:uppercase}
+nav .brand span{color:var(--red)}
+nav .links a{margin-left:20px;color:var(--muted);text-decoration:none}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:48px;align-items:center;padding:28px 0 48px}
+h1{font:400 clamp(48px,7vw,104px)/.9 Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.005em;margin:0 0 22px}
+h1 span{color:var(--red)}
+.lede{font-size:19px;color:var(--muted);max-width:28em;margin:0 0 26px}
+.facts{display:flex;gap:28px;flex-wrap:wrap;font-size:14px;color:var(--muted)}
+.facts b{display:block;font:800 26px/1.1 "DM Sans",sans-serif;color:var(--ink)}
+.board{columns:4 120px;column-gap:12px;transform:rotate(2deg)}
+.board canvas{width:100%;height:auto;display:block;border-radius:16px;margin:0 0 12px;break-inside:avoid;box-shadow:var(--shadow)}
+.board canvas:nth-child(3n+2){margin-top:30px}
+.app{display:grid;grid-template-columns:420px minmax(0,1fr);gap:32px;align-items:start;border-top:1px solid var(--line);padding:36px 0 48px}
+.side{position:sticky;top:14px;display:grid;gap:18px}
+.box{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px}
+.box h2{font:800 13px/1 "DM Sans",sans-serif;text-transform:uppercase;letter-spacing:.09em;margin:0 0 12px;color:var(--muted)}
+textarea{width:100%;min-height:200px;font:13px/1.65 "Space Mono",ui-monospace,monospace;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);resize:vertical}
+.tip{font-size:13px;color:var(--muted);margin:8px 0 0}
+.tip code{font:12px "Space Mono",monospace;background:var(--bg);padding:1px 4px;border-radius:4px}
+.tpls{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.tpls button{border:2px solid var(--line);background:var(--bg);border-radius:10px;padding:8px 4px;font:600 12px "DM Sans",sans-serif;color:var(--ink);cursor:pointer;position:relative}
+.tpls button.on{border-color:var(--ink)}
+.tpls button i{position:absolute;top:-6px;right:-6px;background:var(--ink);color:var(--bg);font:700 9px "DM Sans",sans-serif;padding:2px 5px;border-radius:6px;font-style:normal}
+.fonts{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.fonts button{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:6px 12px;cursor:pointer;color:var(--ink);font-size:15px}
+.fonts button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.pal{display:flex;gap:8px;flex-wrap:wrap}
+.pal button{width:40px;height:40px;border-radius:50%;border:2px solid var(--line);cursor:pointer;padding:0}
+.pal button.on{box-shadow:0 0 0 3px var(--paper),0 0 0 5px var(--ink)}
+.colors{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px;font-size:13px;color:var(--muted)}
+.colors label{display:flex;align-items:center;gap:6px}
+input[type=color]{width:34px;height:34px;padding:0;border:1px solid var(--line);border-radius:8px;background:none}
+input[type=text],input:not([type]){font:inherit;width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.photos{border:2px dashed var(--line);border-radius:12px;padding:16px;text-align:center;font-size:14px;color:var(--muted);cursor:pointer}
+.photos b{color:var(--ink)}
+.thumbs{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.thumbs img{width:40px;height:40px;object-fit:cover;border-radius:6px}
+.btn{font:700 15px/1 "DM Sans",sans-serif;padding:15px 20px;border-radius:999px;border:0;background:var(--red);color:#fff;cursor:pointer;width:100%}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.out-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.out-head h2{font:400 34px/1 Anton,Impact,sans-serif;text-transform:uppercase;margin:0}
+#msg{font-size:14px;color:var(--muted)}
+.grid{columns:4 170px;column-gap:14px}
+.grid canvas{width:100%;height:auto;display:block;border-radius:16px;margin:0 0 14px;box-shadow:var(--shadow);break-inside:avoid}
+.price{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center}
+.price strong{font:800 20px "DM Sans",sans-serif}.price p{margin:4px 0 0;font-size:14px;color:var(--muted)}
+.lic{display:flex;gap:8px;margin-top:12px}.lic button{flex:none;width:auto;padding:10px 16px}
+.faq{border-top:1px solid var(--line);padding:40px 0 60px;display:grid;grid-template-columns:1fr 2fr;gap:40px}
+.faq h2{font:400 44px/1 Anton,Impact,sans-serif;text-transform:uppercase;margin:0}
+.faq details{border-bottom:1px solid var(--line);padding:14px 0}.faq summary{cursor:pointer;font-weight:700}.faq p{color:var(--muted);margin:10px 0 0}
+footer{font-size:13px;color:var(--muted);padding:22px 0 40px;border-top:1px solid var(--line)}
+@media (max-width:980px){.hero,.app,.faq{grid-template-columns:1fr}.side{position:static}.board{columns:3 100px}.board canvas:nth-child(n+7){display:none}}
+@media (max-width:520px){.wrap{padding:0 16px}.grid{columns:2 140px}.tpls{grid-template-columns:repeat(3,1fr)}nav .links a:not(:last-child){display:none}}
 </style>
 </head>
 <body>
-<main>
-<p class="muted"><a href="/">Brie Lab</a> · free tools</p>
-<h1>PinBatch: Pinterest pins in bulk from a spreadsheet</h1>
-<p>One row per pin: <code>title | subtitle | label</code>. Pick a template and colors, and download every pin as a 1000×1500 PNG in one ZIP. Nothing is uploaded.</p>
-<textarea id="rows">Free Habit Tracker for Google Sheets | Track 10 habits, see your monthly % | 2027 TEMPLATE
+<div class="wrap">
+<nav><a class="brand" href="/pinbatch/">Pin<span>Batch</span></a><div class="links"><a href="#make">Make pins</a><a href="#pricing">Lifetime</a><a href="#faq">FAQ</a><a href="/">Brie Lab</a></div></nav>
+<header class="hero">
+<div>
+<h1>A month of pins. <span>One paste.</span></h1>
+<p class="lede">Paste your titles from Google Sheets. Get a full board of on-brand 1000×1500 Pinterest pins, with your photos, fonts and colours, in one ZIP.</p>
+<div class="facts"><div><b>30 pins</b>in under a minute</div><div><b>11</b>layouts</div><div><b>0</b>uploads or sign-ups</div></div>
+</div>
+<div class="board" id="board" aria-hidden="true"></div>
+</header>
+<section class="app" id="make">
+<div class="side">
+<div class="box"><h2>1 · Your rows</h2>
+<textarea id="rows" spellcheck="false">Free Habit Tracker for Google Sheets | Track 10 habits, see your monthly % | 2027 TEMPLATE
 50 Habit Tracker Ideas | Health, money, mind, home and more | FREE LIST
 How Many Books a Month? | Hit your 2027 reading goal | READING
 Debt Payoff Calculator | See your payoff date in 30 seconds | FREE TOOL
 5 Habit Rules That Actually Stick | Start small, never miss twice | HABITS
-TBR Jar: Pick Your Next Book | Let a random picker decide | BOOKS</textarea>
-<p class="muted">Tip: paste straight from Google Sheets or Excel. Tabs or <code>|</code> both work.</p>
-<div class="row">
-<label>Template <select id="tpl"><option value="block">Bold block</option><option value="split">Split band</option><option value="note">Notebook</option><option value="minimal">Minimal</option><option value="frame">Frame 🔒</option><option value="topband">Top band 🔒</option><option value="circle">Circle 🔒</option><option value="checklist">Checklist 🔒</option><option value="magazine">Magazine 🔒</option><option value="card">Card 🔒</option></select></label>
-<label>Font <select id="font"><option value="sans">Sans</option><option value="serif">Serif</option><option value="hand">Handwritten</option><option value="condensed">Condensed</option><option value="mono">Typewriter</option></select></label>
-<label>Background <input id="bg" type="color" value="#fff4e6"></label><label>Accent <input id="ac" type="color" value="#c2410c"></label><label>Text <input id="fg" type="color" value="#1d2a33"></label>
-<label>Footer <input id="foot" value="yoursite.com" style="width:160px"></label>
+TBR Jar: Pick Your Next Book | Let a random picker decide | BOOKS
+The 10-Minute Morning Reset | Water, light, one list | ROUTINE
+Cozy Winter Reading List | 12 books for long nights | BOOKS</textarea>
+<p class="tip">One pin per line: <code>title | subtitle | label</code>. Paste from Sheets or Excel, tabs work too.</p></div>
+<div class="box"><h2>2 · Layout and type</h2>
+<div class="tpls" id="tpls"></div>
+<div class="fonts" id="fonts"></div></div>
+<div class="box"><h2>3 · Colours</h2>
+<div class="pal" id="pal"></div>
+<div class="colors"><label>Background <input id="bg" type="color" value="#f4ece1"></label><label>Accent <input id="ac" type="color" value="#b5452c"></label><label>Text <input id="fg" type="color" value="#1f1b16"></label></div></div>
+<div class="box"><h2>4 · Photos and footer</h2>
+<div class="photos" id="drop"><b>Add photos</b> (optional)<br>Pick several and each pin gets its own.</div><input id="photo" type="file" accept="image/*" multiple hidden>
+<div class="thumbs" id="thumbs"></div>
+<div style="margin-top:12px"><input id="foot" value="yoursite.com" aria-label="Footer text"></div></div>
 </div>
-<div class="row"><label>Background photo (optional) <input id="photo" type="file" accept="image/*"></label></div>
-<div class="row"><button id="make">Make pins</button><button id="zip" class="primary">⬇ Download ZIP</button><span id="msg" class="muted"></span></div>
-<div id="grid" class="grid"></div>
-<div class="card"><b>Free</b>: up to 5 pins per batch with a tiny corner credit. <b>PinBatch Lifetime ($9, one-time)</b>: unlimited pins per batch, no credit, all 10 templates. Pay once, keep it.
-<div class="row"><input id="lic" placeholder="Lifetime licence key" style="flex:1;min-width:220px"><button id="activate">Activate</button><span id="licmsg" class="muted"></span></div></div>
-<h2>Why 1000×1500?</h2>
-<p>Pinterest recommends a 2:3 ratio for standard pins. PinBatch exports exactly 1000×1500 so pins are not cropped in the feed.</p>
-<h2>FAQ</h2>
-<p><b>Does it schedule pins?</b> No, it makes the images. Upload them with Pinterest's own bulk upload or scheduler.</p>
-<p><b>Can I use my own photo?</b> Yes. Add a background photo and every pin uses it behind the text.</p>
-<p class="muted">Made by <a href="/">Brie Lab</a>.</p>
-<section style="margin-top:2rem"><h2>Save it for later</h2>
-<p><img src="pin.png" alt="PinBatch: make Pinterest pins in bulk from a spreadsheet" width="500" height="750" loading="lazy" style="max-width:48%;height:auto"> <img src="pin-2.png" alt="Bulk Pinterest pin maker, 1000x1500 PNGs in a ZIP" width="500" height="750" loading="lazy" style="max-width:48%;height:auto"></p></section>
-</main>
+<div>
+<div class="out-head"><h2>Your board</h2><span id="msg"></span></div>
+<div class="grid" id="grid"></div>
+<div class="box" style="margin-top:8px"><button id="zip" class="btn">Download all pins (.zip)</button><button id="make-btn" class="btn ghost" style="margin-top:8px">Refresh preview</button></div>
+<div class="box" id="pricing" style="margin-top:18px"><div class="price"><div><strong>PinBatch Lifetime · $9 once</strong><p>Unlimited pins per batch, all 11 layouts, no corner credit. Free plan: 5 pins per batch, 4 layouts.</p></div></div>
+<div class="lic"><input id="lic" placeholder="Lifetime licence key"><button id="activate" class="btn ghost">Activate</button></div><p id="licmsg" class="tip"></p></div>
+</div>
+</section>
+<section class="faq" id="faq"><h2>Questions</h2><div>
+<details><summary>Why 1000×1500?</summary><p>Pinterest recommends a 2:3 ratio for standard pins, so PinBatch exports exactly 1000×1500 and nothing gets cropped in the feed.</p></details>
+<details><summary>Does it schedule pins?</summary><p>No, it makes the images. Upload them with Pinterest's own bulk create or your scheduler.</p></details>
+<details><summary>Can each pin have a different photo?</summary><p>Yes. Add several photos and PinBatch gives them to the pins in order, then starts again from the first.</p></details>
+<details><summary>Are my photos uploaded?</summary><p>No. Everything is drawn in your browser.</p></details>
+</div></section>
+<footer>Made by <a href="/">Brie Lab</a>. Fonts: Anton, DM Sans, Fraunces, Space Mono, Caveat (SIL Open Font License).</footer>
+</div>
 <script src="app.js"></script>
 </body>
 </html>
