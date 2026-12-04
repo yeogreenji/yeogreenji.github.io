@@ -14,15 +14,15 @@
 <meta property="og:type" content="website">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is this printable habit tracker free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Pick a month, type your habits and print. No sign-up, no download, and nothing you type leaves your browser."}}, {"@type": "Question", "name": "How many habits can I track?", "acceptedAnswer": {"@type": "Answer", "text": "Up to 12 on one landscape page. Three to five is easier to keep up, so start small."}}, {"@type": "Question", "name": "What paper size does it print on?", "acceptedAnswer": {"@type": "Answer", "text": "It fits US Letter and A4 in landscape. In the print dialog, set margins to default or minimum and turn off headers and footers."}}, {"@type": "Question", "name": "Can I track habits on my phone instead?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The free Google Sheets habit tracker works on any phone and totals your days done and target % for each habit."}}]}</script>
 <style>
-:root{--bg:#f7faf9;--fg:#1b2420;--muted:#5a6762;--card:#fff;--line:#dfe8e4;--accent:#2c7a64;--soft:#e6f3ee}
-@media (prefers-color-scheme:dark){:root{--bg:#131816;--fg:#e9efec;--muted:#a1ada8;--card:#1b2220;--line:#313b37;--accent:#6fd0b0;--soft:#1f2c28}}
+:root{--bg:#fbf8f2;--fg:#2a2723;--muted:#6b645a;--card:#fffdf9;--line:#e6ded0;--accent:#23364a;--rust:#b07a1a;--soft:#f3eee4}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#191714;--fg:#eee8dd;--muted:#a99f90;--card:#221f1b;--line:#38322a;--accent:#9db7d3;--rust:#d9b46a;--soft:#2a2620}}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
 main{max-width:980px;margin:0 auto;padding:24px 16px 48px}h1{font-size:1.65rem;line-height:1.3;margin:8px 0}h2{font-size:1.2rem;margin-top:2rem}a{color:var(--accent)}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:16px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:16px;margin:16px 0}
 .row{display:grid;grid-template-columns:1fr 2fr;gap:12px}@media (max-width:640px){.row{grid-template-columns:1fr}}
 label{display:block;font-size:.9rem;color:var(--muted)}select,textarea,input{font:inherit;width:100%;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg)}
-button{font:inherit;padding:10px 16px;border-radius:10px;border:0;background:var(--accent);color:var(--bg);font-weight:600;cursor:pointer;margin:10px 8px 0 0}
-.cta{display:inline-block;margin:6px 8px 0 0;padding:11px 16px;border-radius:10px;background:var(--accent);color:var(--bg);text-decoration:none;font-weight:600}
+button{font:inherit;padding:10px 16px;border-radius:4px;border:0;background:var(--accent);color:var(--bg);font-weight:600;cursor:pointer;margin:10px 8px 0 0}
+.cta{display:inline-block;margin:6px 8px 0 0;padding:11px 16px;border-radius:4px;background:var(--accent);color:var(--bg);text-decoration:none;font-weight:600}
 .muted{color:var(--muted);font-size:.92rem}nav{font-size:.9rem}img{max-width:100%;height:auto;border-radius:10px;border:1px solid var(--line)}
 .sheetwrap{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px}
 #sheet{color:#1b2420;min-width:860px}#sheet h2{margin:0 0 2px;font-size:1.4rem;color:#1b2420}#sheet .goal{font-size:.85rem;color:#5a6762;margin-bottom:8px}

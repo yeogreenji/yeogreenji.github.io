@@ -15,20 +15,20 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "TBR Picker", "applicationCategory": "Lifestyle", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "url": "https://yeogreenji.github.io/tbr-picker/"}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is a TBR jar?", "acceptedAnswer": {"@type": "Answer", "text": "A TBR (to be read) jar holds slips of paper, one book per slip. When you finish a book you pull a slip at random, so you stop agonising over what to read next. This page is a digital version."}}, {"@type": "Question", "name": "Is my list saved?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, in this browser on this device only. Nothing is sent anywhere. Clear your browser data and the list goes too."}}, {"@type": "Question", "name": "Can I stop the same book coming up again?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Press Read it once you start the book and it moves to your finished list, so it will not be picked again."}}, {"@type": "Question", "name": "Where can I log the books I finish?", "acceptedAnswer": {"@type": "Answer", "text": "Use the free Google Sheets reading tracker. It counts books per month, pages and progress towards your yearly goal."}}]}</script>
 <style>
-:root{--bg:#faf9fc;--fg:#1f1c26;--muted:#5e5a68;--card:#fff;--line:#e5e1ec;--accent:#5b4a8b;--soft:#f1edf8}
-@media (prefers-color-scheme:dark){:root{--bg:#16141b;--fg:#ecebf0;--muted:#a7a2b3;--card:#1f1c26;--line:#36323f;--accent:#b6a4ef;--soft:#26222f}}
+:root{--bg:#fbf8f2;--fg:#2a2723;--muted:#6b645a;--card:#fffdf9;--line:#e6ded0;--accent:#2f4a3a;--rust:#b5562e;--soft:#f3eee4}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#191714;--fg:#eee8dd;--muted:#a99f90;--card:#221f1b;--line:#38322a;--accent:#9cc3a8;--rust:#e0916a;--soft:#2a2620}}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
-main{max-width:760px;margin:0 auto;padding:24px 16px 48px}h1{font-size:1.65rem;line-height:1.3;margin:8px 0}h2{font-size:1.2rem;margin-top:2rem}a{color:var(--accent)}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:16px 0}
+main{max-width:760px;margin:0 auto;padding:24px 16px 48px}h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:600;letter-spacing:-.01em}h1{font-size:1.65rem;line-height:1.3;margin:8px 0}h2{font-size:1.2rem;margin-top:2rem}a{color:var(--accent)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:16px;margin:16px 0}
 img{max-width:100%;height:auto;border-radius:10px;border:1px solid var(--line)}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}label{display:block;font-size:.9rem;color:var(--muted)}
 input{font:inherit;width:100%;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg)}
 .out{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}.out div{background:var(--soft);border-radius:10px;padding:10px}.big{font-size:1.5rem;font-weight:700;color:var(--accent)}
-.cta{display:inline-block;margin:6px 8px 0 0;padding:11px 16px;border-radius:10px;background:var(--accent);color:var(--bg);text-decoration:none;font-weight:600}
+.cta{display:inline-block;margin:6px 8px 0 0;padding:11px 16px;border-radius:4px;background:var(--accent);color:var(--bg);text-decoration:none;font-weight:600}
 .muted{color:var(--muted);font-size:.92rem}nav{font-size:.9rem}
 @media (max-width:540px){.grid,.out{grid-template-columns:1fr 1fr}}
 ol.ch{padding-left:1.4em}ol.ch li{margin:10px 0}ol.ch label{display:inline;font-size:1rem;color:var(--fg)}ol.ch input[type=checkbox]{width:auto;margin-right:6px}.book{margin-top:4px;padding:6px 8px;font-size:.95rem}.done span{text-decoration:line-through;color:var(--muted)}#count{font-weight:700;color:var(--accent)}@media print{.cta,nav,.noprint{display:none}}
-#tbr{min-height:160px}.pick{font-size:1.6rem;font-weight:800;color:var(--accent);min-height:2.4em;display:flex;align-items:center;justify-content:center;text-align:center;background:var(--soft);border-radius:12px;padding:12px;margin:12px 0}textarea{font:inherit;width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg)}button{font:inherit;padding:10px 16px;border-radius:10px;border:0;background:var(--accent);color:var(--bg);font-weight:600;cursor:pointer;margin:4px 6px 4px 0}button.ghost{background:var(--soft);color:var(--fg)}ul.read{padding-left:1.2em;color:var(--muted)}</style>
+#tbr{min-height:160px}.pick{font-family:Georgia,serif;font-size:1.6rem;font-weight:600;color:var(--accent);min-height:2.4em;display:flex;align-items:center;justify-content:center;text-align:center;background:var(--soft);border-radius:12px;padding:12px;margin:12px 0}textarea{font:inherit;width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg)}button{font:inherit;padding:10px 16px;border-radius:4px;border:0;background:var(--accent);color:var(--bg);font-weight:600;cursor:pointer;margin:4px 6px 4px 0}button.ghost{background:var(--soft);color:var(--fg)}ul.read{padding-left:1.2em;color:var(--muted)}</style>
 </head>
 <body>
 <main>
@@ -46,7 +46,7 @@ ol.ch{padding-left:1.4em}ol.ch li{margin:10px 0}ol.ch label{display:inline;font-
 </div>
 <div class="card">
 <h2 style="margin-top:0">Log what you finish</h2>
-<p>The <a href="/reading-tracker/?utm_source=tbr-picker">free Google Sheets reading tracker</a> counts books per month and pages, and shows how close you are to your yearly goal. Want genre charts, a 300-book log and the 2027 challenge built in? The <a href="https://jihyunan.gumroad.com/l/reading-tracker-2027?utm_source=site&utm_medium=tbr-picker">Reading Tracker 2027 ($12)</a> has them.</p>
+<p>The <a href="/reading-tracker/?utm_source=tbr-picker">free Google Sheets reading tracker</a> counts books per month and pages, and shows how close you are to your yearly goal. Want genre charts, a 1,000-book log and the 2027 challenge built in? The <a href="https://jihyunan.gumroad.com/l/reading-tracker-2027?utm_source=site&utm_medium=tbr-picker">Reading Tracker 2027 ($12)</a> has them.</p>
 <a class="cta" href="/reading-tracker/?utm_source=tbr-picker">Get the free tracker</a> <a class="cta" href="/reading-challenge-2027/">Try the 2027 reading challenge</a>
 </div>
 <h2>How to use a TBR jar so it actually works</h2>
