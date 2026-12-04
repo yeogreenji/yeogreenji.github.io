@@ -27,7 +27,7 @@ const SIZES = {'9:16': [1080, 1920], '1:1': [1080, 1080], '4:5': [1080, 1350], '
 
 // ---------- doodle icons (drawn in a 300x300 box) ----------
 const ICONS = {
-  money: g => [g.rectangle(20, 70, 260, 160, {}), g.circle(150, 150, 90, {}), g.path('M150 115 v70 M132 128 q18 -14 36 0 q-36 22 0 44 q18 6 36 -8', {})],
+  money: g => [g.rectangle(20, 70, 260, 160, {}), g.circle(150, 150, 100, {}), g.path('M176 118 Q166 104 148 104 Q118 104 120 128 Q122 146 150 150 Q180 154 180 174 Q180 198 150 198 Q128 198 118 184', {}), g.path('M150 88 V212', {}), g.path('M48 92 l18 0 M48 92 l0 18 M252 208 l-18 0 M252 208 l0 -18', {})],
   clock: g => [g.circle(150, 150, 240, {}), g.line(150, 150, 150, 70, {}), g.line(150, 150, 205, 175, {})],
   heart: g => [g.path('M150 250 C40 170 40 60 110 60 C140 60 150 90 150 100 C150 90 160 60 190 60 C260 60 260 170 150 250 Z', {})],
   check: g => [g.rectangle(40, 40, 220, 220, {}), g.linearPath([[85, 155], [135, 205], [225, 95]], {})],
@@ -93,39 +93,39 @@ const KEYWORDS = [
   ['chat', /\b(talk|chat|ask|reply|comment|dm)\b/i],
   ['brain', /\b(brain|think|mind|memory|remember|mental)\b/i],
   ['hourglass', /\b(years|forever|takes)\b/i],
-  ['rocket', /launch|rocket|start ?up|ship|boost/i],
-  ['target', /goal|target|aim|focus|niche/i],
-  ['trophy', /win|winner|best|champion|award|prize/i],
-  ['chart', /chart|graph|stats|data|percent|%|revenue|sales/i],
-  ['phone', /phone|app|scroll|social|tiktok|instagram|youtube|screen/i],
-  ['coffee', /coffee|latte|tea|morning|caf/i],
-  ['food', /food|eat|meal|cook|recipe|lunch|dinner|grocer/i],
-  ['gift', /gift|bonus|free|present|reward/i],
-  ['lock', /secure|password|safe|lock|private|privacy/i],
-  ['globe', /world|global|travel|country|international/i],
-  ['plane', /flight|plane|trip|vacation|holiday/i],
-  ['fire', /hot|fire|viral|trend|burn/i],
-  ['bolt', /energy|power|quick|instant|electric/i],
-  ['cart', /buy|shop|cart|order|store|amazon/i],
-  ['dumbbell', /gym|workout|exercise|fit|muscle|run|walk|steps/i],
-  ['leaf', /nature|green|plant|eco|health|sleep|calm/i],
-  ['music', /music|song|sing|listen|podcast/i],
-  ['camera', /photo|camera|picture|film|video/i],
-  ['mail', /email|mail|newsletter|inbox|message/i],
-  ['pencil', /write|draw|note|journal|draft/i],
-  ['key', /key|unlock|access|answer/i],
-  ['money', /\$|€|£|₩|money|cash|pay|paid|debt|loan|save|saving|budget|price|cost|income|salary|interest|dollar|card|invest/i],
-  ['clock', /time|minute|hour|second|fast|slow|late|wait/i],
-  ['calendar', /day|week|month|year|daily|weekly|monthly|schedule|plan/i],
-  ['heart', /love|like|friend|happy|feel|heart|kind/i],
-  ['book', /read|book|learn|study|course|lesson/i],
-  ['house', /home|house|rent|room|apartment/i],
-  ['bulb', /idea|tip|hack|secret|trick|how/i],
-  ['up', /grow|more|increase|rise|up|gain|better/i],
-  ['down', /less|lose|drop|down|fall|decline|worse/i],
-  ['warning', /stop|never|don'?t|avoid|mistake|wrong|danger|careful|myth/i],
-  ['check', /done|yes|step|rule|habit|check|finish|start|fact/i],
-  ['person', /you|people|someone|everyone|me|i /i],
+  ['rocket', /\b(?:launch|rocket|start ?up|ship|boost)\w{0,4}\b/i],
+  ['target', /\b(?:goal|target|aim|focus|niche)\w{0,4}\b/i],
+  ['trophy', /\b(?:win|winner|best|champion|award|prize)\w{0,4}\b/i],
+  ['chart', /%|\b(?:chart|graph|stats|data|percent|revenue|sales)\w{0,4}\b/i],
+  ['phone', /\b(?:phone|app|scroll|social|tiktok|instagram|youtube|screen)\w{0,4}\b/i],
+  ['coffee', /\b(?:coffee|latte|tea|morning|caf)\w{0,4}\b/i],
+  ['food', /\b(?:food|eat|meal|cook|recipe|lunch|dinner|grocer)\w{0,4}\b/i],
+  ['gift', /\b(?:gift|bonus|free|present|reward)\w{0,4}\b/i],
+  ['lock', /\b(?:secure|password|safe|lock|private|privacy)\w{0,4}\b/i],
+  ['globe', /\b(?:world|global|travel|country|international)\w{0,4}\b/i],
+  ['plane', /\b(?:flight|plane|trip|vacation|holiday)\w{0,4}\b/i],
+  ['fire', /\b(?:hot|fire|viral|trend|burn)\w{0,4}\b/i],
+  ['bolt', /\b(?:energy|power|quick|instant|electric)\w{0,4}\b/i],
+  ['cart', /\b(?:buy|shop|cart|order|store|amazon)\w{0,4}\b/i],
+  ['dumbbell', /\b(?:gym|workout|exercise|fit|muscle|run|walk|steps)\w{0,4}\b/i],
+  ['leaf', /\b(?:nature|green|plant|eco|health|sleep|calm)\w{0,4}\b/i],
+  ['music', /\b(?:music|song|sing|listen|podcast)\w{0,4}\b/i],
+  ['camera', /\b(?:photo|camera|picture|film|video)\w{0,4}\b/i],
+  ['mail', /\b(?:email|mail|newsletter|inbox|message)\w{0,4}\b/i],
+  ['pencil', /\b(?:write|draw|note|journal|draft)\w{0,4}\b/i],
+  ['key', /\b(?:key|unlock|access|answer)\w{0,4}\b/i],
+  ['money', /[$€£₩]|\b(?:money|cash|pay|paid|debt|loan|save|saving|budget|price|cost|income|salary|interest|dollar|card|invest)\w{0,4}\b/i],
+  ['clock', /\b(?:time|minute|hour|second|fast|slow|late|wait)\w{0,4}\b/i],
+  ['calendar', /\b(?:day|week|month|year|daily|weekly|monthly|schedule|plan)\w{0,4}\b/i],
+  ['heart', /\b(?:love|like|friend|happy|feel|heart|kind)\w{0,4}\b/i],
+  ['book', /\b(?:read|book|learn|study|course|lesson)\w{0,4}\b/i],
+  ['house', /\b(?:home|house|rent|room|apartment)\w{0,4}\b/i],
+  ['bulb', /\b(?:idea|tip|hack|secret|trick|how)\w{0,4}\b/i],
+  ['up', /\b(?:grow|more|increase|rise|up|gain|better)\w{0,4}\b/i],
+  ['down', /\b(?:less|lose|drop|down|fall|decline|worse)\w{0,4}\b/i],
+  ['warning', /\b(?:stop|never|don'?t|avoid|mistake|wrong|danger|careful|myth)\w{0,4}\b/i],
+  ['check', /\b(?:done|yes|step|rule|habit|check|finish|start|fact)\w{0,4}\b/i],
+  ['person', /\b(?:you|people|someone|everyone|me|i)\b/i],
 ];
 const pickIcon = text => (KEYWORDS.find(([, re]) => re.test(text)) || ['star'])[0];
 const EMOJI_RE = /\p{Extended_Pictographic}(?:️|‍\p{Extended_Pictographic})*/u;
@@ -147,7 +147,7 @@ function parse(text, speed, maxScenes) {
     const words = line.split(/\s+/).length;
     const dur = Math.min(6, Math.max(1.8, 1.0 + words * 0.32)) / speed;
     let ic = icon; if (!ic) { const plain = line.replace(/\*/g, ''), hits = KEYWORDS.filter(([, re]) => re.test(plain)).map(x => x[0]), prev = scenes.length ? scenes[scenes.length - 1].icon : '';
-      ic = hits.find(h => h !== prev) || ['bulb', 'target', 'up', 'check', 'star', 'calendar', 'pencil'].find(h => h !== prev && !scenes.slice(-3).some(x => x.icon === h)) || 'star'; }
+      ic = hits.find(h => h !== prev && !scenes.slice(-3).some(x => x.icon === h)) || hits.find(h => h !== prev) || ['bulb', 'target', 'up', 'check', 'star', 'calendar', 'pencil'].find(h => h !== prev && !scenes.slice(-3).some(x => x.icon === h)) || 'star'; }
     scenes.push({i, kind, text: title, num, emoji, icon: ic, t0: t, dur});
     t += dur;
   });
@@ -241,7 +241,7 @@ function build(scriptText, forExport) {
   const end = usePro && (st.handle || st.cta) ? {handle: st.handle, cta: st.cta, t0: total - 0.6, dur: 3.2} : null;
   if (end) total = end.t0 + end.dur + 0.4;
   scenes.forEach((s, k) => {
-    s.iconPaths = s.kind === 'title' || s.emoji ? [] : iconPaths(s.icon, 40 + k * 13, theme);
+    s.iconPaths = s.emoji ? [] : iconPaths(s.icon, 40 + k * 13, theme);
     s.underline = roughPaths(gen.line(300, 0, 780, 6, {seed: 99 + k, roughness: 2, stroke: theme.accent, strokeWidth: 8}));
     if (s.kind === 'number') s.ring = roughPaths(gen.ellipse(540, 1060, 760, 250, {seed: 21 + k, roughness: 2.2, stroke: theme.accent, strokeWidth: 7}));
     if (!(s.kind === 'title' || s.emoji)) { const o = {seed: 7 + k * 5, roughness: 1.6, stroke: theme.accent, strokeWidth: 9}, side = k % 2 ? 1 : -1;
@@ -278,6 +278,7 @@ function frame(T) {
     if (s.kind === 'title') {
       const font = '700 150px Caveat', lines = wrap(s.text, font, 920);
       if (s.emoji) { ctx.save(); ctx.font = '220px system-ui, "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif'; ctx.textAlign = 'center'; const b = back(lt / .5); ctx.translate(DW / 2, 560); ctx.scale(b, b); ctx.fillText(s.emoji, 0, 0); ctx.restore(); }
+      else if (s.iconPaths) { ctx.save(); ctx.translate(DW / 2 - 200, 330); ctx.scale(1.35, 1.35); drawProgressive(s.iconPaths, Math.min(1, lt / Math.min(1.1, s.dur * .5)), theme.ink, 6); ctx.restore(); }
       writeText(lines, DW / 2, 880 - (lines.length - 1) * 80, 165, font, theme.ink, theme.accent, Math.min(1, lt / (s.dur * .55)));
       ctx.save(); ctx.translate(0, 940 + (lines.length - 1) * 85); drawProgressive(s.underline, Math.min(1, Math.max(0, (lt - s.dur * .45) / (s.dur * .3))), theme.accent, 8); ctx.restore();
     } else {
