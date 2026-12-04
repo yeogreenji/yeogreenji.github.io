@@ -4,26 +4,43 @@
 const PRO_PRODUCT_ID = window.PINBATCH_PRO_PRODUCT_ID || '';
 const FREE_LIMIT = 5, W = 1000, H = 1500;
 const $ = id => document.getElementById(id);
-let photo = null, canvases = [];
-const FONTS = {sans: 'system-ui, -apple-system, "Segoe UI", sans-serif', serif: 'Georgia, "Times New Roman", serif', hand: 'Caveat, "Comic Sans MS", cursive', condensed: '"Arial Narrow", "Roboto Condensed", Impact, sans-serif', mono: 'ui-monospace, Menlo, Consolas, monospace'};
+let photos = [], canvases = [];
+const ST = {tpl: 'photoband', font: 'sans'};
+const FONTS = {sans: '"DM Sans", system-ui, sans-serif', serif: 'Fraunces, Georgia, serif', condensed: 'Anton, Impact, sans-serif', hand: 'Caveat, "Comic Sans MS", cursive', mono: '"Space Mono", ui-monospace, monospace'};
+const FONT_NAMES = {sans: 'Modern', serif: 'Editorial', condensed: 'Poster', hand: 'Handwritten', mono: 'Typewriter'};
+const TPL_NAMES = {photoband: 'Photo band', block: 'Bold', split: 'Split', note: 'Notebook', minimal: 'Minimal', frame: 'Frame', topband: 'Top band', circle: 'Circle', checklist: 'Checklist', magazine: 'Magazine', card: 'Card'};
+const PALETTES = [['#f4ece1', '#b5452c', '#1f1b16'], ['#fdf6f0', '#e60023', '#111111'], ['#1e2a24', '#d8b45c', '#f3efe4'], ['#f2e6ef', '#7b2d5b', '#2a1622'], ['#e8eef2', '#1f5f8b', '#14212b'], ['#111111', '#ff5a36', '#ffffff'], ['#fff8e1', '#2f6b3b', '#1f2a1d'], ['#f7e3d6', '#2c3a5a', '#2c3a5a']];
 let FONT = FONTS.sans;
-const FREE_TPL = ['block', 'split', 'note', 'minimal'];
+const WT = w => FONT.startsWith('Anton') ? 400 : w;
+const FREE_TPL = ['photoband', 'block', 'split', 'note'];
 const isPro = () => { try { return localStorage.getItem('pinbatch-pro') === '1'; } catch (e) { return false; } };
 
 function rows() { return $('rows').value.split('\n').map(l => l.split(/\t|\|/).map(s => s.trim())).filter(r => r[0]); }
 function wrap(g, text, maxW) { const words = text.split(/\s+/), out = []; let cur = '';
   for (const w of words) { const t = cur ? cur + ' ' + w : w; if (g.measureText(t).width > maxW && cur) { out.push(cur); cur = w; } else cur = t; } if (cur) out.push(cur); return out; }
 function fitTitle(g, text, maxW, maxLines, start, weight = 800) { let size = start, lines;
-  do { g.font = `${weight} ${size}px ${FONT}`; lines = wrap(g, text, maxW); size -= 4; } while ((lines.length > maxLines || lines.some(l => g.measureText(l).width > maxW)) && size > 40);
+  do { g.font = `${WT(weight)} ${size}px ${FONT}`; lines = wrap(g, text, maxW); size -= 4; } while ((lines.length > maxLines || lines.some(l => g.measureText(l).width > maxW)) && size > 40);
   return {lines, size: size + 4}; }
 function draw(cv, [title, sub = '', label = ''], o) {
-  const g = cv.getContext('2d'); cv.width = W; cv.height = H;
+  const g = cv.getContext('2d'); cv.width = W; cv.height = H; const photo = o.photo || null;
   g.fillStyle = o.bg; g.fillRect(0, 0, W, H);
-  if (photo) { const r = Math.max(W / photo.width, H / photo.height); g.drawImage(photo, (W - photo.width * r) / 2, (H - photo.height * r) / 2, photo.width * r, photo.height * r);
-    g.fillStyle = 'rgba(0,0,0,.35)'; g.fillRect(0, 0, W, H); }
+  if (photo && o.tpl !== 'photoband') { const r = Math.max(W / photo.width, H / photo.height); g.drawImage(photo, (W - photo.width * r) / 2, (H - photo.height * r) / 2, photo.width * r, photo.height * r);
+    const gr = g.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, 'rgba(0,0,0,.25)'); gr.addColorStop(.45, 'rgba(0,0,0,.45)'); gr.addColorStop(1, 'rgba(0,0,0,.7)'); g.fillStyle = gr; g.fillRect(0, 0, W, H); }
   const fg = photo ? '#fff' : o.fg; g.textAlign = 'center'; g.textBaseline = 'alphabetic';
   const label_ = (y, color, bg) => { if (!label) return; g.font = `700 38px ${FONT}`; const w = g.measureText(label).width + 60; g.fillStyle = bg; g.beginPath(); g.roundRect(W / 2 - w / 2, y - 52, w, 76, 38); g.fill(); g.fillStyle = color; g.fillText(label, W / 2, y); };
-  if (o.tpl === 'block') {
+  if (o.tpl === 'photoband') {
+    const ph = 860;
+    if (photo) { const r = Math.max(W / photo.width, ph / photo.height); g.save(); g.beginPath(); g.rect(0, 0, W, ph); g.clip(); g.drawImage(photo, (W - photo.width * r) / 2, (ph - photo.height * r) / 2, photo.width * r, photo.height * r); g.restore(); }
+    else { g.fillStyle = o.ac; g.fillRect(0, 0, W, ph); g.fillStyle = 'rgba(255,255,255,.08)'; for (let i = -H; i < W; i += 46) { g.beginPath(); g.moveTo(i, ph); g.lineTo(i + ph, 0); g.lineTo(i + ph + 22, 0); g.lineTo(i + 22, ph); g.fill(); }
+      g.fillStyle = 'rgba(255,255,255,.92)'; g.textAlign = 'center'; const big = (label || '★').toUpperCase(); let fs = 150; g.font = `${WT(800)} ${fs}px ${FONT}`; while (g.measureText(big).width > 800 && fs > 60) { fs -= 8; g.font = `${WT(800)} ${fs}px ${FONT}`; } g.fillText(big, W / 2, ph / 2 + fs * .35); }
+    g.fillStyle = o.bg; g.fillRect(0, ph, W, H - ph);
+    if (label && photo) { g.font = `${WT(700)} 34px ${FONT}`; const lw = g.measureText(label.toUpperCase()).width + 56; g.fillStyle = o.ac; g.fillRect(W / 2 - lw / 2, ph - 34, lw, 68); g.fillStyle = '#fff'; g.fillText(label.toUpperCase(), W / 2, ph + 12); }
+    const {lines, size} = fitTitle(g, title, 860, 3, 104); g.fillStyle = o.fg; lines.forEach((l, i) => g.fillText(l, W / 2, ph + 150 + i * size * 1.06));
+    g.font = `${WT(500)} 42px ${FONT}`; g.fillStyle = o.ac; wrap(g, sub, 820).slice(0, 2).forEach((l, i) => g.fillText(l, W / 2, ph + 150 + lines.length * size * 1.06 + 20 + i * 54));
+    g.textAlign = 'center'; g.font = `${WT(600)} 34px ${FONT}`; g.fillStyle = o.fg; g.globalAlpha = .6; g.fillText(o.foot, W / 2, H - 60); g.globalAlpha = 1;
+    if (!isPro()) { g.font = `400 22px ${FONTS.sans}`; g.fillStyle = 'rgba(0,0,0,.3)'; g.textAlign = 'right'; g.fillText('PinBatch', W - 24, H - 22); }
+    return;
+  } else if (o.tpl === 'block') {
     label_(260, '#fff', o.ac);
     const {lines, size} = fitTitle(g, title, 860, 4, 120); g.fillStyle = fg; lines.forEach((l, i) => g.fillText(l, W / 2, 470 + i * size * 1.1));
     const y = 470 + lines.length * size * 1.1 + 40; g.fillStyle = o.ac; g.fillRect(W / 2 - 80, y, 160, 10);
@@ -79,10 +96,10 @@ function draw(cv, [title, sub = '', label = ''], o) {
   if (!isPro()) { g.font = `400 22px ${FONT}`; g.fillStyle = 'rgba(0,0,0,.35)'; if (photo) g.fillStyle = 'rgba(255,255,255,.6)'; g.textAlign = 'right'; g.fillText('PinBatch', W - 24, H - 22); }
 }
 function make() {
-  FONT = FONTS[$('font').value] || FONTS.sans; if (!isPro() && $('font').value !== 'sans' && $('font').value !== 'serif') FONT = FONTS[$('font').value];
-  const o = {tpl: $('tpl').value, bg: $('bg').value, ac: $('ac').value, fg: $('fg').value, foot: $('foot').value};
+  FONT = FONTS[ST.font] || FONTS.sans;
+  const o = {tpl: ST.tpl, bg: $('bg').value, ac: $('ac').value, fg: $('fg').value, foot: $('foot').value};
   let R = rows(); const capped = !isPro() && R.length > FREE_LIMIT; if (capped) R = R.slice(0, FREE_LIMIT);
-  $('grid').innerHTML = ''; canvases = R.map(r => { const c = document.createElement('canvas'); draw(c, r, o); $('grid').appendChild(c); return {c, name: slug(r[0])}; });
+  $('grid').innerHTML = ''; canvases = R.map((r, i) => { const c = document.createElement('canvas'); draw(c, r, {...o, photo: photos.length ? photos[i % photos.length] : null}); $('grid').appendChild(c); return {c, name: slug(r[0])}; });
   $('msg').textContent = canvases.length + ' pins' + (capped ? ' (free plan: first ' + FREE_LIMIT + ' rows)' : '') + (!isPro() && !FREE_TPL.includes(o.tpl) ? ' · this template is in PinBatch Lifetime (preview only)' : '');
 }
 const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60) || 'pin';
@@ -100,7 +117,7 @@ function zip(files) { const parts = [], central = []; let off = 0; const enc = n
   return new Blob([...parts, ...central, new Uint8Array(e.buffer)], {type: 'application/zip'}); }
 async function download() {
   if (!canvases.length) make();
-  if (!isPro() && !FREE_TPL.includes($('tpl').value)) { $('msg').textContent = 'This template is part of PinBatch Lifetime ($9 one-time). The first 4 templates are free.'; return; }
+  if (!isPro() && !FREE_TPL.includes(ST.tpl)) { $('msg').textContent = 'This layout is part of PinBatch Lifetime ($9 once). Photo band, Bold, Split and Notebook are free.'; return; }
   const seen = {}; const files = await Promise.all(canvases.map(async ({c, name}) => { seen[name] = (seen[name] || 0) + 1; const n = seen[name] > 1 ? name + '-' + seen[name] : name;
     const blob = await new Promise(r => c.toBlob(r, 'image/png')); return {name: n + '.png', data: new Uint8Array(await blob.arrayBuffer())}; }));
   const a = document.createElement('a'); a.href = URL.createObjectURL(zip(files)); a.download = 'pins.zip'; a.click();
@@ -112,10 +129,23 @@ async function activate() {
     if (ok) { localStorage.setItem('pinbatch-pro', '1'); $('licmsg').textContent = 'Pro is active.'; make(); } else $('licmsg').textContent = 'That key is not active.';
   } catch (e) { $('licmsg').textContent = 'Could not reach Gumroad.'; }
 }
-$('photo').onchange = () => { const f = $('photo').files[0]; if (!f) { photo = null; return make(); } const im = new Image(); im.onload = () => { photo = im; make(); }; im.src = URL.createObjectURL(f); };
-['tpl', 'bg', 'ac', 'fg', 'foot'].forEach(id => $(id).addEventListener('input', make));
-$('font').addEventListener('input', () => { (document.fonts && $('font').value === 'hand' ? document.fonts.load('700 60px Caveat') : Promise.resolve()).then(make, make); });
+$('drop').onclick = () => $('photo').click();
+$('photo').onchange = async () => { const fs = [...$('photo').files]; photos = await Promise.all(fs.map(f => new Promise(r => { const im = new Image(); im.onload = () => r(im); im.onerror = () => r(null); im.src = URL.createObjectURL(f); }))); photos = photos.filter(Boolean);
+  $('thumbs').innerHTML = ''; photos.forEach(p => { const t = new Image(); t.src = p.src; $('thumbs').appendChild(t); }); make(); };
+['bg', 'ac', 'fg', 'foot'].forEach(id => $(id).addEventListener('input', () => { document.querySelectorAll('#pal button').forEach(b => b.classList.remove('on')); make(); }));
+$('tpls').innerHTML = Object.entries(TPL_NAMES).map(([k, n]) => `<button data-t="${k}">${n}${FREE_TPL.includes(k) ? '' : '<i>PRO</i>'}</button>`).join('');
+$('tpls').onclick = e => { const b = e.target.closest('button'); if (!b) return; ST.tpl = b.dataset.t; mark(); make(); };
+$('fonts').innerHTML = Object.entries(FONT_NAMES).map(([k, n]) => `<button data-f="${k}" style="font-family:${FONTS[k].replace(/"/g, "'")}">${n}</button>`).join('');
+$('fonts').onclick = e => { const b = e.target.closest('button'); if (!b) return; ST.font = b.dataset.f; mark(); make(); };
+$('pal').innerHTML = PALETTES.map((p, i) => `<button data-i="${i}" aria-label="Palette ${i + 1}" style="background:linear-gradient(135deg,${p[0]} 50%,${p[1]} 50%)"></button>`).join('');
+$('pal').onclick = e => { const b = e.target.closest('button'); if (!b) return; const p = PALETTES[+b.dataset.i]; $('bg').value = p[0]; $('ac').value = p[1]; $('fg').value = p[2]; document.querySelectorAll('#pal button').forEach(x => x.classList.toggle('on', x === b)); make(); };
+function mark() { document.querySelectorAll('#tpls button').forEach(b => b.classList.toggle('on', b.dataset.t === ST.tpl)); document.querySelectorAll('#fonts button').forEach(b => b.classList.toggle('on', b.dataset.f === ST.font)); }
 $('rows').addEventListener('input', () => { clearTimeout(window._t); window._t = setTimeout(make, 300); });
-$('make').onclick = make; $('zip').onclick = download; $('activate').onclick = activate;
-make();
+$('make-btn').onclick = make; $('zip').onclick = download; $('activate').onclick = activate;
+function board() { const bd = $('board'); bd.innerHTML = ''; const R = rows().slice(0, 8), looks = [['photoband', 'condensed', 0], ['block', 'serif', 2], ['split', 'sans', 1], ['photoband', 'serif', 3], ['note', 'hand', 6], ['split', 'serif', 7], ['photoband', 'condensed', 5], ['block', 'condensed', 4]];
+  R.forEach((r, i) => { const [tpl, f, p] = looks[i % looks.length], P = PALETTES[p]; const keep = FONT; FONT = FONTS[f]; const c = document.createElement('canvas');
+    draw(c, r, {tpl, bg: P[0], ac: P[1], fg: P[2], foot: 'yoursite.com', photo: null}); FONT = keep; bd.appendChild(c); }); }
+document.querySelector('#pal button').classList.add('on'); mark();
+const go = () => { board(); make(); };
+go(); if (document.fonts) Promise.all(['400 40px Anton', '800 40px "DM Sans"', '800 40px Fraunces', '700 40px Caveat', '700 40px "Space Mono"'].map(f => document.fonts.load(f))).then(go, go);
 })();
