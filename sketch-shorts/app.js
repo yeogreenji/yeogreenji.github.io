@@ -88,8 +88,8 @@ const KEYWORDS = [
   ['wallet', /\b(wallet|spend|spending|paycheck)\b/i],
   ['receipt', /\b(bills?|receipts?|expenses?|subscriptions?|fees?|tax|taxes)\b/i],
   ['bed', /\b(sleep|bed|nap|rest|tired)\b/i],
-  ['water', /\b(water|drink|hydrate|hydration)\b/i],
-  ['sun', /\b(sun|morning|wake|sunlight|outside)\b/i],
+  ['water', /\b(water|drinks?|drinking|hydrate|hydration|soda|juice)\b/i],
+  ['sun', /\b(sun|morning|wake|sunlight|outside|light|bright)\b/i],
   ['moon', /\b(night|evening|moon|bedtime)\b/i],
   ['laptop', /\b(laptop|computer|online|website|code|remote)\b/i],
   ['chat', /\b(talk|chat|ask|reply|comment|dm)\b/i],
@@ -101,9 +101,9 @@ const KEYWORDS = [
   ['target', /\b(?:goal|target|aim|focus|niche)\w{0,4}\b/i],
   ['trophy', /\b(?:win|winner|best|champion|award|prize)\w{0,4}\b/i],
   ['chart', /%|\b(?:chart|graph|stats|data|percent|revenue|sales)\w{0,4}\b/i],
-  ['phone', /\b(?:phone|app|scroll|social|tiktok|instagram|youtube|screen)\w{0,4}\b/i],
-  ['coffee', /\b(?:coffee|latte|tea|morning|caf)\w{0,4}\b/i],
-  ['food', /\b(?:food|eat|meal|cook|recipe|lunch|dinner|grocer)\w{0,4}\b/i],
+  ['phone', /\b(?:phone|app|scroll|social|tiktok|instagram|youtube|screen|subscriber|follower|creator|views)\w{0,4}\b/i],
+  ['coffee', /\b(?:coffee|coffees|latte|lattes|tea|teas|espresso|cafe|cafes|café|caffeine)\b/i],
+  ['food', /\b(?:food|eat|meal|cook|recipe|lunch|dinner|grocer|breakfast|snack|protein|sugar|egg|rice|pasta|taco|soup|salad|pizza|bread|bean|lentil|chicken|noodle|veggie|vegetable|fruit)\w{0,4}\b/i],
   ['gift', /\b(?:gift|bonus|free|present|reward)\w{0,4}\b/i],
   ['lock', /\b(?:secure|password|safe|lock|private|privacy)\w{0,4}\b/i],
   ['globe', /\b(?:world|global|travel|country|international)\w{0,4}\b/i],
@@ -111,10 +111,10 @@ const KEYWORDS = [
   ['fire', /\b(?:hot|fire|viral|trend|burn)\w{0,4}\b/i],
   ['bolt', /\b(?:energy|power|quick|instant|electric)\w{0,4}\b/i],
   ['cart', /\b(?:buy|shop|cart|order|store|amazon)\w{0,4}\b/i],
-  ['dumbbell', /\b(?:gym|workout|exercise|fit|muscle|run|walk|steps)\w{0,4}\b/i],
+  ['dumbbell', /\b(?:gym|workout|exercise|fit|muscle|run|walk|steps|weigh|weight|kg|lbs|pounds)\w{0,4}\b/i],
   ['leaf', /\b(?:nature|green|plant|eco|health|sleep|calm)\w{0,4}\b/i],
   ['music', /\b(?:music|song|sing|listen|podcast)\w{0,4}\b/i],
-  ['camera', /\b(?:photo|camera|picture|film|video)\w{0,4}\b/i],
+  ['camera', /\b(?:photo|camera|picture|film|video|thumbnail|vlog)\w{0,4}\b/i],
   ['mail', /\b(?:email|mail|newsletter|inbox|message)\w{0,4}\b/i],
   ['pencil', /\b(?:write|draw|note|journal|draft)\w{0,4}\b/i],
   ['key', /\b(?:key|unlock|access|answer)\w{0,4}\b/i],
@@ -123,7 +123,7 @@ const KEYWORDS = [
   ['calendar', /\b(?:day|week|month|year|daily|weekly|monthly|schedule|plan)\w{0,4}\b/i],
   ['heart', /\b(?:love|like|friend|happy|feel|heart|kind)\w{0,4}\b/i],
   ['book', /\b(?:read|book|learn|study|course|lesson)\w{0,4}\b/i],
-  ['house', /\b(?:home|house|rent|room|apartment)\w{0,4}\b/i],
+  ['house', /\b(?:home|house|rent|room|apartment|landlord|tenant|lease|deposit|roommate)\w{0,4}\b/i],
   ['bulb', /\b(?:idea|tip|hack|secret|trick|how)\w{0,4}\b/i],
   ['up', /\b(?:grow|more|increase|rise|up|gain|better)\w{0,4}\b/i],
   ['down', /\b(?:less|lose|drop|down|fall|decline|worse)\w{0,4}\b/i],
@@ -151,7 +151,7 @@ function parse(text, speed, maxScenes) {
     const words = line.split(/\s+/).length;
     const dur = Math.min(6, Math.max(1.8, 1.0 + words * 0.32)) / speed;
     let ic = icon; if (!ic) { const plain = line.replace(/\*/g, ''), hits = KEYWORDS.filter(([, re]) => re.test(plain)).map(x => x[0]), prev = scenes.length ? scenes[scenes.length - 1].icon : '';
-      ic = hits.find(h => h !== prev && !scenes.slice(-3).some(x => x.icon === h)) || hits.find(h => h !== prev) || ['bulb', 'target', 'up', 'check', 'star', 'calendar', 'pencil'].find(h => h !== prev && !scenes.slice(-3).some(x => x.icon === h)) || 'star'; }
+      ic = hits.find(h => h !== prev && !scenes.slice(-3).some(x => x.icon === h)) || hits.find(h => h !== prev) || ['check', 'star', 'pencil', 'bulb'].find(h => h !== prev && !scenes.slice(-3).some(x => x.icon === h)) || 'star'; }
     scenes.push({i, kind, text: title, num, emoji, icon: ic, t0: t, dur});
     t += dur;
   });
