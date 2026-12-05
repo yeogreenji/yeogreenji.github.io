@@ -27,7 +27,7 @@ const SIZES = {'9:16': [1080, 1920], '1:1': [1080, 1080], '4:5': [1080, 1350], '
 
 // ---------- doodle icons (drawn in a 300x300 box) ----------
 const ICONS = {
-  money: g => [g.rectangle(20, 70, 260, 160, {}), g.circle(150, 150, 90, {}), g.path('M150 115 v70 M132 128 q18 -14 36 0 q-36 22 0 44 q18 6 36 -8', {})],
+  money: g => [g.rectangle(20, 70, 260, 160, {}), g.circle(150, 150, 100, {}), g.path('M176 118 Q166 104 148 104 Q118 104 120 128 Q122 146 150 150 Q180 154 180 174 Q180 198 150 198 Q128 198 118 184', {}), g.path('M150 88 V212', {}), g.path('M48 92 l18 0 M48 92 l0 18 M252 208 l-18 0 M252 208 l0 -18', {})],
   clock: g => [g.circle(150, 150, 240, {}), g.line(150, 150, 150, 70, {}), g.line(150, 150, 205, 175, {})],
   heart: g => [g.path('M150 250 C40 170 40 60 110 60 C140 60 150 90 150 100 C150 90 160 60 190 60 C260 60 260 170 150 250 Z', {})],
   check: g => [g.rectangle(40, 40, 220, 220, {}), g.linearPath([[85, 155], [135, 205], [225, 95]], {})],
@@ -37,7 +37,9 @@ const ICONS = {
   up: g => [g.linearPath([[30, 250], [110, 170], [160, 210], [260, 80]], {}), g.linearPath([[200, 80], [260, 80], [260, 140]], {})],
   down: g => [g.linearPath([[30, 70], [110, 150], [160, 110], [260, 240]], {}), g.linearPath([[200, 240], [260, 240], [260, 180]], {})],
   star: g => [g.polygon([[150, 20], [185, 110], [280, 115], [205, 175], [235, 270], [150, 215], [65, 270], [95, 175], [20, 115], [115, 110]], {})],
-  person: g => [g.circle(150, 70, 90, {}), g.line(150, 115, 150, 210, {}), g.line(150, 210, 100, 290, {}), g.line(150, 210, 200, 290, {}), g.line(150, 145, 80, 190, {}), g.line(150, 145, 220, 190, {})],
+  person: g => [g.circle(150, 95, 112, {}), g.path('M40 285 Q44 178 150 176 Q256 178 260 285', {}), g.path('M112 100 q6 -8 12 0 M176 100 q6 -8 12 0 M128 128 q22 16 44 0', {})],
+  bank: g => [g.polygon([[150, 25], [275, 90], [25, 90]], {}), g.line(25, 105, 275, 105, {}), g.line(60, 120, 60, 235, {}), g.line(120, 120, 120, 235, {}), g.line(180, 120, 180, 235, {}), g.line(240, 120, 240, 235, {}), g.rectangle(15, 245, 270, 30, {})],
+  percent: g => [g.circle(85, 85, 80, {}), g.circle(215, 215, 80, {}), g.line(240, 40, 60, 260, {})],
   warning: g => [g.polygon([[150, 30], [280, 260], [20, 260]], {}), g.line(150, 100, 150, 185, {}), g.circle(150, 222, 14, {})],
   calendar: g => [g.rectangle(30, 60, 240, 210, {}), g.line(30, 115, 270, 115, {}), g.line(90, 35, 90, 85, {}), g.line(210, 35, 210, 85, {}), g.linearPath([[100, 190], [140, 225], [205, 150]], {})],
   rocket: g => [g.path('M150 20 C210 70 220 160 190 220 H110 C80 160 90 70 150 20 Z', {}), g.circle(150, 110, 44, {}), g.linearPath([[110, 180], [70, 240], [112, 222]], {}), g.linearPath([[190, 180], [230, 240], [188, 222]], {}), g.path('M130 230 Q150 290 170 230', {})],
@@ -78,7 +80,7 @@ const ICONS = {
   hourglass: g => [g.line(70, 25, 230, 25, {}), g.line(70, 275, 230, 275, {}), g.path('M85 25 Q85 120 150 150 Q215 120 215 25 M85 275 Q85 180 150 150 Q215 180 215 275', {}), g.path('M115 250 Q150 215 185 250 Z', {})],
 };
 const ICON_NAMES = Object.keys(ICONS);
-const ALIAS = {time: 'clock', idea: 'bulb', home: 'house', growth: 'up', grow: 'up', loss: 'down', goal: 'target', win: 'trophy', mobile: 'phone', graph: 'chart', stats: 'chart', present: 'gift', secure: 'lock', world: 'globe', hot: 'fire', energy: 'bolt', shop: 'cart', travel: 'plane', gym: 'dumbbell', fitness: 'dumbbell', nature: 'leaf', song: 'music', photo: 'camera', email: 'mail', write: 'pencil', happy: 'smile', yes: 'check', no: 'warning', love: 'heart', cash: 'money', date: 'calendar', learn: 'book', ask: 'question', why: 'question'};
+const ALIAS = {rate: 'percent', bank: 'bank', time: 'clock', idea: 'bulb', home: 'house', growth: 'up', grow: 'up', loss: 'down', goal: 'target', win: 'trophy', mobile: 'phone', graph: 'chart', stats: 'chart', present: 'gift', secure: 'lock', world: 'globe', hot: 'fire', energy: 'bolt', shop: 'cart', travel: 'plane', gym: 'dumbbell', fitness: 'dumbbell', nature: 'leaf', song: 'music', photo: 'camera', email: 'mail', write: 'pencil', happy: 'smile', yes: 'check', no: 'warning', love: 'heart', cash: 'money', date: 'calendar', learn: 'book', ask: 'question', why: 'question'};
 const KEYWORDS = [
   ['question', /\?\s*$/],
   ['card', /\b(credit card|card|apr|swipe)\b/i],
@@ -86,46 +88,48 @@ const KEYWORDS = [
   ['wallet', /\b(wallet|spend|spending|paycheck)\b/i],
   ['receipt', /\b(bills?|receipts?|expenses?|subscriptions?|fees?|tax|taxes)\b/i],
   ['bed', /\b(sleep|bed|nap|rest|tired)\b/i],
-  ['water', /\b(water|drink|hydrate|hydration)\b/i],
-  ['sun', /\b(sun|morning|wake|sunlight|outside)\b/i],
+  ['water', /\b(water|drinks?|drinking|hydrate|hydration|soda|juice)\b/i],
+  ['sun', /\b(sun|morning|wake|sunlight|outside|light|bright)\b/i],
   ['moon', /\b(night|evening|moon|bedtime)\b/i],
   ['laptop', /\b(laptop|computer|online|website|code|remote)\b/i],
   ['chat', /\b(talk|chat|ask|reply|comment|dm)\b/i],
   ['brain', /\b(brain|think|mind|memory|remember|mental)\b/i],
   ['hourglass', /\b(years|forever|takes)\b/i],
-  ['rocket', /launch|rocket|start ?up|ship|boost/i],
-  ['target', /goal|target|aim|focus|niche/i],
-  ['trophy', /win|winner|best|champion|award|prize/i],
-  ['chart', /chart|graph|stats|data|percent|%|revenue|sales/i],
-  ['phone', /phone|app|scroll|social|tiktok|instagram|youtube|screen/i],
-  ['coffee', /coffee|latte|tea|morning|caf/i],
-  ['food', /food|eat|meal|cook|recipe|lunch|dinner|grocer/i],
-  ['gift', /gift|bonus|free|present|reward/i],
-  ['lock', /secure|password|safe|lock|private|privacy/i],
-  ['globe', /world|global|travel|country|international/i],
-  ['plane', /flight|plane|trip|vacation|holiday/i],
-  ['fire', /hot|fire|viral|trend|burn/i],
-  ['bolt', /energy|power|quick|instant|electric/i],
-  ['cart', /buy|shop|cart|order|store|amazon/i],
-  ['dumbbell', /gym|workout|exercise|fit|muscle|run|walk|steps/i],
-  ['leaf', /nature|green|plant|eco|health|sleep|calm/i],
-  ['music', /music|song|sing|listen|podcast/i],
-  ['camera', /photo|camera|picture|film|video/i],
-  ['mail', /email|mail|newsletter|inbox|message/i],
-  ['pencil', /write|draw|note|journal|draft/i],
-  ['key', /key|unlock|access|answer/i],
-  ['money', /\$|€|£|₩|money|cash|pay|paid|debt|loan|save|saving|budget|price|cost|income|salary|interest|dollar|card|invest/i],
-  ['clock', /time|minute|hour|second|fast|slow|late|wait/i],
-  ['calendar', /day|week|month|year|daily|weekly|monthly|schedule|plan/i],
-  ['heart', /love|like|friend|happy|feel|heart|kind/i],
-  ['book', /read|book|learn|study|course|lesson/i],
-  ['house', /home|house|rent|room|apartment/i],
-  ['bulb', /idea|tip|hack|secret|trick|how/i],
-  ['up', /grow|more|increase|rise|up|gain|better/i],
-  ['down', /less|lose|drop|down|fall|decline|worse/i],
-  ['warning', /stop|never|don'?t|avoid|mistake|wrong|danger|careful|myth/i],
-  ['check', /done|yes|step|rule|habit|check|finish|start|fact/i],
-  ['person', /you|people|someone|everyone|me|i /i],
+  ['bank', /\b(bank|banks|account|accounts|credit score|mortgage)\b/i],
+  ['percent', /%|\b(percent|rate|rates|apy)\b/i],
+  ['rocket', /\b(?:launch|rocket|start ?up|ship|boost)\w{0,4}\b/i],
+  ['target', /\b(?:goal|target|aim|focus|niche)\w{0,4}\b/i],
+  ['trophy', /\b(?:win|winner|best|champion|award|prize)\w{0,4}\b/i],
+  ['chart', /%|\b(?:chart|graph|stats|data|percent|revenue|sales)\w{0,4}\b/i],
+  ['phone', /\b(?:phone|app|scroll|social|tiktok|instagram|youtube|screen|subscriber|follower|creator|views)\w{0,4}\b/i],
+  ['coffee', /\b(?:coffee|coffees|latte|lattes|tea|teas|espresso|cafe|cafes|café|caffeine)\b/i],
+  ['food', /\b(?:food|eat|meal|cook|recipe|lunch|dinner|grocer|breakfast|snack|protein|sugar|egg|rice|pasta|taco|soup|salad|pizza|bread|bean|lentil|chicken|noodle|veggie|vegetable|fruit)\w{0,4}\b/i],
+  ['gift', /\b(?:gift|bonus|free|present|reward)\w{0,4}\b/i],
+  ['lock', /\b(?:secure|password|safe|lock|private|privacy)\w{0,4}\b/i],
+  ['globe', /\b(?:world|global|travel|country|international)\w{0,4}\b/i],
+  ['plane', /\b(?:flight|plane|trip|vacation|holiday)\w{0,4}\b/i],
+  ['fire', /\b(?:hot|fire|viral|trend|burn)\w{0,4}\b/i],
+  ['bolt', /\b(?:energy|power|quick|instant|electric)\w{0,4}\b/i],
+  ['cart', /\b(?:buy|shop|cart|order|store|amazon)\w{0,4}\b/i],
+  ['dumbbell', /\b(?:gym|workout|exercise|fit|muscle|run|walk|steps|weigh|weight|kg|lbs|pounds)\w{0,4}\b/i],
+  ['leaf', /\b(?:nature|green|plant|eco|health|sleep|calm)\w{0,4}\b/i],
+  ['music', /\b(?:music|song|sing|listen|podcast)\w{0,4}\b/i],
+  ['camera', /\b(?:photo|camera|picture|film|video|thumbnail|vlog)\w{0,4}\b/i],
+  ['mail', /\b(?:email|mail|newsletter|inbox|message)\w{0,4}\b/i],
+  ['pencil', /\b(?:write|draw|note|journal|draft)\w{0,4}\b/i],
+  ['key', /\b(?:key|unlock|access|answer)\w{0,4}\b/i],
+  ['money', /[$€£₩]|\b(?:money|cash|pay|paid|debt|loan|save|saving|budget|price|cost|income|salary|interest|dollar|card|invest)\w{0,4}\b/i],
+  ['clock', /\b(?:time|minute|hour|second|fast|slow|late|wait)\w{0,4}\b/i],
+  ['calendar', /\b(?:day|week|month|year|daily|weekly|monthly|schedule|plan)\w{0,4}\b/i],
+  ['heart', /\b(?:love|like|friend|happy|feel|heart|kind)\w{0,4}\b/i],
+  ['book', /\b(?:read|book|learn|study|course|lesson)\w{0,4}\b/i],
+  ['house', /\b(?:home|house|rent|room|apartment|landlord|tenant|lease|deposit|roommate)\w{0,4}\b/i],
+  ['bulb', /\b(?:idea|tip|hack|secret|trick|how)\w{0,4}\b/i],
+  ['up', /\b(?:grow|more|increase|rise|up|gain|better)\w{0,4}\b/i],
+  ['down', /\b(?:less|lose|drop|down|fall|decline|worse)\w{0,4}\b/i],
+  ['warning', /\b(?:stop|never|don'?t|avoid|mistake|wrong|danger|careful|myth)\w{0,4}\b/i],
+  ['check', /\b(?:done|yes|step|rule|habit|check|finish|start|fact)\w{0,4}\b/i],
+  ['person', /\b(?:you|people|someone|everyone|me|i)\b/i],
 ];
 const pickIcon = text => (KEYWORDS.find(([, re]) => re.test(text)) || ['star'])[0];
 const EMOJI_RE = /\p{Extended_Pictographic}(?:️|‍\p{Extended_Pictographic})*/u;
@@ -147,7 +151,7 @@ function parse(text, speed, maxScenes) {
     const words = line.split(/\s+/).length;
     const dur = Math.min(6, Math.max(1.8, 1.0 + words * 0.32)) / speed;
     let ic = icon; if (!ic) { const plain = line.replace(/\*/g, ''), hits = KEYWORDS.filter(([, re]) => re.test(plain)).map(x => x[0]), prev = scenes.length ? scenes[scenes.length - 1].icon : '';
-      ic = hits.find(h => h !== prev) || ['bulb', 'target', 'up', 'check', 'star', 'calendar', 'pencil'].find(h => h !== prev && !scenes.slice(-3).some(x => x.icon === h)) || 'star'; }
+      ic = hits.find(h => h !== prev && !scenes.slice(-3).some(x => x.icon === h)) || hits.find(h => h !== prev) || ['check', 'star', 'pencil', 'bulb'].find(h => h !== prev && !scenes.slice(-3).some(x => x.icon === h)) || 'star'; }
     scenes.push({i, kind, text: title, num, emoji, icon: ic, t0: t, dur});
     t += dur;
   });
@@ -241,7 +245,7 @@ function build(scriptText, forExport) {
   const end = usePro && (st.handle || st.cta) ? {handle: st.handle, cta: st.cta, t0: total - 0.6, dur: 3.2} : null;
   if (end) total = end.t0 + end.dur + 0.4;
   scenes.forEach((s, k) => {
-    s.iconPaths = s.kind === 'title' || s.emoji ? [] : iconPaths(s.icon, 40 + k * 13, theme);
+    s.iconPaths = s.emoji ? [] : iconPaths(s.icon, 40 + k * 13, theme);
     s.underline = roughPaths(gen.line(300, 0, 780, 6, {seed: 99 + k, roughness: 2, stroke: theme.accent, strokeWidth: 8}));
     if (s.kind === 'number') s.ring = roughPaths(gen.ellipse(540, 1060, 760, 250, {seed: 21 + k, roughness: 2.2, stroke: theme.accent, strokeWidth: 7}));
     if (!(s.kind === 'title' || s.emoji)) { const o = {seed: 7 + k * 5, roughness: 1.6, stroke: theme.accent, strokeWidth: 9}, side = k % 2 ? 1 : -1;
@@ -278,6 +282,7 @@ function frame(T) {
     if (s.kind === 'title') {
       const font = '700 150px Caveat', lines = wrap(s.text, font, 920);
       if (s.emoji) { ctx.save(); ctx.font = '220px system-ui, "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif'; ctx.textAlign = 'center'; const b = back(lt / .5); ctx.translate(DW / 2, 560); ctx.scale(b, b); ctx.fillText(s.emoji, 0, 0); ctx.restore(); }
+      else if (s.iconPaths) { ctx.save(); ctx.translate(DW / 2 - 180, 880 - (lines.length - 1) * 80 - 170 - 360); ctx.scale(1.2, 1.2); drawProgressive(s.iconPaths, Math.min(1, lt / Math.min(1.1, s.dur * .5)), theme.ink, 6); ctx.restore(); }
       writeText(lines, DW / 2, 880 - (lines.length - 1) * 80, 165, font, theme.ink, theme.accent, Math.min(1, lt / (s.dur * .55)));
       ctx.save(); ctx.translate(0, 940 + (lines.length - 1) * 85); drawProgressive(s.underline, Math.min(1, Math.max(0, (lt - s.dur * .45) / (s.dur * .3))), theme.accent, 8); ctx.restore();
     } else {

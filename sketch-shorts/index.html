@@ -100,6 +100,7 @@ canvas{display:block;width:100%;aspect-ratio:9/16;border-radius:20px;background:
 #prohint{font-size:.82rem;color:var(--accent);margin:6px 2px 0;min-height:1.2em}
 #kitwrap textarea{min-height:170px;font:13px/1.5 ui-monospace,Menlo,monospace;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px;margin-top:8px}
 /* sections */
+.exgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:22px}.exgrid figure{margin:0}.exgrid video{width:100%;aspect-ratio:9/16;border-radius:22px;border:8px solid #22282b;background:#efe9dd;display:block}.exgrid figcaption{font-size:.9rem;color:var(--muted);margin-top:8px;text-align:center}@media (max-width:600px){.exgrid{grid-template-columns:1fr 1fr}.exgrid figure:last-child{display:none}}
 section{padding:72px 0;border-top:1px solid var(--line)}
 h2{font:700 clamp(2rem,3.6vw,2.8rem)/1.05 Caveat,cursive;margin:0 0 10px}
 .sub{color:var(--muted);max-width:60ch;margin:0 0 30px}
@@ -215,6 +216,16 @@ Know your number before you pay</textarea>
   </div>
 </div>
 
+<section id="examples"><div class="wrap">
+  <h2>Made with Sketch Shorts</h2>
+  <p class="sub">Real exports from the sample scripts above, untouched. Each took one click.</p>
+  <div class="exgrid">
+    <figure><video src="examples/ex0.mp4" poster="examples/ex0.jpg" muted loop playsinline autoplay preload="metadata"></video><figcaption>Debt · 22 s</figcaption></figure>
+    <figure><video src="examples/ex1.mp4" poster="examples/ex1.jpg" muted loop playsinline autoplay preload="metadata"></video><figcaption>Habits · 17 s</figcaption></figure>
+    <figure><video src="examples/ex2.mp4" poster="examples/ex2.jpg" muted loop playsinline autoplay preload="metadata"></video><figcaption>Reading · 20 s</figcaption></figure>
+  </div>
+</div></section>
+
 <section id="how"><div class="wrap">
   <h2>How to write a script</h2>
   <p class="sub">Each line becomes one scene. A few marks change how a line is drawn.</p>
@@ -279,7 +290,7 @@ Know your number before you pay</textarea>
 <footer><div class="wrap">Made by <a href="/">Brie Lab</a>. Fonts: Caveat and Patrick Hand (SIL Open Font License). Drawing: Rough.js (MIT).</div></footer>
 
 <script src="rough.js"></script>
-<script src="app.js?v=20261204"></script>
+<script src="app.js?v=20261205a"></script>
 <script>
 (() => {
   const SW = {paper:['#f7f1e3','#1d2a33','#c2410c','Paper'],white:['#ffffff','#16202a','#2563eb','Clean white'],chalk:['#1f2d27','#f2f2ea','#f2c94c','Chalkboard'],blueprint:['#16406b','#eaf3ff','#ffd166','Blueprint'],notebook:['#fbfaf5','#1d2a33','#d64545','Notebook'],sunset:['#ffe1c7','#3b1f2b','#e4572e','Sunset'],mint:['#e6f6ef','#123b30','#0f8a68','Mint'],night:['#111827','#f9fafb','#f472b6','Night']};
