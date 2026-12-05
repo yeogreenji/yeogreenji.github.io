@@ -1,7 +1,25 @@
 [
  {
-  "slug": "notion-life-os-bundle",
+  "slug": "free-media-kit-templates",
   "order": 0,
+  "name": "Free Media Kit & Rate Card Templates for Creators",
+  "url": "https://jihyunan.gumroad.com/l/free-media-kit-templates",
+  "summary": "Two designed templates you fill in and print to PDF in ten minutes, plus five starter prompts. No email wall.",
+  "description_html": "<p>A media kit with \"contact for rates\" is a media kit that gets ignored.<br><br>These are the two templates from our sponsorship kit, free: a one-page media kit and a one-page rate card, designed, with the fields you fill in highlighted. Open in a browser, type over them, print to PDF.<br><br>What you get<br><br>• Media Kit Template (.html) — six blocks in the order a buyer reads them: who this reaches, four numbers, proof, formats, packages with prices, how to start. Click the highlighted fields, print to PDF.<br>• Rate Card Template (.html) — one page, formats, prices, add-ons (usage rights, whitelisting, exclusivity, rush), terms.<br>• Five starter prompts (.md) — research a prospect, write the kit copy, write the first email, answer \"that's too expensive\", raise your rate.<br>The ten-minute method<br><br>1. Open the template in Chrome or Safari.<br>2. Replace the fields with real analytics: median views over your last 20 posts (not your best video), engagement rate, US/UK/CA share, subscribers.<br>3. Delete any proof row you cannot fill honestly.<br>4. Print → Save as PDF. Name it YourName-Media-Kit-2027.pdf.<br>5. Attach it to your next pitch, with the price on the page.<br><br>Why free<br><br>Because the templates are the easy half. The hard half is the pricing logic and the emails — that is what the full kit is for: a ten-tab rate workbook with live formulas, a 22-page pitch playbook, a contract with its 15 red flags, a W-8BEN guide and a deal tracker. 18 files, 76 pages.<br><br>If the free templates get you a reply, the paid kit is what turns the reply into a signed campaign.<br><br>Files: 3 · HTML + Markdown · no email required.</p>",
+  "price_cents": 0,
+  "price_formatted": "$0+",
+  "currency": "USD",
+  "pay_what_you_want": true,
+  "suggested_price_cents": null,
+  "recurring": false,
+  "recurrences": [],
+  "image": "https://public-files.gumroad.com/yfmhvc9gotv3shi4vdggxp1r76ro",
+  "thumbnail": "https://public-files.gumroad.com/lma35pgxy5h6i6h19ts62qkpylqu",
+  "updated_at": "2026-12-05T02:27:34Z"
+ },
+ {
+  "slug": "notion-life-os-bundle",
+  "order": 1,
   "name": "Notion Life OS Bundle: Job Search, Travel, Fitness & Freelance (4 Templates)",
   "url": "https://jihyunan.gumroad.com/l/notion-life-os-bundle",
   "summary": "Job Search, Travel, Fitness and Freelance Client OS: 4 complete Notion systems for $24 instead of $40.",
@@ -19,7 +37,7 @@
  },
  {
   "slug": "free-no-spend-january-2027",
-  "order": 1,
+  "order": 2,
   "name": "Free No Spend January 2027 + 100 Envelope & 52 Week Savings Challenge Printables",
   "url": "https://jihyunan.gumroad.com/l/free-no-spend-january-2027",
   "summary": "",
@@ -37,7 +55,7 @@
  },
  {
   "slug": "free-notion-workout-planner",
-  "order": 2,
+  "order": 3,
   "name": "Free Notion Workout Log & Weekly Meal Planner",
   "url": "https://jihyunan.gumroad.com/l/free-notion-workout-planner",
   "summary": "A free Notion workout log and meal planner for the gym.",
@@ -55,7 +73,7 @@
  },
  {
   "slug": "new-year-reset-bundle-2027",
-  "order": 3,
+  "order": 4,
   "name": "2027 New Year Reset Bundle: Planner, Budget & Debt Payoff, Habit + Book Tracker Spreadsheets",
   "url": "https://jihyunan.gumroad.com/l/new-year-reset-bundle-2027",
   "summary": "",
@@ -73,7 +91,7 @@
  },
  {
   "slug": "free-notion-trip-planner",
-  "order": 4,
+  "order": 5,
   "name": "Free Notion Trip Planner (Itinerary, Packing List & Countdown)",
   "url": "https://jihyunan.gumroad.com/l/free-notion-trip-planner",
   "summary": "A free one-page Notion trip planner: itinerary, packing list and countdown.",
@@ -91,7 +109,7 @@
  },
  {
   "slug": "free-notion-job-tracker",
-  "order": 5,
+  "order": 6,
   "name": "Free Notion Job Application Tracker (Board, Follow-up Dates & Pipeline)",
   "url": "https://jihyunan.gumroad.com/l/free-notion-job-tracker",
   "summary": "A free Notion board for every job you apply to, with follow-up dates.",
@@ -109,7 +127,7 @@
  },
  {
   "slug": "ogcard-pro",
-  "order": 6,
+  "order": 7,
   "name": "OGCard Pro — Open Graph Image API (no watermark)",
   "url": "https://jihyunan.gumroad.com/l/ogcard-pro",
   "summary": "",
@@ -129,7 +147,7 @@
  },
  {
   "slug": "cronbeat-pro",
-  "order": 7,
+  "order": 8,
   "name": "CronBeat Pro — Cron Job Monitoring (100 checks)",
   "url": "https://jihyunan.gumroad.com/l/cronbeat-pro",
   "summary": "",
@@ -149,7 +167,7 @@
  },
  {
   "slug": "invoice-pro",
-  "order": 8,
+  "order": 9,
   "name": "Invoice Generator Pro: Logo, Saved Clients, No Credit Line",
   "url": "https://jihyunan.gumroad.com/l/invoice-pro",
   "summary": "Add your logo, save clients and remove the credit line from your PDF invoices. Works with the free invoice generator.",
@@ -170,7 +188,7 @@
  },
  {
   "slug": "resume-match-pro",
-  "order": 9,
+  "order": 10,
   "name": "Resume Keyword Checker Pro (Unlimited ATS Match)",
   "url": "https://jihyunan.gumroad.com/l/resume-match-pro",
   "summary": "Unlimited resume vs job description checks, plus where each missing keyword fits best.",
@@ -190,7 +208,7 @@
  },
  {
   "slug": "notion-widgets-pro",
-  "order": 10,
+  "order": 11,
   "name": "Notion Widgets Pro: Weather, Pomodoro, Habit Heatmap & Client Tracker",
   "url": "https://jihyunan.gumroad.com/l/notion-widgets-pro",
   "summary": "Unlock Weather, Pomodoro, Habit heatmap and Client project tracker widgets for Notion, and remove the credit link. Works with the free widget builder.",
@@ -211,7 +229,7 @@
  },
  {
   "slug": "fitness-meal-planner-os",
-  "order": 11,
+  "order": 12,
   "name": "Fitness Tracker OS — Notion Workout Log, Personal Bests, Macros & Body Log",
   "url": "https://jihyunan.gumroad.com/l/fitness-meal-planner-os",
   "summary": "Log workouts and sets, see your personal bests, track calories and protein per meal, and check in on your body weekly. One Notion page.",
@@ -229,7 +247,7 @@
  },
  {
   "slug": "travel-planner-os",
-  "order": 12,
+  "order": 13,
   "name": "Travel Planner OS — Notion Trip Planner with Itinerary, Budget, Bookings & Packing List",
   "url": "https://jihyunan.gumroad.com/l/travel-planner-os",
   "summary": "Plan every trip in one Notion page: day-by-day itinerary, bookings, budget with per-person split, and a packing list with progress.",
@@ -247,7 +265,7 @@
  },
  {
   "slug": "job-search-os",
-  "order": 13,
+  "order": 14,
   "name": "Job Search OS — Notion Job Application Tracker with Interviews, Referrals & Follow-ups",
   "url": "https://jihyunan.gumroad.com/l/job-search-os",
   "summary": "Track every application, contact and interview in one Notion page, with follow-up reminders and your real interview rate.",
@@ -265,7 +283,7 @@
  },
  {
   "slug": "sketch-shorts-pro",
-  "order": 14,
+  "order": 15,
   "name": "Sketch Shorts Pro: No Watermark, 4 Sizes, End Cards and Series Export",
   "url": "https://jihyunan.gumroad.com/l/sketch-shorts-pro",
   "summary": "",
@@ -285,7 +303,7 @@
  },
  {
   "slug": "tracker-bundle-2027",
-  "order": 15,
+  "order": 16,
   "name": "2027 Reading + Habit Tracker Bundle for Google Sheets & Excel",
   "url": "https://jihyunan.gumroad.com/l/tracker-bundle-2027",
   "summary": "Both 2027 trackers for Google Sheets and Excel: a 300-book reading log with goal dashboard and challenge, plus a 12-month habit tracker. Save $7.",
@@ -303,11 +321,11 @@
  },
  {
   "slug": "sponsorship-kit-2027",
-  "order": 16,
+  "order": 17,
   "name": "Creator Sponsorship Kit — Rate Card Calculator, Brand Pitch Emails & Deal Tracker (Excel + PDF)",
   "url": "https://jihyunan.gumroad.com/l/sponsorship-kit-2027",
-  "summary": "7 files · rate workbook with live formulas, 26-page pitch playbook, 42 prompts, media kit, rate card, deal checklist. Instant download.",
-  "description_html": "<p>You have an audience. What you don't have is a price, a pitch, or a system for getting paid — so the brand email sits unanswered, or gets a number you invented at 2am. This kit is that missing sales department: a workbook that turns your analytics into a defensible rate and three packages, a 26-page playbook with the exact pitch and negotiation emails, 42 prompts for the writing, and the media kit, rate card and deal-terms checklist to look like a professional while you learn. Seven files, instant download, works in Excel, Google Sheets and Numbers.</p><p><br></p><p><br></p>",
+  "summary": "18 files, 76 pages: the rate workbook, the contract and its 15 red flags, the invoice, the tax form, and the emails that get you paid.",
+  "description_html": "<p>A brand says yes. Then what?<br><br>Most creator kits stop at \"here is what to charge\". This one carries the deal from the number to the money in your account: the workbook that prices nine placements and tracks every deal, the contract you can actually send, the fifteen clauses that quietly take money out of it, the invoice finance will process, the W-8BEN that stops the 30% default withholding, and the three emails that start on the day a payment is late.<br><br>What is inside — 18 files, 76 pages of PDF<br><br>• 01 Rate Workbook (.xlsx, 10 tabs) — rate calculator for nine placements (floor / target / stretch), package ladder, pipeline with status and overdue flags, payout net after fees and conversion, quarterly tax reserve, expenses, invoice log, benchmarks, dashboard. Live formulas and conditional formatting; works in Excel, Google Sheets, Numbers.<br>• 02 Media Kit one-pager — a designed A4 sheet you edit in the browser and print to PDF. The attachment that makes a pitch look like a business.<br>• 03 Sponsorship Agreement — a balanced 14-section contract with four schedules, in Word (editable) and PDF.<br>• 04 Contract Red Flags (7 pages) — 15 clauses: what they write, what it costs in dollars, and the sentence you send back. Plus a one-page checklist to print.<br>• 05 Invoice Template — the eight fields finance checks, the 0% VAT line for a non-resident business, and the W-8BEN note. HTML + filled example.<br>• 06 W-8BEN &amp; Tax Guide (7 pages) — the form line by line, the 10% treaty rate, what actually arrives after fees, and the Korean side.<br>• 07 Late Payment Emails (5 pages) — day 1, 14, 30 and the final notice, written and ready to send.<br>• 08 Pitch Playbook 2027 (22 pages) — the six numbers that set a rate, finding the buyer, the call, ten objections answered, when to walk, raising your rate.<br>• 09 Email Swipe File (17 pages) — 30 emails: first contact, follow-ups, negotiation, contract, delivery, collection.<br>• 10 Rate Card Templates — three designs (minimal, editorial, bold), print A4.<br>• 11 Delivery &amp; Reporting Checklist (4 pages) — kickoff to the day-30 report.<br>• 12 Negotiation Cheat Sheet (2 pages) — print it and keep it on the desk during the call.<br>• 13 Campaign Report Template — the day-30 report that sells the next deal.<br><br>Who it is for<br><br>Creators with a repeatable median view count who are already getting brand enquiries — or who want to start the conversation properly. YouTube, Shorts, TikTok, Instagram, newsletters and podcasts.<br>What makes it different<br><br>It is built backwards from three failures: a rate you cannot defend, rights you gave away because the fee came first, and an invoice nobody chased. Every file in the kit exists to prevent one of those, and the numbers match the free calculators at <a target=\"_blank\" rel=\"noopener noreferrer nofollow\" href=\"http://creator-calc-hub.vercel.app\">creator-calc-hub.vercel.app</a> — so you can try the arithmetic before you buy anything.<br><br>Free to try first<br><br>The media kit, the rate card and five starter prompts are free at creator-calc-hub.vercel.app/free-templates. No email needed.<br><br>Not legal or tax advice<br><br>The agreement is a balanced starting point, not a substitute for a lawyer reading the signed version. The tax guide describes general rules that change; confirm your own position with an accountant.<br><br>30-day refund if it does not get a pitch out of you. Reply to the receipt.</p><p><br></p><p><br></p>",
   "price_cents": 1200,
   "price_formatted": "$12",
   "currency": "USD",
@@ -315,13 +333,13 @@
   "suggested_price_cents": null,
   "recurring": false,
   "recurrences": [],
-  "image": "https://public-files.gumroad.com/4yfnbxh5p0h0q9nsjakvl1cjg5i7",
+  "image": "https://public-files.gumroad.com/mxs3jswor0igm42tbrco2ime9t07",
   "thumbnail": "https://public-files.gumroad.com/b5skf88hiyewjhwl9mvqxuvef536",
-  "updated_at": "2026-12-02T02:52:01Z"
+  "updated_at": "2026-12-05T02:35:16Z"
  },
  {
   "slug": "free-notion-client-invoice-tracker",
-  "order": 17,
+  "order": 18,
   "name": "Free Notion Client & Invoice Tracker for Freelancers",
   "url": "https://jihyunan.gumroad.com/l/free-notion-client-invoice-tracker",
   "summary": "",
@@ -339,7 +357,7 @@
  },
  {
   "slug": "auhncp",
-  "order": 18,
+  "order": 19,
   "name": "Fan Event Desk — Free Cupsleeve Stock Planner",
   "url": "https://jihyunan.gumroad.com/l/auhncp",
   "summary": "Free offline stock planner for K-pop cupsleeve and birthday café organizers.",
@@ -357,7 +375,7 @@
  },
  {
   "slug": "pagesnap-pro",
-  "order": 19,
+  "order": 20,
   "name": "PageSnap Pro – Full Page Screenshot & PDF (Firefox · Edge)",
   "url": "https://jihyunan.gumroad.com/l/pagesnap-pro",
   "summary": "Full-page screenshots plus A4 PDF, annotations and blur. Monthly or yearly, cancel any time.",
@@ -378,7 +396,7 @@
  },
  {
   "slug": "habit-tracker-lite",
-  "order": 20,
+  "order": 21,
   "name": "Free 2027 Habit Tracker Lite for Google Sheets & Excel (5 Habits)",
   "url": "https://jihyunan.gumroad.com/l/habit-tracker-lite",
   "summary": "A free habit tracker for Google Sheets and Excel: 5 habits, any month, automatic dates and scores.",
@@ -396,7 +414,7 @@
  },
  {
   "slug": "habit-tracker-2027",
-  "order": 21,
+  "order": 22,
   "name": "2027 Habit Tracker Spreadsheet for Google Sheets + Excel | Checkboxes & Best Streaks, 30 Habits, Mood + Sleep Log, Year Dashboard | New Year Goal Tracker",
   "url": "https://jihyunan.gumroad.com/l/habit-tracker-2027",
   "summary": "Tick off up to 15 daily habits for all 12 months of 2027, with mood, sleep and a year dashboard. Google Sheets + Excel.",
@@ -414,7 +432,7 @@
  },
  {
   "slug": "reading-tracker-lite",
-  "order": 22,
+  "order": 23,
   "name": "Free 2027 Reading Tracker Lite for Google Sheets & Excel (30 Books)",
   "url": "https://jihyunan.gumroad.com/l/reading-tracker-lite",
   "summary": "A free reading log for Google Sheets and Excel: 30 books, goal progress and a simple dashboard.",
@@ -432,7 +450,7 @@
  },
  {
   "slug": "reading-tracker-2027",
-  "order": 23,
+  "order": 24,
   "name": "2027 Book Tracker Spreadsheet: Reading Journal & Log for Google Sheets + Excel | Bookshelf Cover Wall, Spice Rating, Trope Tracker, TBR Picker",
   "url": "https://jihyunan.gumroad.com/l/reading-tracker-2027",
   "summary": "Log every book, hit your 2027 reading goal and see your year at a glance. Google Sheets + Excel.",
@@ -444,13 +462,13 @@
   "suggested_price_cents": null,
   "recurring": false,
   "recurrences": [],
-  "image": "https://public-files.gumroad.com/if6g3zgnf8hnmllnpbmw683ei89w",
-  "thumbnail": "https://public-files.gumroad.com/pnvasjhr2rqvg168n22xjnzvd0l5",
-  "updated_at": "2026-12-04T00:51:03Z"
+  "image": "https://public-files.gumroad.com/rill5456xf26uidp1np0uagge3sq",
+  "thumbnail": "https://public-files.gumroad.com/ei0dhrqbpe0i4uznbbvj72dz4bs8",
+  "updated_at": "2026-12-05T04:34:22Z"
  },
  {
   "slug": "free-budget-mini",
-  "order": 24,
+  "order": 25,
   "name": "Free Monthly Budget Spreadsheet (Mini) – Excel & Google Sheets",
   "url": "https://jihyunan.gumroad.com/l/free-budget-mini",
   "summary": "",
@@ -468,11 +486,11 @@
  },
  {
   "slug": "freelance-client-os",
-  "order": 25,
+  "order": 26,
   "name": "Freelance Client OS — Notion CRM, Projects, Time Tracking & Invoices",
   "url": "https://jihyunan.gumroad.com/l/freelance-client-os",
   "summary": "Run your freelance business from one Notion page: clients, projects, hours, invoices and expenses, with overdue alerts and your real hourly rate.",
-  "description_html": "<p>You don't need another app. You need to know three things every morning: who to follow up with, what's due, and who still owes you money.</p><p>Freelance Client OS puts that on one Notion home page.</p><h2>What's inside</h2><ul>\n<li>\n<strong>Clients CRM</strong> with status, source, currency and a follow-up date that flags itself when it's due</li>\n<li>\n<strong>Projects</strong> with fixed, hourly or retainer pricing, days left, and unbilled hours</li>\n<li>\n<strong>Effective hourly rate</strong> for every project: what you actually earned divided by the hours you actually worked. Find out which clients are worth keeping.</li>\n<li>\n<strong>Time log</strong> that turns billable hours into amounts automatically</li>\n<li>\n<strong>Invoices</strong> that mark themselves overdue and count the days</li>\n<li>\n<strong>Multi-currency friendly</strong>: set a currency per client and see paid income grouped by currency</li>\n<li>\n<strong>Expenses</strong> with a deductible flag and monthly grouping for tax time</li>\n<li>\n<strong>Home dashboard</strong>: Today, Active projects board, Money owed, Paid income by currency</li>\n<li>Proposal, project brief, invoice email, payment reminder and follow-up email templates</li>\n<li>Sample data so you can see it working, and a 2-minute Start here guide</li>\n<li>Reports: a ranking of which clients pay you best per real hour, income month by month, and deductible costs month by month for tax time</li>\n<li>Meetings log: every promise you make on a call shows up on your home page until it is done</li>\n<li>Proposals pipeline: every quote you send, with a nudge to follow up after 4 quiet days, a warning when their decision date passes, and the likely value of your open deals</li>\n<li>Rate planner: type the take-home you want, your weeks off and billable hours, and it tells you your minimum hourly rate, day rate, monthly billing target and how much to set aside for tax</li>\n</ul><p><strong>Bonus: Get-Paid Kit.</strong> Six copy-paste scripts that turn \"who owes me\" into money in the bank: a friendly nudge, a firm follow-up, a final notice, a late-fee line for proposals, a rate-increase email, and a 10-minute Monday money routine. Plus free updates for life: ask for a feature, and every buyer gets it.</p><p><strong>Works on</strong> the Notion Free plan, desktop and mobile. No integrations or paid add-ons.</p><p><strong>How you get it:</strong> after purchase you receive a link. Click \"Duplicate\" and it's in your workspace.</p><p><strong>Try first:</strong> the free <a href=\"https://uttermost-credit-331.notion.site/Client-Invoice-Tracker-4f2bdf1e4bb6442cb663555a290d7b5d\" target=\"_blank\" rel=\"noopener noreferrer nofollow\">Client &amp; Invoice Tracker</a>.</p><p>Made with care, with AI assistance in drafting. Questions or bugs: reply to your receipt email.</p>",
+  "description_html": "<p>You don't need another app. You need to know three things every morning: who to follow up with, what's due, and who still owes you money.</p><p>Freelance Client OS puts that on one Notion home page.</p><h2>What's inside</h2><ul>\n<li>\n<strong>Clients CRM</strong> with status, source, currency and a follow-up date that flags itself when it's due</li>\n<li>\n<strong>Projects</strong> with fixed, hourly or retainer pricing, days left, and unbilled hours</li>\n<li>\n<strong>Effective hourly rate</strong> for every project: what you actually earned divided by the hours you actually worked. Find out which clients are worth keeping.</li>\n<li>\n<strong>Time log</strong> that turns billable hours into amounts automatically</li>\n<li><strong>Invoices that mark themselves overdue, count the days, and tell you who to chase today: sent date, last chased, and a next reminder every 7 days in a Chase list</strong></li>\n<li>\n<strong>Multi-currency friendly</strong>: set a currency per client and see paid income grouped by currency</li>\n<li>\n<strong>Expenses</strong> with a deductible flag and monthly grouping for tax time</li>\n<li>\n<strong>Home dashboard</strong>: Today, Active projects board, Money owed, Paid income by currency</li>\n<li>Proposal, project brief, invoice email, payment reminder and follow-up email templates</li>\n<li>Sample data so you can see it working, and a 2-minute Start here guide</li>\n<li>Reports: a ranking of which clients pay you best per real hour, income month by month, and deductible costs month by month for tax time</li>\n<li>Meetings log: every promise you make on a call shows up on your home page until it is done</li>\n<li>Proposals pipeline: every quote you send, with a nudge to follow up after 4 quiet days, a warning when their decision date passes, and the likely value of your open deals</li>\n<li>Rate planner: type the take-home you want, your weeks off and billable hours, and it tells you your minimum hourly rate, day rate, monthly billing target and how much to set aside for tax</li>\n</ul><p><strong>Bonus: Get-Paid Kit.</strong> Six copy-paste scripts that turn \"who owes me\" into money in the bank: a friendly nudge, a firm follow-up, a final notice, a late-fee line for proposals, a rate-increase email, and a 10-minute Monday money routine. Plus free updates for life: ask for a feature, and every buyer gets it.</p><p><strong>Works on</strong> the Notion Free plan, desktop and mobile. No integrations or paid add-ons.</p><p><strong>How you get it:</strong> after purchase you receive a link. Click \"Duplicate\" and it's in your workspace.</p><p><strong>Try first:</strong> the free <a href=\"https://uttermost-credit-331.notion.site/Client-Invoice-Tracker-4f2bdf1e4bb6442cb663555a290d7b5d\" target=\"_blank\" rel=\"noopener noreferrer nofollow\">Client &amp; Invoice Tracker</a>.</p><p>Made with care, with AI assistance in drafting. Questions or bugs: reply to your receipt email.</p>",
   "price_cents": 1500,
   "price_formatted": "$15",
   "currency": "USD",
@@ -482,11 +500,11 @@
   "recurrences": [],
   "image": "https://public-files.gumroad.com/0vm2mh5x8tdxmdsru16ts3zrq0z0",
   "thumbnail": "https://public-files.gumroad.com/z5kmm4n636c0k8gytlmr9ic4tlc7",
-  "updated_at": "2026-12-04T08:20:45Z"
+  "updated_at": "2026-12-05T04:28:53Z"
  },
  {
   "slug": "claude-code-playbook-pro",
-  "order": 26,
+  "order": 27,
   "name": "Claude Code Playbook Pro: Tested Hooks, Subagents & CLAUDE.md Templates",
   "url": "https://jihyunan.gumroad.com/l/claude-code-playbook-pro",
   "summary": "One-command install: 11 tested hooks, 12 subagents, 10 skills, 8 stack templates, 12-page guide.",
@@ -504,7 +522,7 @@
  },
  {
   "slug": "hangul-desde-cero",
-  "order": 27,
+  "order": 28,
   "name": "Hangul desde cero: aprende a leer y escribir coreano en 7 días (PDF imprimible, 31 páginas)",
   "url": "https://jihyunan.gumroad.com/l/hangul-desde-cero",
   "summary": "Aprende el alfabeto coreano en 7 días con trazos guiados y pronunciación explicada en español.",
@@ -522,7 +540,7 @@
  },
  {
   "slug": "budget-sheet",
-  "order": 28,
+  "order": 29,
   "name": "2027 Budget & Debt Planner | Google Sheets + Excel | Bill Calendar, Debt Payoff, Paychecks, Savings Goals (16 tabs)",
   "url": "https://jihyunan.gumroad.com/l/budget-sheet",
   "summary": "16 tabs: a Today view for your phone, bill calendar with paydays, debt payoff with what-if, sinking funds, net worth, no spend and savings challenges. Blank copy, filled-in example and a dark edition.",
@@ -540,7 +558,7 @@
  },
  {
   "slug": "hangul-lint-pro",
-  "order": 29,
+  "order": 30,
   "name": "Hangul Lint Pro — Korean Localization & Subtitle QA",
   "url": "https://jihyunan.gumroad.com/l/hangul-lint-pro",
   "summary": "Unlimited Korean localization and subtitle QA in your browser: XLIFF, PO, Android, iOS, JSON, CSV and SRT/VTT.",
@@ -561,7 +579,7 @@
  },
  {
   "slug": "korean-game-localization-kit",
-  "order": 30,
+  "order": 31,
   "name": "Korean Game Localization Kit — UI strings, 168-term glossary, store & patch-note templates",
   "url": "https://jihyunan.gumroad.com/l/korean-game-localization-kit",
   "summary": "The full Korean launch kit for indie games: 183 UI strings, 168 game terms, and ready-to-fill store, patch-note and notice templates.",
@@ -579,7 +597,7 @@
  },
  {
   "slug": "topik-checker",
-  "order": 31,
+  "order": 32,
   "name": "Free TOPIK II Writing Checker (Q53/Q54) — Manuscript Grid, Formal Endings, Spoken Words",
   "url": "https://jihyunan.gumroad.com/l/topik-checker",
   "summary": "Paste your Q53 or Q54 answer and instantly see your manuscript-cell count, polite endings that should be ‑다, spoken words to replace, and paragraph structure. English, Vietnamese, Japanese, Korean.",
@@ -597,7 +615,7 @@
  },
  {
   "slug": "korea-cosmetics-ad-checklist",
-  "order": 32,
+  "order": 33,
   "name": "Korea Cosmetics Advertising Compliance Checklist",
   "url": "https://jihyunan.gumroad.com/l/korea-cosmetics-ad-checklist",
   "summary": "Check every cosmetics ad shown in Korea against 12 legal rules, including the new ban on AI-generated expert endorsements.",
@@ -615,11 +633,11 @@
  },
  {
   "slug": "bpkzyk",
-  "order": 33,
+  "order": 34,
   "name": "CSV Audit — Offline Duplicate & Conflict Checker",
   "url": "https://jihyunan.gumroad.com/l/bpkzyk",
-  "summary": "Don't silently discard conflicting IDs. Audit UTF-8 CSV imports locally with a Linux-tested Python CLI. One-time $9.",
-  "description_html": "<p>Catch duplicate records and conflicting IDs before they reach your next import. CSV Audit is a small, offline Python command-line tool for technical users working with UTF-8 CSV files.</p><h3>Is CSV Audit right for your workflow?</h3><p><strong>For technical operators importing product catalogs, inventory records or CRM exports:</strong> an exact duplicate and an identifier conflict are not the same problem. If two records share an identifier but disagree on other fields, choosing the first record can hide a problem that needs human review.</p><p><strong>Best fit:</strong> repeatable local CSV checks with a known unique-key column, a Linux/Python environment and a human reviewing flagged records. <strong>Not a fit:</strong> one-off deduplication that a free spreadsheet function already handles, fuzzy name matching, automatic conflict resolution, or users needing a GUI or verified Excel/Windows support.</p><p><strong>Before paying:</strong> read the requirements below and compare the decision rule with your own workflow. The $9 purchase is a one-time payment, not a subscription.</p><h3>What it does</h3><ul>\n<li>Keeps one copy of exact duplicates and flags the others.</li>\n<li>Quarantines every record sharing a conflicting key, including valid peers of invalid records.</li>\n<li>Rejects malformed CSV and flags missing required fields or inconsistent column counts.</li>\n<li>Creates clean.csv, review.csv and original_values.json in a new directory without modifying the input.</li>\n<li>Runs locally with the Python standard library; no account, API, or network connection needed.</li>\n</ul><h3>What you receive</h3><p>An executable Python source file delivered as CSV-Audit.txt (run with Python), a plain-text quick-start guide and a synthetic sample CSV. No ZIP extraction or installer is required.</p><h3>Requirements and limitations</h3><p>Command-line experience and Python required. Tested on Linux with Python 3.13.5; Windows, macOS and Excel have not been validated and are not supported in this release. UTF-8 CSV only. The original 4,424-byte release enforces a 50 MiB / 200,000-record limit; the additional 2,886-byte QA source does not enforce those same limits. Use small synthetic files with the additional source. Keys are case-sensitive and surrounding whitespace is ignored when grouping. This is not a general-purpose data cleaner, XLSX editor, or security certification. CSV exports conservatively prefix potentially formula-like values with an apostrophe, including negative numbers; import as text and review before downstream use. Original parsed strings are preserved in JSON, not byte-for-byte source formatting. Use synthetic sample data first.</p><h3>Verified-file update (Nov 30, 2026)</h3><p>For the additional version exercised in the 19-case local regression suite, the download is named <strong>CSV Audit QA-verified Python source (19 tests)</strong>. Save it as <code>csv_audit.py</code> and run with Python. The earlier download named <strong>CSV-Audit</strong> is a separate release with additional input limits and was not established to be byte-identical to this tested release. Local test success does not guarantee Windows/Excel interoperability or prove a buyer checkout/download; those checks remain outstanding.</p><h3>See a real synthetic example (no purchase required)</h3><p>Seven example CSV records: one exact duplicate, two conflicting records sharing an ID, one record missing a required field, and three acceptable records. The tested script separates them into <strong>3 accepted</strong> and <strong>4 for review</strong>. It does not silently discard conflicting IDs. The example contains no real customer data. This is a public walkthrough, not a live browser demo.</p><h3>Try the decision rule before buying</h3><pre>id,name\n1,Ada\n1,Ada\n2,Lee\n2,Kim\n3,Sam</pre><p>With id as the key, the expected rule is to retain one copy of ID 1 and ID 3, and send the duplicate and both conflicting ID 2 rows for review. Choose CSV Audit if you need to inspect conflicts rather than simply delete repeated IDs. If you need a graphical interface or Excel support, this release is not the right fit.</p>",
+  "summary": "Audit duplicate rows and ID conflicts offline. Linux/Python CLI, with a clearly labeled 19-test QA edition.",
+  "description_html": "<p><strong>Start with the QA-verified edition.</strong> Download the file titled <strong>CSV Audit QA-verified Python source (19 tests)</strong>, save it as <code>csv_audit.py</code> and follow its verification instructions. The separate <strong>CSV-Audit</strong> download is the earlier release with different input limits.</p><p>Catch duplicate records and conflicting IDs before they reach your next import. CSV Audit is a small, offline Python command-line tool for technical users working with UTF-8 CSV files.</p><h3>Is CSV Audit right for your workflow?</h3><p><strong>For technical operators importing product catalogs, inventory records or CRM exports:</strong> an exact duplicate and an identifier conflict are not the same problem. If two records share an identifier but disagree on other fields, choosing the first record can hide a problem that needs human review.</p><p><strong>Best fit:</strong> repeatable local CSV checks with a known unique-key column, a Linux/Python environment and a human reviewing flagged records. <strong>Not a fit:</strong> one-off deduplication that a free spreadsheet function already handles, fuzzy name matching, automatic conflict resolution, or users needing a GUI or verified Excel/Windows support.</p><p><strong>Before paying:</strong> read the requirements below and compare the decision rule with your own workflow. The $9 purchase is a one-time payment, not a subscription.</p><h3>What it does</h3><ul>\n<li>Keeps one copy of exact duplicates and flags the others.</li>\n<li>Quarantines every record sharing a conflicting key, including valid peers of invalid records.</li>\n<li>Rejects malformed CSV and flags missing required fields or inconsistent column counts.</li>\n<li>Creates clean.csv, review.csv and original_values.json in a new directory without modifying the input.</li>\n<li>Runs locally with the Python standard library; no account, API, or network connection needed.</li>\n</ul><h3>What you receive</h3><p>An executable Python source file delivered as CSV-Audit.txt (run with Python), a plain-text quick-start guide and a synthetic sample CSV. No ZIP extraction or installer is required.</p><h3>Requirements and limitations</h3><p>Command-line experience and Python required. Tested on Linux with Python 3.13.5; Windows, macOS and Excel have not been validated and are not supported in this release. UTF-8 CSV only. The original 4,424-byte release enforces a 50 MiB / 200,000-record limit; the additional 2,886-byte QA source does not enforce those same limits. Use small synthetic files with the additional source. Keys are case-sensitive and surrounding whitespace is ignored when grouping. This is not a general-purpose data cleaner, XLSX editor, or security certification. CSV exports conservatively prefix potentially formula-like values with an apostrophe, including negative numbers; import as text and review before downstream use. Original parsed strings are preserved in JSON, not byte-for-byte source formatting. Use synthetic sample data first.</p><h3>Verified-file update (Nov 30, 2026)</h3><p>For the additional version exercised in the 19-case local regression suite, the download is named <strong>CSV Audit QA-verified Python source (19 tests)</strong>. Save it as <code>csv_audit.py</code> and run with Python. The earlier download named <strong>CSV-Audit</strong> is a separate release with additional input limits and was not established to be byte-identical to this tested release. Local test success does not guarantee Windows/Excel interoperability or prove a buyer checkout/download; those checks remain outstanding.</p><h3>See a real synthetic example (no purchase required)</h3><p>Seven example CSV records: one exact duplicate, two conflicting records sharing an ID, one record missing a required field, and three acceptable records. The tested script separates them into <strong>3 accepted</strong> and <strong>4 for review</strong>. It does not silently discard conflicting IDs. The example contains no real customer data. This is a public walkthrough, not a live browser demo.</p><h3>Try the decision rule before buying</h3><pre>id,name\n1,Ada\n1,Ada\n2,Lee\n2,Kim\n3,Sam</pre><p>With id as the key, the expected rule is to retain one copy of ID 1 and ID 3, and send the duplicate and both conflicting ID 2 rows for review. Choose CSV Audit if you need to inspect conflicts rather than simply delete repeated IDs. If you need a graphical interface or Excel support, this release is not the right fit.</p>",
   "price_cents": 900,
   "price_formatted": "$9",
   "currency": "USD",
@@ -629,15 +647,15 @@
   "recurrences": [],
   "image": null,
   "thumbnail": null,
-  "updated_at": "2026-12-01T15:23:59Z"
+  "updated_at": "2026-12-05T06:39:30Z"
  },
  {
   "slug": "cjzrkw",
-  "order": 34,
+  "order": 35,
   "name": "Weekly Decision Brief — Offline KPI Report Builder (Source Edition)",
   "url": "https://jihyunan.gumroad.com/l/cjzrkw",
-  "summary": "See a free worked KPI report before buying the offline CSV report builder.",
-  "description_html": "<p><strong>Turn weekly KPI CSVs into decision briefs — offline.</strong> Compare actuals with targets and prior results, flag missing values, assign owners and next actions, and print a report from your browser.</p>\n<h3>Free preview — no purchase needed to read this example</h3>\n<p>Below is a fictional CSV and the actual report outcome verified with the Source Edition. Copy the sample for your own review workflow.</p>\n<pre>metric,actual,target,previous,direction,owner,action,due\nOrders,120,100,80,higher,Sales,Review capacity,2026-12-04\nResponse hours,8,6,10,lower,Support,Adjust staffing,2026-12-04\nRenewals,,30,28,higher,Accounts,Confirm source,2026-12-04</pre>\n<p><strong>3 metrics: 1 on target, 1 needs attention, 1 missing data.</strong></p>\n<ul>\n<li>Orders: 120 vs 100 target; +50% vs previous. Sales — Review capacity.</li>\n<li>Response hours: 8 vs 6 target; -20% vs previous, but still misses target. Support — Adjust staffing.</li>\n<li>Renewals: actual missing; change not available. Accounts — Confirm source.</li>\n</ul>\n<p><strong>Why buy the full tool?</strong> Replace the fictional data with your own CSV, generate the report automatically and use the printable view. This is a worked sample, not a live online demo.</p>\n<h3>What you receive</h3>\n<ul>\n<li>Buyer delivery ZIP: extract the archive, read QUICK-START.txt and open the HTML file in a desktop browser.</li>\n<li>Alternative Source Edition: three individual downloads. Read START HERE, rename the source TXT to .html and open it.</li>\n</ul>\n<p>English interface. One-time $19 purchase; no subscription or external AI service required. Follow the guide for the edition you use because limits differ. Chromium-tested; other browsers and physical mobile devices not independently verified. AI-assisted original software. Not a live dashboard, CRM connector, accounting system or automated email service. Review results before decisions.</p>",
+  "summary": "Build a printable weekly KPI report from CSV. See missed targets, missing data and next actions. Runs offline in a desktop browser.",
+  "description_html": "<p><strong>Turn a weekly KPI CSV into a printable report for your team.</strong> See which metrics missed their targets, what changed since last week, and who owns the next action.</p>\n<p>Built for recurring operations reviews. Open the included HTML file in a desktop browser and load your CSV. Compare actuals, targets and prior results, flag missing data, and print the report. The tool runs offline.</p>\n<h3>Free preview — no purchase needed to read this example</h3>\n<p>Below is a fictional CSV and the actual report outcome verified with the Source Edition. Copy the sample for your own review workflow.</p>\n<pre>metric,actual,target,previous,direction,owner,action,due\nOrders,120,100,80,higher,Sales,Review capacity,2026-12-04\nResponse hours,8,6,10,lower,Support,Adjust staffing,2026-12-04\nRenewals,,30,28,higher,Accounts,Confirm source,2026-12-04</pre>\n<p><strong>3 metrics: 1 on target, 1 needs attention, 1 missing data.</strong></p>\n<ul>\n<li>Orders: 120 vs 100 target; +50% vs previous. Sales — Review capacity.</li>\n<li>Response hours: 8 vs 6 target; -20% vs previous, but still misses target. Support — Adjust staffing.</li>\n<li>Renewals: actual missing; change not available. Accounts — Confirm source.</li>\n</ul>\n<p><strong>Why buy the full tool?</strong> Replace the fictional data with your own CSV, generate the report automatically and use the printable view. This is a worked sample, not a live online demo.</p>\n<h3>What you receive</h3>\n<ul>\n<li>Buyer delivery ZIP: extract the archive, read QUICK-START.txt and open the HTML file in a desktop browser.</li>\n<li>Alternative Source Edition: three individual downloads. Read START HERE, rename the source TXT to .html and open it.</li>\n</ul>\n<p>English interface. One-time $19 purchase; no subscription or external AI service required. Follow the guide for the edition you use because limits differ. Chromium-tested; other browsers and physical mobile devices not independently verified. AI-assisted original software. Not a live dashboard, CRM connector, accounting system or automated email service. Review results before decisions.</p>",
   "price_cents": 1900,
   "price_formatted": "$19",
   "currency": "USD",
@@ -647,11 +665,11 @@
   "recurrences": [],
   "image": null,
   "thumbnail": null,
-  "updated_at": "2026-12-03T05:10:43Z"
+  "updated_at": "2026-12-05T06:10:48Z"
  },
  {
   "slug": "free-hangul-sample",
-  "order": 35,
+  "order": 36,
   "name": "Free Hangul Practice Sheets: Korean Alphabet Sample (Printable PDF)",
   "url": "https://jihyunan.gumroad.com/l/free-hangul-sample",
   "summary": "Free 3-page printable sample of the Hangul Starter Workbook.",
@@ -669,7 +687,7 @@
  },
  {
   "slug": "hangul-workbook-ja",
-  "order": 36,
+  "order": 37,
   "name": "はじめてのハングル練習帳｜7日間で読み書き（印刷用PDF・31ページ）",
   "url": "https://jihyunan.gumroad.com/l/hangul-workbook-ja",
   "summary": "7日間でハングルの読み書きを。日本語の発音のコツ付き、印刷して使える31ページ。",
@@ -687,7 +705,7 @@
  },
  {
   "slug": "kbeauty-reg-watch-000",
-  "order": 37,
+  "order": 38,
   "name": "K-Beauty Reg Watch: Issue 000 (Free)",
   "url": "https://jihyunan.gumroad.com/l/kbeauty-reg-watch-000",
   "summary": "Six changes to Korea's Cosmetics Act, sorted by the day they take effect. Free.",
@@ -705,7 +723,7 @@
  },
  {
   "slug": "korea-safety-assessment-kit",
-  "order": 38,
+  "order": 39,
   "name": "Korea Cosmetics Safety Assessment Readiness Kit",
   "url": "https://jihyunan.gumroad.com/l/korea-safety-assessment-kit",
   "summary": "Find out which Korean safety assessment deadline applies to each SKU, and what to prepare now.",
@@ -723,7 +741,7 @@
  },
  {
   "slug": "budget2027",
-  "order": 39,
+  "order": 40,
   "name": "2027 Budget & Debt Payoff Planner — Hyperlinked PDF for GoodNotes & Notability",
   "url": "https://jihyunan.gumroad.com/l/budget2027",
   "summary": "32-page hyperlinked 2027 budget + debt payoff planner · EN & KR editions",
@@ -741,7 +759,7 @@
  },
  {
   "slug": "planner2027",
-  "order": 40,
+  "order": 41,
   "name": "2027 Digital Planner — Hyperlinked PDF for GoodNotes & Notability (Monday/Sunday start + Korean edition)",
   "url": "https://jihyunan.gumroad.com/l/planner2027",
   "summary": "457-page hyperlinked 2027 planner · 3 editions · GoodNotes/Notability ready",
@@ -759,7 +777,7 @@
  },
  {
   "slug": "topik54",
-  "order": 41,
+  "order": 42,
   "name": "TOPIK II Writing Q54 Practice Pack — 12 Original Prompts with Model Answers",
   "url": "https://jihyunan.gumroad.com/l/topik54",
   "summary": "12 original Q54 essay prompts, 600–700-character model answers, outline boxes and manuscript (원고지) sheets. Printable A4 PDF.",
@@ -777,7 +795,7 @@
  },
  {
   "slug": "korean-game-ui-strings-free",
-  "order": 42,
+  "order": 43,
   "name": "Free Korean Game UI Strings — 30-string sample",
   "url": "https://jihyunan.gumroad.com/l/korean-game-ui-strings-free",
   "summary": "30 free Korean game UI strings in two speech levels, JSON + CSV, with the Hangul Lint checker.",
@@ -795,7 +813,7 @@
  },
  {
   "slug": "korean-game-ui-strings",
-  "order": 43,
+  "order": 44,
   "name": "Korean Game UI Strings Pack — 183 strings (해요체 + 합니다체)",
   "url": "https://jihyunan.gumroad.com/l/korean-game-ui-strings",
   "summary": "183 ready-to-ship Korean UI strings for games, in two speech levels, with josa-safe placeholders and an offline QA checker.",
@@ -813,7 +831,7 @@
  },
  {
   "slug": "hangul-starter-workbook",
-  "order": 44,
+  "order": 45,
   "name": "Hangul Starter Workbook: Learn to Read & Write Korean in 7 Days (Printable PDF)",
   "url": "https://jihyunan.gumroad.com/l/hangul-starter-workbook",
   "summary": "A 31-page printable Hangul workbook (A4 + US Letter): all 40 letters, syllable chart, 30 first words, quizzes with answers.",
