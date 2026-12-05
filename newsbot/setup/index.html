@@ -1,0 +1,14 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>▶ 키 넣기 | 뉴스 알림봇 설정</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600&display=swap" rel="stylesheet">
+<style>body{margin:0;background:#f6f4ef;color:#1c1b19;font:16px/1.6 "IBM Plex Sans KR",sans-serif;word-break:keep-all}main{max-width:560px;margin:48px auto;padding:0 16px}h1{font-size:24px;margin:0 0 6px}p{margin:0 0 24px;color:#55514a}label{display:block;font-weight:600;margin:18px 0 6px}small{display:block;color:#6b665d;font-weight:400}input{width:100%;box-sizing:border-box;padding:12px;border:1px solid #c9c3b6;border-radius:6px;font:15px monospace;background:#fff}button{margin-top:24px;width:100%;padding:14px;border:0;border-radius:6px;background:#1f5f45;color:#fff;font:600 17px inherit;cursor:pointer}#out{margin-top:20px;padding:14px;border-radius:6px;background:#fff;border:1px solid #ddd;display:none;white-space:pre-line}</style></head>
+<body><main><h1>뉴스 알림봇 키 넣기</h1><p>복사한 값을 칸에 붙여 넣고 아래 초록 버튼만 누르시면 됩니다. 값은 이 화면에서 서버로 바로 저장되고, 다른 곳에 남지 않습니다. 하나만 있어도 저장됩니다.</p>
+<label>텔레그램 봇 토큰<small>@BotFather가 준 긴 값 (숫자:영문)</small></label><input id="tg" autocomplete="off">
+<label>네이버 Client ID</label><input id="nid" autocomplete="off">
+<label>네이버 Client Secret</label><input id="nsec" autocomplete="off">
+<button id="go">저장하고 연결 확인</button><div id="out"></div></main>
+<script>
+const code=location.hash.slice(1);
+document.getElementById('go').onclick=async()=>{const o=document.getElementById('out');o.style.display='block';o.textContent='확인 중…';
+try{const r=await fetch('https://rtekfsmupinxncwigmnf.supabase.co/functions/v1/newsbot/setup',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({code,tg_token:tg.value,naver_id:nid.value,naver_secret:nsec.value})});const j=await r.json();
+o.textContent=j.ok?`저장했습니다.\n텔레그램: ${j.telegram}\n네이버: ${j.naver}`:j.error;}catch(e){o.textContent='연결 오류: '+e}};
+</script></body></html>
