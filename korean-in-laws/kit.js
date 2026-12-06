@@ -22,7 +22,7 @@ document.addEventListener('click',e=>{
 });
 
 /* ---------- illustrations ---------- */
-const COL={red:'#d6452a',blue:'#1f3b70',gold:'#e8b4a6',jade:'#9fb0cf',ink:'#17140f'};
+const COL={red:'#d23c32',blue:'#2f62b8',gold:'#ffd23f',jade:'#2f62b8',ink:'#141414'};
 function bojagi(w,h,seed=3,pal){ // patchwork motif
  let r=seed;const rnd=()=>{r=(r*9301+49297)%233280;return r/233280};
  const cs=pal||[COL.red,COL.blue,COL.gold,COL.jade,'#ffffff',COL.red,'#f3d9cf','#dfe6f2'];
@@ -99,10 +99,10 @@ const PARTS=[
  ['phone','07','Phone calls','안부 전화','jade',null,['A 2-minute call script','What to say if you don\'t understand','Video call tips']],
  ['decode','08','What they really mean','속뜻 해석','gold',null,['20 things parents say','What each one means','A reply you can send']],
  ['money','09','Gifts and money','선물 · 용돈','red','env.jpg',['How much for each occasion','Gifts by budget','Gifts some people avoid','How to write an envelope']],
- ['holidays','10','설날 and 추석','명절','blue','tteokguk.jpg',['What happens hour by hour','The foods','How to do 세배, step by step','Checklists']],
+ ['holidays','10','Seollal and Chuseok','명절','blue','tteokguk.jpg',['What happens hour by hour','The foods','How to do 세배, step by step','Checklists']],
  ['jesa','11','Ancestral rites','제사 · 차례','ink','charye.jpg',['What 제사 is','What you are expected to do','5 questions to ask your partner']],
- ['events','12','Weddings, funerals and milestones','경조사','jade','lanterns.jpg',['Wedding and funeral etiquette','First birthdays and 70th birthdays','The housewarming gift']],
- ['dates','13','Dates that move','날짜','gold','persimmon.jpg',['Lunar birthday finder','설날 and 추석 to 2036','The family year at a glance']],
+ ['events','12','Weddings, funerals and milestones','경조사','jade','roof.jpg',['Wedding and funeral etiquette','First birthdays and 70th birthdays','The housewarming gift']],
+ ['dates','13','Dates that move','날짜','gold','persimmon.jpg',['Lunar birthday finder','Seollal and Chuseok to 2036','The family year at a glance']],
  ['mistakes','14','15 common mistakes','흔한 실수','red',null,['Fifteen small slips','And what to do instead']],
  ['talk','15','Conversation','대화','blue','tea.jpg',['Safe topics','Answers to 4 common questions','21 everyday phrases']],
  ['print','16','Printables','인쇄용','jade',null,['Wallet card for both sides','Family calendar sheet','Gift and money log']],
@@ -149,7 +149,7 @@ money:['Cash always goes in an envelope.','New bills, and no amounts with 4.','D
 holidays:['Agree on the plan a week before.','Help in the kitchen. Washing dishes counts.','세배: a deep bow, then 새해 복 많이 받으세요.'],
 jesa:['Every family does it differently. Follow theirs.','You are not expected to know the order of dishes.','If you can\'t bow for religious reasons, talk to your partner early.'],
 events:['Weddings and funerals: always an envelope.','Funerals: dark clothes, quiet words.','Ask your partner what the family expects.'],
-dates:['설날 and 추석 move every year.','Many parents celebrate the lunar birthday.','Put the dates in your phone calendar now.'],
+dates:['Seollal and Chuseok move every year.','Many parents celebrate the lunar birthday.','Put the dates in your phone calendar now.'],
 mistakes:['Two hands, never one.','Don\'t start eating first or pour your own drink.','No messages late at night.'],
 talk:['Food, health and your country are safe topics.','Answer marriage and baby questions together, with a smile.','네 and 그렇죠 keep a conversation going.']};
 function opener(p,art){const[id,no,t,ko,c,img,list]=p;
@@ -198,7 +198,7 @@ function render(D){
  ${cards([['Bow first, then speak','A 30–45° bow, then 처음 뵙겠습니다.','blue'],['Bring a gift','Fruit, beef set or red ginseng. Two hands.','red'],['Eat, and praise it','Say 맛있어요 more than once.','gold'],['Offer to help twice','Then do the dishes.','jade']],'blue')}
  <div class="split"><div><h3>What to wear</h3><ul class="check">${D.visit.wear.map(w=>`<li><input type="checkbox">${esc(w)}</li>`).join('')}</ul></div><div><h3>Give with two hands</h3><div class="box tint-blue" style="text-align:center">${handsSVG()}<p style="margin:8px 0 0">Gifts, money, a glass, a business card: always two hands, or one hand supporting the other wrist.</p></div></div></div>
  <h3>From the door to goodbye</h3><div class="lines">${D.first.say.map(r=>line(r[0],r[1],r[2],r[3],'First visit')).join('')}</div>
- <h3>The 8 questions they will ask you</h3><div class="decs">${D.first.asked.map(r=>`<div class="dec"><div><span class="bub">${esc(r[0])}</span><div class="ro">${esc(r[1])}</div><div class="means">${esc(r[2])}</div></div><div><div class="mute" style="font-size:12px;font-weight:800;letter-spacing:.1em">You can say</div><span class="bub me">${esc(r[3])}</span>${acts(r[3].replace(/\(.*\)/,'').trim(),r[1],'First visit')}</div></div>`).join('')}</div>
+ <h3>The 8 questions they will ask you</h3><div class="decs">${D.first.asked.map(r=>`<div class="dec"><div><span class="bub">${esc(r[0])}</span><div class="ro">${esc(r[1])}</div><div class="means">${esc(r[2])}</div></div><div><div class="mute">You can say</div><span class="bub me">${esc(r[3])}</span>${acts(r[3].replace(/\(.*\)/,'').trim(),r[1],'First visit')}</div></div>`).join('')}</div>
  <h3>Five things to avoid on day one</h3><div class="nope">${D.visit.avoid.map(a=>`<div><b>${esc(a[0])}</b>${esc(a[1])}</div>`).join('')}</div>
  </section>`;
  // 03 SANGGYEONRYE
@@ -217,6 +217,7 @@ function render(D){
  <h3>9 rules at the table</h3><div class="g3">${D.table.rules.map((r,i)=>`<div class="box">${ic(['clock','spoon','bowl','chop','cup','cup','bottle','clock','door'][i])}<h4><span style="color:var(--red)">${String(i+1).padStart(2,'0')}</span> ${esc(r[0])}</h4>${esc(r[1])}</div>`).join('')}</div>
  <h3>Drinking with elders</h3><div class="split"><div class="picto" style="grid-template-columns:1fr 1fr"><figure>${pic('receive')}<figcaption><b>Receive with two hands</b>Hold your glass up when an elder pours.</figcaption></figure><figure>${pic('drink')}<figcaption><b>Turn away to drink</b>Turn your head and cover the glass slightly.</figcaption></figure></div><div class="box tint-gold"><h4>Pouring</h4><p>Pour for elders with two hands, or your right hand with the left touching your right arm. Never pour your own. If you don't drink, accept the first pour and leave it full; a full glass means 'no more, thank you'.</p></div></div>
  <h3>5 things to say about the food</h3><div class="lines">${D.table.praise.map(r=>line('',r[0],r[1],r[2],'At the table')).join('')}</div>
+ ${D.sayno?`<h3>Saying no without offending</h3><p class="mute">Most offers come twice. Declining once is polite modesty; a third offer usually means they really want you to accept.</p><div class="lines">${D.sayno.map(r=>line(r[0],r[1],r[2],r[3],'Saying no')).join('')}</div>`:''}
  </section>`;
  // 05 MESSAGES
  h+=`<section class="part" id="msgs">${opener(P.msgs,bubbleArt([['them','생신 축하드려요! 🎂'],['me','어머님, 오늘 맛있는 거 많이 드세요 😊'],['them','고맙다 ^^']]))}
@@ -230,7 +231,7 @@ function render(D){
  <p class="lead">${esc(C.intro)}</p>
  <h3>6 rules</h3><div class="g3">${C.rules.map((r,i)=>`<div class="box ${i===5?'tint-red':''}">${ic(['chat','heart','clock','sun','mute','door'][i])}<h4>${esc(r[0])}</h4>${esc(r[1])}</div>`).join('')}</div>
  <h3>The tone guide</h3><div class="tone">${C.tone.map(t=>`<div><b>${esc(t[0])}</b>${esc(t[1])}</div>`).join('')}</div>
- <h3>Messages for the group chat</h3><p class="mute">Part 05 has ready messages for joining the family chat and for replying to good-morning images. <a href="#msgs">Go to messages →</a></p>
+ <h3>Messages for the group chat</h3><p class="mute">Part 05 has ready messages for joining the family chat and for replying to good-morning images. <a class="goto" href="#msgs">Go to messages →</a></p>
  </section>`;
  // 07 PHONE
  const PH=D.phone;
@@ -240,7 +241,7 @@ function render(D){
  // 08 DECODE
  h+=`<section class="part" id="decode">${opener(P.decode,bubbleArt([['them','아무것도 사 오지 마.'],['me','네~ 그래도 조금만 사 갈게요 😊']]))}
  <p class="lead">Many Korean parents don't say things directly. Read the intent, not the words. When unsure, reply warmly and briefly.</p>
- <div class="decs">${D.decode.map(d=>`<div class="dec"><div><span class="bub">${esc(d[0])}</span><div class="ro">${esc(d[1])}</div><div class="means red">→ ${esc(d[2])}</div></div><div><div class="mute" style="font-size:12px;font-weight:800;letter-spacing:.1em">Reply</div><span class="bub me">${esc(d[3])}</span>${d[3].startsWith('(')?'':acts(d[3],d[1],'Decoder',1)}</div></div>`).join('')}</div>
+ <div class="decs">${D.decode.map(d=>`<div class="dec"><div><span class="bub">${esc(d[0])}</span><div class="ro">${esc(d[1])}</div><div class="means red">→ ${esc(d[2])}</div></div><div><div class="mute">Reply</div><span class="bub me">${esc(d[3])}</span>${d[3].startsWith('(')?'':acts(d[3],d[1],'Decoder',1)}</div></div>`).join('')}</div>
  </section>`;
  // 09 MONEY
  const G=D.gifts;
@@ -270,13 +271,13 @@ function render(D){
  // 12 EVENTS
  h+=`<section class="part" id="events">${opener(P.events)}${D.events.map((e,i)=>`<div class="ev"><div>${ic(['rings','candle','cake','star','house'][i])}<h4>${esc(e[0])}</h4><div class="kt">${esc(e[1])}</div></div><ul>${e[2].map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('')}
  <h3>At the funeral altar</h3><div class="picto" style="grid-template-columns:repeat(3,1fr)"><figure>${pic('stand')}<figcaption><b>1. Incense or a flower</b>Light incense or lay a white flower.</figcaption></figure><figure>${pic('bow')}<figcaption><b>2. Bow twice</b>Or bow your head deeply once if you don't do floor bows.</figcaption></figure><figure>${pic('stand')}<figcaption><b>3. Bow to the family</b>One bow to the chief mourners. Say little or nothing.</figcaption></figure></div>
- ${line('To the family','얼마나 상심이 크십니까','eolmana sangsimi keusimnikka','How great your sorrow must be.','Funeral')}</section>`;
+ ${line('To the family','얼마나 상심이 크십니까','eolmana sangsimi keusimnikka','How great your sorrow must be.','Funeral')}${D.hospital?`<h3>Visiting someone in hospital (병문안)</h3><div class="g2">${D.hospital.tips.map(t=>`<div class="box"><h4>${esc(t[0])}</h4>${esc(t[1])}</div>`).join('')}</div><div class="lines">${D.hospital.say.map(r=>line('',r[0],r[1],r[2],'Hospital visit')).join('')}</div>`:''}</section>`;
  // 13 DATES
  h+=`<section class="part" id="dates">${opener(P.dates)}
- <p class="lead">설날 and 추석 follow the lunar calendar, so they move every year. Many parents also celebrate their birthday on the lunar date.</p>
+ <p class="lead">Seollal (설날) and Chuseok (추석) follow the lunar calendar, so they move every year. Many parents also celebrate their birthday on the lunar date.</p>
  <h3>Lunar birthday finder</h3><p class="printonly">Use the online kit to convert any lunar birthday to its solar date for every year to 2036 and add reminders to your phone calendar.</p>
  <form class="lunar box" id="lf"><label>Name<input id="lname" value="어머님 생신"></label><label>Lunar month<select id="lm">${Array.from({length:12},(_,i)=>`<option>${i+1}</option>`).join('')}</select></label><label>Lunar day<select id="ld">${Array.from({length:30},(_,i)=>`<option>${i+1}</option>`).join('')}</select></label><label class="lp"><input type="checkbox" id="ll">Leap month (윤달)</label><button class="btn" type="submit">Find the dates</button></form><div class="res" id="lres"></div>
- <h3>설날 and 추석, 2027–2036</h3><div class="cal">${D.hol.map(x=>`<div class="y"><b>${x[0]}</b><div><span>설날</span><strong>${fmt(x[1])}</strong></div><div><span>추석</span><strong>${fmt(x[2])}</strong></div><div class="mute"><span>어버이날</span><span>May 8</span></div></div>`).join('')}</div>
+ <h3>Seollal and Chuseok, 2027–2036</h3><div class="cal">${D.hol.map(x=>`<div class="y"><b>${x[0]}</b><div><span>설날</span><strong>${fmt(x[1])}</strong></div><div><span>추석</span><strong>${fmt(x[2])}</strong></div><div class="mute"><span>어버이날</span><span>May 8</span></div></div>`).join('')}</div>
  <p class="mute" style="margin-top:10px">Each holiday is at least a three-day public holiday: the day before, the day, and the day after. Computed from the Korea Astronomy and Space Science Institute lunar calendar.</p>
  <div class="noprint"><a class="btn ghost" id="holics" href="#">Add all holidays to my calendar (.ics)</a></div>
  <h3>The family year</h3><div class="year">${D.calendar.map(c=>`<div><small>${esc(c[0])}</small><b>${esc(c[1])}</b>${esc(c[2])}</div>`).join('')}</div></section>`;
