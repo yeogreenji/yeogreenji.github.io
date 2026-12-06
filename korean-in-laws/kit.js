@@ -1,25 +1,76 @@
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const SPK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
-function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('show');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('show'),1600)}
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('show');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('show'),1700)}
 let koVoice=null;function loadVoice(){const v=speechSynthesis.getVoices();koVoice=v.find(x=>/ko/i.test(x.lang))||null}
 if('speechSynthesis' in window){loadVoice();speechSynthesis.onvoiceschanged=loadVoice}
-function say(t){if(!('speechSynthesis' in window)){toast('Audio not supported on this browser');return}
- speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/○○/g,''));u.lang='ko-KR';u.rate=.85;if(koVoice)u.voice=koVoice;speechSynthesis.speak(u);if(!koVoice)toast('Tip: add a Korean voice in your phone settings for best audio')}
-const sayBtn=t=>`<button class="say" data-say="${esc(t)}">${SPK}Listen</button>`;
+function say(t){if(!('speechSynthesis' in window)){toast('Audio is not supported on this browser');return}
+ speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/○○|○/g,'').replace(/\(.*?\)/g,''));u.lang='ko-KR';u.rate=.85;if(koVoice)u.voice=koVoice;speechSynthesis.speak(u);if(!koVoice)toast('Tip: add a Korean voice in your device settings')}
+let STARS=new Set(JSON.parse(localStorage.getItem('stars')||'[]'));
+const saveStars=()=>{localStorage.setItem('stars',JSON.stringify([...STARS]));const n=$('#starN');if(n)n.textContent=STARS.size}
+const sayBtn=t=>`<button class="say" data-say="${esc(t)}" aria-label="Listen">${SPK}<span>Listen</span></button>`;
 const copyBtn=t=>`<button class="copy" data-copy="${esc(t)}">Copy</button>`;
-document.addEventListener('click',e=>{const s=e.target.closest('[data-say]');if(s){say(s.dataset.say)}
- const c=e.target.closest('[data-copy]');if(c){navigator.clipboard.writeText(c.dataset.copy).then(()=>toast('Copied. Replace ○○ with the name.'))}});
-const IC=[
-'<path d="M5 10h14v10H5zM3 7h18v3H3zM12 7v13M12 7c-2-4-6-3-5 0M12 7c2-4 6-3 5 0"/>',
-'<path d="M3 7h18v11H3z"/><path d="m3 7 9 6 9-6"/>',
-'<path d="M4 21h16M6 21v-8h12v8M6 13c0-2 12-2 12 0M12 9V6M10 6h4"/>',
-'<path d="M3 7h18v11H3z"/><path d="m3 7 9 6 9-6"/><path d="M8 4h8"/>',
-'<path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/>',
-'<path d="M12 3v18M7 8h10M9 21h6"/>'];
-const icon=i=>`<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${IC[i%IC.length]}</svg>`;
-const glance=(items)=>`<div class="glance"><b class="k">At a glance</b><ol>${items.map(i=>`<li>${i}</li>`).join('')}</ol></div>`;
+const starBtn=(t,en,part)=>`<button class="star ${STARS.has(t)?'on':''}" data-star="${esc(t)}" data-en="${esc(en||'')}" data-part="${esc(part||'')}" aria-label="Save">★</button>`;
+const acts=(t,en,part,copy)=>`<div class="acts">${sayBtn(t)}${copy?copyBtn(t):''}${starBtn(t,en,part)}</div>`;
+let META={};
+document.addEventListener('click',e=>{
+ const s=e.target.closest('[data-say]');if(s){say(s.dataset.say)}
+ const c=e.target.closest('[data-copy]');if(c){navigator.clipboard.writeText(c.dataset.copy).then(()=>toast('Copied. Replace ○○ with the name.'))}
+ const st=e.target.closest('[data-star]');if(st){const k=st.dataset.star;META[k]={en:st.dataset.en,part:st.dataset.part};localStorage.setItem('starmeta',JSON.stringify(META));
+  if(STARS.has(k)){STARS.delete(k);toast('Removed from My list')}else{STARS.add(k);toast('Saved to My list')}
+  $$(`[data-star]`).forEach(b=>{if(b.dataset.star===k)b.classList.toggle('on',STARS.has(k))});saveStars()}
+});
 
+/* ---------- illustrations ---------- */
+const COL={red:'#d6452a',blue:'#1f3b70',gold:'#f0b234',jade:'#2d7a59',ink:'#17140f'};
+function bojagi(w,h,seed=3){ // patchwork motif
+ let r=seed;const rnd=()=>{r=(r*9301+49297)%233280;return r/233280};
+ const cs=[COL.red,COL.blue,COL.gold,COL.jade,'#ffffff',COL.red,'#f3d9cf','#dfe6f2'];
+ const out=[];const split=(x,y,w2,h2,d)=>{if(d>3||(w2<70&&h2<70)){out.push(`<rect x="${x}" y="${y}" width="${w2}" height="${h2}" fill="${cs[Math.floor(rnd()*cs.length)]}"/>`);return}
+  if(w2>h2){const k=w2*(.3+rnd()*.4);split(x,y,k,h2,d+1);split(x+k,y,w2-k,h2,d+1)}else{const k=h2*(.3+rnd()*.4);split(x,y,w2,k,d+1);split(x,y+k,w2,h2-k,d+1)}};
+ split(0,0,w,h,0);
+ return `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMid slice" style="width:100%;height:100%;display:block" aria-hidden="true">${out.join('')}<g stroke="#fff" stroke-width="3" fill="none">${out.map(o=>{const m=o.match(/x="([\d.]+)" y="([\d.]+)" width="([\d.]+)" height="([\d.]+)"/);return `<rect x="${m[1]}" y="${m[2]}" width="${m[3]}" height="${m[4]}"/>`}).join('')}</g></svg>`}
+function person(pose,x=60){ // side-view pictogram, ink with red hands
+ const L=(a,b,c,d,w=18)=>`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="${COL.ink}" stroke-width="${w}" stroke-linecap="round"/>`;
+ const H=(cx,cy)=>`<circle cx="${cx}" cy="${cy}" r="11" fill="${COL.ink}"/>`;const hand=(cx,cy)=>`<circle cx="${cx}" cy="${cy}" r="7" fill="${COL.red}"/>`;
+ const floor=`<line x1="8" y1="117" x2="152" y2="117" stroke="#d9d4cc" stroke-width="3"/>`;
+ if(pose==='stand')return floor+H(x,20)+L(x,38,x,70)+L(x,72,x,106,17)+hand(x+12,52);
+ if(pose==='kneel')return floor+H(x,46)+L(x,62,x,86)+L(x,90,x+22,104,17)+L(x+22,106,x-8,106,15)+hand(x+12,74);
+ if(pose==='bow')return floor+H(x+44,98)+L(x+2,86,x+30,96)+L(x-6,106,x+22,106,15)+L(x+2,90,x+20,104,17)+hand(x+50,110);
+ if(pose==='sit')return floor+H(x,48)+L(x,64,x,88)+L(x,92,x+22,104,17)+L(x+22,106,x-8,106,15)+hand(x+10,90);
+ if(pose==='receive')return floor+H(x,48)+L(x,64,x,88)+L(x,92,x+22,104,17)+L(x+22,106,x-8,106,15)+`<rect x="${x+16}" y="62" width="34" height="22" rx="2" fill="#fff" stroke="${COL.ink}" stroke-width="3"/><path d="M${x+16} 62 l17 11 l17 -11" fill="none" stroke="${COL.ink}" stroke-width="2"/>`+hand(x+18,82)+hand(x+46,82);
+ if(pose==='drink')return floor+H(x,20)+L(x,38,x,70)+L(x,72,x,106,17)+`<path d="M${x-30} 30 l-8 -6" stroke="${COL.red}" stroke-width="4" stroke-linecap="round"/>`+`<rect x="${x-26}" y="40" width="12" height="16" rx="2" fill="${COL.gold}"/>`+hand(x-20,58)+hand(x-12,62);
+ return ''}
+const pic=(pose)=>`<svg viewBox="0 0 160 124" role="img" aria-label="${pose}">${person(pose)}</svg>`;
+function envSVG(lines,kind){ // vertical envelope with writing
+ const ch=[...lines.replace(/\s/g,'')];const st=Math.min(32,150/Math.max(ch.length,1));const y0=128-(ch.length-1)*st/2;
+ return `<svg viewBox="0 0 140 230" role="img" aria-label="Envelope ${esc(lines)}"><rect x="10" y="10" width="120" height="210" rx="4" fill="#fff" stroke="${COL.ink}" stroke-width="2.5"/><path d="M10 10 L70 52 L130 10" fill="none" stroke="#cfc9bf" stroke-width="2"/>${kind==='back'?`<text x="24" y="200" font-size="12" font-weight="700" fill="${COL.ink}" font-family="P">홍길동</text><rect x="16" y="186" width="54" height="20" fill="none" stroke="${COL.red}" stroke-width="1.5" stroke-dasharray="3 3"/>`:ch.map((c,i)=>`<text x="70" y="${y0+i*st+9}" text-anchor="middle" font-size="${Math.min(26,st*.82)}" font-weight="800" fill="${COL.ink}" font-family="P">${esc(c)}</text>`).join('')}</svg>`}
+function tableSVG(){ // top-down Korean place setting + seating
+ const set=(x,y,lab,hi,below)=>`<g transform="translate(${x},${y})"><circle cx="0" cy="0" r="17" fill="#fff" stroke="${COL.ink}" stroke-width="2.5"/><text x="0" y="5" text-anchor="middle" font-size="11" font-weight="800" font-family="P">밥</text><circle cx="42" cy="0" r="17" fill="#fff" stroke="${COL.ink}" stroke-width="2.5"/><text x="42" y="5" text-anchor="middle" font-size="11" font-weight="800" font-family="P">국</text><line x1="72" y1="-18" x2="72" y2="20" stroke="${COL.ink}" stroke-width="3.5" stroke-linecap="round"/><ellipse cx="72" cy="-20" rx="5" ry="7" fill="${COL.ink}"/><line x1="82" y1="-24" x2="82" y2="22" stroke="${COL.red}" stroke-width="2.5"/><line x1="88" y1="-24" x2="88" y2="22" stroke="${COL.red}" stroke-width="2.5"/><text x="44" y="${below?52:-36}" text-anchor="middle" font-size="13" font-weight="${hi?800:600}" fill="${hi?COL.red:'#555'}" font-family="P">${lab}</text></g>`;
+ const side=(x,y,c)=>`<circle cx="${x}" cy="${y}" r="14" fill="${c}" opacity=".9"/>`;
+ return `<svg class="diagram" viewBox="0 0 640 420" role="img" aria-label="Korean table setting and seating"><rect x="40" y="80" width="560" height="260" rx="14" fill="#f4f3f0" stroke="#d9d4cc" stroke-width="2"/>
+ ${[150,220,290,360,430,500].map((x,i)=>side(x,210,[COL.gold,COL.jade,COL.red,COL.gold,COL.jade,COL.red][i])).join('')}
+ <text x="320" y="248" text-anchor="middle" font-size="12" fill="#777" font-family="P">shared side dishes (반찬)</text>
+ ${set(90,135,'Eldest',1)}${set(260,135,'Elder')}${set(430,135,'Elder')}${set(90,290,'Your partner',0,1)}${set(260,290,'You',0,1)}${set(430,290,'Sibling',0,1)}
+ <text x="320" y="40" text-anchor="middle" font-size="14" font-weight="800" fill="${COL.ink}" font-family="P">Far side from the door: seats of honour</text>
+ <rect x="280" y="372" width="80" height="12" fill="${COL.blue}"/><text x="320" y="408" text-anchor="middle" font-size="13" font-weight="700" fill="${COL.blue}" font-family="P">Door</text></svg>`}
+function seatSVG(){
+ const s=(x,y,t,c)=>`<g transform="translate(${x},${y})"><rect width="118" height="50" rx="10" fill="${c||'#fff'}" stroke="${COL.ink}" stroke-width="2"/><text x="59" y="31" text-anchor="middle" font-size="14" font-weight="800" font-family="P" fill="${c?'#fff':COL.ink}">${t}</text></g>`;
+ return `<svg class="diagram" viewBox="0 0 620 330" role="img" aria-label="Sanggyeonrye seating"><rect x="70" y="120" width="420" height="90" rx="12" fill="#f4f3f0" stroke="#d9d4cc" stroke-width="2"/>
+ ${s(90,52,'His father')}${s(222,52,'His mother')}${s(354,52,'Groom',COL.blue)}
+ ${s(90,228,'Her father')}${s(222,228,'Her mother')}${s(354,228,'Bride',COL.red)}
+ <text x="20" y="82" font-size="12" font-weight="800" fill="${COL.blue}" font-family="P">HIS SIDE</text><text x="20" y="258" font-size="12" font-weight="800" fill="${COL.red}" font-family="P">HER SIDE</text>
+ <rect x="560" y="120" width="12" height="90" fill="${COL.blue}"/><text x="566" y="234" text-anchor="middle" font-size="13" font-weight="700" fill="${COL.blue}" font-family="P">Door</text>
+ <text x="280" y="320" text-anchor="middle" font-size="12" fill="#666" font-family="P">Parents sit far from the door. The couple sits nearest it, to order and serve.</text></svg>`}
+function handsSVG(){return `<svg class="hands" viewBox="0 0 220 150" role="img" aria-label="Giving with two hands"><rect x="62" y="34" width="96" height="62" rx="4" fill="#fff" stroke="${COL.ink}" stroke-width="3"/><path d="M62 34 L110 66 L158 34" fill="none" stroke="#cfc9bf" stroke-width="2.5"/>
+ <line x1="18" y1="140" x2="66" y2="98" stroke="${COL.ink}" stroke-width="20" stroke-linecap="round"/><line x1="202" y1="140" x2="154" y2="98" stroke="${COL.ink}" stroke-width="20" stroke-linecap="round"/><circle cx="68" cy="94" r="12" fill="${COL.red}"/><circle cx="152" cy="94" r="12" fill="${COL.red}"/></svg>`}
+function foodArt(k){
+ if(k==='송편')return `<svg viewBox="0 0 200 150" role="img" aria-label="Songpyeon"><ellipse cx="100" cy="80" rx="88" ry="58" fill="#fff" stroke="#d9d4cc" stroke-width="3"/>${[[60,64,'#f6f3ea'],[104,56,'#f4c9cf'],[146,72,'#cfe3c4'],[78,100,'#f3dfa2'],[124,102,'#f6f3ea']].map(([x,y,c],i)=>`<path d="M${x-22} ${y+6} Q${x} ${y-26} ${x+22} ${y+6} Z" fill="${c}" stroke="#bdb5a8" stroke-width="1.5" transform="rotate(${i*25-30} ${x} ${y})"/>`).join('')}<path d="M30 40 l20 10 M36 34 l14 16 M44 30 l8 18" stroke="${COL.jade}" stroke-width="2" stroke-linecap="round"/></svg>`;
+ if(k==='식혜')return `<svg viewBox="0 0 200 150" role="img" aria-label="Sikhye"><ellipse cx="100" cy="78" rx="70" ry="54" fill="#fff" stroke="#d9d4cc" stroke-width="3"/><ellipse cx="100" cy="78" rx="56" ry="42" fill="#f3ead2"/>${Array.from({length:22},(_,i)=>`<ellipse cx="${70+((i*37)%60)}" cy="${55+((i*23)%46)}" rx="4" ry="2.2" fill="#fffdf6" transform="rotate(${i*31} ${70+((i*37)%60)} ${55+((i*23)%46)})"/>`).join('')}<ellipse cx="108" cy="70" rx="5" ry="3.5" fill="#e9d3a0"/><ellipse cx="96" cy="84" rx="5" ry="3.5" fill="#e9d3a0"/></svg>`;
+ return ''}
+function bubbleArt(lines){return `<div style="width:100%;max-width:420px">${lines.map(([w,t],i)=>`<div style="display:flex;justify-content:${w==='me'?'flex-end':'flex-start'};margin:10px 0"><span class="bub ${w==='me'?'me':''}" style="font-size:${i?17:20}px;padding:12px 18px">${esc(t)}</span></div>`).join('')}</div>`}
+
+/* ---------- tree ---------- */
 function tree(side,D){
  const T=D.titles[side];const W=880,H=420,bw=158,bh=84;const col=i=>14+i*172;
  const row2=side==='wife'?[2,6,'P',4,7]:[2,5,'P',4,7];
@@ -32,122 +83,226 @@ function tree(side,D){
  s+=`<path d="M${col(1)+86+bw} 66 H ${col(2)+86} M ${mid} 66 V 140 M ${col(0)+bw/2} 140 H ${col(4)+bw/2} ${[0,1,2,3,4].map(i=>`M ${col(i)+bw/2} 140 V 178`).join(' ')}"/>`;
  s+=`<path d="${Object.keys(row3).map(i=>`M ${col(+i)+bw/2} 262 V 318`).join(' ')}" stroke-dasharray="4 5"/>`;
  nodes.forEach(n=>{let ko,ro,cls='node';
-  if(n.you){ko='You';ro='나';cls+=' you'}else if(n.p){ko='Your partner';ro=side==='wife'?'남편 · 남자친구':'아내 · 여자친구'}else{const t=T[n.k];ko=t[3];ro=t[0].replace(' (single)','')}
-  s+=`<g class="${cls}" data-k="${n.k??''}" transform="translate(${n.x},${n.y})"><rect width="${bw}" height="${bh}" rx="14"/><text class="t" x="${bw/2}" y="38" text-anchor="middle">${esc(ko)}</text><text class="r" x="${bw/2}" y="62" text-anchor="middle">${esc(ro)}</text></g>`});
- return s+`<text class="r" x="${col(3)}" y="${H-12}">Married? Siblings' spouses hang below them.</text></svg>`}
+  if(n.you){ko='You';ro='나';cls+=' you'}else if(n.p){ko='Your partner';ro=side==='wife'?'남편 · 남자친구':'아내 · 여자친구'}else{const t=T[n.k];ko=t[3];ro=t[0].replace(' (single)','').replace(' (married)','')}
+  s+=`<g class="${cls}" data-k="${n.k??''}" transform="translate(${n.x},${n.y})"><rect width="${bw}" height="${bh}" rx="12"/><text class="t" x="${bw/2}" y="39" text-anchor="middle">${esc(ko)}</text><text class="r" x="${bw/2}" y="62" text-anchor="middle">${esc(ro)}</text></g>`});
+ return s+`<text class="r" x="${col(3)}" y="${H-12}">Married siblings: their spouses hang below them.</text></svg>`}
 
-function renderTitles(D){
- const side=$('#side .on').dataset.s;$('#treebox').innerHTML=tree(side,D);
- const T=D.titles[side];
- const show=k=>{const t=T[k];$$('.tree .node').forEach(n=>n.classList.toggle('sel',n.dataset.k==String(k)));
-  $('#tdetail').innerHTML=`<div class="grid2"><div><div class="muted">${esc(t[0])}</div><div style="font-size:30px;font-weight:700;line-height:1.2">${esc(t[3])} ${sayBtn(t[3])}</div><div class="ro">${esc(t[4])} · what you call them</div></div>
-  <div><div class="muted">When you talk <i>about</i> them</div><div class="ko">${esc(t[1])}</div><div class="ro">${esc(t[2])}</div></div></div><p class="tip" style="margin:10px 0 0">${esc(t[5])}</p>`};
- $$('.tree .node').forEach(n=>n.addEventListener('click',()=>{if(n.dataset.k!=='')show(+n.dataset.k)}));show(0);
- $('#ttable').innerHTML=`<table class="money"><tr><th>Who</th><th>Call them</th><th>Talk about them</th></tr>${T.map(t=>`<tr><td>${esc(t[0])}</td><td><span class="ko">${esc(t[3])}</span> ${sayBtn(t[3])}<div class="ro">${esc(t[4])}</div></td><td>${esc(t[1])}</td></tr>`).join('')}</table>`;
-}
+/* ---------- parts ---------- */
+const PARTS=[
+ ['start','00','Start here','시작하기','ink','knock.jpg',['The 10 rules that cover most situations','A 7-day plan before your first visit','How to use this kit']],
+ ['titles','01',"Who's who",'호칭','red','door.jpg',['Tap-to-learn family map for both sides','16 core titles + 11 extended relatives','What the family will call you','Quiz yourself']],
+ ['visit','02','The first visit','첫 인사','blue','alley.jpg',['What to wear and what to avoid','7 lines from the door to goodbye','The 8 questions they will ask you']],
+ ['sgr','03','Meeting of the parents','상견례','jade','ducks.jpg',['What 상견례 is and how it flows','Who sits where','Lines for you and your parents']],
+ ['table','04','At the table','밥상 예절','gold','spoon.jpg',['Place setting and seat of honour','9 table rules','5 compliments mothers love']],
+ ['msgs','05','Messages to send','메시지','red',null,['32 ready-to-send messages','17 occasions, formal and warm','Copy, listen, save']],
+ ['chat','06','The family group chat','가족 단톡방','blue',null,['What to do when you are added','The tone guide: ^^, ㅎㅎ, ㅋㅋ, ~','6 rules that keep you safe']],
+ ['phone','07','Phone calls','안부 전화','jade',null,['A 2-minute call script','What to say if you don\'t understand','Video call tips']],
+ ['decode','08','What they really mean','속뜻 해석','gold',null,['20 things parents say','What each one means','A reply you can send']],
+ ['money','09','Gifts and money','선물 · 용돈','red','env.jpg',['How much for each occasion','Gifts by budget','6 gifts to avoid','How to write an envelope']],
+ ['holidays','10','설날 and 추석','명절','blue','tteokguk.jpg',['What happens hour by hour','The foods','How to do 세배, step by step','Checklists']],
+ ['jesa','11','Ancestral rites','제사 · 차례','ink','charye.jpg',['What 제사 is','What you are expected to do','5 questions to ask your partner']],
+ ['events','12','Weddings, funerals and milestones','경조사','jade','lanterns.jpg',['Wedding and funeral etiquette','First birthdays and 70th birthdays','The housewarming gift']],
+ ['dates','13','Dates that move','날짜','gold','persimmon.jpg',['Lunar birthday finder','설날 and 추석 to 2036','The family year at a glance']],
+ ['mistakes','14','15 mistakes everyone makes','흔한 실수','red',null,['Fifteen small slips','And what to do instead']],
+ ['talk','15','Conversation','대화','blue','tea.jpg',['Safe topics','Answers to 4 common questions','21 everyday phrases']],
+ ['print','16','Printables','인쇄용','jade',null,['Wallet card for both sides','Family calendar sheet','Gift and money log']],
+];
+function opener(p,art){const[id,no,t,ko,c,img,list]=p;
+ return `<div class="opener t-${c}"><div class="pan"><div><div class="no">${no}</div><h2>${esc(t)}</h2><div class="kot">${esc(ko)}</div></div><ul>${list.map(l=>`<li>${esc(l)}</li>`).join('')}</ul></div>
+ ${img?`<div class="ph" style="background-image:url(../img/${img})" role="img" aria-label="${esc(t)}"></div>`:`<div class="ph art">${art||''}</div>`}</div>`}
+const cards=(arr,c)=>`<div class="cn">${arr.map((x,i)=>`<div class="cnc bg-${x[2]||c}"><div class="bj">${bojagi(90,90,i+5)}</div><div class="n">${String(i+1).padStart(2,'0')} / ${String(arr.length).padStart(2,'0')}</div><div><b>${x[0]}</b></div><p>${x[1]}</p></div>`).join('')}</div><div class="cn-hint noprint">Swipe for more →</div>`;
+const line=(lab,ko,ro,en,part,extra='')=>`<div class="line"><div class="lab">${esc(lab)}</div><div><div class="big-ko">${esc(ko)}</div><div class="ro">${esc(ro)}</div><div class="tip">${esc(en)}</div>${extra}</div>${acts(ko,en,part)}</div>`;
 
 function render(D){
- const main=$('#kit');
- const msgOcc=D.messages;
- main.innerHTML=`
-<section class="part" id="p1"><div class="num">Part 1</div><h2>Who's who, and what to call them</h2>
-${glance(['Every relative has two words: one you <b>say to them</b>, one you use to <b>talk about them</b>. Mixing them up is the #1 mistake.','Their parents are <b>아버님</b> and <b>어머님</b> from the first meeting, even before marriage.','Seniority on your partner\'s side beats age. A younger person can still be your 형님.'])}
-<div class="seg noprint" id="side"><button data-s="wife" class="on">I'm the wife / girlfriend</button><button data-s="husband">I'm the husband / boyfriend</button></div>
-<p class="muted noprint" style="margin:10px 0 4px">Tap anyone on the map.</p>
-<div class="card" style="padding:10px"><div class="treewrap" id="treebox"></div><div class="swipe">Swipe to see everyone →</div></div>
-<div class="card detail" id="tdetail"></div>
-<h3>Full list</h3><div id="ttable"></div>
-</section>
-
-<section class="part" id="p2"><div class="num">Part 2</div><h2>The first meeting</h2>
-${glance(['Bring a gift and hand it over with two hands (Part 5 has the list).','Say <b>처음 뵙겠습니다</b>, not 안녕하세요.','Expect personal questions. They are not rude in Korea. Answers are below.'])}
-<h3>What to say, in order</h3>
-<div class="card">${D.first.say.map(r=>`<div class="qa"><div class="muted">${esc(r[0])}</div><div><span class="ko">${esc(r[1])}</span> ${sayBtn(r[1])}</div><div class="ro">${esc(r[2])}</div><div class="tip">${esc(r[3])}</div></div>`).join('')}</div>
-<h3>What they will ask you</h3>
-<div class="card">${D.first.asked.map(r=>`<div class="qa"><div><span class="bubble">${esc(r[0])}</span> <span class="muted">${esc(r[1])}</span></div><div class="tip">${esc(r[2])}</div><div><span class="bubble me">${esc(r[3])}</span> ${sayBtn(r[3].replace(/\(.*?\)/g,''))}</div></div>`).join('')}</div>
-<h3>Table manners in 6 lines</h3>
-<ul class="check">${D.first.manners.map(m=>`<li><input type="checkbox">${esc(m)}</li>`).join('')}</ul>
-</section>
-
-<section class="part" id="p3"><div class="num">Part 3</div><h2>Messages you can send today</h2>
-${glance(['Pick the occasion, pick the tone, tap <b>Copy</b>. Replace ○○ with your name or your partner\'s.','<b>Formal</b> is never wrong. Move to <b>Warm</b> once they write to you with emoji first.','Birthdays and holidays: send in the morning. Never after 9 pm.'])}
-<div class="chips noprint" id="occ">${msgOcc.map((o,i)=>`<button class="chip ${i?'':'on'}" data-i="${i}">${esc(o[0])}</button>`).join('')}</div>
-<div class="card" id="msgs"></div>
-</section>
-
-<section class="part" id="p4"><div class="num">Part 4</div><h2>What their messages really mean</h2>
-${glance(['Korean parents rarely say things directly. Read the intent, not the words.','"Don\'t bring anything" means bring something small.','When unsure, reply warmly and briefly. 네 + thanks + emoji is a safe default.'])}
-<div class="card">${D.decode.map(d=>`<div class="dec"><div><span class="bubble">${esc(d[0])}</span> <span class="muted">${esc(d[1])}</span></div><div class="means">→ ${esc(d[2])}</div><div><span class="bubble me">${esc(d[3])}</span> ${d[3].startsWith('(')?'':copyBtn(d[3])}</div></div>`).join('')}</div>
-</section>
-
-<section class="part" id="p5"><div class="num">Part 5</div><h2>Gifts and money</h2>
-${glance(['Money goes in an envelope. Hand it over with two hands.','Avoid sets of 4, knives, handkerchiefs and shoes as gifts.','Agree on amounts with your partner before every holiday.'])}
-<div class="card" style="overflow-x:auto"><table class="money"><tr><th>Occasion</th><th>What</th><th>Typical</th><th>Note</th></tr>${D.money.map((m,i)=>`<tr><td><div class="mrow">${icon(i)}<b>${esc(m[0])}</b></div></td><td>${esc(m[1])}</td><td class="amt">${esc(m[2])}</td><td class="tip">${esc(m[3])}</td></tr>`).join('')}</table>
-<p class="muted" style="margin:10px 0 0">${esc(D.money_note)}</p></div>
-</section>
-
-<section class="part" id="p6"><div class="num">Part 6</div><h2>Surviving 설날 and 추석</h2>
-${glance(['Offer to help in the kitchen, twice. Washing dishes counts.','Decide with your partner which family you visit first, before the holiday.','Accept the food they give you to take home.'])}
-<div class="timeline">${D.holiday.map(h=>`<div class="st"><b>${esc(h[0])}</b><div class="tip">${esc(h[1])}</div></div>`).join('')}</div>
-<h3>Holiday checklist</h3>
-<div class="grid2"><div class="card"><b>A week before</b><ul class="check">${['Agree on visit order and how long you stay','Agree on the 용돈 amount for each family','Buy new bills for envelopes (banks run out)','Buy a gift set (fruit, 한우, 홍삼)','Pack indoor clothes: neat, comfortable, warm socks'].map(x=>`<li><input type="checkbox">${x}</li>`).join('')}</ul></div>
-<div class="card"><b>On the day</b><ul class="check">${['Greet each elder by title (Part 1)','Offer to help, then help with something','세배 if it is 설날: 새해 복 많이 받으세요','Hand over the 용돈 envelope with two hands','Send a thank-you message that night (Part 3)'].map(x=>`<li><input type="checkbox">${x}</li>`).join('')}</ul></div></div>
-</section>
-
-<section class="part" id="p7"><div class="num">Part 7</div><h2>Dates that move every year</h2>
-${glance(['설날 and 추석 follow the lunar calendar, so the date changes every year.','Many parents celebrate their birthday on the <b>lunar</b> date. Ask your partner which one.','Enter a lunar birthday below to get every solar date to 2036, then add them to your calendar.'])}
-<h3>Lunar birthday finder</h3>
-<form class="lunar card" id="lf"><label>Name<input id="lname" value="어머님 생신"></label><label>Lunar month<select id="lm">${Array.from({length:12},(_,i)=>`<option>${i+1}</option>`).join('')}</select></label><label>Lunar day<select id="ld">${Array.from({length:30},(_,i)=>`<option>${i+1}</option>`).join('')}</select></label><label class="lp"><input type="checkbox" id="ll"> Leap month (윤달)</label><button class="btn">Show dates</button></form>
-<div class="res" id="lres"></div>
-<h3>Holiday dates 2027–2036</h3>
-<div class="cal">${D.hol.map(h=>`<div class="y"><b>${h[0]}</b><div class="d"><span>설날</span><strong>${fmt(h[1])}</strong></div><div class="d"><span>추석</span><strong>${fmt(h[2])}</strong></div><div class="d muted"><span>어버이날</span><span>May 8</span></div></div>`).join('')}</div>
-<p class="muted">Each holiday is a three-day break: the day before, the day, and the day after. Dates computed from the Korea Astronomy and Space Science Institute lunar calendar.</p>
-<div class="noprint"><a class="btn ghost" id="holics" href="#">Add all holidays to my calendar (.ics)</a></div>
-</section>
-
-<section class="part" id="p8"><div class="num">Part 8</div><h2>Printables</h2>
-${glance(['Print this page, or save it as PDF from your browser\'s print menu.','Cut out the wallet card and keep it in your phone case before the first visit.','12 phrases cover 90% of a family visit.'])}
-<h3>Wallet card</h3>
-<div class="wallet">${['wife','husband'].map(s=>`<div class="wcard"><h4>${s==='wife'?'His family (시댁)':'Her family (처가)'}</h4><table>${D.titles[s].map(t=>`<tr><td>${esc(t[0])}</td><td>${esc(t[3])}</td></tr>`).join('')}</table></div>`).join('')}</div>
-<h3>12 phrases for every visit</h3>
-<div class="ph">${D.phrases.map(p=>`<div class="card"><div class="ko">${esc(p[0])}</div><div class="ro">${esc(p[1])}</div><div class="tip">${esc(p[2])}</div><div style="margin-top:6px" class="noprint">${sayBtn(p[0].split(' / ')[0])}</div></div>`).join('')}</div>
-<div class="noprint" style="margin-top:18px"><button class="btn" onclick="print()">Print or save as PDF</button></div>
-</section>`;
- $$('.check input').forEach((c,i)=>{c.checked=localStorage.getItem('ck'+i)==='1';c.addEventListener('change',()=>localStorage.setItem('ck'+i,c.checked?'1':'0'))});
- $$('#side button').forEach(b=>b.addEventListener('click',()=>{$$('#side button').forEach(x=>x.classList.toggle('on',x===b));renderTitles(D)}));
- renderTitles(D);
- const showOcc=i=>{const o=msgOcc[i];$$('#occ .chip').forEach(c=>c.classList.toggle('on',+c.dataset.i===i));
-  $('#msgs').innerHTML=`<div class="muted" style="margin-bottom:6px">${esc(o[1])}</div>`+o[2].map(m=>`<div class="msg"><span class="lv ${['Formal','Warm'].includes(m[0])?m[0]:'other'}">${esc(m[0])}</span> ${copyBtn(m[1])} ${sayBtn(m[1])}<div class="ko" style="margin-top:8px;font-weight:600">${esc(m[1])}</div><div class="en">${esc(m[2])}</div></div>`).join('')};
+ META=JSON.parse(localStorage.getItem('starmeta')||'{}');
+ const P=Object.fromEntries(PARTS.map(p=>[p[0],p]));
+ const msgs=D.messages;const nMsg=msgs.reduce((a,o)=>a+o[2].length,0);
+ const allTitles=[...D.titles.wife,...D.titles.husband];
+ let h='';
+ // PRINT COVER
+ h+=`<div class="pcover printonly"><div class="pc-img" style="background-image:url(../img/table.jpg)"></div><div class="pc-txt"><div class="eyebrow">The Korean In-Laws Kit</div><h1>Meet the family<br><em>without getting lost.</em></h1><p>What to call, say, send and give: a complete guide for anyone dating or married to a Korean.</p><div class="pc-strip">${bojagi(800,60,7)}</div></div></div>`;
+ // HOME
+ h+=`<header class="home"><div class="wrap home-grid"><div><div class="eyebrow">The Korean In-Laws Kit</div><h1>Meet the family <em>without getting lost.</em></h1><p class="lede">Everything you need with your Korean partner's family: what to call everyone, what to say, what to send, how much to give, and what's actually going on at the holidays.</p>
+ <div class="stats"><div><b>17</b><span>parts</span></div><div><b>${nMsg}</b><span>ready messages</span></div><div><b>${allTitles.length+D.extended.length}</b><span>family titles</span></div><div><b>2036</b><span>dates calculated to</span></div></div>
+ <a class="btn red noprint" href="#start">Start here</a></div>
+ <div class="collage"><figure class="c1"><img src="../img/table.jpg" alt="A Korean family table"></figure><figure class="c2"><img src="../img/ducks.jpg" alt="Wooden wedding ducks"></figure><figure class="c3"><img src="../img/jeonplate.jpg" alt="Holiday jeon"></figure><div class="chip-ko"><b>어머님</b><span>what you call your partner's mother, from day one</span></div></div></div></header>`;
+ h+=`<section class="index"><div class="wrap"><h2>Inside the kit</h2><div class="idx">${PARTS.map((p,i)=>{const feat=[1,5,10].includes(i);return `<a href="#${p[0]}" class="${feat?'feat':'c-'+p[4]}" ${feat?`style="background-image:url(../img/${p[5]||'table.jpg'})"`:''}><span class="no">${p[1]}</span><div><b>${esc(p[2])}</b><br><small>${esc(p[3])}</small></div></a>`}).join('')}</div></div></section>`;
+ h+='<main class="wrap">';
+ // 00 START
+ h+=`<section class="part" id="start">${opener(P.start)}
+ <p class="lead">If you only read one page, read this one. Then use the menu to jump to whatever is coming up next: a first visit, a holiday, a message you need to send tonight.</p>
+ <h3>The 10 rules</h3>${cards(D.start.rules.map((r,i)=>[r[0],r[1],['red','blue','gold','jade','ink'][i%5]]),'red')}
+ <h3>Your first visit: a 7-day plan</h3><div class="hsteps">${D.start.prep.map(s=>`<div><b>${esc(s[0])}</b><span>${esc(s[1])}</span></div>`).join('')}</div>
+ <h3>How to use this kit</h3><div class="g3"><div class="box tint-soft"><h4>Listen</h4>Every Korean line has a Listen button. Your phone reads it aloud in Korean.</div><div class="box tint-soft"><h4>Save ★</h4>Star the lines you need. Find them all under My list at the top.</div><div class="box tint-soft"><h4>Search</h4>Looking for a phrase? Search finds any line in the kit, in English or Korean.</div></div>
+ </section>`;
+ // 01 TITLES
+ h+=`<section class="part" id="titles">${opener(P.titles)}
+ ${cards([['Two words per person','One you say <i>to</i> them, one you use <i>about</i> them.','red'],['Their parents: 아버님 · 어머님','From day one, even before marriage.','blue'],['형님 isn\'t only for men','A wife calls her husband\'s older sister 형님 too.','gold'],['Seniority beats age','A younger person on their side can still be your 형님.','jade']],'red')}
+ <h3>The family map</h3><div class="seg noprint" id="side"><button data-s="wife" class="on">I'm the wife / girlfriend</button><button data-s="husband">I'm the husband / boyfriend</button></div>
+ <div class="treewrap" id="treebox"></div><div class="tdetail box tint-red noprint" id="tdetail"></div>
+ <div class="printonly"><h4 style="margin-top:18px">If you are the husband: her family (처가)</h4><div class="treewrap">${tree('husband',D)}</div></div>
+ <h3>Full list</h3>${['wife','husband'].map(s=>`<h4 style="margin-top:18px">${s==='wife'?'His family (시댁), if you are the wife':'Her family (처가), if you are the husband'}</h4><table class="ttable"><tr><th>Who</th><th>Call them</th><th>Talk about them</th><th>Good to know</th></tr>${D.titles[s].map(t=>`<tr><td><b>${esc(t[0])}</b></td><td><span class="ko">${esc(t[3])}</span><div class="ro">${esc(t[4])}</div></td><td>${esc(t[1])}<div class="ro">${esc(t[2])}</div></td><td>${esc(t[5])}</td></tr>`).join('')}</table>`).join('')}
+ <h3>The extended family</h3><p class="mute">At holidays and weddings you'll meet aunts, uncles and grandparents. Use the same title your partner uses.</p><table class="ttable"><tr><th>Who (your partner's)</th><th>Call them</th><th>Talk about them</th><th>Good to know</th></tr>${D.extended.map(t=>`<tr><td><b>${esc(t[0])}</b></td><td><span class="ko">${esc(t[1])}</span><div class="ro">${esc(t[2])}</div></td><td>${esc(t[3])}</td><td>${esc(t[4])}</td></tr>`).join('')}</table>
+ <h3>What they will call you</h3><div class="g2">${['If you are the wife','If you are the husband'].map(k=>`<div class="box"><h4>${k}</h4>${D.called.filter(c=>c[0]===k).map(c=>`<div style="padding:10px 0;border-top:1px solid var(--line)"><span class="ko" style="font-size:20px">${esc(c[1])}</span> <span class="ro">${esc(c[2])}</span><div style="font-size:14px">${esc(c[3])}</div></div>`).join('')}</div>`).join('')}</div>
+ <h3 class="noprint">Quiz yourself</h3><div class="quiz noprint"><div class="flip" id="flip" role="button" tabindex="0"><div class="q" id="fq"></div><div class="a" id="fa"></div><small id="fs">Tap to reveal</small></div><button class="btn ghost" id="fnext">Next card</button></div>
+ </section>`;
+ // 02 VISIT
+ h+=`<section class="part" id="visit">${opener(P.visit)}
+ ${cards([['Bow first, then speak','A 30–45° bow, then 처음 뵙겠습니다.','blue'],['Bring a gift','Fruit, beef set or red ginseng. Two hands.','red'],['Eat, and praise it','Say 맛있어요 at least twice.','gold'],['Offer to help twice','Then do the dishes.','jade']],'blue')}
+ <div class="split"><div><h3>What to wear</h3><ul class="check">${D.visit.wear.map(w=>`<li><input type="checkbox">${esc(w)}</li>`).join('')}</ul></div><div><h3>Give with two hands</h3><div class="box tint-blue" style="text-align:center">${handsSVG()}<p style="margin:8px 0 0">Gifts, money, a glass, a business card: always two hands, or one hand supporting the other wrist.</p></div></div></div>
+ <h3>From the door to goodbye</h3>${D.first.say.map(r=>line(r[0],r[1],r[2],r[3],'First visit')).join('')}
+ <h3>The 8 questions they will ask you</h3>${D.first.asked.map(r=>`<div class="dec"><div><span class="bub">${esc(r[0])}</span><div class="ro">${esc(r[1])}</div><div class="means">${esc(r[2])}</div></div><div><div class="mute" style="font-size:12px;font-weight:800;letter-spacing:.1em">YOU CAN SAY</div><span class="bub me">${esc(r[3])}</span>${acts(r[3].replace(/\(.*\)/,'').trim(),r[1],'First visit')}</div></div>`).join('')}
+ <h3>Five things to avoid on day one</h3><div class="nope">${D.visit.avoid.map(a=>`<div><b>${esc(a[0])}</b>${esc(a[1])}</div>`).join('')}</div>
+ </section>`;
+ // 03 SANGGYEONRYE
+ const S=D.sgr;
+ h+=`<section class="part" id="sgr">${opener(P.sgr)}
+ <p class="lead">${esc(S.what)}</p>
+ <h3>How it usually goes</h3><div class="steps">${S.flow.map(f=>`<div class="st"><div><b>${esc(f[0])}</b>${esc(f[1])}</div></div>`).join('')}</div>
+ <h3>Who sits where</h3><div class="box">${seatSVG()}</div>
+ <h3>Tips for the day</h3><div class="g2">${S.tips.map(t=>`<div class="box tint-jade">${esc(t)}</div>`).join('')}</div>
+ <h3>Lines for the day</h3>${S.lines.map(r=>line(r[0],r[1],r[2],r[3],'상견례')).join('')}
+ <h3>Words you'll hear</h3><div class="g2">${S.terms.map(t=>`<div class="box"><h4>${esc(t[0])}</h4>${esc(t[1])}</div>`).join('')}</div>
+ </section>`;
+ // 04 TABLE
+ h+=`<section class="part" id="table">${opener(P.table)}
+ <h3>The place setting</h3><div class="box">${tableSVG()}<p class="mute" style="margin:8px 0 0">Rice on the left, soup on the right, spoon and chopsticks to the right. Shared side dishes in the middle. The eldest sits farthest from the door.</p></div>
+ <h3>9 rules at the table</h3><div class="g3">${D.table.rules.map((r,i)=>`<div class="box"><h4><span style="color:var(--red)">${String(i+1).padStart(2,'0')}</span> ${esc(r[0])}</h4>${esc(r[1])}</div>`).join('')}</div>
+ <h3>Drinking with elders</h3><div class="split"><div class="picto" style="grid-template-columns:1fr 1fr"><figure>${pic('receive')}<figcaption><b>Receive with two hands</b>Hold your glass up when an elder pours.</figcaption></figure><figure>${pic('drink')}<figcaption><b>Turn away to drink</b>Turn your head and cover the glass slightly.</figcaption></figure></div><div class="box tint-gold"><h4>Pouring</h4><p>Pour for elders with two hands, or your right hand with the left touching your right arm. Never pour your own. If you don't drink, accept the first pour and leave it full; a full glass means 'no more, thank you'.</p></div></div>
+ <h3>5 things to say about the food</h3>${D.table.praise.map(r=>line('',r[0],r[1],r[2],'At the table')).join('')}
+ </section>`;
+ // 05 MESSAGES
+ h+=`<section class="part" id="msgs">${opener(P.msgs,bubbleArt([['them','생신 축하드려요! 🎂'],['me','어머님, 오늘 맛있는 거 많이 드세요 😊'],['them','고맙다 ^^']]))}
+ <p class="lead">${nMsg} messages for ${msgs.length} occasions. Pick the occasion, pick the tone, tap Copy. Replace ○○ with your name or your partner's.</p>
+ <div class="noprint" id="msgview"><div class="chips" id="occ">${msgs.map((o,i)=>`<button class="chip ${i?'':'on'}" data-i="${i}">${esc(o[0])}</button>`).join('')}</div><div id="msgs1"></div></div>
+ <div class="printonly">${msgs.map(o=>`<h3>${esc(o[0])}</h3><p class="occh">${esc(o[1])}</p>${o[2].map(m=>msgCard(m,o[0])).join('')}`).join('')}</div>
+ </section>`;
+ // 06 CHAT
+ const C=D.chat;
+ h+=`<section class="part" id="chat">${opener(P.chat,phone(C.chat))}
+ <p class="lead">${esc(C.intro)}</p>
+ <h3>6 rules</h3><div class="g3">${C.rules.map((r,i)=>`<div class="box ${i===5?'tint-red':''}"><h4>${esc(r[0])}</h4>${esc(r[1])}</div>`).join('')}</div>
+ <h3>The tone guide</h3><div class="tone">${C.tone.map(t=>`<div><b>${esc(t[0])}</b>${esc(t[1])}</div>`).join('')}</div>
+ <h3>Messages for the group chat</h3><p class="mute">Part 05 has ready messages for joining the family chat and for replying to good-morning images. <a href="#msgs">Go to messages →</a></p>
+ </section>`;
+ // 07 PHONE
+ const PH=D.phone;
+ h+=`<section class="part" id="phone">${opener(P.phone,bubbleArt([['them','여보세요?'],['me','어머님, 저 ○○예요. 식사하셨어요?'],['them','그래, 먹었다. 너는?']]))}
+ <p class="lead">${esc(PH.intro)}</p><h3>The 2-minute script</h3>${PH.script.map(r=>line(r[0],r[1],r[2],r[3],'Phone')).join('')}
+ <h3>Tips</h3><div class="g3">${PH.tips.map(t=>`<div class="box tint-jade">${esc(t)}</div>`).join('')}</div></section>`;
+ // 08 DECODE
+ h+=`<section class="part" id="decode">${opener(P.decode,bubbleArt([['them','아무것도 사 오지 마.'],['me','네~ 그래도 조금만 사 갈게요 😊']]))}
+ <p class="lead">Korean parents rarely say things directly. Read the intent, not the words. When unsure, reply warmly and briefly.</p>
+ ${D.decode.map(d=>`<div class="dec"><div><span class="bub">${esc(d[0])}</span><div class="ro">${esc(d[1])}</div><div class="means red">→ ${esc(d[2])}</div></div><div><div class="mute" style="font-size:12px;font-weight:800;letter-spacing:.1em">REPLY</div><span class="bub me">${esc(d[3])}</span>${d[3].startsWith('(')?'':acts(d[3],d[1],'Decoder',1)}</div></div>`).join('')}
+ </section>`;
+ // 09 MONEY
+ const G=D.gifts;
+ h+=`<section class="part" id="money">${opener(P.money)}
+ ${cards([['Always an envelope','Cash is never handed over bare.','red'],['New bills','Banks run out before holidays. Get them early.','gold'],['Agree first','Decide amounts with your partner before every holiday.','blue'],['Odd numbers','₩50,000 or ₩100,000. Avoid amounts with 4.','jade']],'red')}
+ <h3>How much, for what</h3><div style="overflow-x:auto"><table class="money"><tr><th>Occasion</th><th>What</th><th>Typical</th><th>Note</th></tr>${D.money.map(m=>`<tr><td><b>${esc(m[0])}</b></td><td>${esc(m[1])}</td><td class="amt">${esc(m[2])}</td><td>${esc(m[3])}</td></tr>`).join('')}</table></div><p class="mute" style="margin-top:10px">${esc(D.money_note)}</p>
+ <h3>Gifts by budget</h3><div class="budget">${G.gifts.map(g=>`<div><b>${esc(g[0])}</b>${esc(g[1])}</div>`).join('')}</div>
+ <h3>6 gifts to avoid</h3><div class="nope">${G.avoid.map(a=>`<div><b>${esc(a[0])}</b>${esc(a[1])}</div>`).join('')}</div>
+ <h3>How to write the envelope</h3><div class="envs">${G.envelope.map(e=>`<figure>${envSVG(e[0]==='Holiday allowance'?'감사합니다':e[1].split(' (')[0],'front')}<figcaption><b>${esc(e[0])}</b>${esc(e[1])}<br>${esc(e[2])}</figcaption></figure>`).join('')}</div>
+ <div class="box tint-soft" style="margin-top:14px;display:grid;grid-template-columns:120px 1fr;gap:18px;align-items:center"><div>${envSVG('','back')}</div><div><h4>The back</h4>Write your full name at the bottom left of the back. For couples, write both names or 'Name & Name'. Use black or blue ink, never red.</div></div>
+ </section>`;
+ // 10 HOLIDAYS
+ const HX=D.holx;const fimg={'떡국':'tteokguk.jpg','전':'jeon.jpg','잡채':'japchae.jpg','송편':'','식혜':''};
+ h+=`<section class="part" id="holidays">${opener(P.holidays)}
+ ${cards([['Decide the plan before','Which family first, how long you stay.','blue'],['Help in the kitchen','Washing dishes counts.','red'],['세배 on 설날','A deep bow, then 새해 복 많이 받으세요.','gold'],['Take the food home','Refusing leftovers is rude.','jade']],'blue')}
+ <h3>The day, hour by hour</h3><div class="steps">${D.holiday.map(h2=>`<div class="st"><div><b>${esc(h2[0])}</b>${esc(h2[1])}</div></div>`).join('')}</div>
+ <h3>The foods</h3><div class="foods">${HX.foods.map(f=>{const k=f[0].split(' ')[0];const im=fimg[k];return `<figure><div class="fimg ${im?'':'art'}" ${im?`style="background-image:url(../img/${im})"`:''}>${im?'':foodArt(k)}</div><figcaption><b>${esc(f[0])}</b>${esc(f[1])}</figcaption></figure>`}).join('')}</div>
+ <h3>세배, step by step</h3><div class="picto">${HX.sebae.map((s,i)=>`<figure>${pic(['stand','kneel','bow','sit','receive'][i])}<figcaption><b>${i+1}. ${esc(s[0])}</b>${esc(s[1])}</figcaption></figure>`).join('')}</div>
+ ${acts('새해 복 많이 받으세요','Happy New Year (may you receive many blessings)','설날')}
+ <h3>Checklists</h3><div class="g2"><div class="box"><h4>A week before</h4><ul class="check">${['Agree on visit order and how long you stay','Agree on the 용돈 amount for each family','Get new bills for envelopes (banks run out)','Buy a gift set (fruit, 한우, 홍삼)','Pack indoor clothes: neat, comfortable, warm socks'].map(t=>`<li><input type="checkbox">${esc(t)}</li>`).join('')}</ul></div><div class="box"><h4>On the day</h4><ul class="check">${['Greet each elder by title (Part 01)','Offer to help, then help with something','세배 if it is 설날','Hand over the 용돈 envelope with two hands','Send a thank-you message that night (Part 05)'].map(t=>`<li><input type="checkbox">${esc(t)}</li>`).join('')}</ul></div></div>
+ <h3>Talk to your partner</h3><div class="g3">${HX.talk.map(t=>`<div class="box tint-blue">${esc(t)}</div>`).join('')}</div>
+ </section>`;
+ // 11 JESA
+ const J=D.jesa;
+ h+=`<section class="part" id="jesa">${opener(P.jesa)}<p class="lead">${esc(J.what)}</p>
+ <div class="split"><div><h3>Good to know</h3><ul class="check">${J.facts.map(f=>`<li><span style="color:var(--red);font-weight:900">•</span>${esc(f)}</li>`).join('')}</ul></div><div><div class="ask"><b>Ask your partner</b><ul>${J.ask.map(a=>`<li>${esc(a)}</li>`).join('')}</ul></div></div></div></section>`;
+ // 12 EVENTS
+ h+=`<section class="part" id="events">${opener(P.events)}${D.events.map(e=>`<div class="ev"><div><h4>${esc(e[0])}</h4><div class="kt">${esc(e[1])}</div></div><ul>${e[2].map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('')}
+ <h3>At the funeral altar</h3><div class="picto" style="grid-template-columns:repeat(3,1fr)"><figure>${pic('stand')}<figcaption><b>1. Incense or a flower</b>Light incense or lay a white flower.</figcaption></figure><figure>${pic('bow')}<figcaption><b>2. Bow twice</b>Or bow your head deeply once if you don't do floor bows.</figcaption></figure><figure>${pic('stand')}<figcaption><b>3. Bow to the family</b>One bow to the chief mourners. Say little or nothing.</figcaption></figure></div>
+ ${line('To the family','얼마나 상심이 크십니까','eolmana sangsimi keusimnikka','How great your sorrow must be.','Funeral')}</section>`;
+ // 13 DATES
+ h+=`<section class="part" id="dates">${opener(P.dates)}
+ <p class="lead">설날 and 추석 follow the lunar calendar, so they move every year. Many parents also celebrate their birthday on the lunar date.</p>
+ <h3>Lunar birthday finder</h3><p class="printonly">Use the online kit to convert any lunar birthday to its solar date for every year to 2036 and add reminders to your phone calendar.</p>
+ <form class="lunar box" id="lf"><label>Name<input id="lname" value="어머님 생신"></label><label>Lunar month<select id="lm">${Array.from({length:12},(_,i)=>`<option>${i+1}</option>`).join('')}</select></label><label>Lunar day<select id="ld">${Array.from({length:30},(_,i)=>`<option>${i+1}</option>`).join('')}</select></label><label class="lp"><input type="checkbox" id="ll">Leap month (윤달)</label><button class="btn" type="submit">Find the dates</button></form><div class="res" id="lres"></div>
+ <h3>설날 and 추석, 2027–2036</h3><div class="cal">${D.hol.map(x=>`<div class="y"><b>${x[0]}</b><div><span>설날</span><strong>${fmt(x[1])}</strong></div><div><span>추석</span><strong>${fmt(x[2])}</strong></div><div class="mute"><span>어버이날</span><span>May 8</span></div></div>`).join('')}</div>
+ <p class="mute" style="margin-top:10px">Each holiday is a three-day break: the day before, the day, and the day after. Computed from the Korea Astronomy and Space Science Institute lunar calendar.</p>
+ <div class="noprint"><a class="btn ghost" id="holics" href="#">Add all holidays to my calendar (.ics)</a></div>
+ <h3>The family year</h3><div class="year">${D.calendar.map(c=>`<div><small>${esc(c[0])}</small><b>${esc(c[1])}</b>${esc(c[2])}</div>`).join('')}</div></section>`;
+ // 14 MISTAKES
+ h+=`<section class="part" id="mistakes">${opener(P.mistakes,`<div style="width:100%;max-width:440px;aspect-ratio:1/1;border-radius:12px;overflow:hidden">${bojagi(400,400,11)}</div>`)}
+ <div class="mist">${D.mistakes.map((m,i)=>`<div><span class="i">${String(i+1).padStart(2,'0')}</span><div><b>${esc(m[0])}</b><span>${esc(m[1])}</span></div></div>`).join('')}</div></section>`;
+ // 15 TALK
+ const TK=D.talk;
+ h+=`<section class="part" id="talk">${opener(P.talk)}
+ <h3>Safe topics</h3><div class="g3">${TK.safe.map(s=>`<div class="box tint-blue"><h4>${esc(s[0])}</h4>${esc(s[1])}</div>`).join('')}</div>
+ <h3>Questions you will hear, and good answers</h3>${TK.answers.map(a=>`<div class="dec"><div><span class="bub">${esc(a[0])}</span><div class="ro">${esc(a[1])}</div></div><div><span class="bub me">${esc(a[2])}</span><div class="ro">${esc(a[3])}</div>${acts(a[2],a[3],'Conversation')}</div></div>`).join('')}
+ <h3>${D.phrases.length} everyday phrases</h3><div class="phr">${D.phrases.map(p=>`<div><span class="ko">${esc(p[0])}</span><div class="ro">${esc(p[1])}</div><div style="font-size:14px;margin:4px 0 8px">${esc(p[2])}</div>${acts(p[0].split(' / ')[0],p[2],'Phrases')}</div>`).join('')}</div></section>`;
+ // 16 PRINT
+ h+=`<section class="part" id="print">${opener(P.print,`<div style="width:100%;max-width:440px">${walletCard('wife',D)}</div>`)}
+ <h3>Wallet cards</h3><p class="mute noprint">Print this section (or the whole kit) from your browser's print menu, or save it as PDF.</p><div class="wallet">${['wife','husband'].map(s=>walletCard(s,D)).join('')}</div>
+ <h3>Family calendar</h3><table class="log"><tr><th style="width:30%">Who</th><th>Birthday (lunar or solar?)</th><th>This year's date</th><th>Gift / message sent</th></tr>${Array.from({length:7},()=>'<tr><td></td><td></td><td></td><td></td></tr>').join('')}</table>
+ <h3>Gift and money log</h3><p class="mute">Many Korean families keep track of 경조사 gifts so they can return the same amount later. This table does that.</p><table class="log"><tr><th>Date</th><th>Occasion</th><th>From / to</th><th>Amount or gift</th></tr>${Array.from({length:9},()=>'<tr><td></td><td></td><td></td><td></td></tr>').join('')}</table>
+ <div class="noprint" style="margin-top:18px"><button class="btn" onclick="print()">Print or save as PDF</button></div></section>`;
+ h+='</main>';
+ $('#kit').innerHTML=h;
+ // titles interactions
+ const renderTree=()=>{const side=$('#side .on').dataset.s;$('#treebox').innerHTML=tree(side,D);const T=D.titles[side];
+  const show=k=>{const t=T[k];$$('#treebox .node').forEach(n=>n.classList.toggle('sel',n.dataset.k==String(k)));
+   $('#tdetail').innerHTML=`<div><div class="bigt">${esc(t[3])}</div><div class="ro">${esc(t[4])}</div></div><div><div class="mute" style="font-weight:700">${esc(t[0])} · you call them ${esc(t[3])}. About them: ${esc(t[1])}</div><p style="margin:6px 0 10px">${esc(t[5])}</p>${acts(t[3],t[0],'Titles')}</div>`};
+  $$('#treebox .node').forEach(n=>n.addEventListener('click',()=>{if(n.dataset.k!=='')show(+n.dataset.k)}));show(0)};
+ $$('#side button').forEach(b=>b.addEventListener('click',()=>{$$('#side button').forEach(x=>x.classList.toggle('on',x===b));renderTree()}));renderTree();
+ // quiz
+ const deck=[...D.titles.wife.map(t=>[t[0]+' (if you are the wife)',t[3],t[4]]),...D.titles.husband.map(t=>[t[0]+' (if you are the husband)',t[3],t[4]]),...D.extended.map(t=>["Your partner's "+t[0].toLowerCase(),t[1],t[2]])];
+ let qi=Math.floor(Math.random()*deck.length),shown=false;const qs=()=>{const d=deck[qi];$('#fq').textContent=d[0];$('#fa').textContent=shown?d[1]:'?';$('#fs').textContent=shown?d[2]:'Tap to reveal'};
+ $('#flip').onclick=()=>{shown=!shown;qs();if(shown)say(deck[qi][1])};$('#fnext').onclick=()=>{qi=(qi+1+Math.floor(Math.random()*5))%deck.length;shown=false;qs()};qs();
+ // messages
+ const showOcc=i=>{const o=msgs[i];$$('#occ .chip').forEach(c=>c.classList.toggle('on',+c.dataset.i===i));$('#msgs1').innerHTML=`<p class="occh">${esc(o[1])}</p>`+o[2].map(m=>msgCard(m,o[0])).join('')};
  $$('#occ .chip').forEach(c=>c.addEventListener('click',()=>showOcc(+c.dataset.i)));showOcc(0);
- const lvc=m=>['Formal','Warm'].includes(m[0])?m[0]:'other';
- $('#msgs').insertAdjacentHTML('afterend',`<div class="printonly">${msgOcc.map(o=>`<div class="card pocc"><h3 style="margin-top:0">${esc(o[0])}</h3><div class="muted" style="margin-bottom:6px">${esc(o[1])}</div>${o[2].map(m=>`<div class="msg"><span class="lv ${lvc(m)}">${esc(m[0])}</span><div class="ko" style="margin-top:8px;font-weight:600">${esc(m[1])}</div><div class="en">${esc(m[2])}</div></div>`).join('')}</div>`).join('')}</div>`);
- $('#ttable').insertAdjacentHTML('afterend',`<div class="printonly">${['wife','husband'].map(s=>`<h4>${s==='wife'?'His family (시댁), if you are the wife':'Her family (처가), if you are the husband'}</h4><table class="money"><tr><th>Who</th><th>Call them</th><th>Talk about them</th><th>Tip</th></tr>${D.titles[s].map(t=>`<tr><td>${esc(t[0])}</td><td><span class="ko">${esc(t[3])}</span><div class="ro">${esc(t[4])}</div></td><td>${esc(t[1])}<div class="ro">${esc(t[2])}</div></td><td class="tip">${esc(t[5])}</td></tr>`).join('')}</table>`).join('')}</div>`);
- $('#lf').insertAdjacentHTML('beforebegin','<p class="printonly muted">The lunar birthday finder is interactive: open your online kit to convert any lunar date and add reminders to your calendar.</p>');
+ // checklists
+ $$('ul.check input').forEach((c,i)=>{c.checked=localStorage.getItem('ck'+i)==='1';c.addEventListener('change',()=>localStorage.setItem('ck'+i,c.checked?'1':'0'))});
+ // lunar
  $('#lf').addEventListener('submit',e=>{e.preventDefault();const k=($('#ll').checked?'L':'')+$('#lm').value+'-'+$('#ld').value;const rows=[];
-  Object.entries(D.lunar).forEach(([y,r])=>{let v=r[k];let note='';if(!v&&!$('#ll').checked&&$('#ld').value==='30'){v=r[$('#lm').value+'-29'];if(v)note=' (no 30th this year, so the 29th)'}
-   if(!v&&$('#ll').checked){note='No leap month this year';}rows.push([y,v,note])});
+  Object.entries(D.lunar).forEach(([y,r])=>{let v=r[k];let note='';if(!v&&!$('#ll').checked&&$('#ld').value==='30'){v=r[$('#lm').value+'-29'];if(v)note='No 30th this year, so the 29th'}if(!v&&$('#ll').checked)note='No leap month this year';rows.push([y,v,note])});
   window._ev=rows.filter(r=>r[1]).map(r=>[r[0]+'-'+r[1],$('#lname').value]);
-  $('#lres').innerHTML=`<table>${rows.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]?fmt(r[0]+'-'+r[1]):'–'}</td><td class="muted">${r[2]}</td></tr>`).join('')}</table><p><a class="btn" href="#" id="bics">Add these to my calendar (.ics)</a></p>`;
+  $('#lres').innerHTML=`<table>${rows.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]?fmt(r[0]+'-'+r[1]):'–'}</td><td class="mute">${r[2]}</td></tr>`).join('')}</table><p style="margin-top:12px"><a class="btn" href="#" id="bics">Add these to my calendar (.ics)</a></p>`;
   $('#bics').onclick=ev=>{ev.preventDefault();ics(window._ev,'lunar-birthday.ics')}});
- $('#holics').onclick=e=>{e.preventDefault();const ev=[];D.hol.forEach(h=>{ev.push([h[1],'설날 Seollal']);ev.push([h[2],'추석 Chuseok'])});ics(ev,'korean-holidays.ics')};
- const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting)$$('nav.tabs a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+x.target.id))}),{rootMargin:'-40% 0px -55% 0px'});
- $$('section.part').forEach(s=>io.observe(s));
+ $('#holics').onclick=e=>{e.preventDefault();const ev=[];D.hol.forEach(x=>{ev.push([x[1],'설날 Seollal']);ev.push([x[2],'추석 Chuseok'])});ics(ev,'korean-holidays.ics')};
+ // search index
+ const IDX=[];const add=(ko,en,part)=>IDX.push({ko,en,part});
+ allTitles.forEach(t=>add(t[3],t[0],'Titles'));D.extended.forEach(t=>add(t[1],t[0],'Titles'));D.first.say.forEach(r=>add(r[1],r[3],'First visit'));D.first.asked.forEach(r=>{add(r[0],r[1],'Questions');add(r[3],r[2],'Answers')});
+ msgs.forEach(o=>o[2].forEach(m=>add(m[1],m[2],'Message · '+o[0])));D.decode.forEach(d=>{add(d[0],d[2],'Decoder');add(d[3],'Reply','Decoder')});D.phrases.forEach(p=>add(p[0],p[2],'Phrases'));
+ S.lines.forEach(r=>add(r[1],r[3],'상견례'));PH.script.forEach(r=>add(r[1],r[3],'Phone'));D.table.praise.forEach(r=>add(r[0],r[2],'At the table'));TK.answers.forEach(a=>add(a[2],a[3],'Conversation'));
+ const listHTML=arr=>arr.length?arr.map(x=>`<div class="it"><small>${esc(x.part)}</small><span class="ko">${esc(x.ko)}</span><div style="font-size:14px;color:var(--ink2)">${esc(x.en)}</div>${acts(x.ko,x.en,x.part,1)}</div>`).join(''):'<p class="mute" style="padding:14px 0">Nothing here yet.</p>';
+ const openSheet=(mode)=>{$('#ov').classList.add('open');if(mode==='search'){$('#q').hidden=false;$('#sht').textContent='';$('#q').value='';$('#q').focus();$('#list').innerHTML=listHTML(IDX.slice(0,12))}else{$('#q').hidden=true;$('#sht').textContent='My list ★';$('#list').innerHTML=listHTML([...STARS].map(k=>IDX.find(x=>x.ko===k)||{ko:k,en:(META[k]||{}).en||'',part:(META[k]||{}).part||''}))}};
+ $('#bsearch').onclick=()=>openSheet('search');$('#bstar').onclick=()=>openSheet('star');
+ $('#q').addEventListener('input',()=>{const v=$('#q').value.trim().toLowerCase();$('#list').innerHTML=listHTML(v?IDX.filter(x=>(x.ko+' '+x.en+' '+x.part).toLowerCase().includes(v)).slice(0,60):IDX.slice(0,12))});
+ $('#ov').addEventListener('click',e=>{if(e.target.id==='ov'||e.target.closest('#close'))$('#ov').classList.remove('open')});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#ov').classList.remove('open')});
+ $$('.cn').forEach(c=>{const h=c.nextElementSibling;if(h&&h.classList.contains('cn-hint')&&c.scrollWidth<=c.clientWidth+4)h.style.display='none'});
+ saveStars();
 }
+function msgCard(m,occ){return `<div class="msg"><div class="top"><span class="lv ${['Formal','Warm'].includes(m[0])?m[0]:''}">${esc(m[0])}</span>${acts(m[1],m[2],'Message · '+occ,1)}</div><div class="txt">${esc(m[1])}</div><div class="en">${esc(m[2])}</div></div>`}
+function phone(chat){return `<div class="phone"><div class="ph-top">우리 가족 (5)</div>${chat.map(([w,t])=>`<div class="m ${w}">${t.startsWith('[photo]')?`<span><i class="pic" style="background-image:url(../img/persimmon.jpg)"></i>${esc(t.replace('[photo] ',''))}</span>`:`<span>${esc(t)}</span>`}</div>`).join('')}</div>`}
+function walletCard(s,D){return `<div class="wcard"><h4>${s==='wife'?'His family (시댁)':'Her family (처가)'}</h4><table>${D.titles[s].map(t=>`<tr><td>${esc(t[0])}</td><td>${esc(t[3])}</td></tr>`).join('')}</table></div>`}
 function fmt(iso){const d=new Date(iso+'T12:00:00');return d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'})}
 function ics(evs,name){const p=n=>String(n).padStart(2,'0');let s='BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Korean In-Laws Kit//EN\r\n';
  evs.forEach(([d,t],i)=>{const a=d.replace(/-/g,'');const nx=new Date(d+'T12:00:00');nx.setDate(nx.getDate()+1);const b=nx.getFullYear()+p(nx.getMonth()+1)+p(nx.getDate());
   s+=`BEGIN:VEVENT\r\nUID:${a}-${i}@inlawskit\r\nDTSTAMP:20261206T000000Z\r\nDTSTART;VALUE=DATE:${a}\r\nDTEND;VALUE=DATE:${b}\r\nSUMMARY:${t}\r\nBEGIN:VALARM\r\nTRIGGER:-P2D\r\nACTION:DISPLAY\r\nDESCRIPTION:${t} in 2 days\r\nEND:VALARM\r\nEND:VEVENT\r\n`});
  s+='END:VCALENDAR\r\n';const u=URL.createObjectURL(new Blob([s],{type:'text/calendar'}));const a=document.createElement('a');a.href=u;a.download=name;a.click();toast('Calendar file downloaded. Open it to add reminders.')}
-
 async function unlock(code){
  const enc=await (await fetch('data.enc.json')).json();const b=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
  const km=await crypto.subtle.importKey('raw',new TextEncoder().encode(code.trim().toUpperCase()),'PBKDF2',false,['deriveKey']);
  const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b(enc.s),iterations:enc.i,hash:'SHA-256'},km,{name:'AES-GCM',length:256},false,['decrypt']);
  const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:b(enc.v)},key,b(enc.c));return JSON.parse(new TextDecoder().decode(pt))}
 async function boot(){
- const saved=localStorage.getItem('inlaws_code');const go=async c=>{const D=await unlock(c);localStorage.setItem('inlaws_code',c);$('#lockbox').remove();$('#app').hidden=false;render(D);if(location.hash){const t=document.querySelector(location.hash);t&&t.scrollIntoView()}};
+ const go=async c=>{const D=await unlock(c);localStorage.setItem('inlaws_code',c);$('#lockbox').remove();$('#app').hidden=false;render(D);if(location.hash){const t=document.querySelector(location.hash);t&&t.scrollIntoView()}};
  if(window.DEV_DATA){$('#lockbox').remove();$('#app').hidden=false;render(window.DEV_DATA);return}
- if(saved){try{await go(saved);return}catch(e){localStorage.removeItem('inlaws_code')}}
+ const saved=localStorage.getItem('inlaws_code');if(saved){try{await go(saved);return}catch(e){localStorage.removeItem('inlaws_code')}}
  $('#lf0').addEventListener('submit',async e=>{e.preventDefault();$('#err').textContent='';try{await go($('#code').value)}catch(x){$('#err').textContent='That code didn\'t work. Check your purchase email or receipt page.'}});
  const q=new URLSearchParams(location.search).get('code');if(q){$('#code').value=q;try{await go(q.trim());history.replaceState(null,'',location.pathname+location.hash)}catch(x){}}
 }

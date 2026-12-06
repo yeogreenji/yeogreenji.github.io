@@ -1,11 +1,16 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Korean In-Laws Kit</title><meta name="robots" content="noindex"><link rel="stylesheet" href="../kit.css">
-</head><body>
-<div id="lockbox" class="wrap"><form class="lock" id="lf0"><div class="brand">Korean In-Laws Kit</div><h2 style="margin-top:10px">Enter your access code</h2><p class="muted">You'll find it on your purchase receipt and in your email. You only need to enter it once on this device.</p><input id="code" placeholder="XXXX-XXXX-XXXX" autocomplete="off"><div class="err" id="err"></div><button class="btn">Open the kit</button></form></div>
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Korean In-Laws Kit</title><meta name="robots" content="noindex"><link rel="stylesheet" href="../kit.css"></head>
+<body>
+<div id="lockbox" class="wrap"><form class="lock" id="lf0"><div class="logo"><i><b></b><b></b><b></b><b></b></i>Korean In-Laws Kit</div><h2 style="font-size:30px;margin-top:18px">Enter your access code</h2><p class="mute">It's on your purchase receipt and in your email. You only need to enter it once on this device.</p><input id="code" autocomplete="off" placeholder="XXXX-XXXX-XXXX" aria-label="Access code"><button class="btn" type="submit" style="width:100%">Open the kit</button><div class="err" id="err" role="alert"></div></form></div>
 <div id="app" hidden>
-<header class="top"><div class="wrap"><div class="brand">Korean In-Laws Kit</div><h1>Meet the family<br>without <em>getting lost</em></h1><p class="lede">Titles, first-meeting answers, ready-to-send messages, holiday dates and the unspoken rules, written for people with a Korean partner.</p><div class="ptoc"><b>Inside</b><ol><li>Who's who, and what to call them</li><li>The first meeting</li><li>Messages you can send today</li><li>What their messages really mean</li><li>Gifts and money</li><li>Surviving 설날 and 추석</li><li>Dates that move every year</li><li>Printables</li></ol><p class="muted">Every Korean line has romanization and an English meaning. For audio, one-tap copy and the lunar birthday finder, open your online kit.</p></div></div></header>
-<nav class="tabs"><div class="wrap"><a href="#p1"><span>1</span>Titles</a><a href="#p2"><span>2</span>First meeting</a><a href="#p3"><span>3</span>Messages</a><a href="#p4"><span>4</span>Decoder</a><a href="#p5"><span>5</span>Gifts &amp; money</a><a href="#p6"><span>6</span>Holidays</a><a href="#p7"><span>7</span>Dates</a><a href="#p8"><span>8</span>Printables</a></div></nav>
-<main class="wrap" id="kit"></main>
-<footer class="wrap">Korean In-Laws Kit · Every family is different; when in doubt, ask your partner. Audio uses your device's Korean voice.</footer>
-</div><div class="toast" id="toast"></div>
-<script src="../kit.js"></script></body></html>
+<div class="bar"><div class="wrap"><a class="logo" href="#top"><i><b></b><b></b><b></b><b></b></i>In-Laws Kit</a><span class="sp"></span>
+<button class="ibtn" id="bsearch" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span class="lbl">Search</span></button>
+<button class="ibtn" id="bstar" aria-label="My list">★<span class="lbl">My list</span><span class="n" id="starN">0</span></button>
+<a class="ibtn" href="#top" aria-label="Contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span class="lbl">Contents</span></a></div></div>
+<div id="top"></div><div id="kit"></div>
+<footer class="foot"><div class="wrap">Korean In-Laws Kit · Every family is different. When in doubt, ask your partner. Photos: Pixabay. Audio uses your device's Korean voice.</div></footer>
+</div>
+<div class="overlay" id="ov"><div class="sheet" role="dialog" aria-label="Search"><div class="sh"><input id="q" placeholder="Search any phrase, in English or Korean" aria-label="Search"><b id="sht" style="flex:1;font-size:18px"></b><button class="ibtn" id="close">Close</button></div><div class="list" id="list"></div></div></div>
+<div class="toast" id="toast" role="status"></div>
+<script src="../kit.js"></script>
+</body></html>

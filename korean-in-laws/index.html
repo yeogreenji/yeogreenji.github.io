@@ -1,65 +1,100 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Korean In-Laws Kit: What to Call, Say and Text Your Korean Partner's Family</title>
-<meta name="description" content="For anyone dating or married to a Korean. Family titles (아버님, 형님, 도련님, 처제), first-meeting answers, ready-to-send KakaoTalk messages, what their texts really mean, gift and money amounts, and lunar birthday dates to 2036.">
+<title>Korean In-Laws Kit: What to Call, Say, Send and Give Your Korean Partner's Family</title>
+<meta name="description" content="For anyone dating or married to a Korean. 17 parts: family titles for both sides, the first visit, 상견례, table manners, 32 ready-to-send messages, the family group chat, gifts and money, 설날 and 추석, 제사, weddings and funerals, and lunar birthday dates to 2036.">
 <link rel="canonical" href="https://yeogreenji.github.io/korean-in-laws/">
 <meta property="og:title" content="Korean In-Laws Kit"><meta property="og:description" content="Meet your Korean partner's family without getting lost."><meta property="og:image" content="https://yeogreenji.github.io/korean-in-laws/img/cover.png">
 <link rel="stylesheet" href="kit.css">
 <style>
-.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:34px;align-items:center;padding:34px 0 10px}
-@media(max-width:760px){.hero{grid-template-columns:1fr}}
-.price{display:flex;gap:14px;align-items:center;margin:20px 0 6px}.price .btn{white-space:nowrap}.price b{font:600 30px var(--serif)}
-.shot{border-radius:16px;border:1px solid var(--line);box-shadow:0 18px 50px rgba(60,40,20,.12);width:100%;display:block;background:#fff}
-.inside{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}@media(max-width:640px){.inside{grid-template-columns:1fr}}
-.inside .card{margin:0}.inside .n{font:italic 600 14px var(--serif);color:var(--persimmon)}
-.split{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}@media(max-width:760px){.split{grid-template-columns:1fr}}
-details{border-top:1px solid var(--line);padding:12px 0}details summary{font-weight:700;cursor:pointer}
-.quote{font:italic 22px/1.4 var(--serif);border-left:3px solid var(--persimmon);padding-left:16px;margin:26px 0}
-</style></head><body>
-<div class="wrap">
-<header class="hero">
-<div><div class="brand">Korean In-Laws Kit</div>
-<h1>Meet your Korean partner's family without <em>getting lost</em></h1>
-<p class="lede">Is his sister 형님 or 아가씨? What do you say when her mother texts "밥은 먹었니?" How much goes in the envelope at 설날? This kit answers the questions you're too nervous to ask at the table.</p>
-<div class="price"><a class="btn" href="https://jihyunan.gumroad.com/l/korean-in-laws-kit">Get the kit, $19</a><span class="muted">Works on phone and computer. Lifetime access.</span></div>
-<p class="muted" style="font-size:14px">Already bought it? <a href="kit/">Open your kit</a></p></div>
-<img class="shot" src="img/s-msgs.jpg" alt="Ready-to-send birthday messages with copy and listen buttons" style="max-width:380px;justify-self:center">
-</header>
-
-<section class="part" style="padding-top:30px"><div class="num">Free preview</div><h2>Who's who on your partner's side</h2>
-<p>Every relative has one word you say <b>to</b> them and another you use to talk <b>about</b> them. In the kit you tap anyone on the map to see both, hear them pronounced, and read the rule that trips people up.</p>
-<img class="shot" src="img/s-tree.jpg" alt="Interactive family map with Korean titles">
-<img class="shot" src="img/s-tdetail.jpg" alt="Title detail card" style="margin-top:10px">
-</section>
-
-<section class="part"><div class="num">Inside</div><h2>Eight parts, built for real moments</h2>
-<div class="inside">
-<div class="card"><div class="n">1</div><b>Titles and the family map</b><div class="tip">Both sides (his family 시댁, her family 처가), what to call each person and what not to.</div></div>
-<div class="card"><div class="n">2</div><b>The first meeting</b><div class="tip">What to say from the door to goodbye, the 8 questions they will ask you, and good answers in Korean.</div></div>
-<div class="card"><div class="n">3</div><b>23 messages you can send today</b><div class="tip">Birthday, 설날, 추석, Parents' Day, thank-yous, apologies. Formal and warm versions, one tap to copy.</div></div>
-<div class="card"><div class="n">4</div><b>What their messages really mean</b><div class="tip">"Don't bring anything", "Any good news?", "^^" decoded, with replies you can send back.</div></div>
-<div class="card"><div class="n">5</div><b>Gifts and money</b><div class="tip">Typical amounts for 용돈, 세뱃돈, weddings and funerals, and the gifts to avoid.</div></div>
-<div class="card"><div class="n">6</div><b>Surviving 설날 and 추석</b><div class="tip">What happens hour by hour, plus two checklists that remember what you ticked.</div></div>
-<div class="card"><div class="n">7</div><b>Dates that move every year</b><div class="tip">Enter a parent's lunar birthday and get the real date every year to 2036, then add reminders to your calendar.</div></div>
-<div class="card"><div class="n">8</div><b>Printables</b><div class="tip">A cut-out wallet card of every title and 12 phrases that cover a whole visit.</div></div>
+.lp section{padding:86px 0;border-top:1px solid var(--line)}
+.lp .hero{padding:64px 0 70px;border:0}
+.hero-g{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(40px,6vw,72px);font-weight:900;letter-spacing:-.035em;line-height:1;margin:14px 0 18px}.hero h1 em{font-style:normal;color:var(--red)}
+.buy{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin:26px 0 10px}.buy .note{font-size:14px;color:var(--mute)}
+.phones{position:relative;height:600px}
+.phones .pf{position:absolute;width:270px;border:9px solid var(--ink);border-radius:34px;overflow:hidden;box-shadow:0 26px 60px rgba(20,15,10,.25);background:#fff}
+.phones .pf img{display:block;width:100%}
+.phones .p1{left:0;top:0}.phones .p2{right:0;top:90px}
+.strip{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:26px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.strip div b{display:block;font-size:34px;font-weight:900;letter-spacing:-.02em}.strip div span{font-size:14px;color:var(--mute)}
+.feat{display:grid;grid-template-columns:1fr 1.25fr;gap:48px;align-items:center}
+.feat.rev{grid-template-columns:1.25fr 1fr}.feat.rev .txt{order:2}
+.feat h2{margin:10px 0 14px}.feat p{font-size:18px;color:var(--ink2)}
+.shot{width:100%;display:block;border-radius:var(--r);border:1px solid var(--line);box-shadow:0 18px 50px rgba(20,15,10,.10);background:#fff}
+.tag{font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+.tag.red{color:var(--red)}.tag.blue{color:var(--blue)}.tag.jade{color:var(--jade)}.tag.gold{color:#b5820f}
+.parts{display:grid;grid-template-columns:repeat(3,1fr);gap:0 32px;margin-top:26px}
+.parts div{display:grid;grid-template-columns:44px 1fr;padding:14px 0;border-top:1px solid var(--line)}
+.parts div b{font-size:15px;font-weight:900;color:var(--red)}.parts div span{font-weight:700}.parts div small{display:block;color:var(--mute);font-size:13px;font-weight:400}
+.cmp{width:100%;border-collapse:collapse;margin-top:24px}.cmp th,.cmp td{padding:14px 12px;border-bottom:1px solid var(--line);text-align:left;font-size:15px}
+.cmp th{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}.cmp td.y{font-weight:800;color:var(--jade)}.cmp td.n{color:var(--mute)}
+details{border-top:1px solid var(--line);padding:16px 0}details summary{font-weight:800;cursor:pointer;font-size:17px}details p{margin:10px 0 0;color:var(--ink2)}
+.final{background:var(--ink);color:#fff;border-radius:14px;padding:48px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+.final h2{color:#fff}.final .btn{background:var(--red)}
+@media(max-width:860px){.hero-g,.feat,.feat.rev{grid-template-columns:1fr}.feat.rev .txt{order:0}.phones{height:520px;max-width:420px;margin:0 auto}.phones .pf{width:220px}.parts{grid-template-columns:1fr}.lp section{padding:60px 0}.final{padding:30px}}
+@media(max-width:420px){.phones{height:440px}.phones .pf{width:190px}}
+</style></head><body class="lp">
+<div class="bar"><div class="wrap"><a class="logo" href="#"><i><b></b><b></b><b></b><b></b></i>Korean In-Laws Kit</a><span class="sp"></span><a class="ibtn" href="kit/">Open my kit</a></div></div>
+<main>
+<section class="hero"><div class="wrap hero-g"><div>
+<div class="eyebrow">For anyone dating or married to a Korean</div>
+<h1>Meet the family <em>without getting lost.</em></h1>
+<p class="lede">Is his sister 형님 or 아가씨? What do you say when her mother texts "밥은 먹었니?" How much goes in the envelope at 설날? The Korean In-Laws Kit answers the questions you're too nervous to ask at the table.</p>
+<div class="buy"><a class="btn red" href="https://jihyunan.gumroad.com/l/korean-in-laws-kit">Get the kit · $19</a><span class="note">Interactive on phone and computer, plus an 81-page printable version.</span></div>
+<p class="note mute" style="font-size:14px">Already bought it? <a href="kit/">Open your kit</a></p></div>
+<div class="phones"><div class="pf p1"><img src="img/m-home.jpg" alt="Kit home screen on a phone"></div><div class="pf p2"><img src="img/m-msgs.jpg" alt="Ready-to-send messages with copy and listen buttons"></div></div>
 </div></section>
+<div class="wrap"><div class="strip"><div><b>17</b><span>parts</span></div><div><b>81</b><span>printable pages</span></div><div><b>32</b><span>ready-to-send messages</span></div><div><b>27</b><span>family titles, both sides</span></div><div><b>2036</b><span>holiday and birthday dates</span></div></div></div>
 
-<section class="part"><div class="split">
-<div><div class="num">Part 4 preview</div><h2>Read between the lines</h2><p>Korean parents rarely say things directly. The decoder shows what each message usually means and a reply you can copy.</p></div>
-<img class="shot" src="img/s-dec.jpg" alt="Message decoder" style="max-width:380px">
-</div></section>
+<section><div class="wrap feat"><div class="txt"><div class="tag red">01 · Who's who</div><h2>Tap anyone. Know what to call them.</h2><p>Every relative has a word you say to them and a word you use about them. The family map shows both, for his side and hers, with audio, the rule that trips people up, extended relatives, and a quiz to practice before the visit.</p></div>
+<div><img class="shot" src="img/l-tree.jpg" alt="Interactive family map with Korean titles"><img class="shot" src="img/l-tdetail.jpg" alt="Title detail with listen button" style="margin-top:12px"></div></div></section>
 
-<section class="part"><div class="split">
-<img class="shot" src="img/s-lunar.jpg" alt="Lunar birthday finder results" style="max-width:380px">
-<div><div class="num">Part 7 preview</div><h2>Never miss a lunar birthday</h2><p>Many Korean parents celebrate on the lunar calendar, so the date moves every year. Type it once and the kit lists every date to 2036, then saves them to your phone calendar with a two-day reminder.</p></div>
-</div></section>
+<section><div class="wrap feat rev"><div class="txt"><div class="tag blue">05 · 08 · Messages</div><h2>32 messages, ready to send. And what theirs really mean.</h2><p>Birthdays, 설날, 추석, Parents' Day, hospital visits, condolences, joining the family group chat. Formal and warm versions, one tap to copy into KakaoTalk. The decoder explains 20 things parents say, like "don't bring anything", with a reply for each.</p></div>
+<div class="phones" style="height:560px"><div class="pf p1"><img src="img/m-decode.jpg" alt="Message decoder on a phone"></div><div class="pf p2" style="top:60px"><img src="img/m-dates.jpg" alt="Holiday dates to 2036 on a phone"></div></div></div></section>
 
-<section class="part"><div class="num">Questions</div><h2>Before you buy</h2>
+<section><div class="wrap feat"><div class="txt"><div class="tag gold">09 · Gifts and money</div><h2>How much, in what, and how to write it.</h2><p>Typical amounts for 용돈, 세뱃돈, weddings and funerals. Gifts by budget, the six gifts to avoid and why, and exactly what to write on each envelope.</p></div><div><img class="shot" src="img/l-env.jpg" alt="How to write gift envelopes"></div></div></section>
+
+<section><div class="wrap feat rev"><div class="txt"><div class="tag jade">04 · 10 · Holidays and the table</div><h2>See it before you do it.</h2><p>Where everyone sits, where the rice and soup go, how to drink with elders, and the New Year bow (세배) step by step. Plus what actually happens on 설날 and 추석, hour by hour, with checklists that remember what you ticked.</p></div><div><img class="shot" src="img/l-sebae.jpg" alt="세배 step by step"><img class="shot" src="img/l-table.jpg" alt="Korean table setting diagram" style="margin-top:12px"></div></div></section>
+
+<section><div class="wrap"><div class="tag red">Everything inside</div><h2>17 parts, from the first hello to the 70th birthday.</h2>
+<div class="parts">
+<div><b>00</b><span>Start here<small>10 rules and a 7-day plan before your first visit</small></span></div>
+<div><b>01</b><span>Who's who<small>Family map, 27 titles, what they'll call you, quiz</small></span></div>
+<div><b>02</b><span>The first visit<small>What to wear, 7 lines, the 8 questions they'll ask</small></span></div>
+<div><b>03</b><span>Meeting of the parents (상견례)<small>How it flows, who sits where, lines for your parents</small></span></div>
+<div><b>04</b><span>At the table<small>Place setting, 9 rules, drinking with elders</small></span></div>
+<div><b>05</b><span>Messages to send<small>32 messages for 17 occasions</small></span></div>
+<div><b>06</b><span>The family group chat<small>6 rules and the ^^ ㅎㅎ ㅋㅋ tone guide</small></span></div>
+<div><b>07</b><span>Phone calls<small>A 2-minute call script with audio</small></span></div>
+<div><b>08</b><span>What they really mean<small>20 things parents say, decoded</small></span></div>
+<div><b>09</b><span>Gifts and money<small>Amounts, gifts by budget, envelopes</small></span></div>
+<div><b>10</b><span>설날 and 추석<small>Hour by hour, foods, 세배, checklists</small></span></div>
+<div><b>11</b><span>Ancestral rites (제사)<small>What happens and what to ask</small></span></div>
+<div><b>12</b><span>Weddings, funerals, milestones<small>축의금, the funeral altar, 돌잔치, 칠순</small></span></div>
+<div><b>13</b><span>Dates that move<small>Lunar birthday finder, holidays to 2036</small></span></div>
+<div><b>14</b><span>15 mistakes everyone makes<small>And what to do instead</small></span></div>
+<div><b>15</b><span>Conversation<small>Safe topics, good answers, 21 phrases</small></span></div>
+<div><b>16</b><span>Printables<small>Wallet cards, family calendar, gift log</small></span></div>
+</div></div></section>
+
+<section><div class="wrap"><div class="tag blue">Print it, too</div><h2>An 81-page printable edition.</h2><p class="lead">Every part prints as a designed page. Keep it on the fridge, or save it as a PDF on your phone.</p><img class="shot" src="img/l-pages.jpg" alt="Pages from the printable edition" style="margin-top:20px"></div></section>
+
+<section><div class="wrap"><div class="tag jade">Why not just search?</div><h2>Free articles explain. This kit tells you what to do.</h2>
+<table class="cmp"><tr><th></th><th>Free blog posts</th><th>Korean In-Laws Kit</th></tr>
+<tr><td>Titles for both his and her side, with audio</td><td class="n">Partial, no audio</td><td class="y">Yes</td></tr>
+<tr><td>Messages you can copy and send</td><td class="n">A few examples</td><td class="y">32, formal and warm</td></tr>
+<tr><td>Amounts for money and gifts</td><td class="n">Rarely</td><td class="y">Yes, by occasion</td></tr>
+<tr><td>Lunar birthday dates with calendar reminders</td><td class="n">No</td><td class="y">To 2036</td></tr>
+<tr><td>상견례, 제사, funerals, group chat</td><td class="n">Scattered</td><td class="y">One place</td></tr>
+<tr><td>Printable</td><td class="n">No</td><td class="y">81 pages</td></tr></table></div></section>
+
+<section><div class="wrap"><h2>Before you buy</h2>
 <details><summary>Do I need to speak Korean?</summary><p>No. Every Korean line has romanization, an English meaning and a Listen button.</p></details>
-<details><summary>We're only dating. Is this too early?</summary><p>Parts 1 to 3 are written for the first meeting. Most people buy it the week before.</p></details>
-<details><summary>Is every family like this?</summary><p>No family follows every rule. The kit gives you the safe default so you can adjust with your partner.</p></details>
-<details><summary>How do I get it?</summary><p>After checkout you receive a link and an access code. Open it on any phone or computer. You can print it or save it as a PDF.</p></details>
-<details><summary>Refunds?</summary><p>If it doesn't help you, email within 14 days for a full refund.</p></details>
-<div class="price"><a class="btn" href="https://jihyunan.gumroad.com/l/korean-in-laws-kit">Get the kit, $19</a></div>
-</section>
-<footer>Korean In-Laws Kit · Made in Seoul. <a href="/korean-honorifics/">Free tool: what to call someone in Korean</a></footer>
-</div></body></html>
+<details><summary>We're only dating. Is this too early?</summary><p>Parts 00 to 04 are written for the first visit. Most people open it the week before.</p></details>
+<details><summary>Is every family like this?</summary><p>No family follows every rule. The kit gives you the safe default and tells you what to ask your partner.</p></details>
+<details><summary>How do I get it?</summary><p>After checkout you receive a link and an access code. Open it on any phone or computer. Print it or save it as a PDF from your browser.</p></details>
+<details><summary>Refunds?</summary><p>If it doesn't help, reply to your receipt within 14 days for a full refund.</p></details>
+<div class="final" style="margin-top:40px"><div><h2>Walk in knowing what to say.</h2><p style="margin:8px 0 0;opacity:.8">Instant access on phone and computer.</p></div><a class="btn" href="https://jihyunan.gumroad.com/l/korean-in-laws-kit">Get the kit · $19</a></div>
+</div></section>
+</main>
+<footer class="foot"><div class="wrap">Korean In-Laws Kit · Photos: Pixabay · <a href="/korean-honorifics/">Free tool: what to call someone in Korean</a></div></footer>
+</body></html>
