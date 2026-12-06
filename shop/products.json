@@ -1,7 +1,25 @@
 [
  {
-  "slug": "free-media-kit-templates",
+  "slug": "korean-in-laws-kit",
   "order": 0,
+  "name": "Korean In-Laws Kit: What to Call, Say & Text Your Korean Partner's Family",
+  "url": "https://jihyunan.gumroad.com/l/korean-in-laws-kit",
+  "summary": "",
+  "description_html": "<p><strong>For anyone dating or married to a Korean.</strong> Is his sister 형님 or 아가씨? What do you say when her mother texts \"밥은 먹었니?\" How much goes in the envelope at 설날? This kit answers the questions you're too nervous to ask at the table.</p><p>It's an interactive kit that works on your phone and computer, with Korean audio, one-tap copy, and printables.</p><h3>What's inside</h3><ul>\n<li>\n<strong>Family titles map</strong> for both sides (his family 시댁, her family 처가). Tap anyone to see what you call them, what you call them when they're not there, and the rule that trips people up.</li>\n<li>\n<strong>The first meeting:</strong> what to say from the door to goodbye, plus the 8 questions they'll ask you, with good answers in Korean.</li>\n<li>\n<strong>23 messages you can send today</strong> for birthdays (생신), 설날, 추석, Parents' Day, thank-yous, apologies and family news. Each comes in formal and warm versions with one-tap copy.</li>\n<li>\n<strong>Message decoder:</strong> what \"Don't bring anything\", \"Any good news?\", \"편하게 와\" and \"^^\" really mean, with replies to send back.</li>\n<li>\n<strong>Gifts and money:</strong> typical amounts for 용돈, 세뱃돈, weddings and funerals, and the gifts to avoid.</li>\n<li>\n<strong>Surviving 설날 and 추석:</strong> what happens hour by hour, plus two checklists that remember what you've ticked.</li>\n<li>\n<strong>Lunar birthday finder:</strong> enter a parent's lunar birthday and get the real date every year to 2036, then add them all to your phone calendar with reminders.</li>\n<li>\n<strong>Printables:</strong> a cut-out wallet card of every title, and 12 phrases that cover a whole visit.</li>\n</ul><p>Every Korean line has romanization, an English meaning and a Listen button. You don't need to speak Korean.</p><p><strong>How you get it:</strong> right after checkout you get a link and an access code. Open it on any device, print it, or save it as a PDF.</p><p>Free preview: <a href=\"https://yeogreenji.github.io/korean-in-laws/\" target=\"_blank\" rel=\"noopener noreferrer nofollow\"></a><a target=\"_blank\" rel=\"noopener noreferrer nofollow\" href=\"http://yeogreenji.github.io/korean-in-laws\">yeogreenji.github.io/korean-in-law</a>s</p>",
+  "price_cents": 1900,
+  "price_formatted": "$19",
+  "currency": "USD",
+  "pay_what_you_want": false,
+  "suggested_price_cents": null,
+  "recurring": false,
+  "recurrences": [],
+  "image": "https://public-files.gumroad.com/k74f3f72t4qnpi1zs4swp3jpz46e",
+  "thumbnail": "https://public-files.gumroad.com/yqiyg0ppc5fxqp65uqa8bocu41nf",
+  "updated_at": "2026-12-06T06:56:18Z"
+ },
+ {
+  "slug": "free-media-kit-templates",
+  "order": 1,
   "name": "Free Media Kit & Rate Card Templates for Creators",
   "url": "https://jihyunan.gumroad.com/l/free-media-kit-templates",
   "summary": "Two designed templates you fill in and print to PDF in ten minutes, plus five starter prompts. No email wall.",
@@ -19,7 +37,7 @@
  },
  {
   "slug": "notion-life-os-bundle",
-  "order": 1,
+  "order": 2,
   "name": "Notion Life OS Bundle: Job Search, Travel, Fitness & Freelance (4 Templates)",
   "url": "https://jihyunan.gumroad.com/l/notion-life-os-bundle",
   "summary": "Job Search, Travel, Fitness and Freelance Client OS: 4 complete Notion systems for $24 instead of $40.",
@@ -37,7 +55,7 @@
  },
  {
   "slug": "free-no-spend-january-2027",
-  "order": 2,
+  "order": 3,
   "name": "Free No Spend January 2027 + 100 Envelope & 52 Week Savings Challenge Printables",
   "url": "https://jihyunan.gumroad.com/l/free-no-spend-january-2027",
   "summary": "",
@@ -55,7 +73,7 @@
  },
  {
   "slug": "free-notion-workout-planner",
-  "order": 3,
+  "order": 4,
   "name": "Free Notion Workout Log & Weekly Meal Planner",
   "url": "https://jihyunan.gumroad.com/l/free-notion-workout-planner",
   "summary": "A free Notion workout log and meal planner for the gym.",
@@ -73,7 +91,7 @@
  },
  {
   "slug": "new-year-reset-bundle-2027",
-  "order": 4,
+  "order": 5,
   "name": "2027 New Year Reset Bundle: Planner, Budget & Debt Payoff, Habit + Book Tracker Spreadsheets",
   "url": "https://jihyunan.gumroad.com/l/new-year-reset-bundle-2027",
   "summary": "",
@@ -91,7 +109,7 @@
  },
  {
   "slug": "free-notion-trip-planner",
-  "order": 5,
+  "order": 6,
   "name": "Free Notion Trip Planner (Itinerary, Packing List & Countdown)",
   "url": "https://jihyunan.gumroad.com/l/free-notion-trip-planner",
   "summary": "A free one-page Notion trip planner: itinerary, packing list and countdown.",
@@ -109,7 +127,7 @@
  },
  {
   "slug": "free-notion-job-tracker",
-  "order": 6,
+  "order": 7,
   "name": "Free Notion Job Application Tracker (Board, Follow-up Dates & Pipeline)",
   "url": "https://jihyunan.gumroad.com/l/free-notion-job-tracker",
   "summary": "A free Notion board for every job you apply to, with follow-up dates.",
@@ -127,7 +145,7 @@
  },
  {
   "slug": "ogcard-pro",
-  "order": 7,
+  "order": 8,
   "name": "OGCard Pro — Open Graph Image API (no watermark)",
   "url": "https://jihyunan.gumroad.com/l/ogcard-pro",
   "summary": "",
@@ -147,7 +165,7 @@
  },
  {
   "slug": "cronbeat-pro",
-  "order": 8,
+  "order": 9,
   "name": "CronBeat Pro — Cron Job Monitoring (100 checks)",
   "url": "https://jihyunan.gumroad.com/l/cronbeat-pro",
   "summary": "",
@@ -167,7 +185,7 @@
  },
  {
   "slug": "invoice-pro",
-  "order": 9,
+  "order": 10,
   "name": "Invoice Generator Pro: Logo, Saved Clients, No Credit Line",
   "url": "https://jihyunan.gumroad.com/l/invoice-pro",
   "summary": "Add your logo, save clients and remove the credit line from your PDF invoices. Works with the free invoice generator.",
@@ -188,7 +206,7 @@
  },
  {
   "slug": "resume-match-pro",
-  "order": 10,
+  "order": 11,
   "name": "Resume Keyword Checker Pro (Unlimited ATS Match)",
   "url": "https://jihyunan.gumroad.com/l/resume-match-pro",
   "summary": "Unlimited resume vs job description checks, plus where each missing keyword fits best.",
@@ -208,7 +226,7 @@
  },
  {
   "slug": "notion-widgets-pro",
-  "order": 11,
+  "order": 12,
   "name": "Notion Widgets Pro: Weather, Pomodoro, Habit Heatmap & Client Tracker",
   "url": "https://jihyunan.gumroad.com/l/notion-widgets-pro",
   "summary": "Unlock Weather, Pomodoro, Habit heatmap and Client project tracker widgets for Notion, and remove the credit link. Works with the free widget builder.",
@@ -229,7 +247,7 @@
  },
  {
   "slug": "fitness-meal-planner-os",
-  "order": 12,
+  "order": 13,
   "name": "Fitness Tracker OS — Notion Workout Log, Personal Bests, Macros & Body Log",
   "url": "https://jihyunan.gumroad.com/l/fitness-meal-planner-os",
   "summary": "Log workouts and sets, see your personal bests, track calories and protein per meal, and check in on your body weekly. One Notion page.",
@@ -247,7 +265,7 @@
  },
  {
   "slug": "travel-planner-os",
-  "order": 13,
+  "order": 14,
   "name": "Travel Planner OS — Notion Trip Planner with Itinerary, Budget, Bookings & Packing List",
   "url": "https://jihyunan.gumroad.com/l/travel-planner-os",
   "summary": "Plan every trip in one Notion page: day-by-day itinerary, bookings, budget with per-person split, and a packing list with progress.",
@@ -265,7 +283,7 @@
  },
  {
   "slug": "job-search-os",
-  "order": 14,
+  "order": 15,
   "name": "Job Search OS — Notion Job Application Tracker with Interviews, Referrals & Follow-ups",
   "url": "https://jihyunan.gumroad.com/l/job-search-os",
   "summary": "Track every application, contact and interview in one Notion page, with follow-up reminders and your real interview rate.",
@@ -283,7 +301,7 @@
  },
  {
   "slug": "sketch-shorts-pro",
-  "order": 15,
+  "order": 16,
   "name": "Sketch Shorts Pro: No Watermark, 4 Sizes, End Cards and Series Export",
   "url": "https://jihyunan.gumroad.com/l/sketch-shorts-pro",
   "summary": "",
@@ -303,7 +321,7 @@
  },
  {
   "slug": "tracker-bundle-2027",
-  "order": 16,
+  "order": 17,
   "name": "2027 Reading + Habit Tracker Bundle for Google Sheets & Excel",
   "url": "https://jihyunan.gumroad.com/l/tracker-bundle-2027",
   "summary": "Both 2027 trackers for Google Sheets and Excel: a 300-book reading log with goal dashboard and challenge, plus a 12-month habit tracker. Save $7.",
@@ -321,7 +339,7 @@
  },
  {
   "slug": "sponsorship-kit-2027",
-  "order": 17,
+  "order": 18,
   "name": "Creator Sponsorship Kit — Rate Card Calculator, Brand Pitch Emails & Deal Tracker (Excel + PDF)",
   "url": "https://jihyunan.gumroad.com/l/sponsorship-kit-2027",
   "summary": "18 files, 76 pages: the rate workbook, the contract and its 15 red flags, the invoice, the tax form, and the emails that get you paid.",
@@ -339,7 +357,7 @@
  },
  {
   "slug": "free-notion-client-invoice-tracker",
-  "order": 18,
+  "order": 19,
   "name": "Free Notion Client & Invoice Tracker for Freelancers",
   "url": "https://jihyunan.gumroad.com/l/free-notion-client-invoice-tracker",
   "summary": "",
@@ -357,11 +375,11 @@
  },
  {
   "slug": "auhncp",
-  "order": 19,
+  "order": 20,
   "name": "Fan Event Desk — Free Cupsleeve Stock Planner",
   "url": "https://jihyunan.gumroad.com/l/auhncp",
   "summary": "Free offline stock planner for K-pop cupsleeve and birthday café organizers.",
-  "description_html": "Planning a K-pop cupsleeve event or birthday café? Know how many freebies to prepare before you order supplies.\n\nEnter your expected attendees, items per guest, buffer percentage and current stock. Fan Event Desk calculates the target stock and shortage for one giveaway item at a time. Save a JSON backup or print your plan for event day.\n\nExample: 100 attendees × 1 giveaway × 1.10 buffer = 110 items. If you have 80, prepare 30 more.\n\nWHAT YOU GET: a ZIP with an offline HTML planner and a quick-start guide. Extract it and open the HTML file in a modern browser. No subscription or cloud account is required for the planner. Browser storage availability varies; export a JSON backup to preserve your plan. One item per plan; no ticketing, multi-user sync or automated purchasing.\n\nFREE DOWNLOAD: enter $0. Optional $3 support is welcome, never required.\n\n日本語: カップスリーブイベント・センイルカフェの配布物の必要数と不足数を計算する無料ツールです。操作画面は英語です。\n한국어: 생일카페·컵홀더 이벤트의 배포 물품 필요 수량과 부족 수량을 계산하는 무료 도구입니다. 프로그램 화면은 영어입니다.\n\nIndependent unofficial tool, not affiliated with any artist, label or event organizer.",
+  "description_html": "Planning a K-pop cupsleeve event or birthday café? Know how many freebies to prepare before you order supplies.\n\nEnter your expected attendees, items per guest, buffer percentage and current stock. Fan Event Desk calculates the target stock and shortage for one giveaway item at a time. Save a JSON backup or print your plan for event day.\n\nExample: 100 attendees × 1 giveaway × 1.10 buffer = 110 items. If you have 80, prepare 30 more.\n\nWHAT YOU GET: a ZIP with an offline HTML planner and a quick-start guide. Extract it and open the HTML file in a modern browser. No subscription or cloud account is required for the planner. Browser storage availability varies; export a JSON backup to preserve your plan. One item per plan; no ticketing, multi-user sync or automated purchasing.\n\nFREE DOWNLOAD: enter $0. Optional $3 support is welcome, never required.\n\n日本語: カップスリーブイベント・センイルカフェの配布物の必要数と不足数を計算する無料ツールです。操作画面は英語です。 無料で入手する場合は金額欄に「0」を入力してください。3米ドルは任意の応援額です。ZIPを解凍し、中のHTMLファイルをブラウザーで開いてください。\n한국어: 생일카페·컵홀더 이벤트의 배포 물품 필요 수량과 부족 수량을 계산하는 무료 도구입니다. 프로그램 화면은 영어입니다.\n\nIndependent unofficial tool, not affiliated with any artist, label or event organizer.",
   "price_cents": 0,
   "price_formatted": "$0+",
   "currency": "USD",
@@ -371,11 +389,11 @@
   "recurrences": [],
   "image": null,
   "thumbnail": null,
-  "updated_at": "2026-12-03T05:10:18Z"
+  "updated_at": "2026-12-06T11:03:24Z"
  },
  {
   "slug": "pagesnap-pro",
-  "order": 20,
+  "order": 21,
   "name": "PageSnap Pro – Full Page Screenshot & PDF (Firefox · Edge)",
   "url": "https://jihyunan.gumroad.com/l/pagesnap-pro",
   "summary": "Full-page screenshots plus A4 PDF, annotations and blur. Monthly or yearly, cancel any time.",
@@ -396,7 +414,7 @@
  },
  {
   "slug": "habit-tracker-lite",
-  "order": 21,
+  "order": 22,
   "name": "Free 2027 Habit Tracker Lite for Google Sheets & Excel (5 Habits)",
   "url": "https://jihyunan.gumroad.com/l/habit-tracker-lite",
   "summary": "A free habit tracker for Google Sheets and Excel: 5 habits, any month, automatic dates and scores.",
@@ -414,7 +432,7 @@
  },
  {
   "slug": "habit-tracker-2027",
-  "order": 22,
+  "order": 23,
   "name": "2027 Habit Tracker Spreadsheet for Google Sheets + Excel | Checkboxes & Best Streaks, 30 Habits, Mood + Sleep Log, Year Dashboard | New Year Goal Tracker",
   "url": "https://jihyunan.gumroad.com/l/habit-tracker-2027",
   "summary": "Tick off up to 15 daily habits for all 12 months of 2027, with mood, sleep and a year dashboard. Google Sheets + Excel.",
@@ -432,7 +450,7 @@
  },
  {
   "slug": "reading-tracker-lite",
-  "order": 23,
+  "order": 24,
   "name": "Free 2027 Reading Tracker Lite for Google Sheets & Excel (30 Books)",
   "url": "https://jihyunan.gumroad.com/l/reading-tracker-lite",
   "summary": "A free reading log for Google Sheets and Excel: 30 books, goal progress and a simple dashboard.",
@@ -450,7 +468,7 @@
  },
  {
   "slug": "reading-tracker-2027",
-  "order": 24,
+  "order": 25,
   "name": "2027 Book Tracker Spreadsheet: Reading Journal & Log for Google Sheets + Excel | Bookshelf Cover Wall, Spice Rating, Trope Tracker, TBR Picker",
   "url": "https://jihyunan.gumroad.com/l/reading-tracker-2027",
   "summary": "Log every book, hit your 2027 reading goal and see your year at a glance. Google Sheets + Excel.",
@@ -468,7 +486,7 @@
  },
  {
   "slug": "free-budget-mini",
-  "order": 25,
+  "order": 26,
   "name": "Free Monthly Budget Spreadsheet (Mini) – Excel & Google Sheets",
   "url": "https://jihyunan.gumroad.com/l/free-budget-mini",
   "summary": "",
@@ -486,11 +504,11 @@
  },
  {
   "slug": "freelance-client-os",
-  "order": 26,
+  "order": 27,
   "name": "Freelance Client OS — Notion CRM, Projects, Time Tracking & Invoices",
   "url": "https://jihyunan.gumroad.com/l/freelance-client-os",
   "summary": "Run your freelance business from one Notion page: clients, projects, hours, invoices and expenses, with overdue alerts and your real hourly rate.",
-  "description_html": "<p>You don't need another app. You need to know three things every morning: who to follow up with, what's due, and who still owes you money.</p><p>Freelance Client OS puts that on one Notion home page.</p><h2>What's inside</h2><ul>\n<li>\n<strong>Clients CRM</strong> with status, source, currency and a follow-up date that flags itself when it's due</li>\n<li>\n<strong>Projects</strong> with fixed, hourly or retainer pricing, days left, and unbilled hours</li>\n<li>\n<strong>Effective hourly rate</strong> for every project: what you actually earned divided by the hours you actually worked. Find out which clients are worth keeping.</li>\n<li>\n<strong>Time log</strong> that turns billable hours into amounts automatically</li>\n<li><strong>Invoices that mark themselves overdue, count the days, and tell you who to chase today: sent date, last chased, and a next reminder every 7 days in a Chase list</strong></li>\n<li>\n<strong>Multi-currency friendly</strong>: set a currency per client and see paid income grouped by currency</li>\n<li>\n<strong>Expenses</strong> with a deductible flag and monthly grouping for tax time</li>\n<li>\n<strong>Home dashboard</strong>: Today, Active projects board, Money owed, Paid income by currency</li>\n<li>Proposal, project brief, invoice email, payment reminder and follow-up email templates</li>\n<li>Sample data so you can see it working, and a 2-minute Start here guide</li>\n<li>Reports: a ranking of which clients pay you best per real hour, income month by month, and deductible costs month by month for tax time</li>\n<li>Meetings log: every promise you make on a call shows up on your home page until it is done</li>\n<li>Proposals pipeline: every quote you send, with a nudge to follow up after 4 quiet days, a warning when their decision date passes, and the likely value of your open deals</li>\n<li>Rate planner: type the take-home you want, your weeks off and billable hours, and it tells you your minimum hourly rate, day rate, monthly billing target and how much to set aside for tax</li>\n</ul><p><strong>Bonus: Get-Paid Kit.</strong> Six copy-paste scripts that turn \"who owes me\" into money in the bank: a friendly nudge, a firm follow-up, a final notice, a late-fee line for proposals, a rate-increase email, and a 10-minute Monday money routine. Plus free updates for life: ask for a feature, and every buyer gets it.</p><p><strong>Works on</strong> the Notion Free plan, desktop and mobile. No integrations or paid add-ons.</p><p><strong>How you get it:</strong> after purchase you receive a link. Click \"Duplicate\" and it's in your workspace.</p><p><strong>Try first:</strong> the free <a href=\"https://uttermost-credit-331.notion.site/Client-Invoice-Tracker-4f2bdf1e4bb6442cb663555a290d7b5d\" target=\"_blank\" rel=\"noopener noreferrer nofollow\">Client &amp; Invoice Tracker</a>.</p><p>Made with care, with AI assistance in drafting. Questions or bugs: reply to your receipt email.</p>",
+  "description_html": "<p>You don't need another app. You need to know three things every morning: who to follow up with, what's due, and who still owes you money.</p><p>Freelance Client OS puts that on one Notion home page.</p><h2>What's inside</h2><ul>\n<li>\n<strong>Clients CRM</strong> with status, source, currency and a follow-up date that flags itself when it's due</li>\n<li>\n<strong>Projects</strong> with fixed, hourly or retainer pricing, days left, and unbilled hours</li>\n<li>\n<strong>Effective hourly rate</strong> for every project: what you actually earned divided by the hours you actually worked. Find out which clients are worth keeping.</li>\n<li>\n<strong>Time log</strong> that turns billable hours into amounts automatically</li>\n<li><strong>Invoices that mark themselves overdue, count the days, and tell you who to chase today: a reminder every 7 days, a promised-payment date that pauses chasing until it passes, and an \"Escalate: call\" flag after 3 chases</strong></li>\n<li>\n<strong>Multi-currency friendly</strong>: set a currency per client and see paid income grouped by currency</li>\n<li>\n<strong>Expenses</strong> with a deductible flag and monthly grouping for tax time</li>\n<li>\n<strong>Home dashboard</strong>: Today, Active projects board, Money owed, Paid income by currency</li>\n<li>Proposal, project brief, invoice email, payment reminder and follow-up email templates</li>\n<li>Sample data so you can see it working, and a 2-minute Start here guide</li>\n<li>Reports: a ranking of which clients pay you best per real hour, income month by month, and deductible costs month by month for tax time</li>\n<li>Meetings log: every promise you make on a call shows up on your home page until it is done</li>\n<li>Proposals pipeline: every quote you send, with a nudge to follow up after 4 quiet days, a warning when their decision date passes, and the likely value of your open deals</li>\n<li>Rate planner: type the take-home you want, your weeks off and billable hours, and it tells you your minimum hourly rate, day rate, monthly billing target and how much to set aside for tax</li>\n</ul><p><strong>Bonus: Get-Paid Kit.</strong> Six copy-paste scripts that turn \"who owes me\" into money in the bank: a friendly nudge, a firm follow-up, a final notice, a late-fee line for proposals, a rate-increase email, and a 10-minute Monday money routine. Plus free updates for life: ask for a feature, and every buyer gets it.</p><p><strong>Works on</strong> the Notion Free plan, desktop and mobile. No integrations or paid add-ons.</p><p><strong>How you get it:</strong> after purchase you receive a link. Click \"Duplicate\" and it's in your workspace.</p><p><strong>Try first:</strong> the free <a href=\"https://uttermost-credit-331.notion.site/Client-Invoice-Tracker-4f2bdf1e4bb6442cb663555a290d7b5d\" target=\"_blank\" rel=\"noopener noreferrer nofollow\">Client &amp; Invoice Tracker</a>.</p><p>Made with care, with AI assistance in drafting. Questions or bugs: reply to your receipt email.</p>",
   "price_cents": 1500,
   "price_formatted": "$15",
   "currency": "USD",
@@ -500,11 +518,11 @@
   "recurrences": [],
   "image": "https://public-files.gumroad.com/0vm2mh5x8tdxmdsru16ts3zrq0z0",
   "thumbnail": "https://public-files.gumroad.com/z5kmm4n636c0k8gytlmr9ic4tlc7",
-  "updated_at": "2026-12-05T04:28:53Z"
+  "updated_at": "2026-12-06T07:28:48Z"
  },
  {
   "slug": "claude-code-playbook-pro",
-  "order": 27,
+  "order": 28,
   "name": "Claude Code Playbook Pro: Tested Hooks, Subagents & CLAUDE.md Templates",
   "url": "https://jihyunan.gumroad.com/l/claude-code-playbook-pro",
   "summary": "One-command install: 11 tested hooks, 12 subagents, 10 skills, 8 stack templates, 12-page guide.",
@@ -522,7 +540,7 @@
  },
  {
   "slug": "hangul-desde-cero",
-  "order": 28,
+  "order": 29,
   "name": "Hangul desde cero: aprende a leer y escribir coreano en 7 días (PDF imprimible, 31 páginas)",
   "url": "https://jihyunan.gumroad.com/l/hangul-desde-cero",
   "summary": "Aprende el alfabeto coreano en 7 días con trazos guiados y pronunciación explicada en español.",
@@ -540,7 +558,7 @@
  },
  {
   "slug": "budget-sheet",
-  "order": 29,
+  "order": 30,
   "name": "2027 Budget & Debt Planner | Google Sheets + Excel | Bill Calendar, Debt Payoff, Paychecks, Savings Goals (16 tabs)",
   "url": "https://jihyunan.gumroad.com/l/budget-sheet",
   "summary": "16 tabs: a Today view for your phone, bill calendar with paydays, debt payoff with what-if, sinking funds, net worth, no spend and savings challenges. Blank copy, filled-in example and a dark edition.",
@@ -558,7 +576,7 @@
  },
  {
   "slug": "hangul-lint-pro",
-  "order": 30,
+  "order": 31,
   "name": "Hangul Lint Pro — Korean Localization & Subtitle QA",
   "url": "https://jihyunan.gumroad.com/l/hangul-lint-pro",
   "summary": "Unlimited Korean localization and subtitle QA in your browser: XLIFF, PO, Android, iOS, JSON, CSV and SRT/VTT.",
@@ -579,7 +597,7 @@
  },
  {
   "slug": "korean-game-localization-kit",
-  "order": 31,
+  "order": 32,
   "name": "Korean Game Localization Kit — UI strings, 168-term glossary, store & patch-note templates",
   "url": "https://jihyunan.gumroad.com/l/korean-game-localization-kit",
   "summary": "The full Korean launch kit for indie games: 183 UI strings, 168 game terms, and ready-to-fill store, patch-note and notice templates.",
@@ -597,7 +615,7 @@
  },
  {
   "slug": "topik-checker",
-  "order": 32,
+  "order": 33,
   "name": "Free TOPIK II Writing Checker (Q53/Q54) — Manuscript Grid, Formal Endings, Spoken Words",
   "url": "https://jihyunan.gumroad.com/l/topik-checker",
   "summary": "Paste your Q53 or Q54 answer and instantly see your manuscript-cell count, polite endings that should be ‑다, spoken words to replace, and paragraph structure. English, Vietnamese, Japanese, Korean.",
@@ -615,7 +633,7 @@
  },
  {
   "slug": "korea-cosmetics-ad-checklist",
-  "order": 33,
+  "order": 34,
   "name": "Korea Cosmetics Advertising Compliance Checklist",
   "url": "https://jihyunan.gumroad.com/l/korea-cosmetics-ad-checklist",
   "summary": "Check every cosmetics ad shown in Korea against 12 legal rules, including the new ban on AI-generated expert endorsements.",
@@ -633,7 +651,7 @@
  },
  {
   "slug": "bpkzyk",
-  "order": 34,
+  "order": 35,
   "name": "CSV Audit — Offline Duplicate & Conflict Checker",
   "url": "https://jihyunan.gumroad.com/l/bpkzyk",
   "summary": "Audit duplicate rows and ID conflicts offline. Linux/Python CLI, with a clearly labeled 19-test QA edition.",
@@ -651,11 +669,11 @@
  },
  {
   "slug": "cjzrkw",
-  "order": 35,
+  "order": 36,
   "name": "Weekly Decision Brief — Offline KPI Report Builder (Source Edition)",
   "url": "https://jihyunan.gumroad.com/l/cjzrkw",
   "summary": "Build a printable weekly KPI report from CSV. See missed targets, missing data and next actions. Runs offline in a desktop browser.",
-  "description_html": "<p><strong>Turn a weekly KPI CSV into a printable report for your team.</strong> See which metrics missed their targets, what changed since last week, and who owns the next action.</p>\n<p>Built for recurring operations reviews. Open the included HTML file in a desktop browser and load your CSV. Compare actuals, targets and prior results, flag missing data, and print the report. The tool runs offline.</p>\n<h3>Free preview — no purchase needed to read this example</h3>\n<p>Below is a fictional CSV and the actual report outcome verified with the Source Edition. Copy the sample for your own review workflow.</p>\n<pre>metric,actual,target,previous,direction,owner,action,due\nOrders,120,100,80,higher,Sales,Review capacity,2026-12-04\nResponse hours,8,6,10,lower,Support,Adjust staffing,2026-12-04\nRenewals,,30,28,higher,Accounts,Confirm source,2026-12-04</pre>\n<p><strong>3 metrics: 1 on target, 1 needs attention, 1 missing data.</strong></p>\n<ul>\n<li>Orders: 120 vs 100 target; +50% vs previous. Sales — Review capacity.</li>\n<li>Response hours: 8 vs 6 target; -20% vs previous, but still misses target. Support — Adjust staffing.</li>\n<li>Renewals: actual missing; change not available. Accounts — Confirm source.</li>\n</ul>\n<p><strong>Why buy the full tool?</strong> Replace the fictional data with your own CSV, generate the report automatically and use the printable view. This is a worked sample, not a live online demo.</p>\n<h3>What you receive</h3>\n<ul>\n<li>Buyer delivery ZIP: extract the archive, read QUICK-START.txt and open the HTML file in a desktop browser.</li>\n<li>Alternative Source Edition: three individual downloads. Read START HERE, rename the source TXT to .html and open it.</li>\n</ul>\n<p>English interface. One-time $19 purchase; no subscription or external AI service required. Follow the guide for the edition you use because limits differ. Chromium-tested; other browsers and physical mobile devices not independently verified. AI-assisted original software. Not a live dashboard, CRM connector, accounting system or automated email service. Review results before decisions.</p>",
+  "description_html": "<p><strong>Turn a weekly KPI CSV into a printable report for your team.</strong> See which metrics missed their targets, what changed since last week, and who owns the next action.</p>\n<p>Built for recurring operations reviews. Open the included HTML file in a desktop browser and load your CSV. Compare actuals, targets and prior results, flag missing data, and print the report. The tool runs offline.</p>\n<p><strong>Before buying:</strong> Check your export against the sample header below. Use one row per metric, with actual, target and prior values in the same unit. If your numbers are still spread across several tools, reconcile them in your existing sheet first. The download starts with your prepared CSV.</p>\n<h3>Free preview — no purchase needed to read this example</h3>\n<p>Below is a fictional CSV and the actual report outcome verified with the Source Edition. Copy the sample for your own review workflow.</p>\n<pre>metric,actual,target,previous,direction,owner,action,due\nOrders,120,100,80,higher,Sales,Review capacity,2026-12-04\nResponse hours,8,6,10,lower,Support,Adjust staffing,2026-12-04\nRenewals,,30,28,higher,Accounts,Confirm source,2026-12-04</pre>\n<p><strong>3 metrics: 1 on target, 1 needs attention, 1 missing data.</strong></p>\n<ul>\n<li>Orders: 120 vs 100 target; +50% vs previous. Sales — Review capacity.</li>\n<li>Response hours: 8 vs 6 target; -20% vs previous, but still misses target. Support — Adjust staffing.</li>\n<li>Renewals: actual missing; change not available. Accounts — Confirm source.</li>\n</ul>\n<p><strong>Why buy the full tool?</strong> Replace the fictional data with your own CSV, generate the report automatically and use the printable view. This is a worked sample, not a live online demo.</p>\n<h3>What you receive</h3>\n<ul>\n<li>Buyer delivery ZIP: extract the archive, read QUICK-START.txt and open the HTML file in a desktop browser.</li>\n<li>Alternative Source Edition: three individual downloads. Read START HERE, rename the source TXT to .html and open it.</li>\n</ul>\n<p>English interface. One-time $19 purchase; no subscription or external AI service required. Follow the guide for the edition you use because limits differ. Chromium-tested; other browsers and physical mobile devices not independently verified. AI-assisted original software. Not a live dashboard, CRM connector, accounting system or automated email service. Review results before decisions.</p>",
   "price_cents": 1900,
   "price_formatted": "$19",
   "currency": "USD",
@@ -665,11 +683,11 @@
   "recurrences": [],
   "image": null,
   "thumbnail": null,
-  "updated_at": "2026-12-05T06:10:48Z"
+  "updated_at": "2026-12-06T04:00:12Z"
  },
  {
   "slug": "free-hangul-sample",
-  "order": 36,
+  "order": 37,
   "name": "Free Hangul Practice Sheets: Korean Alphabet Sample (Printable PDF)",
   "url": "https://jihyunan.gumroad.com/l/free-hangul-sample",
   "summary": "Free 3-page printable sample of the Hangul Starter Workbook.",
@@ -687,7 +705,7 @@
  },
  {
   "slug": "hangul-workbook-ja",
-  "order": 37,
+  "order": 38,
   "name": "はじめてのハングル練習帳｜7日間で読み書き（印刷用PDF・31ページ）",
   "url": "https://jihyunan.gumroad.com/l/hangul-workbook-ja",
   "summary": "7日間でハングルの読み書きを。日本語の発音のコツ付き、印刷して使える31ページ。",
@@ -705,7 +723,7 @@
  },
  {
   "slug": "kbeauty-reg-watch-000",
-  "order": 38,
+  "order": 39,
   "name": "K-Beauty Reg Watch: Issue 000 (Free)",
   "url": "https://jihyunan.gumroad.com/l/kbeauty-reg-watch-000",
   "summary": "Six changes to Korea's Cosmetics Act, sorted by the day they take effect. Free.",
@@ -723,7 +741,7 @@
  },
  {
   "slug": "korea-safety-assessment-kit",
-  "order": 39,
+  "order": 40,
   "name": "Korea Cosmetics Safety Assessment Readiness Kit",
   "url": "https://jihyunan.gumroad.com/l/korea-safety-assessment-kit",
   "summary": "Find out which Korean safety assessment deadline applies to each SKU, and what to prepare now.",
@@ -741,7 +759,7 @@
  },
  {
   "slug": "budget2027",
-  "order": 40,
+  "order": 41,
   "name": "2027 Budget & Debt Payoff Planner — Hyperlinked PDF for GoodNotes & Notability",
   "url": "https://jihyunan.gumroad.com/l/budget2027",
   "summary": "32-page hyperlinked 2027 budget + debt payoff planner · EN & KR editions",
@@ -759,7 +777,7 @@
  },
  {
   "slug": "planner2027",
-  "order": 41,
+  "order": 42,
   "name": "2027 Digital Planner — Hyperlinked PDF for GoodNotes & Notability (Monday/Sunday start + Korean edition)",
   "url": "https://jihyunan.gumroad.com/l/planner2027",
   "summary": "457-page hyperlinked 2027 planner · 3 editions · GoodNotes/Notability ready",
@@ -777,7 +795,7 @@
  },
  {
   "slug": "topik54",
-  "order": 42,
+  "order": 43,
   "name": "TOPIK II Writing Q54 Practice Pack — 12 Original Prompts with Model Answers",
   "url": "https://jihyunan.gumroad.com/l/topik54",
   "summary": "12 original Q54 essay prompts, 600–700-character model answers, outline boxes and manuscript (원고지) sheets. Printable A4 PDF.",
@@ -795,7 +813,7 @@
  },
  {
   "slug": "korean-game-ui-strings-free",
-  "order": 43,
+  "order": 44,
   "name": "Free Korean Game UI Strings — 30-string sample",
   "url": "https://jihyunan.gumroad.com/l/korean-game-ui-strings-free",
   "summary": "30 free Korean game UI strings in two speech levels, JSON + CSV, with the Hangul Lint checker.",
@@ -813,7 +831,7 @@
  },
  {
   "slug": "korean-game-ui-strings",
-  "order": 44,
+  "order": 45,
   "name": "Korean Game UI Strings Pack — 183 strings (해요체 + 합니다체)",
   "url": "https://jihyunan.gumroad.com/l/korean-game-ui-strings",
   "summary": "183 ready-to-ship Korean UI strings for games, in two speech levels, with josa-safe placeholders and an offline QA checker.",
@@ -831,7 +849,7 @@
  },
  {
   "slug": "hangul-starter-workbook",
-  "order": 45,
+  "order": 46,
   "name": "Hangul Starter Workbook: Learn to Read & Write Korean in 7 Days (Printable PDF)",
   "url": "https://jihyunan.gumroad.com/l/hangul-starter-workbook",
   "summary": "A 31-page printable Hangul workbook (A4 + US Letter): all 40 letters, syllable chart, 30 first words, quizzes with answers.",
