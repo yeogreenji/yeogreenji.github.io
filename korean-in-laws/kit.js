@@ -22,10 +22,10 @@ document.addEventListener('click',e=>{
 });
 
 /* ---------- illustrations ---------- */
-const COL={red:'#d6452a',blue:'#1f3b70',gold:'#f0b234',jade:'#2d7a59',ink:'#17140f'};
-function bojagi(w,h,seed=3){ // patchwork motif
+const COL={red:'#d6452a',blue:'#1f3b70',gold:'#e8b4a6',jade:'#9fb0cf',ink:'#17140f'};
+function bojagi(w,h,seed=3,pal){ // patchwork motif
  let r=seed;const rnd=()=>{r=(r*9301+49297)%233280;return r/233280};
- const cs=[COL.red,COL.blue,COL.gold,COL.jade,'#ffffff',COL.red,'#f3d9cf','#dfe6f2'];
+ const cs=pal||[COL.red,COL.blue,COL.gold,COL.jade,'#ffffff',COL.red,'#f3d9cf','#dfe6f2'];
  const out=[];const split=(x,y,w2,h2,d)=>{if(d>3||(w2<70&&h2<70)){out.push(`<rect x="${x}" y="${y}" width="${w2}" height="${h2}" fill="${cs[Math.floor(rnd()*cs.length)]}"/>`);return}
   if(w2>h2){const k=w2*(.3+rnd()*.4);split(x,y,k,h2,d+1);split(x+k,y,w2-k,h2,d+1)}else{const k=h2*(.3+rnd()*.4);split(x,y,w2,k,d+1);split(x,y+k,w2,h2-k,d+1)}};
  split(0,0,w,h,0);
@@ -52,7 +52,7 @@ function tableSVG(){ // top-down Korean place setting + seating
  ${[150,220,290,360,430,500].map((x,i)=>side(x,210,[COL.gold,COL.jade,COL.red,COL.gold,COL.jade,COL.red][i])).join('')}
  <text x="320" y="248" text-anchor="middle" font-size="12" fill="#777" font-family="P">shared side dishes (반찬)</text>
  ${set(90,135,'Eldest',1)}${set(260,135,'Elder')}${set(430,135,'Elder')}${set(90,290,'Your partner',0,1)}${set(260,290,'You',0,1)}${set(430,290,'Sibling',0,1)}
- <text x="320" y="40" text-anchor="middle" font-size="14" font-weight="800" fill="${COL.ink}" font-family="P">Far side from the door: seats of honour</text>
+ <text x="320" y="40" text-anchor="middle" font-size="14" font-weight="800" fill="${COL.ink}" font-family="P">Far side from the door: seats of honor</text>
  <rect x="280" y="372" width="80" height="12" fill="${COL.blue}"/><text x="320" y="408" text-anchor="middle" font-size="13" font-weight="700" fill="${COL.blue}" font-family="P">Door</text></svg>`}
 function seatSVG(){
  const s=(x,y,t,c)=>`<g transform="translate(${x},${y})"><rect width="118" height="50" rx="10" fill="${c||'#fff'}" stroke="${COL.ink}" stroke-width="2"/><text x="59" y="31" text-anchor="middle" font-size="14" font-weight="800" font-family="P" fill="${c?'#fff':COL.ink}">${t}</text></g>`;
@@ -93,17 +93,17 @@ const PARTS=[
  ['titles','01',"Who's who",'호칭','red','door.jpg',['Tap-to-learn family map for both sides','16 core titles + 11 extended relatives','What the family will call you','Quiz yourself']],
  ['visit','02','The first visit','첫 인사','blue','alley.jpg',['What to wear and what to avoid','7 lines from the door to goodbye','The 8 questions they will ask you']],
  ['sgr','03','Meeting of the parents','상견례','jade','ducks.jpg',['What 상견례 is and how it flows','Who sits where','Lines for you and your parents']],
- ['table','04','At the table','밥상 예절','gold','spoon.jpg',['Place setting and seat of honour','9 table rules','5 compliments mothers love']],
+ ['table','04','At the table','밥상 예절','gold','spoon.jpg',['Place setting and seat of honor','9 table rules','5 compliments for the cook']],
  ['msgs','05','Messages to send','메시지','red',null,['32 ready-to-send messages','17 occasions, formal and warm','Copy, listen, save']],
  ['chat','06','The family group chat','가족 단톡방','blue',null,['What to do when you are added','The tone guide: ^^, ㅎㅎ, ㅋㅋ, ~','6 rules that keep you safe']],
  ['phone','07','Phone calls','안부 전화','jade',null,['A 2-minute call script','What to say if you don\'t understand','Video call tips']],
  ['decode','08','What they really mean','속뜻 해석','gold',null,['20 things parents say','What each one means','A reply you can send']],
- ['money','09','Gifts and money','선물 · 용돈','red','env.jpg',['How much for each occasion','Gifts by budget','6 gifts to avoid','How to write an envelope']],
+ ['money','09','Gifts and money','선물 · 용돈','red','env.jpg',['How much for each occasion','Gifts by budget','Gifts some people avoid','How to write an envelope']],
  ['holidays','10','설날 and 추석','명절','blue','tteokguk.jpg',['What happens hour by hour','The foods','How to do 세배, step by step','Checklists']],
  ['jesa','11','Ancestral rites','제사 · 차례','ink','charye.jpg',['What 제사 is','What you are expected to do','5 questions to ask your partner']],
  ['events','12','Weddings, funerals and milestones','경조사','jade','lanterns.jpg',['Wedding and funeral etiquette','First birthdays and 70th birthdays','The housewarming gift']],
  ['dates','13','Dates that move','날짜','gold','persimmon.jpg',['Lunar birthday finder','설날 and 추석 to 2036','The family year at a glance']],
- ['mistakes','14','15 mistakes everyone makes','흔한 실수','red',null,['Fifteen small slips','And what to do instead']],
+ ['mistakes','14','15 common mistakes','흔한 실수','red',null,['Fifteen small slips','And what to do instead']],
  ['talk','15','Conversation','대화','blue','tea.jpg',['Safe topics','Answers to 4 common questions','21 everyday phrases']],
  ['print','16','Printables','인쇄용','jade',null,['Wallet card for both sides','Family calendar sheet','Gift and money log']],
 ];
@@ -150,14 +150,14 @@ holidays:['Agree on the plan a week before.','Help in the kitchen. Washing dishe
 jesa:['Every family does it differently. Follow theirs.','You are not expected to know the order of dishes.','If you can\'t bow for religious reasons, talk to your partner early.'],
 events:['Weddings and funerals: always an envelope.','Funerals: dark clothes, quiet words.','Ask your partner what the family expects.'],
 dates:['설날 and 추석 move every year.','Many parents celebrate the lunar birthday.','Put the dates in your phone calendar now.'],
-mistakes:['Two hands, never one.','Don\'t start eating, or pour your own drink, first.','No messages late at night.'],
+mistakes:['Two hands, never one.','Don\'t start eating first or pour your own drink.','No messages late at night.'],
 talk:['Food, health and your country are safe topics.','Answer marriage and baby questions together, with a smile.','네 and 그렇죠 keep a conversation going.']};
 function opener(p,art){const[id,no,t,ko,c,img,list]=p;
  const R=REM[id];
  return (R?'':'')+`<div class="opener t-${c}"><div class="pan"><div><div class="no">${no}</div><h2>${esc(t)}</h2><div class="kot">${esc(ko)}</div></div><ul>${list.map(l=>`<li>${esc(l)}</li>`).join('')}</ul></div>
  ${img?`<div class="ph" style="background-image:url(../img/${img})" role="img" aria-label="${esc(t)}"></div>`:`<div class="ph art">${art||''}</div>`}</div>${R?`<div class="rem t-${c}"><div class="rh">Remember</div><ol>${R.map(x=>`<li>${x}</li>`).join('')}</ol></div>`:''}`}
 const cards=(arr,c)=>`<div class="cn">${arr.map((x,i)=>`<div class="cnc bg-${x[2]||c}"><div class="bj">${bojagi(90,90,i+5)}</div><div class="n">${String(i+1).padStart(2,'0')} / ${String(arr.length).padStart(2,'0')}</div><div><b>${x[0]}</b></div><p>${x[1]}</p></div>`).join('')}</div><div class="cn-hint noprint">Swipe for more →</div>`;
-const line=(lab,ko,ro,en,part,extra='')=>`<div class="line"><div class="lab">${esc(lab)}</div><div><div class="big-ko">${esc(ko)}</div><div class="ro">${esc(ro)}</div><div class="tip">${esc(en)}</div>${extra}</div>${acts(ko,en,part)}</div>`;
+const line=(lab,ko,ro,en,part,extra='')=>{const m=en.match(/^(.*?)\s*\((.*)\)\s*$/);const mean=m?m[1]:en,note=m?m[2]:'';return `<div class="line"><div class="big-ko">${esc(ko)}</div><div class="ro">${esc(ro)}</div><div class="mean">${esc(mean)}</div>${(lab||note)?`<div class="when">${lab?`<b>${esc(lab)}</b>`:''}${note?`<span>${esc(note)}</span>`:''}</div>`:''}${extra}${acts(ko,en,part)}</div>`};
 
 function render(D){
  META=JSON.parse(localStorage.getItem('starmeta')||'{}');
@@ -184,17 +184,18 @@ function render(D){
  // 01 TITLES
  h+=`<section class="part" id="titles">${opener(P.titles)}
  ${cards([['Two words per person','One you say <i>to</i> them, one you use <i>about</i> them.','red'],['Their parents: 아버님 · 어머님','From day one, even before marriage.','blue'],['형님 isn\'t only for men','A wife calls her husband\'s older sister 형님 too.','gold'],['Seniority beats age','A younger person on their side can still be your 형님.','jade']],'red')}
+ <h3>시댁 and 처가댁: equal respect</h3><div class="eqbox"><div class="eqcol"><div class="eqh">Traditional titles lean one way</div><table class="eqt"><tr><th></th><th>His side</th><th>Her side</th></tr><tr><td>The family home</td><td><b>시댁</b> (honorific)</td><td><b>처가</b> (plain)</td></tr><tr><td>Younger brother</td><td><b>도련님</b> 'young master'</td><td><b>처남</b> (plain)</td></tr><tr><td>Younger sister</td><td><b>아가씨</b> 'miss'</td><td><b>처제</b> (plain)</td></tr></table></div><div class="eqcol"><div class="eqh">What this kit does, and what many couples do now</div><ul class="eqlist"><li>We write <b>시댁</b> and <b>처가댁</b>. 처가댁 is the honorific form of 처가 in the Standard Korean Dictionary, so both families get the same respect.</li><li>In 2020 the National Institute of Korean Language suggested alternatives to 도련님, 서방님 and 아가씨: the person's name + 씨, or your child's name + 삼촌 or 고모.</li><li>On her side, 처제님 is a respectful choice when she is older than you.</li><li>Families differ. Ask your partner which titles their family is happy with before you switch.</li></ul></div></div>
  <h3>The family map</h3><div class="seg noprint" id="side"><button data-s="wife" class="on">I'm the wife / girlfriend</button><button data-s="husband">I'm the husband / boyfriend</button></div>
  <div class="treewrap" id="treebox"></div><div class="tdetail box tint-red noprint" id="tdetail"></div>
- <div class="printonly"><h4 style="margin-top:18px">If you are the husband: her family (처가)</h4><div class="treewrap">${tree('husband',D)}</div></div>
- <h3>Full list</h3>${['wife','husband'].map(s=>`<h4 style="margin-top:18px">${s==='wife'?'His family (시댁), if you are the wife':'Her family (처가), if you are the husband'}</h4><table class="ttable"><tr><th>Who</th><th>Call them</th><th>Talk about them</th><th>Good to know</th></tr>${D.titles[s].map(t=>`<tr><td><b>${esc(t[0])}</b></td><td><span class="ko">${esc(t[3])}</span><div class="ro">${esc(t[4])}</div></td><td>${esc(t[1])}<div class="ro">${esc(t[2])}</div></td><td>${esc(t[5])}</td></tr>`).join('')}</table>`).join('')}
+ <div class="printonly"><h4 style="margin-top:18px">If you are the husband: her family (처가댁)</h4><div class="treewrap">${tree('husband',D)}</div></div>
+ <h3>Full list</h3>${['wife','husband'].map(s=>`<h4 style="margin-top:18px">${s==='wife'?'His family (시댁), if you are the wife':'Her family (처가댁), if you are the husband'}</h4><table class="ttable"><tr><th>Who</th><th>Call them</th><th>Talk about them</th><th>Good to know</th></tr>${D.titles[s].map(t=>`<tr><td><b>${esc(t[0])}</b></td><td><span class="ko">${esc(t[3])}</span><div class="ro">${esc(t[4])}</div></td><td>${esc(t[1])}<div class="ro">${esc(t[2])}</div></td><td>${esc(t[5])}</td></tr>`).join('')}</table>`).join('')}
  <h3>The extended family</h3><p class="mute">At holidays and weddings you'll meet aunts, uncles and grandparents. Use the same title your partner uses.</p><table class="ttable"><tr><th>Who (your partner's)</th><th>Call them</th><th>Talk about them</th><th>Good to know</th></tr>${D.extended.map(t=>`<tr><td><b>${esc(t[0])}</b></td><td><span class="ko">${esc(t[1])}</span><div class="ro">${esc(t[2])}</div></td><td>${esc(t[3])}</td><td>${esc(t[4])}</td></tr>`).join('')}</table>
  <h3>What they will call you</h3><div class="g2">${['If you are the wife','If you are the husband'].map(k=>`<div class="box"><h4>${k}</h4>${D.called.filter(c=>c[0]===k).map(c=>`<div style="padding:10px 0;border-top:1px solid var(--line)"><span class="ko" style="font-size:20px">${esc(c[1])}</span> <span class="ro">${esc(c[2])}</span><div style="font-size:14px">${esc(c[3])}</div></div>`).join('')}</div>`).join('')}</div>
  <h3 class="noprint">Quiz yourself</h3><div class="quiz noprint"><div class="flip" id="flip" role="button" tabindex="0"><div class="q" id="fq"></div><div class="a" id="fa"></div><small id="fs">Tap to reveal</small></div><button class="btn ghost" id="fnext">Next card</button></div>
  </section>`;
  // 02 VISIT
  h+=`<section class="part" id="visit">${opener(P.visit)}
- ${cards([['Bow first, then speak','A 30–45° bow, then 처음 뵙겠습니다.','blue'],['Bring a gift','Fruit, beef set or red ginseng. Two hands.','red'],['Eat, and praise it','Say 맛있어요 at least twice.','gold'],['Offer to help twice','Then do the dishes.','jade']],'blue')}
+ ${cards([['Bow first, then speak','A 30–45° bow, then 처음 뵙겠습니다.','blue'],['Bring a gift','Fruit, beef set or red ginseng. Two hands.','red'],['Eat, and praise it','Say 맛있어요 more than once.','gold'],['Offer to help twice','Then do the dishes.','jade']],'blue')}
  <div class="split"><div><h3>What to wear</h3><ul class="check">${D.visit.wear.map(w=>`<li><input type="checkbox">${esc(w)}</li>`).join('')}</ul></div><div><h3>Give with two hands</h3><div class="box tint-blue" style="text-align:center">${handsSVG()}<p style="margin:8px 0 0">Gifts, money, a glass, a business card: always two hands, or one hand supporting the other wrist.</p></div></div></div>
  <h3>From the door to goodbye</h3><div class="lines">${D.first.say.map(r=>line(r[0],r[1],r[2],r[3],'First visit')).join('')}</div>
  <h3>The 8 questions they will ask you</h3><div class="decs">${D.first.asked.map(r=>`<div class="dec"><div><span class="bub">${esc(r[0])}</span><div class="ro">${esc(r[1])}</div><div class="means">${esc(r[2])}</div></div><div><div class="mute" style="font-size:12px;font-weight:800;letter-spacing:.1em">YOU CAN SAY</div><span class="bub me">${esc(r[3])}</span>${acts(r[3].replace(/\(.*\)/,'').trim(),r[1],'First visit')}</div></div>`).join('')}</div>
@@ -238,23 +239,23 @@ function render(D){
  <h3>Tips</h3><div class="g3">${PH.tips.map((t,i)=>`<div class="box tint-jade">${ic(['phone','video','mic'][i])}${esc(t)}</div>`).join('')}</div></section>`;
  // 08 DECODE
  h+=`<section class="part" id="decode">${opener(P.decode,bubbleArt([['them','아무것도 사 오지 마.'],['me','네~ 그래도 조금만 사 갈게요 😊']]))}
- <p class="lead">Korean parents rarely say things directly. Read the intent, not the words. When unsure, reply warmly and briefly.</p>
+ <p class="lead">Many Korean parents don't say things directly. Read the intent, not the words. When unsure, reply warmly and briefly.</p>
  <div class="decs">${D.decode.map(d=>`<div class="dec"><div><span class="bub">${esc(d[0])}</span><div class="ro">${esc(d[1])}</div><div class="means red">→ ${esc(d[2])}</div></div><div><div class="mute" style="font-size:12px;font-weight:800;letter-spacing:.1em">REPLY</div><span class="bub me">${esc(d[3])}</span>${d[3].startsWith('(')?'':acts(d[3],d[1],'Decoder',1)}</div></div>`).join('')}</div>
  </section>`;
  // 09 MONEY
  const G=D.gifts;
  h+=`<section class="part" id="money">${opener(P.money)}
- ${cards([['Always an envelope','Cash is never handed over bare.','red'],['New bills','Banks run out before holidays. Get them early.','gold'],['Agree first','Decide amounts with your partner before every holiday.','blue'],['Odd numbers','₩50,000 or ₩100,000. Avoid amounts with 4.','jade']],'red')}
+ ${cards([['Always an envelope','Cash is never handed over bare.','red'],['New bills','Banks run out before holidays. Get them early.','gold'],['Agree first','Decide amounts with your partner before every holiday.','blue'],['Round amounts','₩50,000 or ₩100,000. Avoid amounts with 4.','jade']],'red')}
  <h3>How much, for what</h3><div style="overflow-x:auto"><table class="money"><tr><th>Occasion</th><th>What</th><th>Typical</th><th>Note</th></tr>${D.money.map(m=>`<tr><td><b>${esc(m[0])}</b></td><td>${esc(m[1])}</td><td class="amt">${esc(m[2])}</td><td>${esc(m[3])}</td></tr>`).join('')}</table></div><p class="mute" style="margin-top:10px">${esc(D.money_note)}</p>
  <h3>Gifts by budget</h3><div class="budget">${G.gifts.map((g,i)=>`<div>${ic(['won','won','gift','globe'][i])}<b>${esc(g[0])}</b>${esc(g[1])}</div>`).join('')}</div>
- <h3>6 gifts to avoid</h3><div class="nope">${G.avoid.map(a=>`<div><b>${esc(a[0])}</b>${esc(a[1])}</div>`).join('')}</div>
+ <h3>${G.avoid.length} gifts some people avoid</h3><div class="nope">${G.avoid.map(a=>`<div><b>${esc(a[0])}</b>${esc(a[1])}</div>`).join('')}</div>
  <h3>How to write the envelope</h3><div class="envs">${G.envelope.map(e=>`<figure>${envSVG(e[0]==='Holiday allowance'?'감사합니다':e[1].split(' (')[0],'front')}<figcaption><b>${esc(e[0])}</b>${esc(e[1])}<br>${esc(e[2])}</figcaption></figure>`).join('')}</div>
  <div class="box tint-soft" style="margin-top:14px;display:grid;grid-template-columns:120px 1fr;gap:18px;align-items:center"><div>${envSVG('','back')}</div><div><h4>The back</h4>Write your full name at the bottom left of the back. For couples, write both names or 'Name & Name'. Use black or blue ink, never red.</div></div>
  </section>`;
  // 10 HOLIDAYS
  const HX=D.holx;const fimg={'떡국':'tteokguk.jpg','전':'jeon.jpg','잡채':'japchae.jpg','송편':'','식혜':''};
  h+=`<section class="part" id="holidays">${opener(P.holidays)}
- ${cards([['Decide the plan before','Which family first, how long you stay.','blue'],['Help in the kitchen','Washing dishes counts.','red'],['세배 on 설날','A deep bow, then 새해 복 많이 받으세요.','gold'],['Take the food home','Refusing leftovers is rude.','jade']],'blue')}
+ ${cards([['Decide the plan before','Which family first, how long you stay.','blue'],['Help in the kitchen','Washing dishes counts.','red'],['세배 on 설날','A deep bow, then 새해 복 많이 받으세요.','gold'],['Take the food home','Accept leftovers with thanks.','jade']],'blue')}
  <h3>The day, hour by hour</h3><div class="steps">${D.holiday.map(h2=>`<div class="st"><div><b>${esc(h2[0])}</b>${esc(h2[1])}</div></div>`).join('')}</div>
  <h3>The foods</h3><div class="foods">${HX.foods.map(f=>{const k=f[0].split(' ')[0];const im=fimg[k];return `<figure><div class="fimg ${im?'':'art'}" ${im?`style="background-image:url(../img/${im})"`:''}>${im?'':foodArt(k)}</div><figcaption><b>${esc(f[0])}</b>${esc(f[1])}</figcaption></figure>`}).join('')}</div>
  <h3>세배, step by step</h3><div class="picto">${HX.sebae.map((s,i)=>`<figure>${pic(['stand','kneel','bow','sit','receive'][i])}<figcaption><b>${i+1}. ${esc(s[0])}</b>${esc(s[1])}</figcaption></figure>`).join('')}</div>
@@ -276,11 +277,11 @@ function render(D){
  <h3>Lunar birthday finder</h3><p class="printonly">Use the online kit to convert any lunar birthday to its solar date for every year to 2036 and add reminders to your phone calendar.</p>
  <form class="lunar box" id="lf"><label>Name<input id="lname" value="어머님 생신"></label><label>Lunar month<select id="lm">${Array.from({length:12},(_,i)=>`<option>${i+1}</option>`).join('')}</select></label><label>Lunar day<select id="ld">${Array.from({length:30},(_,i)=>`<option>${i+1}</option>`).join('')}</select></label><label class="lp"><input type="checkbox" id="ll">Leap month (윤달)</label><button class="btn" type="submit">Find the dates</button></form><div class="res" id="lres"></div>
  <h3>설날 and 추석, 2027–2036</h3><div class="cal">${D.hol.map(x=>`<div class="y"><b>${x[0]}</b><div><span>설날</span><strong>${fmt(x[1])}</strong></div><div><span>추석</span><strong>${fmt(x[2])}</strong></div><div class="mute"><span>어버이날</span><span>May 8</span></div></div>`).join('')}</div>
- <p class="mute" style="margin-top:10px">Each holiday is a three-day break: the day before, the day, and the day after. Computed from the Korea Astronomy and Space Science Institute lunar calendar.</p>
+ <p class="mute" style="margin-top:10px">Each holiday is at least a three-day public holiday: the day before, the day, and the day after. Computed from the Korea Astronomy and Space Science Institute lunar calendar.</p>
  <div class="noprint"><a class="btn ghost" id="holics" href="#">Add all holidays to my calendar (.ics)</a></div>
  <h3>The family year</h3><div class="year">${D.calendar.map(c=>`<div><small>${esc(c[0])}</small><b>${esc(c[1])}</b>${esc(c[2])}</div>`).join('')}</div></section>`;
  // 14 MISTAKES
- h+=`<section class="part" id="mistakes">${opener(P.mistakes,`<div style="width:100%;max-width:440px;aspect-ratio:1/1;border-radius:12px;overflow:hidden">${bojagi(400,400,11)}</div>`)}
+ h+=`<section class="part" id="mistakes">${opener(P.mistakes,`<div style="width:100%;max-width:440px;aspect-ratio:1/1;border-radius:12px;overflow:hidden">${bojagi(400,400,11,['#fbefeb','#eef1f7','#ffffff','#f4f3f0','#e8b4a6','#9fb0cf','#ffffff','#eef1f7'])}</div>`)}
  <div class="mist">${D.mistakes.map((m,i)=>`<div><span class="i">${String(i+1).padStart(2,'0')}</span><div><b>${esc(m[0])}</b><span>${esc(m[1])}</span></div></div>`).join('')}</div></section>`;
  // 15 TALK
  const TK=D.talk;
@@ -334,7 +335,7 @@ function render(D){
 }
 function msgCard(m,occ){return `<div class="msg"><div class="top"><span class="lv ${['Formal','Warm'].includes(m[0])?m[0]:''}">${esc(m[0])}</span>${acts(m[1],m[2],'Message · '+occ,1)}</div><div class="txt">${esc(m[1])}</div><div class="en">${esc(m[2])}</div></div>`}
 function phone(chat){return `<div class="phone"><div class="ph-top">우리 가족 (5)</div>${chat.map(([w,t])=>`<div class="m ${w}">${t.startsWith('[photo]')?`<span><i class="pic" style="background-image:url(../img/persimmon.jpg)"></i>${esc(t.replace('[photo] ',''))}</span>`:`<span>${esc(t)}</span>`}</div>`).join('')}</div>`}
-function walletCard(s,D){return `<div class="wcard"><h4>${s==='wife'?'His family (시댁)':'Her family (처가)'}</h4><table>${D.titles[s].map(t=>`<tr><td>${esc(t[0])}</td><td>${esc(t[3])}</td></tr>`).join('')}</table></div>`}
+function walletCard(s,D){return `<div class="wcard"><h4>${s==='wife'?'His family (시댁)':'Her family (처가댁)'}</h4><table>${D.titles[s].map(t=>`<tr><td>${esc(t[0])}</td><td>${esc(t[3])}</td></tr>`).join('')}</table></div>`}
 function fmt(iso){const d=new Date(iso+'T12:00:00');return d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'})}
 function ics(evs,name){const p=n=>String(n).padStart(2,'0');let s='BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Korean In-Laws Kit//EN\r\n';
  evs.forEach(([d,t],i)=>{const a=d.replace(/-/g,'');const nx=new Date(d+'T12:00:00');nx.setDate(nx.getDate()+1);const b=nx.getFullYear()+p(nx.getMonth()+1)+p(nx.getDate());

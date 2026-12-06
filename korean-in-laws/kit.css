@@ -339,22 +339,11 @@ a.ibtn{text-decoration:none}
  .cn{grid-template-columns:repeat(4,1fr);gap:10px}
  .cn:has(.cnc:nth-child(5)){grid-template-columns:repeat(5,1fr)}
  .cnc{padding:14px}.cnc b{font-size:18px}.cnc p{font-size:12px}
- .lines,.decs,.pmsgs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
- .lines .line{grid-template-columns:1fr;gap:2px;border:1px solid var(--line);border-left:5px solid var(--red);border-radius:6px;padding:12px 14px}
- .lines .line:last-child{border-bottom:1px solid var(--line)}
- .lines .line .big-ko{font-size:22px}
- .lines .line .lab{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--red)}
- .decs .dec{grid-template-columns:1fr;gap:6px;border:1px solid var(--line);border-radius:6px;padding:12px 14px;background:#fff}
- .decs .dec .bub{font-size:15px}
- .pmsgs .msg{margin:0;border-radius:16px 16px 16px 4px;background:var(--soft);border:0;padding:14px 16px}
- .pmsgs .msg .txt{font-size:16.5px}
- .pmsgs .msg .en{font-size:13px}
  .occh{margin:0 0 10px}
  .ic{width:34px;height:34px;margin-bottom:6px}.ic svg{width:19px;height:19px}
  .ev{grid-template-columns:200px 1fr;padding:14px 0}
  .g3{gap:10px}.box{padding:14px}
  .steps .st{padding:9px 0}
- .lines .line,.decs .dec,.pmsgs .msg,.rem,.box{break-inside:avoid}
  .money td{font-size:13px;padding:8px}.money td:first-child{width:20%}.money td:nth-child(2){width:24%}.money .amt{white-space:normal;width:20%;font-size:14px}
  .money tr{break-inside:avoid}
  #jesa .opener,#events .opener,#money .opener,#decode .opener{height:3.3in}
@@ -364,3 +353,70 @@ a.ibtn{text-decoration:none}
  .envs figure svg{max-height:1.7in;width:auto;margin:0 auto;display:block}
 }
 .g2>.box+.box,.g3>.box+.box{margin-top:0}
+
+/* v2.2 calm palette: two accents (red, navy) on white / light gray */
+:root{--gold:#d6452a;--gold-t:#f4f3f0;--jade:#1f3b70;--jade-t:#eef1f7;--red-t:#fbefeb;--blue-t:#eef1f7}
+.cnc,.cnc.bg-red,.cnc.bg-blue,.cnc.bg-gold,.cnc.bg-jade,.cnc.bg-ink{background:#fff;color:var(--ink);border:1px solid var(--line);border-top:4px solid var(--red)}
+.cnc.bg-blue,.cnc.bg-jade,.cnc.bg-ink{border-top-color:var(--blue)}
+.cnc .bj{display:none}
+.cnc .n{color:var(--red);opacity:1}.cnc.bg-blue .n,.cnc.bg-jade .n,.cnc.bg-ink .n{color:var(--blue)}
+.cnc p{color:var(--ink2);opacity:1}
+.cnc.x b::before{color:var(--red)}
+.opener .pan,.t-red .pan,.t-blue .pan,.t-gold .pan,.t-jade .pan,.t-ink .pan{background:var(--soft);color:var(--ink)}
+.opener .pan h2{color:var(--ink)!important}
+.opener .pan li{border-color:rgba(0,0,0,.1)!important;color:var(--ink2)}
+.opener .pan .no{color:var(--red);opacity:1}
+.t-blue .pan .no,.t-jade .pan .no,.t-ink .pan .no{color:var(--blue)}
+.opener .pan .kot{color:var(--ink2)}
+.t-red .ph.art,.t-gold .ph.art{background:var(--red-t)}.t-blue .ph.art,.t-jade .ph.art,.t-ink .ph.art{background:var(--blue-t)}
+.rem{background:#fff;border:1px solid var(--line);border-top:0}
+.rem.t-gold li::before,.rem.t-gold .rh{color:var(--red)}.rem.t-jade li::before,.rem.t-jade .rh,.rem.t-ink li::before,.rem.t-ink .rh{color:var(--blue)}
+.bub.me{background:var(--blue-t)}
+@media print{.rem{border-top:0}}
+.eqbox{display:grid;grid-template-columns:1fr 1fr;gap:22px;border:1px solid var(--line);border-radius:var(--r);padding:22px}
+.eqh{font-size:13px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:var(--red);margin-bottom:10px}
+.eqcol+.eqcol .eqh{color:var(--blue)}
+.eqt{width:100%;border-collapse:collapse;font-size:15px}.eqt th{text-align:left;font-size:12px;color:var(--mute);padding:6px 4px;border-bottom:2px solid var(--ink)}.eqt td{padding:9px 4px;border-bottom:1px solid var(--line);vertical-align:top}
+.eqt td:first-child{color:var(--ink2);font-size:13px}
+.eqlist{margin:0;padding-left:18px;font-size:15px}.eqlist li{margin-bottom:8px}
+@media screen and (max-width:760px){.eqbox{grid-template-columns:1fr;padding:16px}}
+@media print{.eqbox{break-inside:avoid;padding:14px;gap:16px}.eqt,.eqlist{font-size:13px}}
+
+/* v2.2 example cards: clear hierarchy, more air */
+.lines{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.line,.lines .line{display:block;border:1px solid var(--line);border-radius:12px;padding:22px 22px 18px;background:#fff;margin:0}
+.line:last-child{border-bottom:1px solid var(--line)}
+.line .big-ko{font-size:25px;line-height:1.35}
+.line .ro{color:var(--mute);font-style:italic;font-size:14px;margin-top:6px}
+.line .mean{font-size:16px;font-weight:600;margin-top:10px;color:var(--ink)}
+.line .when{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);font-size:14px;color:var(--ink2)}
+.line .when b{display:block;color:var(--red);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:3px}
+.line .acts{margin-top:14px}
+.decs{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.decs .dec{display:block;border:1px solid var(--line);border-radius:12px;padding:22px;background:#fff}
+.decs .dec>div:first-child::before{content:"They say";display:block;font-size:11.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--red);margin-bottom:8px}
+.decs .dec>div+div{margin-top:16px;padding-top:14px;border-top:1px dashed var(--line)}
+.decs .dec .bub{font-size:17px;padding:9px 15px}
+.decs .dec .ro{margin-top:6px}
+.decs .dec .means{margin:10px 0 0;font-size:15.5px}
+.msg{padding:22px}
+.msg .txt{font-size:19px;line-height:1.6}
+.msg .en{margin-top:10px}
+.pmsgs{display:grid;grid-template-columns:1fr;gap:14px}
+@media screen and (max-width:760px){.lines,.decs{grid-template-columns:1fr}.line .big-ko{font-size:23px}}
+@media print{
+ .lines,.decs{gap:14px}
+ .line,.lines .line,.decs .dec{padding:16px 18px;break-inside:avoid}
+ .line .big-ko{font-size:21px}
+ .line .mean{font-size:14.5px}.line .when{font-size:12.5px;margin-top:10px;padding-top:8px}
+ .decs .dec .bub{font-size:15px}
+ .pmsgs .msg{margin:0;border:1px solid var(--line);border-radius:12px;background:#fff;padding:16px 20px;break-inside:avoid}
+ .pmsgs .msg .txt{font-size:16.5px}.pmsgs .msg .en{font-size:13.5px}
+}
+@media print{.rem,.box{break-inside:avoid}}
+@media print{
+ .cn,.cn:has(.cnc:nth-child(5)){grid-template-columns:repeat(3,1fr);gap:12px}
+ .cnc{aspect-ratio:auto;min-height:1.5in;padding:16px}
+ .cnc b{font-size:19px}.cnc p{font-size:13px;margin-top:8px}
+ h4{break-after:avoid}
+}
