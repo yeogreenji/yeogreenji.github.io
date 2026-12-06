@@ -104,3 +104,26 @@ form.lunar label.lp{flex-direction:row;align-items:center;gap:6px;padding-bottom
 .ic{width:34px;height:34px;color:var(--persimmon);flex:none}
 .mrow{display:flex;gap:10px;align-items:flex-start}
 form.lunar input[type=checkbox]{min-width:0;width:18px;height:18px;padding:0}
+
+.printonly{display:none}@media print{.printonly{display:block}#msgs,#ttable,#tdetail{display:none!important}.pocc{break-inside:avoid}.printonly table{break-inside:auto}.printonly tr{break-inside:avoid}}
+
+.ptoc{display:none}
+@media print{
+ @page{size:letter}
+ .wrap{max-width:none;padding:0}
+ header.top{min-height:8.6in;display:flex;flex-direction:column;justify-content:center;break-after:page;padding:0}
+ header.top h1{font-size:64px;line-height:1.05}
+ header.top .lede{font-size:20px}
+ .ptoc{display:block;margin-top:40px;border-top:1px solid var(--line);padding-top:18px}
+ .ptoc ol{margin:0;padding-left:22px;columns:2;font-size:15px;line-height:1.9}
+ .ptoc .muted{margin-top:26px;font-size:12px}
+ .card,.pocc{break-inside:auto}
+ .qa,.msg,.dec,.st,.ph .card,tr,.cal .y,.wcard,.glance,li{break-inside:avoid}
+ h2,h3,h4,.num{break-after:avoid}
+ .card[style*="overflow"]{overflow:visible!important}
+ table.money{font-size:11.5px;table-layout:fixed}
+ table.money td,table.money th{padding:7px 5px;word-wrap:break-word}
+ table.money .amt{white-space:normal}
+ .ic{width:24px;height:24px}
+ footer.wrap{font-size:11px}
+}
