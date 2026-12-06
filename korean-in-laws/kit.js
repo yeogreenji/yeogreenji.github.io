@@ -11,7 +11,7 @@ const saveStars=()=>{localStorage.setItem('stars',JSON.stringify([...STARS]));co
 const sayBtn=t=>`<button class="say" data-say="${esc(t)}" aria-label="Listen">${SPK}<span>Listen</span></button>`;
 const copyBtn=t=>`<button class="copy" data-copy="${esc(t)}">Copy</button>`;
 const starBtn=(t,en,part)=>`<button class="star ${STARS.has(t)?'on':''}" data-star="${esc(t)}" data-en="${esc(en||'')}" data-part="${esc(part||'')}" aria-label="Save">★</button>`;
-const acts=(t,en,part,copy)=>`<div class="acts">${sayBtn(t)}${copy?copyBtn(t):''}${starBtn(t,en,part)}</div>`;
+const acts=(t,en,part)=>`<div class="acts">${sayBtn(t)}${copyBtn(t)}${starBtn(t,en,part)}</div>`;
 let META={};
 document.addEventListener('click',e=>{
  const s=e.target.closest('[data-say]');if(s){say(s.dataset.say)}
@@ -278,7 +278,7 @@ function render(D){
  <h3>Lunar birthday finder</h3><p class="printonly">Use the online kit to convert any lunar birthday to its solar date for every year to 2036 and add reminders to your phone calendar.</p>
  <form class="lunar box" id="lf"><label>Name<input id="lname" value="어머님 생신"></label><label>Lunar month<select id="lm">${Array.from({length:12},(_,i)=>`<option>${i+1}</option>`).join('')}</select></label><label>Lunar day<select id="ld">${Array.from({length:30},(_,i)=>`<option>${i+1}</option>`).join('')}</select></label><label class="lp"><input type="checkbox" id="ll">Leap month (윤달)</label><button class="btn" type="submit">Find the dates</button></form><div class="res" id="lres"></div>
  <h3>Seollal and Chuseok, 2027–2036</h3><div class="cal">${D.hol.map(x=>`<div class="y"><b>${x[0]}</b><div><span>설날</span><strong>${fmt(x[1])}</strong></div><div><span>추석</span><strong>${fmt(x[2])}</strong></div><div class="mute"><span>어버이날</span><span>May 8</span></div></div>`).join('')}</div>
- <p class="mute" style="margin-top:10px">Each holiday is at least a three-day public holiday: the day before, the day, and the day after. Computed from the Korea Astronomy and Space Science Institute lunar calendar.</p>
+ <p class="mute" style="margin-top:10px">Each holiday is at least a three-day public holiday: the day before, the day, and the day after. If it overlaps a Sunday or another holiday, a substitute day is added (2027 설날: Feb 6–9). Computed from the Korea Astronomy and Space Science Institute lunar calendar.</p>
  <div class="noprint"><a class="btn ghost" id="holics" href="#">Add all holidays to my calendar (.ics)</a></div>
  <h3>The family year</h3><div class="year">${D.calendar.map(c=>`<div><small>${esc(c[0])}</small><b>${esc(c[1])}</b>${esc(c[2])}</div>`).join('')}</div></section>`;
  // 14 MISTAKES
