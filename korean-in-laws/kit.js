@@ -145,6 +145,6 @@ async function boot(){
  if(window.DEV_DATA){$('#lockbox').remove();$('#app').hidden=false;render(window.DEV_DATA);return}
  if(saved){try{await go(saved);return}catch(e){localStorage.removeItem('inlaws_code')}}
  $('#lf0').addEventListener('submit',async e=>{e.preventDefault();$('#err').textContent='';try{await go($('#code').value)}catch(x){$('#err').textContent='That code didn\'t work. Check your purchase email or receipt page.'}});
- const q=new URLSearchParams(location.search).get('code');if(q){$('#code').value=q}
+ const q=new URLSearchParams(location.search).get('code');if(q){$('#code').value=q;try{await go(q.trim());history.replaceState(null,'',location.pathname+location.hash)}catch(x){}}
 }
 boot();
