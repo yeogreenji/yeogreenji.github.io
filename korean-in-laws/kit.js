@@ -134,7 +134,7 @@ star:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.
 house:'<path d="M3 11l9-7 9 7"/><path d="M5.5 9.5V20h13V9.5M10 20v-5h4v5"/>',
 won:'<circle cx="12" cy="12" r="9"/><path d="M7.5 8.5l2 7 2.5-6 2.5 6 2-7M7 11.5h10"/>',
 gift:'<path d="M4 10h16v10H4zM3 7h18v3H3zM12 7v13"/><path d="M12 7c-1.5-3.5-5.5-3-4 0M12 7c1.5-3.5 5.5-3 4 0"/>'};
-const ic=n=>`<span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${IC[n]}</svg></span>`;
+const ic=n=>'';
 const REM={
 start:['Follow your partner\'s lead in front of the family.','Two hands, a small bow and a warm 네 go a long way.','Agree on money and visits with your partner before every holiday.'],
 titles:['Their parents are 아버님 and 어머님 from day one.','Senior siblings on their side: 형님 (or 아주버님 for his older brother).','When unsure, use the title your partner uses.'],
@@ -155,8 +155,8 @@ talk:['Food, health and your country are safe topics.','Answer marriage and baby
 function opener(p,art){const[id,no,t,ko,c,img,list]=p;
  const R=REM[id];
  return (R?'':'')+`<div class="opener t-${c}"><div class="pan"><div><div class="no">${no}</div><h2>${esc(t)}</h2><div class="kot">${esc(ko)}</div></div><ul>${list.map(l=>`<li>${esc(l)}</li>`).join('')}</ul></div>
- ${img?`<div class="ph" style="background-image:url(../img/${img})" role="img" aria-label="${esc(t)}"></div>`:`<div class="ph art">${art||''}</div>`}</div>${R?`<div class="rem t-${c}"><div class="rh">Remember</div><ol>${R.map(x=>`<li>${x}</li>`).join('')}</ol></div>`:''}`}
-const cards=(arr,c)=>`<div class="cn">${arr.map((x,i)=>`<div class="cnc bg-${x[2]||c}"><div class="bj">${bojagi(90,90,i+5)}</div><div class="n">${String(i+1).padStart(2,'0')} / ${String(arr.length).padStart(2,'0')}</div><div><b>${x[0]}</b></div><p>${x[1]}</p></div>`).join('')}</div><div class="cn-hint noprint">Swipe for more →</div>`;
+ ${img?`<div class="ph" style="background-image:url(../img/${img})" role="img" aria-label="${esc(t)}"></div>`:`<div class="ph art">${art||''}</div>`}</div>${R?`<div class="rem t-${c}"><div class="rh">In short</div><ol>${R.map(x=>`<li>${x}</li>`).join('')}</ol></div>`:''}`}
+const cards=(arr,c)=>`<ol class="rules">${arr.map((x,i)=>`<li><span class="rn">${i+1}</span><div><b>${x[0]}</b><p>${x[1]}</p></div></li>`).join('')}</ol>`;
 const line=(lab,ko,ro,en,part,extra='')=>{const m=en.match(/^(.*?)\s*\((.*)\)\s*$/);const mean=m?m[1]:en,note=m?m[2]:'';return `<div class="line"><div class="big-ko">${esc(ko)}</div><div class="ro">${esc(ro)}</div><div class="mean">${esc(mean)}</div>${(lab||note)?`<div class="when">${lab?`<b>${esc(lab)}</b>`:''}${note?`<span>${esc(note)}</span>`:''}</div>`:''}${extra}${acts(ko,en,part)}</div>`};
 
 function render(D){
@@ -198,7 +198,7 @@ function render(D){
  ${cards([['Bow first, then speak','A 30–45° bow, then 처음 뵙겠습니다.','blue'],['Bring a gift','Fruit, beef set or red ginseng. Two hands.','red'],['Eat, and praise it','Say 맛있어요 more than once.','gold'],['Offer to help twice','Then do the dishes.','jade']],'blue')}
  <div class="split"><div><h3>What to wear</h3><ul class="check">${D.visit.wear.map(w=>`<li><input type="checkbox">${esc(w)}</li>`).join('')}</ul></div><div><h3>Give with two hands</h3><div class="box tint-blue" style="text-align:center">${handsSVG()}<p style="margin:8px 0 0">Gifts, money, a glass, a business card: always two hands, or one hand supporting the other wrist.</p></div></div></div>
  <h3>From the door to goodbye</h3><div class="lines">${D.first.say.map(r=>line(r[0],r[1],r[2],r[3],'First visit')).join('')}</div>
- <h3>The 8 questions they will ask you</h3><div class="decs">${D.first.asked.map(r=>`<div class="dec"><div><span class="bub">${esc(r[0])}</span><div class="ro">${esc(r[1])}</div><div class="means">${esc(r[2])}</div></div><div><div class="mute" style="font-size:12px;font-weight:800;letter-spacing:.1em">YOU CAN SAY</div><span class="bub me">${esc(r[3])}</span>${acts(r[3].replace(/\(.*\)/,'').trim(),r[1],'First visit')}</div></div>`).join('')}</div>
+ <h3>The 8 questions they will ask you</h3><div class="decs">${D.first.asked.map(r=>`<div class="dec"><div><span class="bub">${esc(r[0])}</span><div class="ro">${esc(r[1])}</div><div class="means">${esc(r[2])}</div></div><div><div class="mute" style="font-size:12px;font-weight:800;letter-spacing:.1em">You can say</div><span class="bub me">${esc(r[3])}</span>${acts(r[3].replace(/\(.*\)/,'').trim(),r[1],'First visit')}</div></div>`).join('')}</div>
  <h3>Five things to avoid on day one</h3><div class="nope">${D.visit.avoid.map(a=>`<div><b>${esc(a[0])}</b>${esc(a[1])}</div>`).join('')}</div>
  </section>`;
  // 03 SANGGYEONRYE
@@ -240,7 +240,7 @@ function render(D){
  // 08 DECODE
  h+=`<section class="part" id="decode">${opener(P.decode,bubbleArt([['them','아무것도 사 오지 마.'],['me','네~ 그래도 조금만 사 갈게요 😊']]))}
  <p class="lead">Many Korean parents don't say things directly. Read the intent, not the words. When unsure, reply warmly and briefly.</p>
- <div class="decs">${D.decode.map(d=>`<div class="dec"><div><span class="bub">${esc(d[0])}</span><div class="ro">${esc(d[1])}</div><div class="means red">→ ${esc(d[2])}</div></div><div><div class="mute" style="font-size:12px;font-weight:800;letter-spacing:.1em">REPLY</div><span class="bub me">${esc(d[3])}</span>${d[3].startsWith('(')?'':acts(d[3],d[1],'Decoder',1)}</div></div>`).join('')}</div>
+ <div class="decs">${D.decode.map(d=>`<div class="dec"><div><span class="bub">${esc(d[0])}</span><div class="ro">${esc(d[1])}</div><div class="means red">→ ${esc(d[2])}</div></div><div><div class="mute" style="font-size:12px;font-weight:800;letter-spacing:.1em">Reply</div><span class="bub me">${esc(d[3])}</span>${d[3].startsWith('(')?'':acts(d[3],d[1],'Decoder',1)}</div></div>`).join('')}</div>
  </section>`;
  // 09 MONEY
  const G=D.gifts;
