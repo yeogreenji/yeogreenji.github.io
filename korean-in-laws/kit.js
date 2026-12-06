@@ -133,7 +133,7 @@ function render(D){
  <p class="lead">If you only read one page, read this one. Then use the menu to jump to whatever is coming up next: a first visit, a holiday, a message you need to send tonight.</p>
  <h3>The 10 rules</h3>${cards(D.start.rules.map((r,i)=>[r[0],r[1],['red','blue','gold','jade','ink'][i%5]]),'red')}
  <h3>Your first visit: a 7-day plan</h3><div class="hsteps">${D.start.prep.map(s=>`<div><b>${esc(s[0])}</b><span>${esc(s[1])}</span></div>`).join('')}</div>
- <h3>How to use this kit</h3><div class="g3"><div class="box tint-soft"><h4>Listen</h4>Every Korean line has a Listen button. Your phone reads it aloud in Korean.</div><div class="box tint-soft"><h4>Save ★</h4>Star the lines you need. Find them all under My list at the top.</div><div class="box tint-soft"><h4>Search</h4>Looking for a phrase? Search finds any line in the kit, in English or Korean.</div></div>
+ <h3 class="noprint">How to use this kit</h3><div class="g3 noprint"><div class="box tint-soft"><h4>Listen</h4>Every Korean line has a Listen button. Your phone reads it aloud in Korean.</div><div class="box tint-soft"><h4>Save ★</h4>Star the lines you need. Find them all under My list at the top.</div><div class="box tint-soft"><h4>Search</h4>Looking for a phrase? Search finds any line in the kit, in English or Korean.</div></div>
  </section>`;
  // 01 TITLES
  h+=`<section class="part" id="titles">${opener(P.titles)}
@@ -173,7 +173,7 @@ function render(D){
  </section>`;
  // 05 MESSAGES
  h+=`<section class="part" id="msgs">${opener(P.msgs,bubbleArt([['them','생신 축하드려요! 🎂'],['me','어머님, 오늘 맛있는 거 많이 드세요 😊'],['them','고맙다 ^^']]))}
- <p class="lead">${nMsg} messages for ${msgs.length} occasions. Pick the occasion, pick the tone, tap Copy. Replace ○○ with your name or your partner's.</p>
+ <p class="lead">${nMsg} messages for ${msgs.length} occasions. Pick the occasion and the tone. Replace ○○ with your name or your partner's.<span class="noprint"> Tap Copy to paste it into KakaoTalk.</span></p>
  <div class="noprint" id="msgview"><div class="chips" id="occ">${msgs.map((o,i)=>`<button class="chip ${i?'':'on'}" data-i="${i}">${esc(o[0])}</button>`).join('')}</div><div id="msgs1"></div></div>
  <div class="printonly">${msgs.map(o=>`<h3>${esc(o[0])}</h3><p class="occh">${esc(o[1])}</p>${o[2].map(m=>msgCard(m,o[0])).join('')}`).join('')}</div>
  </section>`;
