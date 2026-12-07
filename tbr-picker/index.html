@@ -42,6 +42,7 @@ ol.ch{padding-left:1.4em}ol.ch li{margin:10px 0}ol.ch label{display:inline;font-
 <button id="go">Pick my next book</button><button class="ghost" id="read">Read it</button><button class="ghost" id="again">Pick again</button>
 <p class="muted"><span id="left">0</span> books in the jar · <span id="done">0</span> read from it</p>
 <ul class="read" id="readlist"></ul>
+<p class="muted" id="nudge" hidden>Started it? Log the pages, rating and genre in the <a href="https://jihyunan.gumroad.com/l/reading-tracker-2027?utm_source=site&amp;utm_medium=tbr-picker&amp;utm_content=after-read">Reading Tracker 2027 ($12)</a>, or the <a href="/reading-tracker/?utm_source=tbr-picker-after-read">free version</a>.</p>
 <p class="muted"><a href="#" id="clear">Clear everything</a></p>
 </div>
 <div class="card">
@@ -72,7 +73,7 @@ function paint(){$('left').textContent=pool().length;$('done').textContent=st.re
 function pick(){const p=pool().filter(b=>b!==st.cur);const all=p.length?p:pool();if(!all.length){$('pick').textContent='Add some books first';return}let n=0;const t=setInterval(()=>{$('pick').textContent=all[Math.floor(Math.random()*all.length)];if(++n>12){clearInterval(t);st.cur=$('pick').textContent;save()}},70)}
 ta.addEventListener('input',()=>{st.list=ta.value;save();paint()});
 $('go').onclick=pick;$('again').onclick=pick;
-$('read').onclick=()=>{if(st.cur&&!st.read.includes(st.cur)){st.read.push(st.cur);st.cur='';$('pick').textContent='Enjoy it. Pick the next one when you finish.';save();paint()}};
+$('read').onclick=()=>{if(st.cur&&!st.read.includes(st.cur)){st.read.push(st.cur);st.cur='';$('pick').textContent='Enjoy it. Pick the next one when you finish.';save();paint();$('nudge').hidden=false}};
 $('clear').onclick=e=>{e.preventDefault();st={list:'',read:[],cur:''};ta.value='';$('pick').textContent='Press Pick my next book';save();paint()};
 paint();
 </script>
