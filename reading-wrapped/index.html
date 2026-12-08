@@ -56,6 +56,7 @@ canvas{width:100%;max-width:540px;height:auto;display:block;margin:12px auto;bor
 <button id="dl">Download image</button><button class="ghost" id="dlsq">Square version (Instagram)</button>
 <p class="muted">Want more stats from the same export? Try <a href="/shelf-stats/?utm_source=reading-wrapped">Shelf Stats</a></p>
 <p class="muted" id="undated"></p>
+<p class="muted" id="nudge" hidden>Card saved. Want this all year, not just in December? The <a href="https://jihyunan.gumroad.com/l/reading-tracker-2027?utm_source=site&amp;utm_medium=reading-wrapped&amp;utm_content=after-download">Reading Tracker 2027 ($12)</a> builds genre, rating and pages charts as you log each book.</p>
 </div>
 
 <div class="card">
@@ -149,7 +150,7 @@ function render(cv,W,H){
 }
 function draw(){const s=render($('cv'),1080,1350);const y=$('year').value;const u=undated.length;$('undated').textContent=u?`${u} book${u>1?'s are':' is'} marked read with no finish date, so ${u>1?'they are':'it is'} not counted.`:'';
  try{window.gtag&&gtag('event','wrapped_made',{books:s.n})}catch(e){}}
-function save(W,H,name){const cv=document.createElement('canvas');render(cv,W,H);cv.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)},'image/png')}
+function save(W,H,name){const cv=document.createElement('canvas');render(cv,W,H);cv.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;a.click();const g=document.getElementById('nudge');if(g)g.hidden=false;setTimeout(()=>URL.revokeObjectURL(a.href),2000)},'image/png')}
 $('year').onchange=draw;
 $('dl').onclick=()=>save(1080,1350,`reading-wrapped-${$('year').value}.png`);
 $('dlsq').onclick=()=>save(1080,1080,`reading-wrapped-${$('year').value}-square.png`);
