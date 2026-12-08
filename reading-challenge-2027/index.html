@@ -36,6 +36,7 @@ ol.ch{padding-left:1.4em}ol.ch li{margin:10px 0}ol.ch label{display:inline;font-
 <h1>2027 Reading Challenge: 24 Prompts</h1>
 <p>Two books a month, each one a little outside your usual shelf. Tick a prompt when you finish a book for it and write the title next to it. Your list stays in this browser; nothing is sent anywhere.</p>
 <p class="noprint"><b><span id="count">0</span> / 24 done.</b> <a href="#" id="print">Print this list</a> · <a href="#" id="reset">Clear</a></p>
+<p class="noprint muted" id="nudge" hidden>Nice start. Log each book with pages, rating and genre in the <a href="https://jihyunan.gumroad.com/l/reading-tracker-2027?utm_source=site&amp;utm_medium=reading-challenge&amp;utm_content=after-tick">Reading Tracker 2027 ($12)</a>, which has this challenge built in.</p>
 <div class="card">
 <ol class="ch" id="list">
 <li><label><input type="checkbox" data-i="0"> <span>A book published this year</span></label><input class="book" data-b="0" placeholder="Book title" aria-label="Book for prompt 1"></li>
@@ -92,7 +93,7 @@ ol.ch{padding-left:1.4em}ol.ch li{margin:10px 0}ol.ch label{display:inline;font-
 <script>
 const K='rc2027';let st={};try{st=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}
 const save=()=>{try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}};
-function paint(){let n=0;document.querySelectorAll('[data-i]').forEach(c=>{const on=!!(st['c'+c.dataset.i]);c.checked=on;c.closest('li').classList.toggle('done',on);if(on)n++});document.getElementById('count').textContent=n}
+function paint(){let n=0;document.querySelectorAll('[data-i]').forEach(c=>{const on=!!(st['c'+c.dataset.i]);c.checked=on;c.closest('li').classList.toggle('done',on);if(on)n++});document.getElementById('count').textContent=n;const g=document.getElementById('nudge');if(g)g.hidden=n<1}
 document.querySelectorAll('[data-b]').forEach(b=>{b.value=st['b'+b.dataset.b]||'';b.addEventListener('input',()=>{st['b'+b.dataset.b]=b.value;save()})});
 document.getElementById('list').addEventListener('change',e=>{if(e.target.dataset.i!==undefined){st['c'+e.target.dataset.i]=e.target.checked;save();paint()}});
 document.getElementById('print').onclick=e=>{e.preventDefault();print()};
