@@ -36,7 +36,8 @@ figure{margin:16px 0}figcaption{font-size:.88rem;color:var(--muted)}img{max-widt
 <p>The best habit tracker is a short one. Tap the habits you want below (three to five is plenty), copy your list, and paste it into a tracker. Every idea here is small enough to answer with a yes or no each day.</p>
 <div class="card noprint"><b>Your picks:</b> <span id="count">0</span>
 <div id="picked" class="muted">Tap a habit to add it.</div>
-<p style="margin:8px 0 0"><a href="#" id="copy">Copy my list</a> · <a href="#" id="clear">Clear</a></p></div>
+<p style="margin:8px 0 0"><a href="#" id="copy">Copy my list</a> · <a href="#" id="clear">Clear</a></p>
+<p class="muted" id="nudge" style="margin:8px 0 0" hidden>Got your picks? Paste them into the <a href="/habit-tracker/?utm_source=habit-ideas-picks">free Google Sheets tracker</a>, or track up to 30 habits with streaks and a year dashboard in the <a href="https://jihyunan.gumroad.com/l/habit-tracker-2027?utm_source=site&amp;utm_medium=habit-ideas&amp;utm_content=after-pick">Habit Tracker 2027 ($9)</a>.</p></div>
 <h3>Health</h3>
 <ul class="cat"><li><button aria-pressed="false">Drink 8 glasses of water</button></li><li><button aria-pressed="false">Walk 8,000 steps</button></li><li><button aria-pressed="false">Stretch for 10 minutes</button></li><li><button aria-pressed="false">No snacks after 9 pm</button></li><li><button aria-pressed="false">Eat a vegetable with lunch</button></li><li><button aria-pressed="false">Take vitamins</button></li><li><button aria-pressed="false">Floss</button></li><li><button aria-pressed="false">In bed by 11 pm</button></li></ul>
 <h3>Fitness</h3>
@@ -78,7 +79,7 @@ figure{margin:16px 0}figcaption{font-size:.88rem;color:var(--muted)}img{max-widt
 </main>
 <script>
 const bs=[...document.querySelectorAll('.cat button')];
-function upd(){const p=bs.filter(b=>b.getAttribute('aria-pressed')==='true').map(b=>b.textContent);document.getElementById('count').textContent=p.length;document.getElementById('picked').textContent=p.length?p.join(' · '):'Tap a habit to add it.'}
+function upd(){const p=bs.filter(b=>b.getAttribute('aria-pressed')==='true').map(b=>b.textContent);document.getElementById('count').textContent=p.length;document.getElementById('picked').textContent=p.length?p.join(' · '):'Tap a habit to add it.';document.getElementById('nudge').hidden=p.length<3}
 bs.forEach(b=>b.addEventListener('click',()=>{b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'?'false':'true');upd()}));
 document.getElementById('copy').onclick=async e=>{e.preventDefault();const t=bs.filter(b=>b.getAttribute('aria-pressed')==='true').map(b=>b.textContent).join('\n');try{await navigator.clipboard.writeText(t);e.target.textContent='Copied'}catch(_){e.target.textContent='Select and copy the list above'}};
 document.getElementById('clear').onclick=e=>{e.preventDefault();bs.forEach(b=>b.setAttribute('aria-pressed','false'));upd()};
