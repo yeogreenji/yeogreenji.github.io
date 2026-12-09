@@ -1,0 +1,103 @@
+# Free browser tools — yeogreenji.github.io
+
+Small, free, no-sign-up tools, served as static pages from GitHub Pages. Each tool is a plain HTML
+page with its own script: nothing is uploaded anywhere and every calculation runs in the browser.
+
+**Live: <https://yeogreenji.github.io/>**
+
+## What is here
+
+### Korean for visitors and fans (English)
+
+| Tool | Path |
+|---|---|
+| Korean age calculator — international, year and traditional age, and which one Korea uses since 2023 | `/korean-age-calculator/` |
+| Korean name to English — official romanization plus the common spelling | `/korean-name-romanization/` |
+| Korean couple 100-day calculator — 100th, 200th and 1000th day dates | `/korean-couple-anniversary/` |
+| Hangul chart — every consonant and vowel with pronunciation (also Spanish and Japanese) | `/hangul-chart/` |
+| Korean numbers converter — Sino-Korean and native Korean, and when each is used | `/korean-numbers/` |
+| Korean zodiac (띠) by birth year — animal, element and 60-year cycle name | `/korean-zodiac/` |
+| Korean keyboard converter — `dkssud` → 안녕, and Hangul back to keys | `/korean-keyboard-converter/` |
+| Oppa, hyung, unnie or noona — what to call someone, by gender, age and setting | `/korean-honorifics/` |
+| Korean in-laws — the 호칭 and titles a marriage puts on a family | `/korean-in-laws/` |
+
+### Korean localization QA
+
+- **Hangul Lint** — `/hangul-lint/` — checks Korean UI strings for particle (조사) errors, broken
+  placeholders, spacing and length. The explainer on particles and placeholders is at
+  `/hangul-lint/korean-particles-placeholders.html`.
+
+### Korean exam practice
+
+- **TOPIK II writing checker (Q53·Q54)** — `/topik-writing/` — 원고지 cell counts, formal written
+  style and paragraph structure.
+
+### Korea regulations in English
+
+- **Korea cosmetics regulation** — `/korea-cosmetics-regulation/` — plain-English notes on MFDS
+  rules for cosmetics sold in Korea, with official sources.
+
+### Developer utilities
+
+| Tool | What it does | Path |
+|---|---|---|
+| CronBeat | Cron job monitoring: add one `curl` and get a Slack or Discord alert when the job stops running. 20 checks free, no sign-up | `/cronbeat/` |
+| Cron expression explainer | Crontab in plain English, with the next run times | `/cron/` |
+| OGCard | Open Graph share image API (1200×630) from a URL, no API key | `/ogcard/` |
+| Open Graph checker | Link-card previews for Facebook, X, LinkedIn and Slack, and what to fix | `/ogcard/checker/` |
+| AgentLint | Lints `CLAUDE.md`, `settings.json` and `.mcp.json` for leaked keys, broken hooks and risky permissions | `/agent-lint/` |
+
+How to monitor cron jobs: `/cronbeat/how-to-monitor-cron-jobs/`.
+
+### Semiconductor calculators
+
+- **Die per wafer and yield** — `/die-per-wafer-calculator/` — exact die count with a wafer map,
+  five yield models and cost per good die.
+- **Defect density (D₀) from yield** — `/defect-density-calculator/` — back from die yield to D₀ and
+  a yield prediction for another die size.
+- **Thermal oxidation (Deal-Grove)** — `/thermal-oxidation-calculator/` — SiO₂ thickness from time,
+  or time for a target thickness; dry or wet, (100) or (111).
+
+### Spreadsheets, templates and small generators
+
+| Tool | Path |
+|---|---|
+| Free invoice generator — line items, tax, discount, any currency, PDF download | `/invoice/` |
+| Resume keyword checker — match a resume to a job description | `/resume-match/` |
+| Free Notion widgets — clock, countdown, progress bar, quote | `/widgets/` |
+| Reading tracker, Reading Wrapped 2026, Shelf Stats, TBR picker, 2027 reading challenge | `/reading-tracker/` · `/reading-wrapped/` · `/shelf-stats/` · `/tbr-picker/` · `/reading-challenge-2027/` |
+| Habit tracker, printable habit tracker, 50 habit tracker ideas | `/habit-tracker/` · `/printable-habit-tracker/` · `/habit-tracker-ideas/` |
+| Sketch Shorts — a short script into a hand-drawn vertical video | `/sketch-shorts/` |
+| PinBatch — Pinterest pins in bulk | `/pinbatch/` |
+| 미수금 관리 엑셀 양식 — balance, days overdue, 30/60-day flags | `/excel-receivables-template/` |
+| 재고·발주·견적서 엑셀 양식 | `/excel-inventory-quote-template/` |
+| 스마트스토어·쿠팡 상품명 금지어 검사기 | `/smartstore-product-name-checker/` |
+| 생활 계산기 연구소 — 글자 수 세기, 만 나이 계산기 등 | `/autonomous-luca/` |
+
+### Debt payoff and money calculators (English)
+
+`/debt-payoff-calculator/` holds seventeen: snowball vs avalanche, credit card payoff, loan payoff,
+minimum payments, balance transfer, card interest and APR, mortgage, student loan, car loan, DTI,
+the 50/30/20 budget, a monthly budget spreadsheet, emergency fund and savings goal.
+
+## How it is built
+
+- Hand-written HTML, CSS and JavaScript, one directory per page: no framework and no client-side
+  build, statically published on GitHub Pages.
+- GitHub Actions do the housekeeping: `indexnow-pages` announces changed pages to IndexNow on every
+  push, `shop-sync` regenerates the shop page (with `scripts/build_shop.py`), `cronbeat-sweep` runs
+  CronBeat's scheduled checks, and `cronbeat-e2e` holds its end-to-end tests.
+- Inputs never leave the browser. Some pages carry Google AdSense; privacy policy at
+  <https://yeogreenji.github.io/privacy.html>.
+
+## Shop
+
+Paid spreadsheets, planners and workbooks (with free versions linked from the tools above) are at
+<https://yeogreenji.github.io/shop/>.
+
+## Elsewhere
+
+- English creator-rate calculators, ten of them, free and no sign-up:
+  <https://creator-calc-hub.vercel.app>
+
+Feedback and corrections: open an issue here.
