@@ -1,7 +1,25 @@
 [
  {
-  "slug": "korea-market-desk",
+  "slug": "korea-import-pack",
   "order": 0,
+  "name": "Korea Import & Compliance Pack 2027",
+  "url": "https://jihyunan.gumroad.com/l/korea-import-pack",
+  "summary": "39-page PDF + 7 workbook files: the documents, HS codes and label checks that clear Korean cosmetics, food and consumer goods in 20 markets.",
+  "description_html": "<p>Twenty markets. Nine documents. One file that clears customs.</p><p>Most first imports of Korean cosmetics or food do not fail because the product is bad. They fail on a document nobody asked for, a label field nobody checked, or a tariff line that was guessed. This pack is the file that prevents those failures.</p><p>WHAT YOU GET</p><p>- 39-page PDF (A4): the 90-minute triage, product classification, the nine-document supplier pack, HS codes and origin, the label pre-check, five market dossiers, a change radar to 2028, a 30/60/90 plan with purchase-order clauses, and forty red flags with the document that settles each one.</p><p>- 7 workbook files: document request matrix (12 documents x 20 markets), import readiness checklist, landed cost worksheet at 500 / 2,000 / 10,000 units, label pre-check sheet, red-flag triage, five supplier email templates, and the full source register.</p><p>MARKETS COVERED</p><p>United States, Canada, EU, UK, Saudi Arabia, UAE, Japan, China, Taiwan, Singapore, Malaysia, Philippines, Thailand, Indonesia, Vietnam, Mexico, Brazil, Colombia, Chile, Peru.</p><p>WHAT MAKES IT DIFFERENT</p><p>- Every source is real: 58 official pages (FDA, EUR-Lex, SFDA, MFDS, CBP, GACC, ANVISA, Health Canada and more), each listed with the HTTP status recorded on 12 December 2026.</p><p>- No invented fees and no invented lead times. Where a regulator publishes nothing reliable, the pack says so and tells you who to ask.</p><p>- Written from the Korean side of the transaction: the English certificates your supplier can actually obtain (Free Sale, Health, Manufacture, Analysis), what each one proves, and what it does not.</p><p>WHO IT IS FOR</p><p>First-time importers of Korean cosmetics or food; distributors adding a K-beauty or K-food line; buying offices approving a supplier file before a purchase order; Korean exporters answering a foreign buyer's document request.</p><p>FORMAT</p><p>Instant download. One PDF (39 pages, A4) and seven workbook files (5 CSV trackers, 1 plain-text template pack, 1 CSV source register). No account, no app, no subscription.</p><p>Not legal advice. It does not replace a licensed importer, a customs broker or a regulatory consultant in the destination market - it tells you what to verify, in what order, and with which document.</p>",
+  "price_cents": 2900,
+  "price_formatted": "$29",
+  "currency": "USD",
+  "pay_what_you_want": false,
+  "suggested_price_cents": null,
+  "recurring": false,
+  "recurrences": [],
+  "image": "https://public-files.gumroad.com/e4w74fh60o5k3yvjqubgkgghqbdf",
+  "thumbnail": "https://public-files.gumroad.com/rofskknmlxm8zrcdaea666zg8i35",
+  "updated_at": "2026-12-12T05:46:46Z"
+ },
+ {
+  "slug": "korea-market-desk",
+  "order": 1,
   "name": "Korea Market Desk",
   "url": "https://jihyunan.gumroad.com/l/korea-market-desk",
   "summary": "The Korea brief global teams read at 7:00 every morning — English summaries of Korean media, policy and consumer news, with tone calls and source links.",
@@ -21,7 +39,7 @@
  },
  {
   "slug": "korean-in-laws-kit",
-  "order": 1,
+  "order": 2,
   "name": "Korean In-Laws Kit: What to Call, Say & Text Your Korean Partner's Family",
   "url": "https://jihyunan.gumroad.com/l/korean-in-laws-kit",
   "summary": "",
@@ -39,7 +57,7 @@
  },
  {
   "slug": "free-media-kit-templates",
-  "order": 2,
+  "order": 3,
   "name": "Free Media Kit & Rate Card Templates for Creators",
   "url": "https://jihyunan.gumroad.com/l/free-media-kit-templates",
   "summary": "Two designed templates you fill in and print to PDF in ten minutes, plus five starter prompts. No email wall.",
@@ -57,7 +75,7 @@
  },
  {
   "slug": "notion-life-os-bundle",
-  "order": 3,
+  "order": 4,
   "name": "Notion Life OS Bundle: Job Search, Travel, Fitness & Freelance (4 Templates)",
   "url": "https://jihyunan.gumroad.com/l/notion-life-os-bundle",
   "summary": "Job Search, Travel, Fitness and Freelance Client OS: 4 complete Notion systems for $24 instead of $40.",
@@ -75,7 +93,7 @@
  },
  {
   "slug": "free-no-spend-january-2027",
-  "order": 4,
+  "order": 5,
   "name": "Free No Spend January 2027 + 100 Envelope & 52 Week Savings Challenge Printables",
   "url": "https://jihyunan.gumroad.com/l/free-no-spend-january-2027",
   "summary": "",
@@ -93,7 +111,7 @@
  },
  {
   "slug": "free-notion-workout-planner",
-  "order": 5,
+  "order": 6,
   "name": "Free Notion Workout Log & Weekly Meal Planner",
   "url": "https://jihyunan.gumroad.com/l/free-notion-workout-planner",
   "summary": "A free Notion workout log and meal planner for the gym.",
@@ -105,13 +123,13 @@
   "suggested_price_cents": null,
   "recurring": false,
   "recurrences": [],
-  "image": "https://public-files.gumroad.com/3h2tuimww8c4nn11uo70l3i1rjr9",
-  "thumbnail": null,
-  "updated_at": "2026-12-04T07:31:01Z"
+  "image": "https://public-files.gumroad.com/tbgv6ewkwa8hwryr74y2rijwdgnq",
+  "thumbnail": "https://public-files.gumroad.com/5k4jwwr4f17a0rxm5q6pujny5639",
+  "updated_at": "2026-12-12T04:47:32Z"
  },
  {
   "slug": "new-year-reset-bundle-2027",
-  "order": 6,
+  "order": 7,
   "name": "2027 New Year Reset Bundle: Planner, Budget & Debt Payoff, Habit + Book Tracker Spreadsheets",
   "url": "https://jihyunan.gumroad.com/l/new-year-reset-bundle-2027",
   "summary": "",
@@ -129,7 +147,7 @@
  },
  {
   "slug": "free-notion-trip-planner",
-  "order": 7,
+  "order": 8,
   "name": "Free Notion Trip Planner (Itinerary, Packing List & Countdown)",
   "url": "https://jihyunan.gumroad.com/l/free-notion-trip-planner",
   "summary": "A free one-page Notion trip planner: itinerary, packing list and countdown.",
@@ -141,13 +159,13 @@
   "suggested_price_cents": null,
   "recurring": false,
   "recurrences": [],
-  "image": "https://public-files.gumroad.com/du6a6t6yb3lrulw9smrqoq23soig",
-  "thumbnail": null,
-  "updated_at": "2026-12-04T07:30:36Z"
+  "image": "https://public-files.gumroad.com/f58owlcvf0rzu4nzrhw7gxxvj6is",
+  "thumbnail": "https://public-files.gumroad.com/yedeaaobtu37jsfprdnjhv38o3jb",
+  "updated_at": "2026-12-12T04:46:56Z"
  },
  {
   "slug": "free-notion-job-tracker",
-  "order": 8,
+  "order": 9,
   "name": "Free Notion Job Application Tracker (Board, Follow-up Dates & Pipeline)",
   "url": "https://jihyunan.gumroad.com/l/free-notion-job-tracker",
   "summary": "A free Notion board for every job you apply to, with follow-up dates.",
@@ -159,13 +177,13 @@
   "suggested_price_cents": null,
   "recurring": false,
   "recurrences": [],
-  "image": "https://public-files.gumroad.com/6rpz9h6z0w5wjzymexaew3p6hdcm",
-  "thumbnail": null,
-  "updated_at": "2026-12-04T07:29:33Z"
+  "image": "https://public-files.gumroad.com/nexfv5rz8e2irhxlis1n3ri24cmu",
+  "thumbnail": "https://public-files.gumroad.com/j5v52tlbbgdu4984xqq1lgwf9b50",
+  "updated_at": "2026-12-12T04:46:21Z"
  },
  {
   "slug": "ogcard-pro",
-  "order": 9,
+  "order": 10,
   "name": "OGCard Pro — Open Graph Image API (no watermark)",
   "url": "https://jihyunan.gumroad.com/l/ogcard-pro",
   "summary": "",
@@ -185,7 +203,7 @@
  },
  {
   "slug": "cronbeat-pro",
-  "order": 10,
+  "order": 11,
   "name": "CronBeat Pro — Cron Job Monitoring (100 checks)",
   "url": "https://jihyunan.gumroad.com/l/cronbeat-pro",
   "summary": "",
@@ -205,7 +223,7 @@
  },
  {
   "slug": "invoice-pro",
-  "order": 11,
+  "order": 12,
   "name": "Invoice Generator Pro: Logo, Saved Clients, No Credit Line",
   "url": "https://jihyunan.gumroad.com/l/invoice-pro",
   "summary": "Add your logo, save clients and remove the credit line from your PDF invoices. Works with the free invoice generator.",
@@ -226,7 +244,7 @@
  },
  {
   "slug": "resume-match-pro",
-  "order": 12,
+  "order": 13,
   "name": "Resume Keyword Checker Pro (Unlimited ATS Match)",
   "url": "https://jihyunan.gumroad.com/l/resume-match-pro",
   "summary": "Unlimited resume vs job description checks, plus where each missing keyword fits best.",
@@ -246,7 +264,7 @@
  },
  {
   "slug": "notion-widgets-pro",
-  "order": 13,
+  "order": 14,
   "name": "Notion Widgets Pro: Weather, Pomodoro, Habit Heatmap & Client Tracker",
   "url": "https://jihyunan.gumroad.com/l/notion-widgets-pro",
   "summary": "Unlock Weather, Pomodoro, Habit heatmap and Client project tracker widgets for Notion, and remove the credit link. Works with the free widget builder.",
@@ -267,11 +285,11 @@
  },
  {
   "slug": "fitness-meal-planner-os",
-  "order": 14,
+  "order": 15,
   "name": "Fitness Tracker OS — Notion Workout Log, Personal Bests, Macros & Body Log",
   "url": "https://jihyunan.gumroad.com/l/fitness-meal-planner-os",
   "summary": "Log workouts and sets, see your personal bests, track calories and protein per meal, and check in on your body weekly. One Notion page.",
-  "description_html": "<p>Your workouts live in one app, your calories in another, and your progress nowhere. Fitness Tracker OS puts training and nutrition tracking on one Notion page.</p><h3>What's inside</h3><ul>\n<li>\n<strong>Workouts</strong> with type, focus, minutes, energy and a \"This week\" view plus calendar</li>\n<li>\n<strong>Set log</strong>: weight × reps per set, with <strong>volume</strong> and <strong>set count</strong> per workout added up for you</li>\n<li>\n<strong>Exercises</strong> library with <strong>best weight</strong> and times logged per lift (your personal bests)</li>\n<li>Next session coach: each exercise reads your last set and says \"Add 2.5: 62.5 × 8\" or the reps to beat, so you never guess what to load</li>\n<li>Estimated 1RM on every set and a best per exercise, so a heavy 5 and a lighter 10 compare fairly</li>\n<li>\n<strong>Nutrition plan</strong>: pick a food and servings, and <strong>calories and protein</strong> fill in automatically</li>\n<li>\n<strong>Foods</strong> library with macros, tags and a <strong>protein per 100 kcal</strong> score</li>\n<li>\n<strong>Grocery list</strong> board by aisle, with bought and weekly staple ticks</li>\n<li>\n<strong>Body log</strong> for weight, waist and sleep check-ins</li>\n<li>Sample week and a 2-minute Start here guide</li>\n</ul><p><strong>Bonus: 3 Ready-to-Run Programs.</strong> A beginner full-body plan, a 4-day upper/lower split and a simple 5x5 strength plan, with the progression rule that tells you when to add weight and a protein target guide. Plus free updates for life: ask for a feature, and every buyer gets it.</p><p><strong>Works on</strong> Notion Free plan, desktop and mobile. kg or lb. No integrations.</p><p><strong>How you get it:</strong> after purchase you get a link. Click \"Duplicate\" and it's yours.</p><p><strong>Try first:</strong> the free <a href=\"https://uttermost-credit-331.notion.site/Workout-Meal-Planner-ab0d44b17dda43b9add78b89e6e34331\" target=\"_blank\" rel=\"noopener noreferrer nofollow\">Workout &amp; Meal Planner</a></p><p>Made with care, with AI assistance in drafting. Not medical or nutrition advice. Questions: reply to your receipt email.</p>",
+  "description_html": "<p>Your workouts live in one app, your calories in another, and your progress nowhere. Fitness Tracker OS puts training and nutrition tracking on one Notion page.</p><h3>What's inside</h3><ul>\n<li>\n<strong>Workouts</strong> with type, focus, minutes, energy and a \"This week\" view plus calendar</li>\n<li>\n<strong>Set log</strong>: weight × reps per set, with <strong>volume</strong> and <strong>set count</strong> per workout added up for you</li>\n<li>\n<strong>Exercises</strong> library with <strong>best weight</strong> and times logged per lift (your personal bests)</li>\n<li>Next session coach: each exercise reads your last set and says \"Add 2.5: 62.5 × 8\" or the reps to beat, so you never guess what to load</li>\n<li>Estimated 1RM on every set and a best per exercise, so a heavy 5 and a lighter 10 compare fairly</li>\n<li>\n<strong>Nutrition plan</strong>: pick a food and servings, and <strong>calories and protein</strong> fill in automatically</li>\n<li>\n<strong>Foods</strong> library with macros, tags and a <strong>protein per 100 kcal</strong> score</li>\n<li>\n<strong>Grocery list</strong> board by aisle, with bought and weekly staple ticks</li>\n<li>\n<strong>Body log</strong> for weight, waist and sleep check-ins</li>\n<li>Sample week and a 2-minute Start here guide</li>\n</ul><p><strong>Bonus: 3 Ready-to-Run Programs.</strong> A beginner full-body plan, a 4-day upper/lower split and a simple 5x5 strength plan, with the progression rule that tells you when to add weight and a protein target guide. Plus free updates for life: ask for a feature, and every buyer gets it.</p><p><strong>Works on</strong> Notion Free plan, desktop and mobile. kg or lb. No integrations.</p><p><strong>How you get it:</strong> after purchase you get a link. Click \"Duplicate\" and it's yours.</p><p><strong>Try first:</strong> the free <a href=\"https://uttermost-credit-331.notion.site/Workout-Meal-Planner-ab0d44b17dda43b9add78b89e6e34331\" target=\"_blank\" rel=\"noopener noreferrer nofollow\">Workout &amp; Meal Planner</a></p><h3>Questions</h3><p><strong>Do I need a paid Notion plan?</strong> No. Everything works on the free plan.</p><p><strong>Can I change it?</strong> Yes. It is your copy: rename fields, add exercises and foods, delete what you don't use.</p><p><strong>Does it sync with my watch or a calorie app?</strong> No. You type entries in yourself, which keeps everything in one place with no extra accounts.</p><p><strong>What if it isn't right for me?</strong> Reply to your receipt email within 30 days and you get a full refund.</p><p>Made with care, with AI assistance in drafting. Not medical or nutrition advice. Questions: reply to your receipt email.</p>",
   "price_cents": 900,
   "price_formatted": "$9",
   "currency": "USD",
@@ -281,15 +299,15 @@
   "recurrences": [],
   "image": "https://public-files.gumroad.com/wgq2icgulqtlpwlbe82iohf9nan1",
   "thumbnail": "https://public-files.gumroad.com/ku2fgv1tdlxotii9fp0t6gb46y91",
-  "updated_at": "2026-12-04T08:30:11Z"
+  "updated_at": "2026-12-12T04:19:53Z"
  },
  {
   "slug": "travel-planner-os",
-  "order": 15,
+  "order": 16,
   "name": "Travel Planner OS — Notion Trip Planner with Itinerary, Budget, Bookings & Packing List",
   "url": "https://jihyunan.gumroad.com/l/travel-planner-os",
   "summary": "Plan every trip in one Notion page: day-by-day itinerary, bookings, budget with per-person split, and a packing list with progress.",
-  "description_html": "<p>Your trip is scattered across emails, screenshots and a notes app. Travel Planner OS puts it on one Notion page.</p><h3>What's inside</h3><ul>\n<li>\n<strong>Trips board</strong> by stage (Dreaming → Planning → Booked → Traveling → Done) with a countdown on every trip</li>\n<li>\n<strong>Itinerary</strong> with day, time, type and booked status, plus a <strong>calendar view</strong> of the whole trip</li>\n<li>\n<strong>Bookings</strong>: flights, hotels, trains, tours and insurance with confirmation numbers, nights, cost and an <strong>unpaid alert</strong>\n</li>\n<li>\n<strong>Budget</strong> that subtracts bookings and trip expenses automatically, in your currency, with a <strong>per-person split</strong>\n</li>\n<li>\n<strong>Expenses</strong> log by category and who paid</li>\n<li>Split costs with friends: pick who paid and who it was for, and each person's line says what they owe or get back</li>\n<li>Passport check: flags anyone whose passport has under 6 months left after the trip, the rule many countries use at the border</li>\n<li>Per day left: what you can still spend each day of the trip, updated as you log costs</li>\n<li>\n<strong>Packing list</strong> with a <strong>% packed</strong> progress per trip</li>\n<li>\n<strong>Places to go</strong>: restaurants, sights and cafes with must-do and visited ticks</li>\n<li>Home page: what's coming up, bookings not paid yet, still to pack, money left</li>\n<li>Sample trip and a 2-minute Start here guide</li>\n</ul><p><strong>Bonus: Ready-to-Pack Kit.</strong> Four packing lists you can copy in seconds (weekend city break, beach week, business trip, traveling with kids) and a 7-days-before-you-leave checklist. Plus free updates for life: ask for a feature, and every buyer gets it.</p><p><strong>Works on</strong> Notion Free plan, desktop and mobile. No integrations.</p><p><strong>How you get it:</strong> after purchase you get a link. Click \"Duplicate\" and it's yours.</p><p><strong>Try first:</strong> the free <a href=\"https://uttermost-credit-331.notion.site/Simple-Trip-Planner-cce9bcaf2d254e31a4e4b75ad20bbdce\" target=\"_blank\" rel=\"noopener noreferrer nofollow\">Simple Trip Planner</a></p><p>Made with care, with AI assistance in drafting. Questions: reply to your receipt email.</p>",
+  "description_html": "<p>Your trip is scattered across emails, screenshots and a notes app. Travel Planner OS puts it on one Notion page.</p><h3>What's inside</h3><ul>\n<li>\n<strong>Trips board</strong> by stage (Dreaming → Planning → Booked → Traveling → Done) with a countdown on every trip</li>\n<li>\n<strong>Itinerary</strong> with day, time, type and booked status, plus a <strong>calendar view</strong> of the whole trip</li>\n<li>\n<strong>Bookings</strong>: flights, hotels, trains, tours and insurance with confirmation numbers, nights, cost and an <strong>unpaid alert</strong>\n</li>\n<li>\n<strong>Budget</strong> that subtracts bookings and trip expenses automatically, in your currency, with a <strong>per-person split</strong>\n</li>\n<li>\n<strong>Expenses</strong> log by category and who paid</li>\n<li>Split costs with friends: pick who paid and who it was for, and each person's line says what they owe or get back</li>\n<li>Passport check: flags anyone whose passport has under 6 months left after the trip, the rule many countries use at the border</li>\n<li>Per day left: what you can still spend each day of the trip, updated as you log costs</li>\n<li>\n<strong>Packing list</strong> with a <strong>% packed</strong> progress per trip</li>\n<li>\n<strong>Places to go</strong>: restaurants, sights and cafes with must-do and visited ticks</li>\n<li>Home page: what's coming up, bookings not paid yet, still to pack, money left</li>\n<li>Sample trip and a 2-minute Start here guide</li>\n</ul><p><strong>Bonus: Ready-to-Pack Kit.</strong> Four packing lists you can copy in seconds (weekend city break, beach week, business trip, traveling with kids) and a 7-days-before-you-leave checklist. Plus free updates for life: ask for a feature, and every buyer gets it.</p><p><strong>Works on</strong> Notion Free plan, desktop and mobile. No integrations.</p><p><strong>How you get it:</strong> after purchase you get a link. Click \"Duplicate\" and it's yours.</p><p><strong>Try first:</strong> the free <a href=\"https://uttermost-credit-331.notion.site/Simple-Trip-Planner-cce9bcaf2d254e31a4e4b75ad20bbdce\" target=\"_blank\" rel=\"noopener noreferrer nofollow\">Simple Trip Planner</a></p><h3>Questions</h3><p><strong>Do I need a paid Notion plan?</strong> No. Everything works on the free plan.</p><p><strong>Can I change it?</strong> Yes. It is your copy: rename fields, add columns, delete what you don't use.</p><p><strong>Can I share it with the people I travel with?</strong> Yes. Share the Notion page with them and everyone sees the same plan.</p><p><strong>Can I reuse it?</strong> Yes. Plan as many trips as you like. Mark a trip Done and start the next one.</p><p><strong>What if it isn't right for me?</strong> Reply to your receipt email within 30 days and you get a full refund.</p><p>Made with care, with AI assistance in drafting. Questions: reply to your receipt email.</p>",
   "price_cents": 900,
   "price_formatted": "$9",
   "currency": "USD",
@@ -299,15 +317,15 @@
   "recurrences": [],
   "image": "https://public-files.gumroad.com/lfjv257cmeaus7ac6d5cj9808vwv",
   "thumbnail": "https://public-files.gumroad.com/rcgmcus1fohva43covz8hmnvn6u8",
-  "updated_at": "2026-12-04T08:29:05Z"
+  "updated_at": "2026-12-12T04:19:34Z"
  },
  {
   "slug": "job-search-os",
-  "order": 16,
+  "order": 17,
   "name": "Job Search OS — Notion Job Application Tracker with Interviews, Referrals & Follow-ups",
   "url": "https://jihyunan.gumroad.com/l/job-search-os",
   "summary": "Track every application, contact and interview in one Notion page, with follow-up reminders and your real interview rate.",
-  "description_html": "<p>Job hunting falls apart in the follow-ups. You applied to 40 roles, you can't remember who you emailed, and the recruiter who said \"let's talk next week\" went quiet three weeks ago.</p><p>Job Search OS puts the whole search on one Notion home page and tells you what to do today.</p><h3>What's inside</h3><ul>\n<li>\n<strong>Applications pipeline</strong> (board + table): Wishlist, Applied, Screening, Interviewing, Offer, Rejected, Withdrawn</li>\n<li>\n<strong>Follow-up reminders</strong> that flag themselves on the day you set</li>\n<li>\n<strong>\"No reply in 14+ days\" view</strong> so stale applications don't rot silently</li>\n<li>\n<strong>Companies</strong> with open applications and active counts</li>\n<li>\n<strong>Contacts &amp; referrals</strong>: recruiters, hiring managers and friends, with next follow-up date</li>\n<li>\n<strong>Interviews</strong>: rounds, dates, prep notes and a thank-you note tracker</li>\n<li>\n<strong>Resume versions</strong> with interview rate for each one, so you know which CV works</li>\n<li>Compare offers: base, bonus, equity, benefits, remote days and commute turn into one real hourly rate, with a countdown to each decision deadline</li>\n<li>\n<strong>Today dashboard</strong>: follow-ups due, people to reach out to, upcoming interviews, thank-you notes to send</li>\n<li>5 copy-paste message templates: referral ask, recruiter follow-up, post-interview thank-you, offer negotiation, polite withdrawal</li>\n<li>Sample data and a 2-minute Start here guide</li>\n</ul><p><strong>Bonus: Interview &amp; Offer Kit.</strong> The 8 questions you will almost certainly be asked with a 3-line answer method, 5 smart questions to ask them, a 3-step salary check, a counter-offer script, and a 30-minute weekly routine. Plus free updates for life: ask for a feature, and every buyer gets it.</p><p><strong>Works on</strong> Notion Free plan, desktop and mobile. No integrations or paid add-ons.</p><p><strong>How you get it:</strong> After purchase you receive a link. Click \"Duplicate\" and it's in your workspace.</p><p><strong>Try first:</strong> the free <a href=\"https://uttermost-credit-331.notion.site/Job-Application-Tracker-bd60e3ad757d4088845cad60326dd0c2\" target=\"_blank\" rel=\"noopener noreferrer nofollow\">Job Application Tracker</a></p><p>Made with care, with AI assistance in drafting. Questions or bugs: reply to your receipt email.</p>",
+  "description_html": "<p>Job hunting falls apart in the follow-ups. You applied to 40 roles, you can't remember who you emailed, and the recruiter who said \"let's talk next week\" went quiet three weeks ago.</p><p>Job Search OS puts the whole search on one Notion home page and tells you what to do today.</p><h3>What's inside</h3><ul>\n<li>\n<strong>Applications pipeline</strong> (board + table): Wishlist, Applied, Screening, Interviewing, Offer, Rejected, Withdrawn</li>\n<li>\n<strong>Follow-up reminders</strong> that flag themselves on the day you set</li>\n<li>\n<strong>\"No reply in 14+ days\" view</strong> so stale applications don't rot silently</li>\n<li>\n<strong>Companies</strong> with open applications and active counts</li>\n<li>\n<strong>Contacts &amp; referrals</strong>: recruiters, hiring managers and friends, with next follow-up date</li>\n<li>\n<strong>Interviews</strong>: rounds, dates, prep notes and a thank-you note tracker</li>\n<li>\n<strong>Resume versions</strong> with interview rate for each one, so you know which CV works</li>\n<li>Compare offers: base, bonus, equity, benefits, remote days and commute turn into one real hourly rate, with a countdown to each decision deadline</li>\n<li>\n<strong>Today dashboard</strong>: follow-ups due, people to reach out to, upcoming interviews, thank-you notes to send</li>\n<li>5 copy-paste message templates: referral ask, recruiter follow-up, post-interview thank-you, offer negotiation, polite withdrawal</li>\n<li>Sample data and a 2-minute Start here guide</li>\n</ul><p><strong>Bonus: Interview &amp; Offer Kit.</strong> The 8 questions you will almost certainly be asked with a 3-line answer method, 5 smart questions to ask them, a 3-step salary check, a counter-offer script, and a 30-minute weekly routine. Plus free updates for life: ask for a feature, and every buyer gets it.</p><p><strong>Works on</strong> Notion Free plan, desktop and mobile. No integrations or paid add-ons.</p><p><strong>How you get it:</strong> After purchase you receive a link. Click \"Duplicate\" and it's in your workspace.</p><p><strong>Try first:</strong> the free <a href=\"https://uttermost-credit-331.notion.site/Job-Application-Tracker-bd60e3ad757d4088845cad60326dd0c2\" target=\"_blank\" rel=\"noopener noreferrer nofollow\">Job Application Tracker</a></p><h3>Questions</h3><p><strong>Do I need a paid Notion plan?</strong> No. Everything works on the free plan.</p><p><strong>Can I change it?</strong> Yes. It is your copy: rename fields, add columns, delete what you don't use.</p><p><strong>Why not a spreadsheet?</strong> A spreadsheet only lists jobs. Job Search OS tells you which applications need a follow-up today, which interviews are coming, and lets you compare offers by real hourly pay.</p><p><strong>What if it isn't right for me?</strong> Reply to your receipt email within 30 days and you get a full refund.</p><p>Made with care, with AI assistance in drafting. Questions or bugs: reply to your receipt email.</p>",
   "price_cents": 700,
   "price_formatted": "$7",
   "currency": "USD",
@@ -317,11 +335,11 @@
   "recurrences": [],
   "image": "https://public-files.gumroad.com/rnwwwqdhj1m6hy86g163yuguh8tj",
   "thumbnail": "https://public-files.gumroad.com/bt4pebdwsqszcquwc45mciaud5ra",
-  "updated_at": "2026-12-04T08:27:55Z"
+  "updated_at": "2026-12-12T04:19:13Z"
  },
  {
   "slug": "sketch-shorts-pro",
-  "order": 17,
+  "order": 18,
   "name": "Sketch Shorts Pro: No Watermark, 4 Sizes, End Cards and Series Export",
   "url": "https://jihyunan.gumroad.com/l/sketch-shorts-pro",
   "summary": "",
@@ -341,7 +359,7 @@
  },
  {
   "slug": "tracker-bundle-2027",
-  "order": 18,
+  "order": 19,
   "name": "2027 Reading + Habit Tracker Bundle for Google Sheets & Excel",
   "url": "https://jihyunan.gumroad.com/l/tracker-bundle-2027",
   "summary": "Both 2027 trackers for Google Sheets and Excel: a 300-book reading log with goal dashboard and challenge, plus a 12-month habit tracker. Save $7.",
@@ -359,7 +377,7 @@
  },
  {
   "slug": "sponsorship-kit-2027",
-  "order": 19,
+  "order": 20,
   "name": "Creator Sponsorship Kit — Rate Card Calculator, Brand Pitch Emails & Deal Tracker (Excel + PDF)",
   "url": "https://jihyunan.gumroad.com/l/sponsorship-kit-2027",
   "summary": "18 files, 76 pages: the rate workbook, the contract and its 15 red flags, the invoice, the tax form, and the emails that get you paid.",
@@ -377,7 +395,7 @@
  },
  {
   "slug": "free-notion-client-invoice-tracker",
-  "order": 20,
+  "order": 21,
   "name": "Free Notion Client & Invoice Tracker for Freelancers",
   "url": "https://jihyunan.gumroad.com/l/free-notion-client-invoice-tracker",
   "summary": "",
@@ -389,13 +407,13 @@
   "suggested_price_cents": 300,
   "recurring": false,
   "recurrences": [],
-  "image": "https://public-files.gumroad.com/oj1xck2adyte6fzd9lm9yb8z0cqg",
-  "thumbnail": "https://public-files.gumroad.com/t19409up1fs34y9zocprxwdt52wl",
-  "updated_at": "2026-12-04T06:29:33Z"
+  "image": "https://public-files.gumroad.com/nvq76mswsvqplhosaniq5fgzg9sf",
+  "thumbnail": "https://public-files.gumroad.com/pa4sx1tusddkzwblabp6lje49a8k",
+  "updated_at": "2026-12-12T04:42:36Z"
  },
  {
   "slug": "auhncp",
-  "order": 21,
+  "order": 22,
   "name": "Fan Event Desk — Free Cupsleeve Stock Planner",
   "url": "https://jihyunan.gumroad.com/l/auhncp",
   "summary": "Free offline stock planner for K-pop cupsleeve and birthday café organizers.",
@@ -413,7 +431,7 @@
  },
  {
   "slug": "pagesnap-pro",
-  "order": 22,
+  "order": 23,
   "name": "PageSnap Pro – Full Page Screenshot & PDF (Firefox · Edge)",
   "url": "https://jihyunan.gumroad.com/l/pagesnap-pro",
   "summary": "Full-page screenshots plus A4 PDF, annotations and blur. Monthly or yearly, cancel any time.",
@@ -434,7 +452,7 @@
  },
  {
   "slug": "habit-tracker-lite",
-  "order": 23,
+  "order": 24,
   "name": "Free 2027 Habit Tracker Lite for Google Sheets & Excel (5 Habits)",
   "url": "https://jihyunan.gumroad.com/l/habit-tracker-lite",
   "summary": "A free habit tracker for Google Sheets and Excel: 5 habits, any month, automatic dates and scores.",
@@ -452,7 +470,7 @@
  },
  {
   "slug": "habit-tracker-2027",
-  "order": 24,
+  "order": 25,
   "name": "2027 Habit Tracker Spreadsheet for Google Sheets + Excel | Checkboxes & Best Streaks, 30 Habits, Mood + Sleep Log, Year Dashboard | New Year Goal Tracker",
   "url": "https://jihyunan.gumroad.com/l/habit-tracker-2027",
   "summary": "Tick off up to 15 daily habits for all 12 months of 2027, with mood, sleep and a year dashboard. Google Sheets + Excel.",
@@ -470,7 +488,7 @@
  },
  {
   "slug": "reading-tracker-lite",
-  "order": 25,
+  "order": 26,
   "name": "Free 2027 Reading Tracker Lite for Google Sheets & Excel (30 Books)",
   "url": "https://jihyunan.gumroad.com/l/reading-tracker-lite",
   "summary": "A free reading log for Google Sheets and Excel: 30 books, goal progress and a simple dashboard.",
@@ -488,7 +506,7 @@
  },
  {
   "slug": "reading-tracker-2027",
-  "order": 26,
+  "order": 27,
   "name": "2027 Book Tracker Spreadsheet: Reading Journal & Log for Google Sheets + Excel | Bookshelf Cover Wall, Spice Rating, Trope Tracker, TBR Picker",
   "url": "https://jihyunan.gumroad.com/l/reading-tracker-2027",
   "summary": "Log every book, hit your 2027 reading goal and see your year at a glance. Google Sheets + Excel.",
@@ -506,7 +524,7 @@
  },
  {
   "slug": "free-budget-mini",
-  "order": 27,
+  "order": 28,
   "name": "Free Monthly Budget Spreadsheet (Mini) – Excel & Google Sheets",
   "url": "https://jihyunan.gumroad.com/l/free-budget-mini",
   "summary": "",
@@ -524,11 +542,11 @@
  },
  {
   "slug": "freelance-client-os",
-  "order": 28,
+  "order": 29,
   "name": "Freelance Client OS — Notion CRM, Projects, Time Tracking & Invoices",
   "url": "https://jihyunan.gumroad.com/l/freelance-client-os",
   "summary": "Run your freelance business from one Notion page: clients, projects, hours, invoices and expenses, with overdue alerts and your real hourly rate.",
-  "description_html": "<p>You don't need another app. You need to know three things every morning: who to follow up with, what's due, and who still owes you money.</p><p>Freelance Client OS puts that on one Notion home page.</p><h2>What's inside</h2><ul>\n<li>\n<strong>Clients CRM</strong> with status, source, currency and a follow-up date that flags itself when it's due</li>\n<li>\n<strong>Projects</strong> with fixed, hourly or retainer pricing, days left, and unbilled hours</li>\n<li>\n<strong>Effective hourly rate</strong> for every project: what you actually earned divided by the hours you actually worked. Find out which clients are worth keeping.</li>\n<li>\n<strong>Time log</strong> that turns billable hours into amounts automatically</li>\n<li><strong>Invoices that mark themselves overdue, count the days, and tell you who to chase today: a reminder every 7 days, a promised-payment date that pauses chasing until it passes, and an \"Escalate: call\" flag after 3 chases or 3 broken promises, with a promise log that keeps every date the client gave you</strong></li>\n<li>\n<strong>Multi-currency friendly</strong>: set a currency per client and see paid income grouped by currency</li>\n<li>\n<strong>Expenses</strong> with a deductible flag and monthly grouping for tax time</li>\n<li>\n<strong>Home dashboard</strong>: Today, Active projects board, Money owed, Paid income by currency</li>\n<li>Proposal, project brief, invoice email, payment reminder and follow-up email templates</li>\n<li>Sample data so you can see it working, and a 2-minute Start here guide</li>\n<li>Reports: a ranking of which clients pay you best per real hour, income month by month, and deductible costs month by month for tax time</li>\n<li>Meetings log: every promise you make on a call shows up on your home page until it is done</li>\n<li>Proposals pipeline: every quote you send, with a nudge to follow up after 4 quiet days, a warning when their decision date passes, and the likely value of your open deals</li>\n<li>Rate planner: type the take-home you want, your weeks off and billable hours, and it tells you your minimum hourly rate, day rate, monthly billing target and how much to set aside for tax</li>\n</ul><p><strong>Bonus: Get-Paid Kit.</strong> Six copy-paste scripts that turn \"who owes me\" into money in the bank: a friendly nudge, a firm follow-up, a final notice, a late-fee line for proposals, a rate-increase email, and a 10-minute Monday money routine. Plus free updates for life: ask for a feature, and every buyer gets it.</p><p><strong>Works on</strong> the Notion Free plan, desktop and mobile. No integrations or paid add-ons.</p><p><strong>How you get it:</strong> after purchase you receive a link. Click \"Duplicate\" and it's in your workspace.</p><p><strong>Try first:</strong> the free <a href=\"https://uttermost-credit-331.notion.site/Client-Invoice-Tracker-4f2bdf1e4bb6442cb663555a290d7b5d\" target=\"_blank\" rel=\"noopener noreferrer nofollow\">Client &amp; Invoice Tracker</a>.</p><p>Made with care, with AI assistance in drafting. Questions or bugs: reply to your receipt email.</p>",
+  "description_html": "<p>You don't need another app. You need to know three things every morning: who to follow up with, what's due, and who still owes you money.</p><p>Freelance Client OS puts that on one Notion home page.</p><h3>Who it's for</h3><p>Solo freelancers with a handful of clients who send invoices by hand and lose track of who has paid: designers, developers, writers, translators, photographers, consultants.</p><p>Not for agencies that need team permissions or automatic bank sync.</p><p>One payment. No subscription.</p><h2>What's inside</h2><ul>\n<li>\n<strong>Clients CRM</strong> with status, source, currency and a follow-up date that flags itself when it's due</li>\n<li>\n<strong>Projects</strong> with fixed, hourly or retainer pricing, days left, and unbilled hours</li>\n<li>\n<strong>Effective hourly rate</strong> for every project: what you actually earned divided by the hours you actually worked. Find out which clients are worth keeping.</li>\n<li>\n<strong>Time log</strong> that turns billable hours into amounts automatically</li>\n<li><strong>Invoices that mark themselves overdue, count the days, and tell you who to chase today: a reminder every 7 days, a promised-payment date that pauses chasing until it passes, and an \"Escalate: call\" flag after 3 chases or 3 broken promises, with a promise log that keeps every date the client gave you</strong></li>\n<li>\n<strong>Multi-currency friendly</strong>: set a currency per client and see paid income grouped by currency</li>\n<li>\n<strong>Expenses</strong> with a deductible flag and monthly grouping for tax time</li>\n<li>\n<strong>Home dashboard</strong>: Today, Active projects board, Money owed, Paid income by currency</li>\n<li>Proposal, project brief, invoice email, payment reminder and follow-up email templates</li>\n<li>Sample data so you can see it working, and a 2-minute Start here guide</li>\n<li>Reports: a ranking of which clients pay you best per real hour, income month by month, and deductible costs month by month for tax time</li>\n<li>Meetings log: every promise you make on a call shows up on your home page until it is done</li>\n<li>Proposals pipeline: every quote you send, with a nudge to follow up after 4 quiet days, a warning when their decision date passes, and the likely value of your open deals</li>\n<li>Rate planner: type the take-home you want, your weeks off and billable hours, and it tells you your minimum hourly rate, day rate, monthly billing target and how much to set aside for tax</li>\n</ul><p><strong>Bonus: Get-Paid Kit.</strong> Six copy-paste scripts that turn \"who owes me\" into money in the bank: a friendly nudge, a firm follow-up, a final notice, a late-fee line for proposals, a rate-increase email, and a 10-minute Monday money routine. Plus free updates for life: ask for a feature, and every buyer gets it.</p><p><strong>Works on</strong> the Notion Free plan, desktop and mobile. No integrations or paid add-ons.</p><p><strong>How you get it:</strong> after purchase you receive a link. Click \"Duplicate\" and it's in your workspace.</p><p><strong>Try first:</strong> the free <a href=\"https://uttermost-credit-331.notion.site/Client-Invoice-Tracker-4f2bdf1e4bb6442cb663555a290d7b5d\" target=\"_blank\" rel=\"noopener noreferrer nofollow\">Client &amp; Invoice Tracker</a>.</p><h3>Questions</h3><p><strong>Do I need a paid Notion plan?</strong> No. Everything works on the free plan.</p><p><strong>Can I change it?</strong> Yes. It is your copy: rename fields, add columns, delete what you don't use.</p><p><strong>I already use a spreadsheet. Why switch?</strong> A spreadsheet shows what you typed. Client OS tells you who to chase today, which invoice is late and by how many days, and what each client really pays per hour.</p><p><strong>What if it isn't right for me?</strong> Reply to your receipt email within 30 days and you get a full refund.</p><p>Made with care, with AI assistance in drafting. Questions or bugs: reply to your receipt email.</p>",
   "price_cents": 1500,
   "price_formatted": "$15",
   "currency": "USD",
@@ -538,11 +556,11 @@
   "recurrences": [],
   "image": "https://public-files.gumroad.com/0vm2mh5x8tdxmdsru16ts3zrq0z0",
   "thumbnail": "https://public-files.gumroad.com/z5kmm4n636c0k8gytlmr9ic4tlc7",
-  "updated_at": "2026-12-07T02:28:56Z"
+  "updated_at": "2026-12-12T04:18:32Z"
  },
  {
   "slug": "claude-code-playbook-pro",
-  "order": 29,
+  "order": 30,
   "name": "Claude Code Playbook Pro: Tested Hooks, Subagents & CLAUDE.md Templates",
   "url": "https://jihyunan.gumroad.com/l/claude-code-playbook-pro",
   "summary": "One-command install: 11 tested hooks, 12 subagents, 10 skills, 8 stack templates, 12-page guide.",
@@ -560,7 +578,7 @@
  },
  {
   "slug": "hangul-desde-cero",
-  "order": 30,
+  "order": 31,
   "name": "Hangul desde cero: aprende a leer y escribir coreano en 7 días (PDF imprimible, 31 páginas)",
   "url": "https://jihyunan.gumroad.com/l/hangul-desde-cero",
   "summary": "Aprende el alfabeto coreano en 7 días con trazos guiados y pronunciación explicada en español.",
@@ -578,7 +596,7 @@
  },
  {
   "slug": "budget-sheet",
-  "order": 31,
+  "order": 32,
   "name": "2027 Budget & Debt Planner | Google Sheets + Excel | Bill Calendar, Debt Payoff, Paychecks, Savings Goals (16 tabs)",
   "url": "https://jihyunan.gumroad.com/l/budget-sheet",
   "summary": "16 tabs: a Today view for your phone, bill calendar with paydays, debt payoff with what-if, sinking funds, net worth, no spend and savings challenges. Blank copy, filled-in example and a dark edition.",
@@ -596,7 +614,7 @@
  },
  {
   "slug": "hangul-lint-pro",
-  "order": 32,
+  "order": 33,
   "name": "Hangul Lint Pro — Korean Localization & Subtitle QA",
   "url": "https://jihyunan.gumroad.com/l/hangul-lint-pro",
   "summary": "Unlimited Korean localization and subtitle QA in your browser: XLIFF, PO, Android, iOS, JSON, CSV and SRT/VTT.",
@@ -617,7 +635,7 @@
  },
  {
   "slug": "korean-game-localization-kit",
-  "order": 33,
+  "order": 34,
   "name": "Korean Game Localization Kit — UI strings, 168-term glossary, store & patch-note templates",
   "url": "https://jihyunan.gumroad.com/l/korean-game-localization-kit",
   "summary": "The full Korean launch kit for indie games: 183 UI strings, 168 game terms, and ready-to-fill store, patch-note and notice templates.",
@@ -635,7 +653,7 @@
  },
  {
   "slug": "topik-checker",
-  "order": 34,
+  "order": 35,
   "name": "Free TOPIK II Writing Checker (Q53/Q54) — Manuscript Grid, Formal Endings, Spoken Words",
   "url": "https://jihyunan.gumroad.com/l/topik-checker",
   "summary": "Paste your Q53 or Q54 answer and instantly see your manuscript-cell count, polite endings that should be ‑다, spoken words to replace, and paragraph structure. English, Vietnamese, Japanese, Korean.",
@@ -653,7 +671,7 @@
  },
  {
   "slug": "korea-cosmetics-ad-checklist",
-  "order": 35,
+  "order": 36,
   "name": "Korea Cosmetics Advertising Compliance Checklist",
   "url": "https://jihyunan.gumroad.com/l/korea-cosmetics-ad-checklist",
   "summary": "Check every cosmetics ad shown in Korea against 12 legal rules, including the new ban on AI-generated expert endorsements.",
@@ -671,7 +689,7 @@
  },
  {
   "slug": "bpkzyk",
-  "order": 36,
+  "order": 37,
   "name": "CSV Audit — Offline Duplicate & Conflict Checker",
   "url": "https://jihyunan.gumroad.com/l/bpkzyk",
   "summary": "Audit duplicate rows and ID conflicts offline. Linux/Python CLI, with a clearly labeled 19-test QA edition.",
@@ -689,7 +707,7 @@
  },
  {
   "slug": "cjzrkw",
-  "order": 37,
+  "order": 38,
   "name": "Weekly Decision Brief — Offline KPI Report Builder (Source Edition)",
   "url": "https://jihyunan.gumroad.com/l/cjzrkw",
   "summary": "Build a printable weekly KPI report from CSV. See missed targets, missing data and next actions. Runs offline in a desktop browser.",
@@ -707,7 +725,7 @@
  },
  {
   "slug": "free-hangul-sample",
-  "order": 38,
+  "order": 39,
   "name": "Free Hangul Practice Sheets: Korean Alphabet Sample (Printable PDF)",
   "url": "https://jihyunan.gumroad.com/l/free-hangul-sample",
   "summary": "Free 3-page printable sample of the Hangul Starter Workbook.",
@@ -725,7 +743,7 @@
  },
  {
   "slug": "hangul-workbook-ja",
-  "order": 39,
+  "order": 40,
   "name": "はじめてのハングル練習帳｜7日間で読み書き（印刷用PDF・31ページ）",
   "url": "https://jihyunan.gumroad.com/l/hangul-workbook-ja",
   "summary": "7日間でハングルの読み書きを。日本語の発音のコツ付き、印刷して使える31ページ。",
@@ -743,7 +761,7 @@
  },
  {
   "slug": "kbeauty-reg-watch-000",
-  "order": 40,
+  "order": 41,
   "name": "K-Beauty Reg Watch: Issue 000 (Free)",
   "url": "https://jihyunan.gumroad.com/l/kbeauty-reg-watch-000",
   "summary": "Six changes to Korea's Cosmetics Act, sorted by the day they take effect. Free.",
@@ -761,7 +779,7 @@
  },
  {
   "slug": "korea-safety-assessment-kit",
-  "order": 41,
+  "order": 42,
   "name": "Korea Cosmetics Safety Assessment Readiness Kit",
   "url": "https://jihyunan.gumroad.com/l/korea-safety-assessment-kit",
   "summary": "Find out which Korean safety assessment deadline applies to each SKU, and what to prepare now.",
@@ -779,7 +797,7 @@
  },
  {
   "slug": "budget2027",
-  "order": 42,
+  "order": 43,
   "name": "2027 Budget & Debt Payoff Planner — Hyperlinked PDF for GoodNotes & Notability",
   "url": "https://jihyunan.gumroad.com/l/budget2027",
   "summary": "32-page hyperlinked 2027 budget + debt payoff planner · EN & KR editions",
@@ -797,7 +815,7 @@
  },
  {
   "slug": "planner2027",
-  "order": 43,
+  "order": 44,
   "name": "2027 Digital Planner — Hyperlinked PDF for GoodNotes & Notability (Monday/Sunday start + Korean edition)",
   "url": "https://jihyunan.gumroad.com/l/planner2027",
   "summary": "457-page hyperlinked 2027 planner · 3 editions · GoodNotes/Notability ready",
@@ -815,7 +833,7 @@
  },
  {
   "slug": "topik54",
-  "order": 44,
+  "order": 45,
   "name": "TOPIK II Writing Q54 Practice Pack — 12 Original Prompts with Model Answers",
   "url": "https://jihyunan.gumroad.com/l/topik54",
   "summary": "12 original Q54 essay prompts, 600–700-character model answers, outline boxes and manuscript (원고지) sheets. Printable A4 PDF.",
@@ -833,7 +851,7 @@
  },
  {
   "slug": "korean-game-ui-strings-free",
-  "order": 45,
+  "order": 46,
   "name": "Free Korean Game UI Strings — 30-string sample",
   "url": "https://jihyunan.gumroad.com/l/korean-game-ui-strings-free",
   "summary": "30 free Korean game UI strings in two speech levels, JSON + CSV, with the Hangul Lint checker.",
@@ -851,7 +869,7 @@
  },
  {
   "slug": "korean-game-ui-strings",
-  "order": 46,
+  "order": 47,
   "name": "Korean Game UI Strings Pack — 183 strings (해요체 + 합니다체)",
   "url": "https://jihyunan.gumroad.com/l/korean-game-ui-strings",
   "summary": "183 ready-to-ship Korean UI strings for games, in two speech levels, with josa-safe placeholders and an offline QA checker.",
@@ -869,7 +887,7 @@
  },
  {
   "slug": "hangul-starter-workbook",
-  "order": 47,
+  "order": 48,
   "name": "Hangul Starter Workbook: Learn to Read & Write Korean in 7 Days (Printable PDF)",
   "url": "https://jihyunan.gumroad.com/l/hangul-starter-workbook",
   "summary": "A 31-page printable Hangul workbook (A4 + US Letter): all 40 letters, syllable chart, 30 first words, quizzes with answers.",
