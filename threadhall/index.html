@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Threadhall · A real forum for Wix sites, after Wix Forum closed</title>
+<meta name="description" content="Wix Forum closed on 1 March 2026. Threadhall is a forum for Wix sites with search across posts and replies, topic pages Google can index, and real moderation tools. Join the early access list.">
+<link rel="canonical" href="https://yeogreenji.github.io/threadhall/">
+<meta property="og:title" content="Threadhall · A real forum for Wix sites">
+<meta property="og:description" content="Search that reads replies, pages Google can index, moderation that works. Early access list open.">
+<meta property="og:url" content="https://yeogreenji.github.io/threadhall/">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#15161a;--mut:#5a5f6b;--line:#e3e5ea;--soft:#f2f3f6;--red:#c8102e;--red-d:#a50d26;--blue:#2a54c9;--r:6px;--w:1180px}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Public Sans",system-ui,sans-serif;color:var(--ink);background:#fff;font-size:17px;line-height:1.55}
+a{color:var(--red);text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .25s}
+a:hover{background-size:100% 1px}
+.wrap{max-width:var(--w);margin:0 auto;padding:0 32px}
+header.top{border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font:600 22px "Newsreader",serif;color:var(--ink);background:none;display:flex;align-items:center;gap:10px}
+.logo i{width:24px;height:20px;border:2px solid var(--red);border-radius:4px 4px 4px 0;position:relative;display:inline-block}
+.logo i:after{content:"";position:absolute;left:4px;right:4px;top:5px;height:2px;background:var(--red);box-shadow:0 5px 0 var(--red)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border:1px solid var(--red);background:var(--red);color:#fff;font:600 16px/1 "Public Sans",sans-serif;border-radius:var(--r);cursor:pointer;transition:transform .08s,background .15s}
+.btn:hover{background:var(--red-d);background-size:auto}
+.btn:active{transform:translateY(1px) scale(.99)}
+.btn.ghost{background:#fff;color:var(--ink);border-color:#b7bbc4}
+.btn.ghost:hover{background:var(--soft)}
+.btn[disabled]{opacity:.6;cursor:wait}
+section{padding:96px 0;border-bottom:1px solid var(--line)}
+h1,h2,h3{margin:0;line-height:1.1}
+h1,h2{font-family:"Newsreader",serif;font-weight:600;letter-spacing:-.015em}
+h1{font-size:clamp(40px,5.4vw,68px)}
+h2{font-size:clamp(32px,3.8vw,48px);margin-bottom:18px}
+h3{font-size:19px;font-weight:600}
+p{margin:0 0 14px}
+.lead{font-size:20px;color:var(--mut);max-width:34em}
+.hero{min-height:calc(100vh - 64px);display:flex;align-items:center;padding:64px 0}
+.hero .wrap{display:grid;grid-template-columns:1fr 1.1fr;gap:56px;align-items:center}
+.note{font-size:15px;color:var(--mut);margin-bottom:20px}
+.note b{color:var(--red);font-weight:600}
+.hero h1{margin-bottom:22px}
+.cta{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}
+/* forum mock */
+.app{border:1px solid #c9ccd3;border-radius:10px;overflow:hidden;background:#fff;box-shadow:0 30px 60px -30px rgba(21,22,26,.35);animation:rise .7s cubic-bezier(.2,.7,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.app .nav{display:flex;align-items:center;justify-content:space-between;padding:12px 18px;border-bottom:1px solid var(--line);font-size:14px}
+.app .nav strong{font:600 17px "Newsreader",serif}
+.app .search{margin:16px 18px 6px;display:flex;align-items:center;gap:8px;border:1px solid #b7bbc4;border-radius:var(--r);padding:9px 12px;font-size:15px}
+.app .search svg{flex:0 0 16px}
+.app .hint{margin:0 18px 10px;font-size:13px;color:var(--mut)}
+.app ul{list-style:none;margin:0;padding:0}
+.app li{display:grid;grid-template-columns:1fr auto;gap:12px;padding:12px 18px;border-top:1px solid var(--line);font-size:15px}
+.app li .t{font-weight:600}
+.app li .m{font-size:13px;color:var(--mut)}
+.app li mark{background:#ffe1e6;color:inherit;padding:0 2px}
+.app .cnt{font-size:13px;color:var(--mut);text-align:right;white-space:nowrap}
+.app .mod{display:flex;gap:8px;flex-wrap:wrap;padding:12px 18px;background:var(--soft);border-top:1px solid var(--line);font-size:13px}
+.app .mod span{border:1px solid #c9ccd3;background:#fff;border-radius:4px;padding:3px 8px}
+/* quotes */
+.voices{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:36px}
+.voices figure{margin:0;border-top:3px solid var(--ink);padding-top:16px}
+.voices blockquote{margin:0 0 10px;font:500 21px/1.35 "Newsreader",serif}
+.voices figcaption{font-size:14px;color:var(--mut)}
+.count{margin-top:36px;font-size:16px;color:var(--mut);max-width:44em}
+.count strong{color:var(--ink)}
+/* features */
+.feat{display:grid;grid-template-columns:repeat(2,1fr);gap:0 56px;margin-top:28px}
+.feat div{padding:24px 0;border-top:1px solid var(--line)}
+.feat h3{margin-bottom:6px}
+.feat p{color:var(--mut);margin:0}
+/* form */
+.join .wrap{display:grid;grid-template-columns:.85fr 1.15fr;gap:56px}
+form{border:1px solid #c9ccd3;border-radius:10px;padding:28px}
+label{display:block;font-weight:600;font-size:15px;margin:0 0 6px}
+.field{margin-bottom:20px}
+input[type=email],input[type=url],input[type=text]{width:100%;min-height:48px;padding:10px 12px;border:1px solid #9aa0aa;border-radius:var(--r);font:16px "Public Sans",sans-serif}
+input:focus-visible,button:focus-visible,a:focus-visible,.opt input:focus-visible+span{outline:3px solid var(--blue);outline-offset:2px}
+fieldset{border:0;padding:0;margin:0 0 20px}
+legend{font-weight:600;font-size:15px;margin-bottom:8px;padding:0}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{position:relative;margin:0;font-weight:400}
+.opt input{position:absolute;opacity:0;width:1px;height:1px}
+.opt span{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid #9aa0aa;border-radius:var(--r);cursor:pointer;font-size:15px;transition:background .15s,border-color .15s}
+.opt span:hover{border-color:var(--ink)}
+.opt input:checked+span{background:var(--ink);color:#fff;border-color:var(--ink)}
+.hp{position:absolute;left:-9999px}
+[data-status]{min-height:24px;margin-top:12px;font-size:15px}
+[data-status][data-state=ok]{color:var(--blue);font-weight:600}
+[data-status][data-state=err]{color:var(--red)}
+.fine{font-size:13px;color:var(--mut);margin-top:14px}
+footer{padding:36px 0;font-size:14px;color:var(--mut)}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+@media (max-width:1024px){.hero .wrap,.join .wrap{grid-template-columns:1fr}.hero{min-height:auto}.app{max-width:600px}.voices{grid-template-columns:1fr}}
+@media (max-width:768px){section{padding:64px 0}.feat{grid-template-columns:1fr}.wrap{padding:0 20px}}
+@media (max-width:480px){.cta .btn,form .btn{width:100%}form{padding:20px}.app li{grid-template-columns:1fr}.app .cnt{text-align:left}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="./" aria-label="Threadhall home"><i aria-hidden="true"></i>Threadhall</a>
+  <a class="btn ghost" href="#join">Join early access</a>
+</div></header>
+<main>
+<section class="hero" aria-labelledby="h1"><div class="wrap">
+  <div>
+    <p class="note">Wix Forum closed on <b>1 March 2026</b>.</p>
+    <h1 id="h1">A real forum for your Wix site, back again</h1>
+    <p class="lead">Threadhall gives Wix communities what Groups does not: search that reads replies too, topic pages Google can index, and moderation tools for people who run busy boards.</p>
+    <div class="cta"><a class="btn" href="#join">Join early access</a><a class="btn ghost" href="#why">What's missing in Groups</a></div>
+  </div>
+  <div class="app" role="img" aria-label="A Threadhall forum page showing a search for 'renewal date' that finds matches inside replies, and moderation buttons">
+    <div class="nav"><strong>Owners' Club Forum</strong><span>Categories · Latest · Unanswered</span></div>
+    <div class="search"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="none" stroke="#5a5f6b" stroke-width="1.6"/><line x1="11" y1="11" x2="15" y2="15" stroke="#5a5f6b" stroke-width="1.6"/></svg>renewal date</div>
+    <p class="hint">3 topics · 7 replies match</p>
+    <ul>
+      <li><div><div class="t">Membership card arrived late</div><div class="m">Reply by Dana: "…my <mark>renewal date</mark> moved to June…"</div></div><div class="cnt">14 replies</div></li>
+      <li><div><div class="t">Where do I see my plan?</div><div class="m">Reply by moderator: "…open Account, the <mark>renewal date</mark> is under…"</div></div><div class="cnt">6 replies</div></li>
+      <li><div><div class="t">Annual meetup 2027, venue vote</div><div class="m">Reply by Omar: "…before the <mark>renewal date</mark> so dues…"</div></div><div class="cnt">31 replies</div></li>
+    </ul>
+    <div class="mod"><span>Move topic</span><span>Merge</span><span>Edit reply</span><span>Approve new member</span><span>Pin</span></div>
+  </div>
+</div></section>
+
+<section id="why" aria-labelledby="why-h"><div class="wrap">
+  <h2 id="why-h">What forum owners lost</h2>
+  <p class="lead">From the Wix community thread about the move to Groups.</p>
+  <div class="voices">
+    <figure><blockquote>"Search only allows you to search posts, not comments."</blockquote><figcaption>Wix Studio forum, "Forum to Groups?!"</figcaption></figure>
+    <figure><blockquote>"On smartphones, it’s impossible to hide the “search” feature (the checkbox doesn’t work)."</blockquote><figcaption>Same thread</figcaption></figure>
+    <figure><blockquote>"Ability to edit other members’ posts and comments (administrators only, of course) and move them between groups."</blockquote><figcaption>Same thread, on what admins need</figcaption></figure>
+  </div>
+  <p class="count">The thread has <strong>57 posts and about 2,400 views</strong>. Of 68 one- and two-star reviews of Wix Groups since April 2025, <strong>40 ask for the old forum back</strong> or name a forum feature it lacks. Read it yourself: <a href="https://forum.wixstudio.com/t/forum-to-groups/70363" rel="noopener">Forum to Groups?!</a></p>
+</div></section>
+
+<section aria-labelledby="f-h"><div class="wrap">
+  <h2 id="f-h">What Threadhall does</h2>
+  <div class="feat">
+    <div><h3>Search everything</h3><p>Titles, posts and every reply, with the matching words highlighted. Hide or show the search box per device.</p></div>
+    <div><h3>Pages Google can find</h3><p>Each topic gets its own fast page with a clean title and address, so old answers keep bringing visitors in.</p></div>
+    <div><h3>Moderation that scales</h3><p>Move, merge and edit topics, approve new members, and hand out moderator roles per category.</p></div>
+    <div><h3>Fits your Wix site</h3><p>Embeds on your Wix pages and uses your fonts and colours, so it looks like part of the site.</p></div>
+    <div><h3>Bring your old posts</h3><p>We help move content from an old Wix Forum export or Groups, so the history is not lost.</p></div>
+    <div><h3>Your data stays yours</h3><p>Export every topic and member list as a file whenever you want.</p></div>
+  </div>
+</div></section>
+
+<section id="join" class="join" aria-labelledby="join-h"><div class="wrap">
+  <div>
+    <h2 id="join-h">Get early access</h2>
+    <p class="lead">We are building Threadhall now. The first forums move in free for two months and decide which features ship first.</p>
+    <p>Tell us a little about your community so we build for it.</p>
+  </div>
+  <form data-waitlist="threadhall" novalidate>
+    <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required></div>
+    <div class="field"><label for="site">Your Wix site <span style="font-weight:400;color:var(--mut)">(optional)</span></label><input id="site" name="site_url" type="url" inputmode="url" placeholder="https://"></div>
+    <input type="hidden" name="platform" value="wix">
+    <fieldset><legend>Where is your community today?</legend><div class="opts">
+      <label class="opt"><input type="radio" name="answer" value="moved to wix groups"><span>Moved to Wix Groups</span></label>
+      <label class="opt"><input type="radio" name="answer" value="still looking"><span>Still looking</span></label>
+      <label class="opt"><input type="radio" name="answer" value="other platform"><span>Another forum tool</span></label>
+      <label class="opt"><input type="radio" name="answer" value="new community"><span>Starting a new one</span></label>
+    </div></fieldset>
+    <div class="field"><label for="miss">What do you miss most? <span style="font-weight:400;color:var(--mut)">(optional)</span></label><input id="miss" name="answer_text" type="text" maxlength="300"></div>
+    <fieldset><legend>What would you pay per month?</legend><div class="opts">
+      <label class="opt"><input type="radio" name="price_ok" value="0"><span>Only if free</span></label>
+      <label class="opt"><input type="radio" name="price_ok" value="5"><span>$5</span></label>
+      <label class="opt"><input type="radio" name="price_ok" value="9"><span>$9</span></label>
+      <label class="opt"><input type="radio" name="price_ok" value="19"><span>$19</span></label>
+    </div></fieldset>
+    <div class="hp" aria-hidden="true"><label for="website">Leave empty</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+    <button class="btn" type="submit">Join early access</button>
+    <p data-status role="status" aria-live="polite"></p>
+    <p class="fine">We only use your email to tell you when early access opens. No list sharing. Remove yourself any time by replying.</p>
+  </form>
+</div></section>
+</main>
+<footer><div class="wrap"><span>Threadhall by Brie Lab · Not affiliated with Wix.com</span><a href="/privacy.html">Privacy</a></div></footer>
+<script src="/assets/waitlist/waitlist.js" defer></script>
+</body>
+</html>

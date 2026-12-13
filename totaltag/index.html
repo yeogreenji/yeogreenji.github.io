@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TotalTag · Delivery-fee disclosure and subscription checks for Australian Shopify stores</title>
+<meta name="description" content="Australia's Unfair Trading Practices Act starts 1 July 2027. TotalTag shows delivery and other per-order charges next to every price in your Shopify store, checks your subscription cancel flow, and re-checks every week. Join the early access list.">
+<link rel="canonical" href="https://yeogreenji.github.io/totaltag/">
+<meta property="og:title" content="TotalTag · Be ready for 1 July 2027">
+<meta property="og:description" content="Drip pricing and subscription checks for Australian Shopify stores. Early access list open.">
+<meta property="og:url" content="https://yeogreenji.github.io/totaltag/">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0e0f12;--mut:#555b66;--line:#dfe2e7;--bg:#ffffff;--soft:#f3f4f6;--blue:#1d3fe0;--blue-d:#1530b8;--hi:#ffe45c;--red:#c8231a;--r:2px;--w:1180px}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:"IBM Plex Sans",system-ui,sans-serif;color:var(--ink);background:var(--bg);font-size:17px;line-height:1.55}
+a{color:var(--blue);text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .25s}
+a:hover{background-size:100% 1px}
+.wrap{max-width:var(--w);margin:0 auto;padding:0 32px}
+header.top{border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font-weight:700;font-size:19px;color:var(--ink);background:none;display:flex;align-items:center;gap:10px}
+.logo i{display:inline-block;width:22px;height:22px;background:var(--ink);position:relative}
+.logo i:after{content:"";position:absolute;left:5px;right:5px;top:9px;height:4px;background:var(--hi)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border:1px solid var(--blue);background:var(--blue);color:#fff;font:600 16px/1 "IBM Plex Sans",sans-serif;border-radius:var(--r);cursor:pointer;transition:transform .08s,background .15s}
+.btn:hover{background:var(--blue-d);background-size:auto}
+.btn:active{transform:translateY(1px) scale(.99)}
+.btn.ghost{background:#fff;color:var(--blue)}
+.btn.ghost:hover{background:var(--soft)}
+.btn[disabled]{opacity:.6;cursor:wait}
+section{padding:96px 0;border-bottom:1px solid var(--line)}
+h1,h2,h3{line-height:1.12;margin:0;letter-spacing:-.01em}
+h1{font-size:clamp(38px,5.2vw,64px);font-weight:700}
+h2{font-size:clamp(30px,3.6vw,44px);font-weight:700;margin-bottom:20px}
+h3{font-size:20px;font-weight:600}
+p{margin:0 0 14px}
+.lead{font-size:20px;color:var(--mut);max-width:34em}
+.mono{font-family:"IBM Plex Mono",monospace}
+/* hero */
+.hero{min-height:calc(100vh - 64px);display:flex;align-items:center;padding:64px 0}
+.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center}
+.date{display:inline-block;font:500 15px "IBM Plex Mono",monospace;background:var(--hi);padding:4px 8px;margin-bottom:22px}
+.hero h1{margin-bottom:22px}
+.hero .cta{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}
+.hero .fact{margin-top:28px;font-size:15px;color:var(--mut);border-left:3px solid var(--ink);padding-left:12px;max-width:32em}
+/* product page mock */
+.mock{border:1px solid var(--ink);background:#fff;box-shadow:12px 12px 0 var(--ink);animation:rise .7s cubic-bezier(.2,.7,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.mock .bar{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;display:flex;gap:6px;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line);font:13px "IBM Plex Mono",monospace;color:var(--mut)}
+.mock .bar b{width:9px;height:9px;border:1px solid #b9bec7;display:inline-block}
+.mock .pp{display:grid;grid-template-columns:150px 1fr;gap:20px;padding:22px}
+.mock .ph{aspect-ratio:1;background:#e9ebef;display:flex;align-items:flex-end;justify-content:center;overflow:hidden}
+.mock .ph svg{width:80%}
+.mock .name{font-weight:600;font-size:18px;margin-bottom:6px}
+.mock .price{font-size:26px;font-weight:700}
+.mock .tt{margin-top:10px;background:var(--hi);padding:8px 10px;font-size:14px;line-height:1.4}
+.mock .tt strong{display:block;font-size:16px}
+.mock .add{margin-top:14px;height:40px;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:14px}
+.mock .flags{border-top:1px solid var(--line);padding:14px 22px 18px;font-size:14px}
+.mock .flags div{display:flex;gap:10px;padding:6px 0;border-bottom:1px dashed var(--line)}
+.mock .flags div:last-child{border:0}
+.tag{font:500 12px "IBM Plex Mono",monospace;padding:2px 6px;border:1px solid currentColor;flex:0 0 auto;height:fit-content}
+.tag.r{color:var(--red)}.tag.k{color:var(--blue)}.tag.g{color:var(--ink)}
+/* law table */
+.rows{border-top:2px solid var(--ink);margin-top:36px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:40px;padding:26px 0;border-bottom:1px solid var(--line)}
+.row h3{margin-bottom:8px}
+.row .k{font:500 13px "IBM Plex Mono",monospace;color:var(--mut);margin-bottom:8px}
+.row p{color:var(--mut);margin:0}
+.src{font-size:14px;color:var(--mut);margin-top:22px}
+/* report */
+.rep{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:start}
+.report{border:1px solid var(--ink);font-size:15px}
+.report .hd{display:flex;justify-content:space-between;padding:14px 18px;background:var(--ink);color:#fff;font:500 14px "IBM Plex Mono",monospace}
+.report table{width:100%;border-collapse:collapse}
+.report td{padding:12px 18px;border-bottom:1px solid var(--line);vertical-align:top}
+.report td:first-child{width:96px}
+.report td small{display:block;color:var(--mut);font-size:13px}
+.report tr:hover td{background:var(--soft)}
+ol.steps{padding:0;margin:24px 0 0;list-style:none;counter-reset:s}
+ol.steps li{counter-increment:s;padding:14px 0 14px 46px;position:relative;border-bottom:1px solid var(--line)}
+ol.steps li:before{content:counter(s);position:absolute;left:0;top:13px;width:30px;height:30px;border:1px solid var(--ink);display:flex;align-items:center;justify-content:center;font:500 14px "IBM Plex Mono",monospace}
+/* form */
+.join .wrap{display:grid;grid-template-columns:.85fr 1.15fr;gap:56px}
+form{border:1px solid var(--ink);padding:28px}
+label,.lbl{display:block;font-weight:600;font-size:15px;margin:0 0 6px}
+.field{margin-bottom:20px}
+input[type=email],input[type=url],input[type=text]{width:100%;min-height:48px;padding:10px 12px;border:1px solid #9aa0aa;border-radius:var(--r);font:16px "IBM Plex Sans",sans-serif}
+input:focus-visible,button:focus-visible,a:focus-visible,.opt input:focus-visible+span{outline:3px solid var(--blue);outline-offset:2px}
+fieldset{border:0;padding:0;margin:0 0 20px}
+legend{font-weight:600;font-size:15px;margin-bottom:8px;padding:0}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{position:relative}
+.opt input{position:absolute;opacity:0;width:1px;height:1px}
+.opt span{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid #9aa0aa;cursor:pointer;font-size:15px;transition:background .15s,border-color .15s}
+.opt span:hover{border-color:var(--ink)}
+.opt input:checked+span{background:var(--ink);color:#fff;border-color:var(--ink)}
+.hp{position:absolute;left:-9999px}
+[data-status]{min-height:24px;margin-top:12px;font-size:15px}
+[data-status][data-state=ok]{color:var(--blue);font-weight:600}
+[data-status][data-state=err]{color:var(--red)}
+.fine{font-size:13px;color:var(--mut);margin-top:14px}
+.faq{display:grid;grid-template-columns:1fr 1fr;gap:16px 56px;margin-top:28px}
+.faq h3{font-size:18px;margin-bottom:6px}
+.faq p{color:var(--mut)}
+footer{padding:36px 0;font-size:14px;color:var(--mut)}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+@media (max-width:1024px){.hero .wrap,.rep,.join .wrap{grid-template-columns:1fr}.hero{min-height:auto}.mock{max-width:560px}}
+@media (max-width:768px){section{padding:64px 0}.row,.faq{grid-template-columns:1fr;gap:10px}.wrap{padding:0 20px}}
+@media (max-width:480px){.hero .wrap>*{min-width:0}.mock .bar{font-size:11px}.mock .pp{grid-template-columns:1fr}.mock .ph{max-width:180px}.hero .cta .btn,form .btn{width:100%}.mock{box-shadow:6px 6px 0 var(--ink)}form{padding:20px}.report td:first-child{width:80px}.report td{padding:10px 12px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="./" aria-label="TotalTag home"><i aria-hidden="true"></i>TotalTag</a>
+  <a class="btn ghost" href="#join">Join early access</a>
+</div></header>
+<main>
+<section class="hero" aria-labelledby="h1"><div class="wrap">
+  <div>
+    <span class="date">Starts 1 July 2027</span>
+    <h1 id="h1">Delivery-fee disclosure for Australian Shopify stores</h1>
+    <p class="lead">From 1 July 2027, Australian online stores must show delivery and other per-order charges right next to the product price, and make subscriptions easy to cancel online. TotalTag finds what your store adds later in the purchase, puts the disclosure beside the price, and re-checks every week.</p>
+    <div class="cta"><a class="btn" href="#join">Join early access</a><a class="btn ghost" href="#law">What changes</a></div>
+    <p class="fact">Penalties for companies go up to A$100 million, three times the benefit, or 30% of turnover during the breach, whichever is greater.</p>
+  </div>
+  <div class="mock" role="img" aria-label="A product page with TotalTag showing the delivery charge next to the price, and three scan findings below it">
+    <div class="bar"><b></b><b></b><b></b>&nbsp;yourstore.com.au/products/linen-throw</div>
+    <div class="pp">
+      <div class="ph"><svg viewBox="0 0 120 110" aria-hidden="true"><path d="M10 105 L20 30 Q60 18 100 30 L110 105 Z" fill="#c9cdd5"/><path d="M20 30 Q60 18 100 30 L96 48 Q60 38 24 48 Z" fill="#b3b8c2"/><g stroke="#9ea4af" stroke-width="2"><line x1="30" y1="60" x2="90" y2="60"/><line x1="28" y1="75" x2="92" y2="75"/><line x1="26" y1="90" x2="94" y2="90"/></g></svg></div>
+      <div>
+        <div class="name">Linen throw, washed</div>
+        <div class="price">$89.00</div>
+        <div class="tt"><strong>+ delivery from $9.95 per order</strong>Standard post, worked out from your postcode. Free over $150. Price shown does not include delivery.</div>
+        <div class="add">Add to cart</div>
+      </div>
+    </div>
+    <div class="flags">
+      <div><span class="tag r">FIX</span><span>Delivery cost first appears at checkout step 2</span></div>
+      <div><span class="tag r">FIX</span><span>"Subscribe &amp; save" box is ticked by default</span></div>
+      <div><span class="tag k">OK</span><span>Cancel link found in customer account</span></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="law" aria-labelledby="law-h"><div class="wrap">
+  <h2 id="law-h">What the Act asks, and what TotalTag checks</h2>
+  <p class="lead">Three parts of the new law touch an online store directly.</p>
+  <div class="rows">
+    <div class="row"><div><div class="k">Drip pricing</div><h3>Per-order charges shown beside the price</h3><p>Charges paid with the order but not for the goods themselves, such as delivery and postage, must be shown in close proximity to the base price: the amount or how it is worked out, that it is per order, and whether the price already includes it. Payment surcharges and government taxes are excluded.</p></div><div><div class="k">TotalTag</div><h3>Reads your rates and writes the disclosure</h3><p>Reads your shipping profiles, rate apps and fee apps, then places one block next to every price with the right wording and amounts. When you change a rate, the text changes with it.</p></div></div>
+    <div class="row"><div><div class="k">Subscriptions</div><h3>Clear terms and an easy online cancel</h3><p>Before sign-up, customers must see that it is a subscription, the payments, the period, renewal terms and how to end it. If it was sold online, it must be cancellable online with no more steps than reasonably necessary. Reminder rules may follow in regulations.</p></div><div><div class="k">TotalTag</div><h3>Tests your subscription flow end to end</h3><p>Checks what your subscription app shows before sign-up and counts the steps to cancel from the customer account, then tells you which setting to change.</p></div></div>
+    <div class="row"><div><div class="k">Unfair trading practices</div><h3>No manipulative design</h3><p>A general ban on practices that unreasonably distort consumer choices, which covers many dark patterns.</p></div><div><div class="k">TotalTag</div><h3>Flags the usual suspects</h3><p>Pre-ticked add-ons, countdown timers that reset on reload, and stock warnings with no stock data behind them.</p></div></div>
+  </div>
+  <p class="src">Sources: <a href="https://www.allens.com.au/insights-news/insights/2026/07/australias-new-unfair-trading-practices-regime-what-businesses-need-to-know/" rel="noopener">Allens, July 2026</a>, <a href="https://www.dlapiper.com/en/insights/publications/2026/07/australia-introduces-new-unfair-trading-practices-laws" rel="noopener">DLA Piper, July 2026</a>, <a href="https://www.claytonutz.com/insights/2026/october/dark-patterns-drip-pricing-and-dodgy-subscriptions-australia-s-new-unfair-trading-practices-act-explained" rel="noopener">Clayton Utz, October 2026</a>. TotalTag is software, not legal advice.</p>
+</div></section>
+
+<section aria-labelledby="rep-h"><div class="wrap rep">
+  <div>
+    <h2 id="rep-h">One report, then a weekly re-check</h2>
+    <p class="lead">Stores change every week. A new app, theme update or promo can bring a hidden fee back.</p>
+    <ol class="steps">
+      <li>Install and TotalTag walks your product, cart and checkout pages.</li>
+      <li>You get a list of findings, each with the exact setting to change.</li>
+      <li>Turn on the delivery block next to every price with one click.</li>
+      <li>Every Monday it scans again and emails you only if something new appears.</li>
+    </ol>
+  </div>
+  <div class="report" role="img" aria-label="Example TotalTag weekly report with four findings">
+    <div class="hd"><span>Weekly scan · 14 pages</span><span>2 to fix</span></div>
+    <table>
+      <tr><td><span class="tag r">FIX</span></td><td>Express delivery $14.95 not mentioned near price on 38 products<small>Turn on the delivery block for the Express profile</small></td></tr>
+      <tr><td><span class="tag r">FIX</span></td><td>"Gift wrap $5" pre-selected on 3 products<small>Untick by default in your gift-wrap app settings</small></td></tr>
+      <tr><td><span class="tag k">OK</span></td><td>Subscription cancel takes 2 steps online<small>Found in customer account, no survey required</small></td></tr>
+      <tr><td><span class="tag g">NEW</span></td><td>Theme updated on Thursday<small>Total block still showing on all product templates</small></td></tr>
+    </table>
+  </div>
+</div></section>
+
+<section id="join" class="join" aria-labelledby="join-h"><div class="wrap">
+  <div>
+    <h2 id="join-h">Get early access</h2>
+    <p class="lead">We are building TotalTag now and opening it to the first stores before April 2027, three months ahead of the start date.</p>
+    <p>Early access stores get the full scan free for the first two months, and help shape which fee and subscription apps we support first.</p>
+  </div>
+  <form data-waitlist="totaltag" novalidate>
+    <div class="field"><label for="email">Work email</label><input id="email" name="email" type="email" autocomplete="email" required></div>
+    <div class="field"><label for="site">Store URL <span style="font-weight:400;color:var(--mut)">(optional)</span></label><input id="site" name="site_url" type="url" inputmode="url" placeholder="https://"></div>
+    <input type="hidden" name="platform" value="shopify">
+    <fieldset><legend>What do you add on top of the product price?</legend><div class="opts">
+      <label class="opt"><input type="checkbox" name="answer" value="delivery fee"><span>Delivery or postage fee</span></label>
+      <label class="opt"><input type="checkbox" name="answer" value="handling or packing fee"><span>Handling or packing fee</span></label>
+      <label class="opt"><input type="checkbox" name="answer" value="booking or service fee"><span>Booking or service fee</span></label>
+      <label class="opt"><input type="checkbox" name="answer" value="subscriptions"><span>I sell subscriptions</span></label>
+      <label class="opt"><input type="checkbox" name="answer" value="none"><span>None yet</span></label>
+    </div></fieldset>
+    <fieldset><legend>What would you pay per month for this?</legend><div class="opts">
+      <label class="opt"><input type="radio" name="price_ok" value="0"><span>Only if free</span></label>
+      <label class="opt"><input type="radio" name="price_ok" value="9"><span>$9</span></label>
+      <label class="opt"><input type="radio" name="price_ok" value="19"><span>$19</span></label>
+      <label class="opt"><input type="radio" name="price_ok" value="39"><span>$39</span></label>
+    </div></fieldset>
+    <div class="hp" aria-hidden="true"><label for="website">Leave empty</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+    <button class="btn" type="submit">Join early access</button>
+    <p data-status role="status" aria-live="polite"></p>
+    <p class="fine">We only use your email to tell you when early access opens. One email, no list sharing. Remove yourself any time by replying.</p>
+  </form>
+</div></section>
+
+<section aria-labelledby="faq-h"><div class="wrap">
+  <h2 id="faq-h">Questions</h2>
+  <div class="faq">
+    <div><h3>Does delivery count?</h3><p>Yes. Law firm summaries of the Act name delivery and postage fees as examples. If the amount depends on the address, you show how it is worked out, which is what TotalTag writes for you.</p></div>
+    <div><h3>Does it change my prices?</h3><p>No. It adds a line next to your price and never edits products, rates, discounts or checkout.</p></div>
+    <div><h3>Only Shopify?</h3><p>Shopify first. If you run WooCommerce, say so in the form and we will count it.</p></div>
+    <div><h3>Who is behind it?</h3><p>Brie Lab, a small software studio. We build store tools that keep running after you install them.</p></div>
+  </div>
+</div></section>
+</main>
+<footer><div class="wrap"><span>TotalTag by Brie Lab · Not affiliated with Shopify or the ACCC · Not legal advice</span><a href="/privacy.html">Privacy</a></div></footer>
+<script src="/assets/waitlist/waitlist.js" defer></script>
+</body>
+</html>
