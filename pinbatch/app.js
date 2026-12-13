@@ -1,7 +1,7 @@
 // PinBatch — bulk Pinterest pin images from rows of text, in the browser.
 (() => {
 'use strict';
-const PRO_PRODUCT_ID = window.PINBATCH_PRO_PRODUCT_ID || '';
+const PRO_PRODUCT_ID = window.PINBATCH_PRO_PRODUCT_ID || '9DAuXJBlzlUue0mENBlMqA==';
 const FREE_LIMIT = 5, W = 1000, H = 1500;
 const $ = id => document.getElementById(id);
 let photos = [], canvases = [];
@@ -117,7 +117,7 @@ function zip(files) { const parts = [], central = []; let off = 0; const enc = n
   return new Blob([...parts, ...central, new Uint8Array(e.buffer)], {type: 'application/zip'}); }
 async function download() {
   if (!canvases.length) make();
-  if (!isPro() && !FREE_TPL.includes(ST.tpl)) { $('msg').textContent = 'This layout is part of PinBatch Lifetime ($9 once). Photo band, Bold, Split and Notebook are free.'; return; }
+  if (!isPro() && !FREE_TPL.includes(ST.tpl)) { $('msg').textContent = 'This layout is part of PinBatch Lifetime ($9 once, see below). Photo band, Bold, Split and Notebook are free.'; return; }
   const seen = {}; const files = await Promise.all(canvases.map(async ({c, name}) => { seen[name] = (seen[name] || 0) + 1; const n = seen[name] > 1 ? name + '-' + seen[name] : name;
     const blob = await new Promise(r => c.toBlob(r, 'image/png')); return {name: n + '.png', data: new Uint8Array(await blob.arrayBuffer())}; }));
   const a = document.createElement('a'); a.href = URL.createObjectURL(zip(files)); a.download = 'pins.zip'; a.click();

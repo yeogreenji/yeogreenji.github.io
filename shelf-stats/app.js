@@ -1,7 +1,7 @@
 // Shelf Stats — your Goodreads / StoryGraph export as a cover shelf, all in the browser.
 (() => {
 'use strict';
-const PRO_PRODUCT_ID = window.SHELF_PRO_PRODUCT_ID || '';
+const PRO_PRODUCT_ID = window.SHELF_PRO_PRODUCT_ID || 'f_2HROxhBUYN9LoJ5LWDRQ==';
 const $ = id => document.getElementById(id);
 const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
