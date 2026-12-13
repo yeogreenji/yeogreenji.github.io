@@ -278,26 +278,30 @@ function frame(T) {
     const lt = T - s.t0, p = lt / s.dur, inP = ease(lt / 0.35), outP = T > s.t0 + s.dur - 0.25 && !last ? (s.t0 + s.dur - T) / 0.25 : 1;
     const z = 1 + 0.04 * p;
     ctx.save(); ctx.globalAlpha = Math.max(0, Math.min(inP, outP));
-    ctx.translate(DW / 2, 850); ctx.scale(z, z); ctx.translate(-DW / 2, -850 + (1 - inP) * 40);
+    const FILL = W === DW && H === DH ? 1.25 : 1, cy = FILL > 1 ? 960 : 850, sy = FILL > 1 ? 790 : 850;   // 9:16: fill the frame instead of leaving the lower third empty
+    ctx.translate(DW / 2, cy); ctx.scale(z * FILL, z * FILL); ctx.translate(-DW / 2, -sy + (1 - inP) * 40);
+    const TW = Math.min(920, 940 / FILL);
     if (s.kind === 'title') {
-      const font = '700 150px Caveat', lines = wrap(s.text, font, 920);
+      const font = '700 150px Caveat', lines = wrap(s.text, font, TW);
       if (s.emoji) { ctx.save(); ctx.font = '220px system-ui, "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif'; ctx.textAlign = 'center'; const b = back(lt / .5); ctx.translate(DW / 2, 560); ctx.scale(b, b); ctx.fillText(s.emoji, 0, 0); ctx.restore(); }
       else if (s.iconPaths) { ctx.save(); ctx.translate(DW / 2 - 180, 880 - (lines.length - 1) * 80 - 170 - 360); ctx.scale(1.2, 1.2); drawProgressive(s.iconPaths, Math.min(1, lt / Math.min(1.1, s.dur * .5)), theme.ink, 6); ctx.restore(); }
       writeText(lines, DW / 2, 880 - (lines.length - 1) * 80, 165, font, theme.ink, theme.accent, Math.min(1, lt / (s.dur * .55)));
       ctx.save(); ctx.translate(0, 940 + (lines.length - 1) * 85); drawProgressive(s.underline, Math.min(1, Math.max(0, (lt - s.dur * .45) / (s.dur * .3))), theme.accent, 8); ctx.restore();
     } else {
       if (s.emoji) { ctx.save(); ctx.font = '300px system-ui, "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; const b = back(lt / .55); ctx.translate(DW / 2, 570); ctx.rotate((1 - Math.min(1, lt / .55)) * -.3); ctx.scale(b, b); ctx.fillText(s.emoji, 0, 0); ctx.restore(); }
-      else { const ip = Math.min(1, lt / Math.min(1.1, s.dur * .5)); ctx.save(); ctx.translate(DW / 2 - 285, 300); ctx.scale(1.9, 1.9); drawProgressive(s.iconPaths, ip, theme.ink, 6); ctx.restore();
-        if (s.marks) { ctx.save(); ctx.translate(DW / 2, 585); drawProgressive(s.marks, Math.min(1, Math.max(0, (lt - Math.min(1.1, s.dur * .5) * .8) / .45)), theme.accent, 9); ctx.restore(); } }
+      else { const ip = Math.min(1, lt / Math.min(1.1, s.dur * .5));
+        ctx.save(); const bb = back(lt / .5); ctx.globalAlpha *= theme.dark ? .16 : .11; ctx.fillStyle = theme.accent; ctx.translate(DW / 2, 585); ctx.rotate(-.08); ctx.scale(bb, bb); ctx.beginPath(); for (let a = 0; a <= 6.3; a += .05) { const r = 300 + 14 * Math.sin(a * 3 + s.t0); ctx.lineTo(Math.cos(a) * r * 1.08, Math.sin(a) * r * .92); } ctx.fill(); ctx.restore();
+        ctx.save(); ctx.translate(DW / 2 - 285, 300); ctx.scale(1.9, 1.9); drawProgressive(s.iconPaths, ip, theme.ink, 6); ctx.restore();
+        if (s.marks) { ctx.save(); ctx.translate(DW / 2, 585); ctx.scale(1 / FILL, 1); drawProgressive(s.marks, Math.min(1, Math.max(0, (lt - Math.min(1.1, s.dur * .5) * .8) / .45)), theme.accent, 9); ctx.restore(); } }
       if (s.kind === 'number') {
         const n = s.num, v = n.val * ease(lt / Math.min(1.4, s.dur * .6));
         const txt = n.pre + v.toLocaleString('en-US', {minimumFractionDigits: n.dec, maximumFractionDigits: n.dec}) + n.suf;
         ctx.font = '700 230px Caveat'; ctx.fillStyle = theme.accent; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic'; ctx.fillText(txt, DW / 2, 1130); if (s.ring) drawProgressive(s.ring, Math.min(1, Math.max(0, (lt - Math.min(1.4, s.dur * .6)) / .5)), theme.accent, 7);
-        if (n.rest) { const font = '400 84px Patrick', lines = wrap(n.rest, font, 900); writeText(lines, DW / 2, 1290, 100, font, theme.ink, theme.accent, Math.min(1, Math.max(0, (lt - .4) / (s.dur * .5)))); }
+        if (n.rest) { const font = '400 84px Patrick', lines = wrap(n.rest, font, TW); writeText(lines, DW / 2, 1290, 100, font, theme.ink, theme.accent, Math.min(1, Math.max(0, (lt - .4) / (s.dur * .5)))); }
       } else {
         const big = s.text.replace(/\*/g, '').length < 40, font = big ? '700 128px Caveat' : '400 86px Patrick', lh = big ? 140 : 104;
-        const lines = wrap(s.text, font, 920);
-        writeText(lines, DW / 2, 1150, lh, font, theme.ink, theme.accent, Math.min(1, lt / (s.dur * .6)));
+        const lines = wrap(s.text, font, TW);
+        writeText(lines, DW / 2, FILL > 1 ? 1060 : 1150, lh, font, theme.ink, theme.accent, Math.min(1, lt / (s.dur * .6)));
       }
     }
     ctx.restore();
