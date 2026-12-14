@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Apps Script "Exceeded maximum execution time": a resumable batch that beats the 6-minute limit</title>
+<meta name="description" content="Google Apps Script stops any run after 6 minutes. Copy-paste script that processes a long Google Sheet in batches, saves its position, and continues itself with a time trigger. Quotas checked against Google's docs.">
+<link rel="canonical" href="https://yeogreenji.github.io/apps-script-6-minute-limit/">
+<meta property="og:title" content="Beat the Apps Script 6-minute limit with a resumable batch">
+<meta property="og:description" content="Process thousands of rows without 'Exceeded maximum execution time'. Tested script and the quotas that actually matter.">
+<meta property="og:type" content="article">
+<style>
+:root{--ink:#121826;--sub:#4a5568;--line:#e3e7ee;--accent:#ffd43b;--navy:#0f1b2d;--link:#1d5fa0;--bg:#ffffff;--soft:#f3f6fa}
+@media (prefers-color-scheme:dark){:root{--ink:#e8edf5;--sub:#a9b4c4;--line:#2a3445;--bg:#0f1520;--soft:#172031;--link:#7db4ec}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 -apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:720px;margin:0 auto;padding:32px 16px 64px}
+.tag{display:inline-block;background:var(--accent);color:#111;font-weight:700;font-size:13px;padding:3px 9px;border-radius:4px}
+h1{font-size:30px;line-height:1.35;margin:14px 0 10px;letter-spacing:-.5px}
+h2{font-size:22px;margin:44px 0 10px;padding-top:8px;border-top:2px solid var(--ink)}
+p.lead{color:var(--sub);margin:0 0 20px}
+img{width:100%;height:auto;border-radius:8px;border:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;font-size:15px;margin:12px 0}
+th,td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top}
+th{background:var(--soft)}
+a{color:var(--link)}
+.cta{background:var(--navy);color:#fff;border-radius:10px;padding:22px 20px;margin:28px 0}
+.cta b{color:var(--accent)}
+.cta a.btn{display:inline-block;margin-top:10px;background:var(--accent);color:#111;font-weight:700;text-decoration:none;padding:11px 18px;border-radius:6px}
+.cta small{display:block;color:#b9c6d8;margin-top:8px}
+ol li,ul li{margin:4px 0}
+code{word-break:break-all;background:var(--soft);padding:1px 5px;border-radius:4px;font-size:15px}
+footer{margin-top:48px;font-size:14px;color:var(--sub)}
+pre{background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:14px;overflow-x:auto;font-size:13.5px;line-height:1.5}pre code{background:none;padding:0;word-break:normal;font-size:inherit}</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Is the 6-minute limit different for Google Workspace accounts?","acceptedAnswer":{"@type":"Answer","text":"No. Script runtime is 6 minutes per execution for both consumer and Workspace accounts. What differs is total trigger runtime per day: 90 minutes for consumer (gmail.com) accounts and 6 hours for Workspace accounts."}},
+{"@type":"Question","name":"Why does the script stop at 4.5 minutes instead of 5.9?","acceptedAnswer":{"@type":"Answer","text":"One batch can take longer than expected (a slow API call, a big write). Stopping at 4.5 minutes leaves room for the last batch, saving the position and creating the next trigger before Google kills the run."}},
+{"@type":"Question","name":"What if two runs start at the same time?","acceptedAnswer":{"@type":"Answer","text":"The script takes a script lock first. A second run that cannot get the lock within 5 seconds exits without touching the sheet."}}
+]}
+</script>
+</head>
+<body><main>
+<span class="tag">Google Sheets · Apps Script</span>
+<h1>Apps Script “Exceeded maximum execution time”: a resumable batch that beats the 6-minute limit</h1>
+<p class="lead">Every Apps Script execution is stopped after 6 minutes. If your script loops over a few thousand rows and calls an API or does lookups, it dies halfway and you don't know which rows were done. This script splits the work into batches, remembers where it stopped, and schedules itself to continue.</p>
+
+<h2>The limits that matter</h2>
+<table>
+<tr><th>Quota</th><th>Consumer (gmail.com)</th><th>Google Workspace</th></tr>
+<tr><td>Script runtime per execution</td><td>6 min</td><td>6 min</td></tr>
+<tr><td>Triggers total runtime per day</td><td>90 min</td><td>6 hr</td></tr>
+<tr><td>URL Fetch calls per day</td><td>20,000</td><td>100,000</td></tr>
+<tr><td>CacheService max lifetime</td><td colspan="2">6 hours (21,600 s)</td></tr>
+</table>
+<p>Source: <a href="https://developers.google.com/apps-script/guides/services/quotas">Quotas for Google Services</a> and the <a href="https://developers.google.com/apps-script/reference/cache/cache">Cache reference</a>. Checked December 2026; Google can change these.</p>
+<p>So the daily ceiling for a consumer account is about 90 minutes of trigger time. A resumable job spreads the work across many short runs but does not raise that ceiling.</p>
+
+<h2>How it works</h2>
+<ol>
+<li><b>Batch reads and writes.</b> One <code>getValues()</code> and one <code>setValues()</code> per 200 rows instead of one call per cell. This alone often fixes the timeout.</li>
+<li><b>Save the position after every batch</b> in Script Properties, so a killed run loses at most one batch.</li>
+<li><b>Stop at 4.5 minutes</b> and create a one-off time trigger that runs again in about a minute.</li>
+<li><b>Clean up.</b> Old job triggers are deleted each run, and the saved position is removed when the sheet is finished.</li>
+<li><b>Lock.</b> A script lock keeps two runs from writing the same rows.</li>
+</ol>
+
+<h2>The script</h2>
+<p>Put your rows in a sheet named <code>Input</code> (header in row 1, ID in column A, value in column B). Paste this into <b>Extensions → Apps Script</b>, replace <code>processRow_</code> with your real work, and run <code>startJob</code> once.</p>
+<pre><code>/**
+ * Resumable batch job for Google Apps Script.
+ * Processes a long sheet in chunks, saves its position, and schedules
+ * itself to continue before the 6-minute execution limit is hit.
+ */
+const JOB = {
+  SHEET: &#x27;Input&#x27;,            // rows to process, header in row 1
+  OUT_COL: 3,                // column to write results into (C)
+  BATCH: 200,                // rows read/written per round trip
+  SAFE_MS: 4.5 * 60 * 1000,  // stop well before the 6-minute limit
+  KEY: &#x27;job_next_row&#x27;,
+  HANDLER: &#x27;runJob&#x27;,
+};
+
+function startJob() {
+  PropertiesService.getScriptProperties().setProperty(JOB.KEY, &#x27;2&#x27;);
+  deleteJobTriggers_();
+  runJob();
+}
+
+function runJob() {
+  const lock = LockService.getScriptLock();
+  if (!lock.tryLock(5000)) return;            // another run is still going
+  const started = Date.now();
+  try {
+    const props = PropertiesService.getScriptProperties();
+    const sheet = SpreadsheetApp.getActive().getSheetByName(JOB.SHEET);
+    const lastRow = sheet.getLastRow();
+    let row = Number(props.getProperty(JOB.KEY) || 2);
+
+    while (row &lt;= lastRow) {
+      if (Date.now() - started &gt; JOB.SAFE_MS) break;
+      const n = Math.min(JOB.BATCH, lastRow - row + 1);
+      const input = sheet.getRange(row, 1, n, 2).getValues();
+      const output = input.map(([id, value]) =&gt; [processRow_(id, value)]);
+      sheet.getRange(row, JOB.OUT_COL, n, 1).setValues(output);
+      row += n;
+      props.setProperty(JOB.KEY, String(row));   // save after every batch
+    }
+
+    deleteJobTriggers_();
+    if (row &lt;= lastRow) {
+      ScriptApp.newTrigger(JOB.HANDLER).timeBased().after(60 * 1000).create();
+    } else {
+      props.deleteProperty(JOB.KEY);
+    }
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+/** Replace with your real work (API call, lookup, cleanup...). */
+function processRow_(id, value) {
+  const cache = CacheService.getScriptCache();
+  const key = &#x27;r_&#x27; + id;
+  const hit = cache.get(key);
+  if (hit !== null) return hit;
+  const result = String(value).trim().toUpperCase();
+  cache.put(key, result, 21600);                // 6 hours is the maximum
+  return result;
+}
+
+function deleteJobTriggers_() {
+  ScriptApp.getProjectTriggers()
+    .filter(t =&gt; t.getHandlerFunction() === JOB.HANDLER)
+    .forEach(t =&gt; ScriptApp.deleteTrigger(t));
+}
+</code></pre>
+
+<h2>How it was tested</h2>
+<p>I ran the script against fake versions of the Sheets, Properties, Lock, Cache and Trigger services in Node.js with 1,234 rows and a short time budget. It finished in 2 runs with 7 batch reads, every row processed, no saved position left and no triggers left. Test it on a copy of your sheet before pointing it at real data.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><b>Calling <code>getValue()</code> inside the loop.</b> Each call is a round trip. Read the whole batch once.</li>
+<li><b>Forgetting to delete triggers.</b> You hit the per-user trigger limit after a few days of reruns.</li>
+<li><b>Saving the position only at the end.</b> If the run is killed, the next run starts from the top and processes rows twice.</li>
+<li><b>Using <code>UrlFetchApp</code> per row with no cache.</b> You burn the 20,000/day fetch quota fast; cache results (max 6 hours) or use <code>fetchAll</code>.</li>
+</ul>
+
+<div class="cta">
+<b>Don't want to wire this into your own sheet?</b><br>
+I set up Google Sheets and Excel automations like this one: batch jobs, formulas, cleanup scripts.
+<br><a class="btn" href="https://www.fiverr.com/yeogreenji/automate-your-excel-or-google-sheets-tasks-with-formulas-and-apps-script">See the Fiverr service</a>
+<small>Brie Lab · Fiverr handles payment and messages.</small>
+</div>
+
+<footer>Written with AI assistance and checked against Google's documentation. Brie Lab · <a href="/">More free tools</a></footer>
+</main></body></html>
