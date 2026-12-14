@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DART 공시 알림 텔레그램으로 받기 | 관심 종목만 5분 간격</title>
+<meta name="description" content="관심 종목의 DART 공시와 키워드 뉴스를 텔레그램으로 받는 방법. 증권사 앱 알림과의 차이, 직접 만드는 법, 대신 설정해 주는 서비스(9,000원부터).">
+<link rel="canonical" href="https://yeogreenji.github.io/disclosure-alert/">
+<meta property="og:title" content="DART 공시 알림 텔레그램으로 받기">
+<meta property="og:description" content="관심 종목 공시만 골라 5분 안에 텔레그램으로.">
+<meta property="og:image" content="https://yeogreenji.github.io/disclosure-alert/example.jpg">
+<meta property="og:type" content="article">
+<style>
+:root{--ink:#121826;--sub:#4a5568;--line:#e3e7ee;--accent:#ffd43b;--navy:#0f1b2d;--link:#1d5fa0;--bg:#ffffff;--soft:#f3f6fa}
+@media (prefers-color-scheme:dark){:root{--ink:#e8edf5;--sub:#a9b4c4;--line:#2a3445;--bg:#0f1520;--soft:#172031;--link:#7db4ec}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 -apple-system,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;word-break:keep-all}
+main{max-width:720px;margin:0 auto;padding:32px 16px 64px}
+.tag{display:inline-block;background:var(--accent);color:#111;font-weight:700;font-size:13px;padding:3px 9px;border-radius:4px}
+h1{font-size:30px;line-height:1.35;margin:14px 0 10px;letter-spacing:-.5px}
+h2{font-size:22px;margin:44px 0 10px;padding-top:8px;border-top:2px solid var(--ink)}
+p.lead{color:var(--sub);margin:0 0 20px}
+img{width:100%;height:auto;border-radius:8px;border:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;font-size:15px;margin:12px 0}
+th,td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top}
+th{background:var(--soft)}
+a{color:var(--link)}
+.cta{background:var(--navy);color:#fff;border-radius:10px;padding:22px 20px;margin:28px 0}
+.cta b{color:var(--accent)}
+.cta a.btn{display:inline-block;margin-top:10px;background:var(--accent);color:#111;font-weight:700;text-decoration:none;padding:11px 18px;border-radius:6px}
+.cta small{display:block;color:#b9c6d8;margin-top:8px}
+ol li,ul li{margin:4px 0}
+code{word-break:break-all;background:var(--soft);padding:1px 5px;border-radius:4px;font-size:15px}
+footer{margin-top:48px;font-size:14px;color:var(--sub)}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"증권사 앱 공시 알림과 뭐가 다른가요?","acceptedAnswer":{"@type":"Answer","text":"증권사 앱은 관심 종목 공시를 앱 푸시로 주지만 앱마다 설정이 다르고, 뉴스 키워드까지 한 곳에서 받기 어렵습니다. 텔레그램 알림봇은 공시와 키워드 뉴스를 한 채팅방에 원문 링크와 함께 모아 줍니다."}},
+{"@type":"Question","name":"종목 추천도 해 주나요?","acceptedAnswer":{"@type":"Answer","text":"하지 않습니다. 공개된 공시와 기사를 전달만 하며 매매 판단은 이용자 몫입니다."}},
+{"@type":"Question","name":"얼마나 빨리 오나요?","acceptedAnswer":{"@type":"Answer","text":"DART 최근 공시를 5분 간격으로 확인합니다. 공시가 올라온 뒤 최대 5분 안에 알림이 갑니다."}}
+]}
+</script>
+</head>
+<body>
+<main>
+<span class="tag">공시 알림</span>
+<h1>관심 종목 공시가 뜨면<br>텔레그램으로 알림 받기</h1>
+<p class="lead">DART에는 하루 수백 건의 공시가 올라옵니다. 내 종목 공시만 골라, 올라오자마자 원문 링크와 함께 휴대폰으로 받는 방법을 정리했습니다.</p>
+
+<img src="example.jpg" alt="2026년 12월 14일 DART 공시 제목으로 구성한 텔레그램 공시 알림 화면 예시" width="1304" height="976">
+
+<h2>방법 3가지 비교</h2>
+<table>
+<tr><th>방법</th><th>장점</th><th>한계</th></tr>
+<tr><td>증권사 앱 관심 종목 알림</td><td>무료, 앱 안에서 바로 설정</td><td>증권사마다 설정이 다르고, 뉴스 키워드는 따로 챙겨야 함</td></tr>
+<tr><td>직접 만들기 (DART RSS·OpenDART)</td><td>무료, 원하는 대로 수정</td><td>코드 작성과 24시간 돌아갈 서버 필요, 중복 알림 처리 직접</td></tr>
+<tr><td>알림봇 설정 대행</td><td>공시+키워드 뉴스를 한 채팅방에, 서버 운영 포함</td><td>유료(9,000원부터)</td></tr>
+</table>
+
+<h2>직접 만들고 싶다면: 순서</h2>
+<ol>
+<li>텔레그램 <code>@BotFather</code>에서 <code>/newbot</code>으로 봇을 만들고 토큰을 받습니다.</li>
+<li>DART 최근 공시 RSS(<code>dart.fss.or.kr/api/todayRSS.xml</code>)를 몇 분 간격으로 읽습니다. 항목 제목이 <code>(코스닥)회사명 - 공시명</code> 형태라 회사명으로 걸러낼 수 있습니다.</li>
+<li>이미 보낸 공시 번호를 저장해 두고, 새 항목 중 관심 종목만 봇으로 보냅니다.</li>
+<li>뉴스는 검색 RSS에 키워드를 넣어 같은 방식으로 거릅니다.</li>
+<li>서버나 예약 실행 환경에 올려 24시간 돌립니다. 더 많은 정보가 필요하면 OpenDART API(무료 인증키)를 씁니다.</li>
+</ol>
+<p>실제로 돌려 본 전체 파이썬 코드(중복 알림·연결 끊김 처리 포함)는 <a href="https://velog.io/@brielab/dart-disclosure-telegram-bot-python">벨로그 글</a>에 있습니다.</p>
+
+<div class="cta">
+<b>설정과 운영을 대신 맡기려면</b><br>
+종목과 키워드만 알려 주시면 봇을 만들고 운영까지 해 드립니다. 봇은 구매자 명의로 만들어 직접 갖고 계시면 됩니다.<br>
+<a class="btn" href="https://kmong.com/gig/914755" rel="noopener">크몽에서 보기 · 9,000원부터</a>
+<small>DART 공시 + 키워드 뉴스 / 5분 간격 확인 / 종목 추천·매매 조언 없음</small>
+</div>
+
+<h2>자주 묻는 질문</h2>
+<p><b>증권사 앱 공시 알림과 뭐가 다른가요?</b><br>증권사 앱은 앱마다 설정이 다르고 뉴스 키워드까지 한 곳에서 받기 어렵습니다. 알림봇은 공시와 키워드 뉴스를 한 채팅방에 원문 링크와 함께 모아 줍니다.</p>
+<p><b>종목 추천도 해 주나요?</b><br>하지 않습니다. 공개된 공시와 기사를 전달만 하며 매매 판단은 이용자 몫입니다.</p>
+<p><b>얼마나 빨리 오나요?</b><br>DART 최근 공시를 5분 간격으로 확인합니다. 공시가 올라온 뒤 최대 5분 안에 알림이 갑니다.</p>
+
+<h2>관련: 재입고 알림</h2>
+<p>품절 상품이 다시 풀릴 때 받는 알림은 <a href="/restock-alert/">재입고 알림 텔레그램으로 받기</a>에 정리했습니다.</p>
+
+<footer>스튜디오 여단 · 화면은 2026년 12월 14일 DART 공시 제목으로 구성한 예시입니다.</footer>
+</main>
+</body>
+</html>
