@@ -1,7 +1,43 @@
 [
  {
-  "slug": "korea-import-pack",
+  "slug": "shelf-stats-card-pack",
   "order": 0,
+  "name": "Shelf Stats Card Pack: Reading Year Cards from Your Goodreads Export (6 Themes, Year Compare)",
+  "url": "https://jihyunan.gumroad.com/l/shelf-stats-card-pack",
+  "summary": "",
+  "description_html": "<p>Turn your Goodreads export into a shareable reading-year card: books read, pages, top genres, your best month and a cover wall of your own shelf. Made for Instagram stories, Pinterest and your bookstagram highlights.</p><p><strong>What the Card Pack unlocks</strong></p><ul>\n<li>All 6 card themes (free plan: Midnight only)</li>\n<li>No watermark on saved cards</li>\n<li>Side-by-side compare of any two reading years</li>\n<li>Story/Pin 1080×1920 and Instagram post 1080×1350 sizes</li>\n<li>Pay once. No subscription.</li>\n</ul><p><strong>How to activate</strong></p><p>Step 1: Buy and copy the license key shown on your receipt.</p><p>Step 2: Open <a href=\"https://yeogreenji.github.io/shelf-stats/\" target=\"_blank\" rel=\"noopener noreferrer nofollow\"></a><a target=\"_blank\" rel=\"noopener noreferrer nofollow\" href=\"http://yeogreenji.github.io/shelf-stats\">yeogreenji.github.io/shelf-stat</a>s, load your Goodreads CSV (or the 45-book example) and paste the key into the licence box.</p><p>Your reading data stays in your browser. Nothing is uploaded.</p>",
+  "price_cents": 400,
+  "price_formatted": "$4",
+  "currency": "USD",
+  "pay_what_you_want": false,
+  "suggested_price_cents": null,
+  "recurring": false,
+  "recurrences": [],
+  "image": "https://public-files.gumroad.com/yh9wxyrnixsiqisq7akkac3hffdx",
+  "thumbnail": null,
+  "updated_at": "2026-12-13T10:20:49Z"
+ },
+ {
+  "slug": "pinbatch-lifetime",
+  "order": 1,
+  "name": "PinBatch Lifetime — Bulk Pinterest Pin Maker (Unlimited Pins, 11 Layouts)",
+  "url": "https://jihyunan.gumroad.com/l/pinbatch-lifetime",
+  "summary": "",
+  "description_html": "<p>Paste a list from Google Sheets and get a month of Pinterest pins in one go. PinBatch turns each row (title, subtitle, label) into a 1000×1500 PNG that is ready to schedule.</p><p><strong>What Lifetime unlocks</strong></p><ul>\n<li>Unlimited pins per batch (free plan: 5)</li>\n<li>All 11 layouts, including photo band, split and notebook styles (free plan: 4)</li>\n<li>No PinBatch credit in the corner</li>\n<li>Pay once. No subscription.</li>\n</ul><p><strong>How to activate</strong></p><p>Step 1: Buy and copy the license key shown on your receipt.</p><p>Step 2: Open <a href=\"https://yeogreenji.github.io/pinbatch/\" target=\"_blank\" rel=\"noopener noreferrer nofollow\"></a><a target=\"_blank\" rel=\"noopener noreferrer nofollow\" href=\"http://yeogreenji.github.io/pinbatch\">yeogreenji.github.io/pinbatc</a>h and paste the key into the License box.</p><p>Everything runs in your browser. Your text and photos never leave your computer.</p><p>Not sure yet? Use the free version first at the same link.</p>",
+  "price_cents": 900,
+  "price_formatted": "$9",
+  "currency": "USD",
+  "pay_what_you_want": false,
+  "suggested_price_cents": null,
+  "recurring": false,
+  "recurrences": [],
+  "image": "https://public-files.gumroad.com/dy9iy1ryklvgdq5bq2fmxmbxum21",
+  "thumbnail": null,
+  "updated_at": "2026-12-13T10:19:12Z"
+ },
+ {
+  "slug": "korea-import-pack",
+  "order": 2,
   "name": "Korea Import & Compliance Pack 2027",
   "url": "https://jihyunan.gumroad.com/l/korea-import-pack",
   "summary": "39-page PDF + 7 workbook files: the documents, HS codes and label checks that clear Korean cosmetics, food and consumer goods in 20 markets.",
@@ -19,7 +55,7 @@
  },
  {
   "slug": "korea-market-desk",
-  "order": 1,
+  "order": 3,
   "name": "Korea Market Desk",
   "url": "https://jihyunan.gumroad.com/l/korea-market-desk",
   "summary": "The Korea brief global teams read at 7:00 every morning — English summaries of Korean media, policy and consumer news, with tone calls and source links.",
@@ -39,7 +75,7 @@
  },
  {
   "slug": "korean-in-laws-kit",
-  "order": 2,
+  "order": 4,
   "name": "Korean In-Laws Kit: What to Call, Say & Text Your Korean Partner's Family",
   "url": "https://jihyunan.gumroad.com/l/korean-in-laws-kit",
   "summary": "",
@@ -57,7 +93,7 @@
  },
  {
   "slug": "free-media-kit-templates",
-  "order": 3,
+  "order": 5,
   "name": "Free Media Kit & Rate Card Templates for Creators",
   "url": "https://jihyunan.gumroad.com/l/free-media-kit-templates",
   "summary": "Two designed templates you fill in and print to PDF in ten minutes, plus five starter prompts. No email wall.",
@@ -75,7 +111,7 @@
  },
  {
   "slug": "notion-life-os-bundle",
-  "order": 4,
+  "order": 6,
   "name": "Notion Life OS Bundle: Job Search, Travel, Fitness & Freelance (4 Templates)",
   "url": "https://jihyunan.gumroad.com/l/notion-life-os-bundle",
   "summary": "Job Search, Travel, Fitness and Freelance Client OS: 4 complete Notion systems for $24 instead of $40.",
@@ -93,7 +129,7 @@
  },
  {
   "slug": "free-no-spend-january-2027",
-  "order": 5,
+  "order": 7,
   "name": "Free No Spend January 2027 + 100 Envelope & 52 Week Savings Challenge Printables",
   "url": "https://jihyunan.gumroad.com/l/free-no-spend-january-2027",
   "summary": "",
@@ -111,7 +147,7 @@
  },
  {
   "slug": "free-notion-workout-planner",
-  "order": 6,
+  "order": 8,
   "name": "Free Notion Workout Log & Weekly Meal Planner",
   "url": "https://jihyunan.gumroad.com/l/free-notion-workout-planner",
   "summary": "A free Notion workout log and meal planner for the gym.",
@@ -129,7 +165,7 @@
  },
  {
   "slug": "new-year-reset-bundle-2027",
-  "order": 7,
+  "order": 9,
   "name": "2027 New Year Reset Bundle: Planner, Budget & Debt Payoff, Habit + Book Tracker Spreadsheets",
   "url": "https://jihyunan.gumroad.com/l/new-year-reset-bundle-2027",
   "summary": "",
@@ -147,7 +183,7 @@
  },
  {
   "slug": "free-notion-trip-planner",
-  "order": 8,
+  "order": 10,
   "name": "Free Notion Trip Planner (Itinerary, Packing List & Countdown)",
   "url": "https://jihyunan.gumroad.com/l/free-notion-trip-planner",
   "summary": "A free one-page Notion trip planner: itinerary, packing list and countdown.",
@@ -165,7 +201,7 @@
  },
  {
   "slug": "free-notion-job-tracker",
-  "order": 9,
+  "order": 11,
   "name": "Free Notion Job Application Tracker (Board, Follow-up Dates & Pipeline)",
   "url": "https://jihyunan.gumroad.com/l/free-notion-job-tracker",
   "summary": "A free Notion board for every job you apply to, with follow-up dates.",
@@ -183,7 +219,7 @@
  },
  {
   "slug": "ogcard-pro",
-  "order": 10,
+  "order": 12,
   "name": "OGCard Pro — Open Graph Image API (no watermark)",
   "url": "https://jihyunan.gumroad.com/l/ogcard-pro",
   "summary": "",
@@ -203,7 +239,7 @@
  },
  {
   "slug": "cronbeat-pro",
-  "order": 11,
+  "order": 13,
   "name": "CronBeat Pro — Cron Job Monitoring (100 checks)",
   "url": "https://jihyunan.gumroad.com/l/cronbeat-pro",
   "summary": "",
@@ -223,7 +259,7 @@
  },
  {
   "slug": "invoice-pro",
-  "order": 12,
+  "order": 14,
   "name": "Invoice Generator Pro: Logo, Saved Clients, No Credit Line",
   "url": "https://jihyunan.gumroad.com/l/invoice-pro",
   "summary": "Add your logo, save clients and remove the credit line from your PDF invoices. Works with the free invoice generator.",
@@ -244,7 +280,7 @@
  },
  {
   "slug": "resume-match-pro",
-  "order": 13,
+  "order": 15,
   "name": "Resume Keyword Checker Pro (Unlimited ATS Match)",
   "url": "https://jihyunan.gumroad.com/l/resume-match-pro",
   "summary": "Unlimited resume vs job description checks, plus where each missing keyword fits best.",
@@ -264,7 +300,7 @@
  },
  {
   "slug": "notion-widgets-pro",
-  "order": 14,
+  "order": 16,
   "name": "Notion Widgets Pro: Weather, Pomodoro, Habit Heatmap & Client Tracker",
   "url": "https://jihyunan.gumroad.com/l/notion-widgets-pro",
   "summary": "Unlock Weather, Pomodoro, Habit heatmap and Client project tracker widgets for Notion, and remove the credit link. Works with the free widget builder.",
@@ -285,7 +321,7 @@
  },
  {
   "slug": "fitness-meal-planner-os",
-  "order": 15,
+  "order": 17,
   "name": "Fitness Tracker OS — Notion Workout Log, Personal Bests, Macros & Body Log",
   "url": "https://jihyunan.gumroad.com/l/fitness-meal-planner-os",
   "summary": "Log workouts and sets, see your personal bests, track calories and protein per meal, and check in on your body weekly. One Notion page.",
@@ -303,7 +339,7 @@
  },
  {
   "slug": "travel-planner-os",
-  "order": 16,
+  "order": 18,
   "name": "Travel Planner OS — Notion Trip Planner with Itinerary, Budget, Bookings & Packing List",
   "url": "https://jihyunan.gumroad.com/l/travel-planner-os",
   "summary": "Plan every trip in one Notion page: day-by-day itinerary, bookings, budget with per-person split, and a packing list with progress.",
@@ -321,7 +357,7 @@
  },
  {
   "slug": "job-search-os",
-  "order": 17,
+  "order": 19,
   "name": "Job Search OS — Notion Job Application Tracker with Interviews, Referrals & Follow-ups",
   "url": "https://jihyunan.gumroad.com/l/job-search-os",
   "summary": "Track every application, contact and interview in one Notion page, with follow-up reminders and your real interview rate.",
@@ -339,27 +375,28 @@
  },
  {
   "slug": "sketch-shorts-pro",
-  "order": 18,
+  "order": 20,
   "name": "Sketch Shorts Pro: No Watermark, 4 Sizes, End Cards and Series Export",
   "url": "https://jihyunan.gumroad.com/l/sketch-shorts-pro",
   "summary": "",
-  "description_html": "<p>Sketch Shorts turns a few lines of text into a hand-drawn, whiteboard-style video in your browser. The free version exports 3 videos a day with a small watermark. Pro is for people who post every day.</p><h3>What Pro unlocks</h3><ul>\n<li><strong>No watermark, no daily limit.</strong></li>\n<li>\n<strong>Four sizes:</strong> 9:16 for Shorts, TikTok and Reels, 1:1 and 4:5 for feeds, 16:9 for YouTube.</li>\n<li>\n<strong>Your end card:</strong> your handle in a hand-drawn box and a closing line, added to every video.</li>\n<li>\n<strong>Your colour:</strong> set the accent to your brand colour on any of the 8 styles.</li>\n<li>\n<strong>A whole series at once:</strong> split scripts with --- and export every video in one click.</li>\n<li>\n<strong>Thumbnail and captions:</strong> a PNG of the title scene and a timed .srt captions file for each video.</li>\n<li>\n<strong>Longer scripts:</strong> up to 60 scenes (free: 12).</li>\n</ul><h3>Also in every version</h3><ul>\n<li>Highlight words with <em>stars</em>, choose from 36 doodles with [rocket], or drop in an emoji.</li>\n<li>Counting numbers with sound, original background music (Upbeat, Calm, Lo-fi, Suspense).</li>\n<li>Saved scripts and a ready-to-paste title, description and hashtags.</li>\n</ul><h3>Try it first</h3><p>Every Pro option works in the preview on the site, so you can see your video before you subscribe: <a href=\"https://yeogreenji.github.io/sketch-shorts/\" target=\"_blank\" rel=\"noopener noreferrer nofollow\"></a><a target=\"_blank\" rel=\"noopener noreferrer nofollow\" href=\"http://yeogreenji.github.io/sketch-shorts\">yeogreenji.github.io/sketch-short</a>s</p><h3>How it works</h3><ul>\n<li>Subscribe, then copy the licence key from your receipt.</li>\n<li>Paste it into the Pro box on Sketch Shorts.</li>\n<li>Cancel any time from your Gumroad library.</li>\n</ul><p>Billed monthly. Nothing is uploaded: videos are drawn and recorded in your browser.Sketch Shorts turns a short script into a hand-drawn 9:16 video in your browser. The free version works with a watermark and limited exports. Pro removes both.</p><p><br></p><p>What Pro unlocks</p><p>• Unlimited video exports.</p><p>• No watermark.</p><p>• Your license key works on the Sketch Shorts site: <a href=\"https://yeogreenji.github.io/sketch-shorts/\" target=\"_blank\" rel=\"noopener noreferrer nofollow\">https://yeogreenji.github.io/sketch-shorts/</a></p><p><br></p><p>How it works</p><p>• Subscribe, then copy the license key from your receipt.</p><p>• Paste it into Sketch Shorts to turn on Pro.</p><p>• Cancel any time from your Gumroad library.</p><p><br></p><p>Billed monthly. Digital service, nothing is shipped.</p>",
+  "description_html": "<p>Type a few lines, get a hand-drawn whiteboard Short in about a minute. It runs in your browser, so nothing is uploaded and there is no AI voice or stock footage. The free version is limited to 3 watermarked videos a day. Pro is for people who post every day.</p><h3>What Pro unlocks</h3><ul>\n<li><strong>No watermark, no daily limit.</strong></li>\n<li>\n<strong>Four sizes:</strong> 9:16 for Shorts, TikTok and Reels, 1:1 and 4:5 for feeds, 16:9 for YouTube.</li>\n<li>\n<strong>Your end card:</strong> your handle in a hand-drawn box, added to every video.</li>\n<li>\n<strong>Your colour</strong> on any of the 8 styles.</li>\n<li>\n<strong>A whole series at once:</strong> split a script with --- and export every video in one click.</li>\n<li>\n<strong>Thumbnail and captions:</strong> a PNG of the title scene and a timed .srt file for each video.</li>\n<li>\n<strong>Longer scripts:</strong> up to 60 scenes (free: 12).</li>\n</ul><h3>Try it first</h3><p>Make a free video now at <a href=\"http://yeogreenji.github.io/sketch-shorts\" target=\"_blank\" rel=\"noopener noreferrer nofollow\">yeogreenji.github.io/sketch-short</a>s. If you like it, subscribe and paste the licence key from your receipt into the Pro box.</p><h3>Billing</h3><p>$7 a month, or $39 a year (save 54%). Cancel any time from your Gumroad library. Digital service, nothing is shipped.</p>",
   "price_cents": 0,
-  "price_formatted": "$7 a month",
+  "price_formatted": "$7+ a month",
   "currency": "USD",
   "pay_what_you_want": false,
   "suggested_price_cents": null,
   "recurring": true,
   "recurrences": [
-   "monthly"
+   "monthly",
+   "yearly"
   ],
-  "image": null,
+  "image": "https://public-files.gumroad.com/lemxldr9k3d1wdofxxdygf06q2fq",
   "thumbnail": null,
-  "updated_at": "2026-12-04T00:32:26Z"
+  "updated_at": "2026-12-13T13:33:14Z"
  },
  {
   "slug": "tracker-bundle-2027",
-  "order": 19,
+  "order": 21,
   "name": "2027 Reading + Habit Tracker Bundle for Google Sheets & Excel",
   "url": "https://jihyunan.gumroad.com/l/tracker-bundle-2027",
   "summary": "Both 2027 trackers for Google Sheets and Excel: a 300-book reading log with goal dashboard and challenge, plus a 12-month habit tracker. Save $7.",
@@ -377,7 +414,7 @@
  },
  {
   "slug": "sponsorship-kit-2027",
-  "order": 20,
+  "order": 22,
   "name": "Creator Sponsorship Kit — Rate Card Calculator, Brand Pitch Emails & Deal Tracker (Excel + PDF)",
   "url": "https://jihyunan.gumroad.com/l/sponsorship-kit-2027",
   "summary": "18 files, 76 pages: the rate workbook, the contract and its 15 red flags, the invoice, the tax form, and the emails that get you paid.",
@@ -395,7 +432,7 @@
  },
  {
   "slug": "free-notion-client-invoice-tracker",
-  "order": 21,
+  "order": 23,
   "name": "Free Notion Client & Invoice Tracker for Freelancers",
   "url": "https://jihyunan.gumroad.com/l/free-notion-client-invoice-tracker",
   "summary": "",
@@ -413,7 +450,7 @@
  },
  {
   "slug": "auhncp",
-  "order": 22,
+  "order": 24,
   "name": "Fan Event Desk — Free Cupsleeve Stock Planner",
   "url": "https://jihyunan.gumroad.com/l/auhncp",
   "summary": "Free offline stock planner for K-pop cupsleeve and birthday café organizers.",
@@ -431,7 +468,7 @@
  },
  {
   "slug": "pagesnap-pro",
-  "order": 23,
+  "order": 25,
   "name": "PageSnap Pro – Full Page Screenshot & PDF (Firefox · Edge)",
   "url": "https://jihyunan.gumroad.com/l/pagesnap-pro",
   "summary": "Full-page screenshots plus A4 PDF, annotations and blur. Monthly or yearly, cancel any time.",
@@ -452,7 +489,7 @@
  },
  {
   "slug": "habit-tracker-lite",
-  "order": 24,
+  "order": 26,
   "name": "Free 2027 Habit Tracker Lite for Google Sheets & Excel (5 Habits)",
   "url": "https://jihyunan.gumroad.com/l/habit-tracker-lite",
   "summary": "A free habit tracker for Google Sheets and Excel: 5 habits, any month, automatic dates and scores.",
@@ -470,7 +507,7 @@
  },
  {
   "slug": "habit-tracker-2027",
-  "order": 25,
+  "order": 27,
   "name": "2027 Habit Tracker Spreadsheet for Google Sheets + Excel | Checkboxes & Best Streaks, 30 Habits, Mood + Sleep Log, Year Dashboard | New Year Goal Tracker",
   "url": "https://jihyunan.gumroad.com/l/habit-tracker-2027",
   "summary": "Tick off up to 15 daily habits for all 12 months of 2027, with mood, sleep and a year dashboard. Google Sheets + Excel.",
@@ -488,7 +525,7 @@
  },
  {
   "slug": "reading-tracker-lite",
-  "order": 26,
+  "order": 28,
   "name": "Free 2027 Reading Tracker Lite for Google Sheets & Excel (30 Books)",
   "url": "https://jihyunan.gumroad.com/l/reading-tracker-lite",
   "summary": "A free reading log for Google Sheets and Excel: 30 books, goal progress and a simple dashboard.",
@@ -506,7 +543,7 @@
  },
  {
   "slug": "reading-tracker-2027",
-  "order": 27,
+  "order": 29,
   "name": "2027 Book Tracker Spreadsheet: Reading Journal & Log for Google Sheets + Excel | Bookshelf Cover Wall, Spice Rating, Trope Tracker, TBR Picker",
   "url": "https://jihyunan.gumroad.com/l/reading-tracker-2027",
   "summary": "Log every book, hit your 2027 reading goal and see your year at a glance. Google Sheets + Excel.",
@@ -524,7 +561,7 @@
  },
  {
   "slug": "free-budget-mini",
-  "order": 28,
+  "order": 30,
   "name": "Free Monthly Budget Spreadsheet (Mini) – Excel & Google Sheets",
   "url": "https://jihyunan.gumroad.com/l/free-budget-mini",
   "summary": "",
@@ -542,7 +579,7 @@
  },
  {
   "slug": "freelance-client-os",
-  "order": 29,
+  "order": 31,
   "name": "Freelance Client OS — Notion CRM, Projects, Time Tracking & Invoices",
   "url": "https://jihyunan.gumroad.com/l/freelance-client-os",
   "summary": "Run your freelance business from one Notion page: clients, projects, hours, invoices and expenses, with overdue alerts and your real hourly rate.",
@@ -560,7 +597,7 @@
  },
  {
   "slug": "claude-code-playbook-pro",
-  "order": 30,
+  "order": 32,
   "name": "Claude Code Playbook Pro: Tested Hooks, Subagents & CLAUDE.md Templates",
   "url": "https://jihyunan.gumroad.com/l/claude-code-playbook-pro",
   "summary": "One-command install: 11 tested hooks, 12 subagents, 10 skills, 8 stack templates, 12-page guide.",
@@ -578,7 +615,7 @@
  },
  {
   "slug": "hangul-desde-cero",
-  "order": 31,
+  "order": 33,
   "name": "Hangul desde cero: aprende a leer y escribir coreano en 7 días (PDF imprimible, 31 páginas)",
   "url": "https://jihyunan.gumroad.com/l/hangul-desde-cero",
   "summary": "Aprende el alfabeto coreano en 7 días con trazos guiados y pronunciación explicada en español.",
@@ -596,7 +633,7 @@
  },
  {
   "slug": "budget-sheet",
-  "order": 32,
+  "order": 34,
   "name": "2027 Budget & Debt Planner | Google Sheets + Excel | Bill Calendar, Debt Payoff, Paychecks, Savings Goals (16 tabs)",
   "url": "https://jihyunan.gumroad.com/l/budget-sheet",
   "summary": "16 tabs: a Today view for your phone, bill calendar with paydays, debt payoff with what-if, sinking funds, net worth, no spend and savings challenges. Blank copy, filled-in example and a dark edition.",
@@ -614,7 +651,7 @@
  },
  {
   "slug": "hangul-lint-pro",
-  "order": 33,
+  "order": 35,
   "name": "Hangul Lint Pro — Korean Localization & Subtitle QA",
   "url": "https://jihyunan.gumroad.com/l/hangul-lint-pro",
   "summary": "Unlimited Korean localization and subtitle QA in your browser: XLIFF, PO, Android, iOS, JSON, CSV and SRT/VTT.",
@@ -635,7 +672,7 @@
  },
  {
   "slug": "korean-game-localization-kit",
-  "order": 34,
+  "order": 36,
   "name": "Korean Game Localization Kit — UI strings, 168-term glossary, store & patch-note templates",
   "url": "https://jihyunan.gumroad.com/l/korean-game-localization-kit",
   "summary": "The full Korean launch kit for indie games: 183 UI strings, 168 game terms, and ready-to-fill store, patch-note and notice templates.",
@@ -653,7 +690,7 @@
  },
  {
   "slug": "topik-checker",
-  "order": 35,
+  "order": 37,
   "name": "Free TOPIK II Writing Checker (Q53/Q54) — Manuscript Grid, Formal Endings, Spoken Words",
   "url": "https://jihyunan.gumroad.com/l/topik-checker",
   "summary": "Paste your Q53 or Q54 answer and instantly see your manuscript-cell count, polite endings that should be ‑다, spoken words to replace, and paragraph structure. English, Vietnamese, Japanese, Korean.",
@@ -671,7 +708,7 @@
  },
  {
   "slug": "korea-cosmetics-ad-checklist",
-  "order": 36,
+  "order": 38,
   "name": "Korea Cosmetics Advertising Compliance Checklist",
   "url": "https://jihyunan.gumroad.com/l/korea-cosmetics-ad-checklist",
   "summary": "Check every cosmetics ad shown in Korea against 12 legal rules, including the new ban on AI-generated expert endorsements.",
@@ -689,7 +726,7 @@
  },
  {
   "slug": "bpkzyk",
-  "order": 37,
+  "order": 39,
   "name": "CSV Audit — Offline Duplicate & Conflict Checker",
   "url": "https://jihyunan.gumroad.com/l/bpkzyk",
   "summary": "Audit duplicate rows and ID conflicts offline. Linux/Python CLI, with a clearly labeled 19-test QA edition.",
@@ -707,7 +744,7 @@
  },
  {
   "slug": "cjzrkw",
-  "order": 38,
+  "order": 40,
   "name": "Weekly Decision Brief — Offline KPI Report Builder (Source Edition)",
   "url": "https://jihyunan.gumroad.com/l/cjzrkw",
   "summary": "Build a printable weekly KPI report from CSV. See missed targets, missing data and next actions. Runs offline in a desktop browser.",
@@ -725,7 +762,7 @@
  },
  {
   "slug": "free-hangul-sample",
-  "order": 39,
+  "order": 41,
   "name": "Free Hangul Practice Sheets: Korean Alphabet Sample (Printable PDF)",
   "url": "https://jihyunan.gumroad.com/l/free-hangul-sample",
   "summary": "Free 3-page printable sample of the Hangul Starter Workbook.",
@@ -743,7 +780,7 @@
  },
  {
   "slug": "hangul-workbook-ja",
-  "order": 40,
+  "order": 42,
   "name": "はじめてのハングル練習帳｜7日間で読み書き（印刷用PDF・31ページ）",
   "url": "https://jihyunan.gumroad.com/l/hangul-workbook-ja",
   "summary": "7日間でハングルの読み書きを。日本語の発音のコツ付き、印刷して使える31ページ。",
@@ -761,7 +798,7 @@
  },
  {
   "slug": "kbeauty-reg-watch-000",
-  "order": 41,
+  "order": 43,
   "name": "K-Beauty Reg Watch: Issue 000 (Free)",
   "url": "https://jihyunan.gumroad.com/l/kbeauty-reg-watch-000",
   "summary": "Six changes to Korea's Cosmetics Act, sorted by the day they take effect. Free.",
@@ -779,7 +816,7 @@
  },
  {
   "slug": "korea-safety-assessment-kit",
-  "order": 42,
+  "order": 44,
   "name": "Korea Cosmetics Safety Assessment Readiness Kit",
   "url": "https://jihyunan.gumroad.com/l/korea-safety-assessment-kit",
   "summary": "Find out which Korean safety assessment deadline applies to each SKU, and what to prepare now.",
@@ -797,7 +834,7 @@
  },
  {
   "slug": "budget2027",
-  "order": 43,
+  "order": 45,
   "name": "2027 Budget & Debt Payoff Planner — Hyperlinked PDF for GoodNotes & Notability",
   "url": "https://jihyunan.gumroad.com/l/budget2027",
   "summary": "32-page hyperlinked 2027 budget + debt payoff planner · EN & KR editions",
@@ -815,7 +852,7 @@
  },
  {
   "slug": "planner2027",
-  "order": 44,
+  "order": 46,
   "name": "2027 Digital Planner — Hyperlinked PDF for GoodNotes & Notability (Monday/Sunday start + Korean edition)",
   "url": "https://jihyunan.gumroad.com/l/planner2027",
   "summary": "457-page hyperlinked 2027 planner · 3 editions · GoodNotes/Notability ready",
@@ -833,7 +870,7 @@
  },
  {
   "slug": "topik54",
-  "order": 45,
+  "order": 47,
   "name": "TOPIK II Writing Q54 Practice Pack — 12 Original Prompts with Model Answers",
   "url": "https://jihyunan.gumroad.com/l/topik54",
   "summary": "12 original Q54 essay prompts, 600–700-character model answers, outline boxes and manuscript (원고지) sheets. Printable A4 PDF.",
@@ -851,7 +888,7 @@
  },
  {
   "slug": "korean-game-ui-strings-free",
-  "order": 46,
+  "order": 48,
   "name": "Free Korean Game UI Strings — 30-string sample",
   "url": "https://jihyunan.gumroad.com/l/korean-game-ui-strings-free",
   "summary": "30 free Korean game UI strings in two speech levels, JSON + CSV, with the Hangul Lint checker.",
@@ -869,7 +906,7 @@
  },
  {
   "slug": "korean-game-ui-strings",
-  "order": 47,
+  "order": 49,
   "name": "Korean Game UI Strings Pack — 183 strings (해요체 + 합니다체)",
   "url": "https://jihyunan.gumroad.com/l/korean-game-ui-strings",
   "summary": "183 ready-to-ship Korean UI strings for games, in two speech levels, with josa-safe placeholders and an offline QA checker.",
@@ -887,7 +924,7 @@
  },
  {
   "slug": "hangul-starter-workbook",
-  "order": 48,
+  "order": 50,
   "name": "Hangul Starter Workbook: Learn to Read & Write Korean in 7 Days (Printable PDF)",
   "url": "https://jihyunan.gumroad.com/l/hangul-starter-workbook",
   "summary": "A 31-page printable Hangul workbook (A4 + US Letter): all 40 letters, syllable chart, 30 first words, quizzes with answers.",
