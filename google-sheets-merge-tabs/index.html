@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>구글 시트 여러 탭 합치기 수식 (월별·담당자별 시트를 한 장으로, 합계까지)</title>
+<meta name="description" content="QUERY와 VSTACK으로 구글 시트의 월별·담당자별 탭을 수식 한 줄로 합치고 담당자별 합계를 내는 방법. 테스트 시트로 결과를 확인한 수식 3개.">
+<link rel="canonical" href="https://yeogreenji.github.io/google-sheets-merge-tabs/">
+<meta property="og:title" content="구글 시트 여러 탭 합치기 수식 (월별·담당자별 시트를 한 장으로, 합계까지)">
+<meta property="og:description" content="QUERY와 VSTACK으로 구글 시트의 월별·담당자별 탭을 수식 한 줄로 합치고 담당자별 합계를 내는 방법. 테스트 시트로 결과를 확인한 수식 3개.">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ko_KR">
+<style>
+:root{--bg:#ffffff;--fg:#16181d;--muted:#555b66;--card:#fff;--line:#dfe3ea;--accent:#1d3a8a;--soft:#eef2fb}
+@media (prefers-color-scheme:dark){:root{--bg:#14161a;--fg:#eceef2;--muted:#a4a9b3;--card:#1d2026;--line:#333842;--accent:#9db4f5;--soft:#1e2433}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.7 system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all}
+main{max-width:760px;margin:0 auto;padding:24px 16px 56px}h1{font-size:1.6rem;line-height:1.35;margin:8px 0 12px}h2{font-size:1.2rem;margin:2em 0 .5em}a{color:var(--accent)}
+pre{background:var(--soft);border-radius:8px;padding:12px;overflow-x:auto;font-size:.86rem}code{font-family:ui-monospace,Menlo,Consolas,monospace}
+.cta{background:var(--soft);border-radius:10px;padding:16px;margin:24px 0}.muted{color:var(--muted);font-size:.92rem}nav{font-size:.9rem}
+table{border-collapse:collapse;width:100%;font-size:.95rem}td,th{border:1px solid var(--line);padding:7px 9px;text-align:left}
+</style>
+</head>
+<body>
+<main>
+<nav><a href="/">Brie Lab 무료 도구</a></nav>
+<h1>구글 시트 여러 탭을 수식 한 줄로 합치기</h1>
+<p>월별·담당자별 탭에 나눠 적은 표를 복사·붙여넣기로 모으면 원본이 바뀔 때마다 다시 해야 합니다. 아래 수식으로 묶어 두면 원본 탭만 고치면 됩니다. 수식 3개 모두 테스트 시트(1월 탭 3행, 2월 탭 2행)에 넣어 결과를 확인했습니다.</p>
+<h2>예시 표</h2>
+<p>'1월', '2월' 탭 모두 같은 열 구성(담당·품목·금액), 1행은 머리글입니다. 수식의 50은 넉넉하게 잡은 마지막 행입니다.</p>
+<h2>1. 여러 탭 이어 붙이기 (QUERY)</h2>
+<pre><code>=QUERY({&#x27;1월&#x27;!A2:C50; &#x27;2월&#x27;!A2:C50}, &quot;select * where Col1 is not null&quot;, 0)</code></pre>
+<p>중괄호 안에 세미콜론으로 범위를 나열하면 위아래로 이어 붙습니다. 빈 행은 <code>where Col1 is not null</code>이 걸러 줍니다. 묶은 배열에서는 열 이름이 A, B, C가 아니라 Col1, Col2, Col3입니다.</p>
+<h2>2. 같은 일을 VSTACK + FILTER로</h2>
+<pre><code>=FILTER(VSTACK(&#x27;1월&#x27;!A2:C50, &#x27;2월&#x27;!A2:C50), VSTACK(&#x27;1월&#x27;!A2:A50, &#x27;2월&#x27;!A2:A50)&lt;&gt;&quot;&quot;)</code></pre>
+<h2>3. 담당자별 합계까지</h2>
+<pre><code>=QUERY({&#x27;1월&#x27;!A2:C50; &#x27;2월&#x27;!A2:C50}, &quot;select Col1, sum(Col3) where Col1 is not null group by Col1 label sum(Col3) &#x27;&#x27;&quot;, 0)</code></pre>
+<p>품목별로 보려면 Col1을 Col2로 바꾸면 됩니다.</p>
+<h2>확인 결과</h2>
+<table><tr><th>입력</th><td>1월: 김 A 100, 이 B 200, 박 A 50 / 2월: 김 B 300, 이 A 150</td></tr>
+<tr><th>1번·2번</th><td>5행이 순서대로 합쳐짐</td></tr><tr><th>3번</th><td>김 400, 박 50, 이 350</td></tr></table>
+<div class="cta"><b>엑셀 파일이 사람마다 따로 오나요?</b><br>파일 자체가 흩어져 있으면 수식만으로는 어렵고, 형식을 맞춰 모으는 작업이 먼저 필요합니다. 그런 취합·정리는 크몽에서 맡고 있습니다.<br><a href="https://kmong.com/gig/885709">엑셀 파일 취합·정리 의뢰하기 (크몽)</a> · <a href="https://kmong.com/gig/885705">반복 업무 자동화 (크몽)</a></div>
+<p class="muted">관련: <a href="/excel-receivables-template/">미수금 관리 엑셀 양식(무료)</a></p>
+</main>
+</body>
+</html>
