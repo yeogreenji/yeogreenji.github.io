@@ -1,0 +1,35 @@
+:root{--fg:#111317;--sub:#5f6470;--line:#e4e6eb;--soft:#f5f6f8;--acc:#3d5afe;--ink:#1d2c8c}
+*{box-sizing:border-box}
+body{margin:0;color:var(--fg);font:400 17px/1.6 Inter,Roboto,"Segoe UI",system-ui,Arial,sans-serif;background:#fff}
+a{color:var(--acc)}
+.w{max-width:960px;margin:0 auto;padding:0 24px}
+header{border-bottom:1px solid var(--line)}
+header .w{display:flex;align-items:center;gap:10px;height:64px}
+header b{font-weight:600}
+header nav{margin-left:auto;display:flex;gap:20px;font-size:15px}
+header nav a{color:var(--fg);text-decoration:none}
+.hero{padding:64px 0 32px}
+h1{font-size:44px;line-height:1.12;letter-spacing:-.02em;margin:0 0 16px;max-width:760px}
+.lead{font-size:20px;color:var(--sub);max-width:680px;margin:0 0 28px}
+.btn{display:inline-block;background:var(--acc);color:#fff;text-decoration:none;font-weight:600;padding:13px 22px;border-radius:24px}
+.btn.o{background:#fff;color:var(--fg);border:1px solid var(--line)}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.small{font-size:14px;color:var(--sub)}
+.shot{margin:40px 0;border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:0 10px 40px rgba(17,19,23,.08)}
+.shot img{display:block;width:100%;height:auto}
+h2{font-size:28px;letter-spacing:-.01em;margin:56px 0 12px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.cols>div{padding:24px 26px}
+.cols>div+div{border-left:1px solid var(--line);background:var(--soft)}
+.cols h3{margin:0;font-size:18px}
+.price{font-size:30px;font-weight:600;margin:4px 0 8px}
+.price small{font-size:15px;color:var(--sub);font-weight:400}
+ul{padding-left:20px}
+li{margin:6px 0}
+dl dt{font-weight:600;margin-top:20px}
+dl dd{margin:4px 0 0;color:var(--sub)}
+footer{border-top:1px solid var(--line);margin-top:72px;padding:28px 0 48px;font-size:14px;color:var(--sub)}
+.doc{max-width:760px}
+.doc h1{font-size:36px}
+.doc h2{font-size:22px;margin-top:36px}
+@media(max-width:720px){h1{font-size:32px}.cols{grid-template-columns:1fr}.cols>div+div{border-left:0;border-top:1px solid var(--line)}header nav{display:none}}
