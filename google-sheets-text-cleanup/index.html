@@ -30,6 +30,7 @@ table{border-collapse:collapse;width:100%;font-size:.95rem}td,th{border:1px soli
 <tr><td>&nbsp; kim &nbsp;minsu</td><td>010-1234-5678</td><td>Kim.Minsu@Example.COM</td><td>ORD-2026-0042</td></tr>
 <tr><td>LEE YOUNG-HEE</td><td>(02) 555 0199</td><td>lee@example.com (끝 공백)</td><td>ord-2026-0107</td></tr>
 <tr><td>park ji hoon (끝 공백)</td><td>+82 10 9876 5432</td><td>park@sample.co.kr</td><td>ORD-2025-0003</td></tr></table>
+<p><a href="text-cleanup-practice.xlsx" download>연습 파일 받기 (예시 명단+정리 수식, xlsx)</a> · 구글 드라이브에 올린 뒤 "Google 스프레드시트로 열기"로 여세요. REGEX 함수는 구글 시트 전용입니다.</p>
 <h2>1. 앞뒤·중복 공백 정리 + 대소문자 통일</h2>
 <pre><code>=PROPER(TRIM(A2))</code></pre>
 <p>결과: Kim Minsu / Lee Young-Hee / Park Ji Hoon (TRIM은 단어 사이 겹친 공백도 한 칸으로)</p>

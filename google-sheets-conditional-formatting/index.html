@@ -29,6 +29,7 @@ table{border-collapse:collapse;width:100%;font-size:.95rem}td,th{border:1px soli
 <h2>예시 표</h2>
 <table><tr><th>ID(A)</th><th>이름(B)</th><th>마감(C)</th><th>상태(D)</th><th>금액(E)</th><th>승인 ID(G)</th></tr><tr><td>A01</td><td>Kim</td><td>2026-12-10</td><td>Open</td><td>120</td><td>A01</td></tr><tr><td>A02</td><td>Lee</td><td>2026-12-18</td><td>Open</td><td>300</td><td>A02</td></tr><tr><td>A01</td><td>Kim</td><td>2026-12-10</td><td>Open</td><td>120</td><td>A04</td></tr><tr><td>A03</td><td></td><td>2026-12-01</td><td>Done</td><td>80</td><td>A06</td></tr><tr><td>A04</td><td>Park</td><td>2026-12-30</td><td>Open</td><td>500</td><td></td></tr><tr><td>A05</td><td>Choi</td><td></td><td>Open</td><td>60</td><td></td></tr><tr><td>A06</td><td>Jung</td><td>2026-12-20</td><td>Done</td><td>210</td><td></td></tr></table>
 <p class="muted">열 앞의 $가 행 전체를 칠하게 만드는 핵심입니다. 열은 고정되고 행 번호만 움직입니다.</p>
+<p><a href="conditional-formatting-practice.xlsx" download>연습 파일 받기 (예시 표+수식 8개 TRUE/FALSE 보조 열, xlsx)</a> · 구글 드라이브에 올린 뒤 "Google 스프레드시트로 열기"로 여세요. 맞춤 수식 칸에 넣을 때는 DATE(2026,12,15)를 TODAY()로 바꾸세요.</p>
 <h2>1. ID가 두 번 이상 나온 행 전부</h2>
 <pre><code>=COUNTIF($A$2:$A$8,$A2)&gt;1</code></pre>
 <p>TRUE인 행: A01 두 행</p>
