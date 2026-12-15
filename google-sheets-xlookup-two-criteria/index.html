@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>엑셀·구글 시트 조건 두 개 XLOOKUP과 조회 수식 7개 (최신 단가·할인 구간표)</title>
+<meta name="description" content="XLOOKUP 조건 두 개, 최신 값 찾기, 할인 구간표, COUNTIFS·SUMPRODUCT·MAXIFS까지 주문 시트에서 바로 쓰는 조회 수식 7개. 테스트 시트로 결과를 확인했습니다.">
+<link rel="canonical" href="https://yeogreenji.github.io/google-sheets-xlookup-two-criteria/">
+<meta property="og:title" content="엑셀·구글 시트 조건 두 개 XLOOKUP과 조회 수식 7개 (최신 단가·할인 구간표)">
+<meta property="og:description" content="XLOOKUP 조건 두 개, 최신 값 찾기, 할인 구간표, COUNTIFS·SUMPRODUCT·MAXIFS까지 주문 시트에서 바로 쓰는 조회 수식 7개. 테스트 시트로 결과를 확인했습니다.">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ko_KR">
+<style>
+:root{--bg:#ffffff;--fg:#16181d;--muted:#555b66;--card:#fff;--line:#dfe3ea;--accent:#1d3a8a;--soft:#eef2fb}
+@media (prefers-color-scheme:dark){:root{--bg:#14161a;--fg:#eceef2;--muted:#a4a9b3;--card:#1d2026;--line:#333842;--accent:#9db4f5;--soft:#1e2433}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.7 system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all}
+main{max-width:760px;margin:0 auto;padding:24px 16px 56px}h1{font-size:1.6rem;line-height:1.35;margin:8px 0 12px}h2{font-size:1.2rem;margin:2em 0 .5em}a{color:var(--accent)}
+pre{background:var(--soft);border-radius:8px;padding:12px;overflow-x:auto;font-size:.86rem}code{font-family:ui-monospace,Menlo,Consolas,monospace}
+.cta{background:var(--soft);border-radius:10px;padding:16px;margin:24px 0}.muted{color:var(--muted);font-size:.92rem}nav{font-size:.9rem}
+table{border-collapse:collapse;width:100%;font-size:.95rem}td,th{border:1px solid var(--line);padding:7px 9px;text-align:left}
+</style>
+</head>
+<body>
+<main>
+<nav><a href="/">Brie Lab 무료 도구</a></nav>
+<h1>주문 시트용 조회 수식 7개</h1>
+<p>VLOOKUP은 값 하나로만 찾습니다. 이 거래처가 이 품목을 마지막에 얼마에 샀는지, 금액이 어느 할인 구간인지 같은 질문에는 아래 수식이 맞습니다. 6행짜리 테스트 시트를 구글 시트에 올려 결과를 확인했습니다.</p>
+<h2>예시 표</h2>
+<table><tr><th>Orders 탭</th><td>A 날짜, B 거래처, C 품목, D 수량, E 단가<br>11-02 Acme Paper 10 4 / 11-05 Bolt Ink 3 20 / 11-09 Acme Ink 2 22 / 11-15 Acme Paper 5 4.5 / 11-20 Bolt Paper 8 4.2 / 11-28 Acme Ink 1 21</td></tr>
+<tr><th>Tiers 탭</th><td>A 하한, B 할인율: 0→0, 100→0.05, 500→0.1, 1000→0.15</td></tr></table>
+<h2>1. 조건 두 개로 찾기 (첫 번째 일치)</h2>
+<pre><code>=XLOOKUP(1,(B2:B7=&quot;Acme&quot;)*(C2:C7=&quot;Ink&quot;),E2:E7,&quot;없음&quot;)</code></pre>
+<p>결과: 22. 두 조건을 곱하면 둘 다 맞는 행만 1이 됩니다.</p>
+<h2>2. 같은 조건, 가장 최근 값</h2>
+<pre><code>=XLOOKUP(1,(B2:B7=&quot;Acme&quot;)*(C2:C7=&quot;Ink&quot;),E2:E7,&quot;없음&quot;,0,-1)</code></pre>
+<p>결과: 21. 마지막 인수 -1은 아래에서부터 찾습니다.</p>
+<h2>3. 없을 때 #N/A 대신 문구</h2>
+<pre><code>=XLOOKUP(1,(B2:B7=&quot;Zed&quot;)*(C2:C7=&quot;Ink&quot;),E2:E7,&quot;없음&quot;)</code></pre>
+<p>결과: 없음</p>
+<h2>4. 구간표에서 할인율 찾기</h2>
+<pre><code>=XLOOKUP(650,Tiers!A2:A5,Tiers!B2:B5,,-1)</code></pre>
+<p>결과: 0.1 (99를 넣으면 0)</p>
+<h2>5. 두 조건 건수</h2>
+<pre><code>=COUNTIFS(B2:B7,&quot;Acme&quot;,C2:C7,&quot;Paper&quot;)</code></pre>
+<p>결과: 2</p>
+<h2>6. 보조 열 없이 거래처 매출</h2>
+<pre><code>=SUMPRODUCT((B2:B7=&quot;Acme&quot;)*D2:D7*E2:E7)</code></pre>
+<p>결과: 127.5 (10×4 + 2×22 + 5×4.5 + 1×21)</p>
+<h2>7. 거래처별 마지막 날짜</h2>
+<pre><code>=TEXT(MAXIFS(A2:A7,B2:B7,&quot;Bolt&quot;),&quot;yyyy-mm-dd&quot;)</code></pre>
+<p>결과: 2026-11-20</p>
+<h2>테스트하다 걸린 점</h2>
+<p>1~3번은 .xlsx 파일을 구글 시트로 가져왔을 때 #N/A가 났습니다. 가져온 셀이 배열 수식으로 처리되지 않아서이고, <code>ARRAYFORMULA(...)</code>로 감싸니 위 결과가 나왔습니다. 구글 시트에 직접 입력하거나 엑셀 365에서는 감싸지 않아도 됩니다.</p>
+<div class="cta"><b>매주 같은 집계를 손으로 만든다면</b><br>여러 파일에서 값을 끌어오거나 같은 보고서를 반복해 만드는 일은 크몽에서 자동화해 드리고 있습니다.<br><a href="https://kmong.com/gig/885705">엑셀·구글 시트 반복 업무 자동화 (크몽)</a> · <a href="https://kmong.com/gig/885709">엑셀 파일 취합·정리 (크몽)</a></div>
+<p class="muted">관련: <a href="/google-sheets-compare-two-lists/">두 목록 대조 수식</a> · <a href="/google-sheets-merge-tabs/">여러 탭 합치기 수식</a></p>
+</main>
+</body>
+</html>
