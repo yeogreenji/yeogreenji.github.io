@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>구글 시트·엑셀 날짜 계산 수식 9개 (월말 합계·영업일·납기·주간·월별 집계)</title>
+<meta name="description" content="EOMONTH 월말 합계, NETWORKDAYS 영업일, WORKDAY 납기, 주차·주 월요일, QUERY 월별 합계까지 날짜 계산 수식 9개. 테스트 시트로 결과를 확인했습니다.">
+<link rel="canonical" href="https://yeogreenji.github.io/google-sheets-date-formulas/">
+<meta property="og:title" content="구글 시트·엑셀 날짜 계산 수식 9개 (월말 합계·영업일·납기·주간·월별 집계)">
+<meta property="og:description" content="EOMONTH 월말 합계, NETWORKDAYS 영업일, WORKDAY 납기, 주차·주 월요일, QUERY 월별 합계까지 날짜 계산 수식 9개. 테스트 시트로 결과를 확인했습니다.">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ko_KR">
+<style>
+:root{--bg:#ffffff;--fg:#16181d;--muted:#555b66;--card:#fff;--line:#dfe3ea;--accent:#1d3a8a;--soft:#eef2fb}
+@media (prefers-color-scheme:dark){:root{--bg:#14161a;--fg:#eceef2;--muted:#a4a9b3;--card:#1d2026;--line:#333842;--accent:#9db4f5;--soft:#1e2433}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.7 system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all}
+main{max-width:760px;margin:0 auto;padding:24px 16px 56px}h1{font-size:1.6rem;line-height:1.35;margin:8px 0 12px}h2{font-size:1.2rem;margin:2em 0 .5em}a{color:var(--accent)}
+pre{background:var(--soft);border-radius:8px;padding:12px;overflow-x:auto;font-size:.86rem}code{font-family:ui-monospace,Menlo,Consolas,monospace}
+.cta{background:var(--soft);border-radius:10px;padding:16px;margin:24px 0}.muted{color:var(--muted);font-size:.92rem}nav{font-size:.9rem}
+table{border-collapse:collapse;width:100%;font-size:.95rem}td,th{border:1px solid var(--line);padding:7px 9px;text-align:left}
+</style>
+</head>
+<body>
+<main>
+<nav><a href="/">Brie Lab 무료 도구</a></nav>
+<h1>구글 시트 날짜 계산 수식 9개</h1>
+<p>월말 정산, 주간 보고, 납기 계산을 달력 보고 손으로 세면 한 번씩 틀립니다. 아래 수식은 7행짜리 테스트 시트를 구글 시트에 올려 결과를 확인한 것입니다.</p>
+<h2>예시 표 (A 날짜, B 금액)</h2>
+<table><tr><td>11-03 120 / 11-07 80 / 11-18 200 / 11-30 50 / 12-01 90 / 12-08 60 / 12-12 40 (모두 2026년, 1행은 머리글)</td></tr></table>
+<h2>1. 한 달 합계 (말일까지 자동)</h2>
+<pre><code>=SUMIFS(B2:B8,A2:A8,&quot;&gt;=&quot;&amp;DATE(2026,11,1),A2:A8,&quot;&lt;=&quot;&amp;EOMONTH(DATE(2026,11,1),0))</code></pre>
+<p>결과: 450</p>
+<h2>2. 말일 구하기</h2>
+<pre><code>=TEXT(EOMONTH(DATE(2026,2,10),0),&quot;yyyy-mm-dd&quot;)</code></pre>
+<p>결과: 2026-02-28</p>
+<h2>3. 한 달 영업일 수</h2>
+<pre><code>=NETWORKDAYS(DATE(2026,12,1),DATE(2026,12,31))</code></pre>
+<p>결과: 23 (주말 제외, 공휴일은 세 번째 인수로)</p>
+<h2>4. 영업일 기준 납기</h2>
+<pre><code>=TEXT(WORKDAY(DATE(2026,12,24),3),&quot;yyyy-mm-dd&quot;)</code></pre>
+<p>결과: 2026-12-29 (공휴일 목록 없이 계산해 12/25도 영업일로 셈, 실제로는 공휴일 범위를 꼭 넣을 것)</p>
+<h2>5. 주차 번호 (ISO)</h2>
+<pre><code>=ISOWEEKNUM(DATE(2026,12,15))</code></pre>
+<p>결과: 51</p>
+<h2>6. 그 주의 월요일</h2>
+<pre><code>=TEXT(A2-WEEKDAY(A2,3),&quot;yyyy-mm-dd&quot;)</code></pre>
+<p>결과: 2026-11-02 (11/3 화요일 기준)</p>
+<h2>7. 경과 개월 수</h2>
+<pre><code>=DATEDIF(DATE(2026,3,15),DATE(2026,12,15),&quot;M&quot;)</code></pre>
+<p>결과: 9</p>
+<h2>8. 특정 달 합계 한 줄</h2>
+<pre><code>=SUMPRODUCT((TEXT(A2:A8,&quot;yyyy-mm&quot;)=&quot;2026-12&quot;)*B2:B8)</code></pre>
+<p>결과: 190</p>
+<h2>9. 월별 합계 표 (구글 시트 QUERY)</h2>
+<pre><code>=QUERY(A1:B8,&quot;select year(A), month(A)+1, sum(B) where A is not null group by year(A), month(A)+1 label year(A) &#x27;Year&#x27;, month(A)+1 &#x27;Month&#x27;, sum(B) &#x27;Total&#x27;&quot;,1)</code></pre>
+<p>결과: 2026년 11월 450, 12월 190 (month()는 0부터 세서 +1)</p>
+<div class="cta"><b>매달 같은 정산표를 손으로 만든다면</b><br>월말 집계, 주간 보고, 납기 계산 반복은 크몽에서 자동화해 드리고 있습니다.<br><a href="https://kmong.com/gig/885705">엑셀·구글 시트 반복 업무 자동화 (크몽)</a> · <a href="https://kmong.com/gig/885709">엑셀 파일 취합·정리 (크몽)</a></div>
+<p class="muted">관련: <a href="/google-sheets-xlookup-two-criteria/">조회 수식 7개</a> · <a href="/google-sheets-compare-two-lists/">두 목록 대조 수식</a> · <a href="/google-sheets-merge-tabs/">여러 탭 합치기 수식</a></p>
+</main>
+</body>
+</html>
