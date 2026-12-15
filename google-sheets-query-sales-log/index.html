@@ -28,6 +28,7 @@ table{border-collapse:collapse;width:100%;font-size:.95rem}td,th{border:1px soli
 <h2>예시 표 (A1:F8)</h2>
 <table><tr><th>날짜(A)</th><th>담당(B)</th><th>지역(C)</th><th>상품(D)</th><th>수량(E)</th><th>금액(F)</th></tr><tr><td>2026-11-03</td><td>Kim</td><td>North</td><td>Pen</td><td>10</td><td>50</td></tr><tr><td>2026-11-09</td><td>Lee</td><td>South</td><td>Pad</td><td>4</td><td>80</td></tr><tr><td>2026-11-20</td><td>Kim</td><td>South</td><td>Pen</td><td>6</td><td>30</td></tr><tr><td>2026-12-01</td><td>Park</td><td>North</td><td>Ink</td><td>2</td><td>40</td></tr><tr><td>2026-12-05</td><td>Lee</td><td>North</td><td>Pad</td><td>5</td><td>100</td></tr><tr><td>2026-12-08</td><td>Kim</td><td>North</td><td>Ink</td><td>3</td><td>60</td></tr><tr><td>2026-12-12</td><td>Park</td><td>South</td><td>Pen</td><td>8</td><td>40</td></tr></table>
 <p class="muted">마지막 인수 1은 머리글이 한 줄이라는 뜻입니다. 열은 머리글 이름이 아니라 A, B, C 같은 열 문자로 씁니다.</p>
+<p><a href="query-practice.xlsx" download>연습 파일 받기 (판매 기록+QUERY 7개, 탭별, xlsx)</a> · 구글 드라이브에 올린 뒤 "Google 스프레드시트로 열기"로 여세요. QUERY·REGEX 함수는 구글 시트 전용입니다.</p>
 <h2>1. 담당자별 합계, 큰 순서</h2>
 <pre><code>=QUERY(A1:F8,&quot;select B, sum(F) group by B order by sum(F) desc label sum(F) &#x27;Total&#x27;&quot;,1)</code></pre>
 <p>결과: Lee 180 / Kim 140 / Park 80</p>

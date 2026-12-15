@@ -27,6 +27,7 @@ table{border-collapse:collapse;width:100%;font-size:.95rem}td,th{border:1px soli
 <p>매출·지출 표에서 "12월만", "이 거래처만", "미수만" 합계를 낼 때 필터를 걸고 손으로 더하면 매번 틀립니다. 아래 수식은 7행짜리 테스트 시트를 구글 시트에 올려 결과를 확인한 것입니다. 엑셀에서도 같은 함수로 동작합니다(배열 상수 부분 제외, 아래 주의 참고).</p>
 <h2>예시 표</h2>
 <table><tr><th>날짜(A)</th><th>거래처(B)</th><th>분류(C)</th><th>상태(D)</th><th>금액(E)</th></tr><tr><td>2026-11-04</td><td>Acme Corp</td><td>Design</td><td>Paid</td><td>300</td></tr><tr><td>2026-11-15</td><td>Beta Ltd</td><td>Dev</td><td>Unpaid</td><td>500</td></tr><tr><td>2026-11-28</td><td>Acme Inc</td><td>Dev</td><td>Paid</td><td>200</td></tr><tr><td>2026-12-02</td><td>Gamma</td><td>Design</td><td>Unpaid</td><td>150</td></tr><tr><td>2026-12-09</td><td>Beta Ltd</td><td>Design</td><td>Paid</td><td>250</td></tr><tr><td>2026-12-11</td><td>Acme Corp</td><td>Consult</td><td>(빈칸)</td><td>100</td></tr><tr><td>2026-12-14</td><td>Delta</td><td>Dev</td><td>Paid</td><td>400</td></tr></table>
+<p><a href="sumifs-practice.xlsx" download>연습 파일 받기 (예시 표+수식 8개, xlsx)</a> · 구글 드라이브에 올린 뒤 "Google 스프레드시트로 열기"로 여세요. QUERY·REGEX 함수는 구글 시트 전용입니다.</p>
 <h2>1. 기간 합계 (12월)</h2>
 <pre><code>=SUMIFS(E2:E8,A2:A8,&quot;&gt;=&quot;&amp;DATE(2026,12,1),A2:A8,&quot;&lt;=&quot;&amp;DATE(2026,12,31))</code></pre>
 <p>결과: 900</p>
