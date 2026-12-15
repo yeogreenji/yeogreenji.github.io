@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>구글 시트·엑셀 SUMIFS 조건 합계 8가지 (기간·와일드카드·제외·빈칸·OR 조건)</title>
+<meta name="description" content="SUMIFS로 기간 합계, 두 조건 동시, 거래처명 일부 일치(*), 특정 값 제외, 빈칸만, OR 조건 합계, COUNTIFS 미수 건수까지. 테스트 시트로 결과 확인, 배열 상수 함정 포함.">
+<link rel="canonical" href="https://yeogreenji.github.io/google-sheets-sumifs-conditions/">
+<meta property="og:title" content="구글 시트·엑셀 SUMIFS 조건 합계 8가지 (기간·와일드카드·제외·빈칸·OR 조건)">
+<meta property="og:description" content="SUMIFS로 기간 합계, 두 조건 동시, 거래처명 일부 일치(*), 특정 값 제외, 빈칸만, OR 조건 합계, COUNTIFS 미수 건수까지. 테스트 시트로 결과 확인, 배열 상수 함정 포함.">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ko_KR">
+<style>
+:root{--bg:#ffffff;--fg:#16181d;--muted:#555b66;--card:#fff;--line:#dfe3ea;--accent:#1d3a8a;--soft:#eef2fb}
+@media (prefers-color-scheme:dark){:root{--bg:#14161a;--fg:#eceef2;--muted:#a4a9b3;--card:#1d2026;--line:#333842;--accent:#9db4f5;--soft:#1e2433}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.7 system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all}
+main{max-width:760px;margin:0 auto;padding:24px 16px 56px}h1{font-size:1.6rem;line-height:1.35;margin:8px 0 12px}h2{font-size:1.2rem;margin:2em 0 .5em}a{color:var(--accent)}
+pre{background:var(--soft);border-radius:8px;padding:12px;overflow-x:auto;font-size:.86rem}code{font-family:ui-monospace,Menlo,Consolas,monospace}
+.cta{background:var(--soft);border-radius:10px;padding:16px;margin:24px 0}.muted{color:var(--muted);font-size:.92rem}nav{font-size:.9rem}
+table{border-collapse:collapse;width:100%;font-size:.95rem}td,th{border:1px solid var(--line);padding:7px 9px;text-align:left}
+</style>
+</head>
+<body>
+<main>
+<nav><a href="/">Brie Lab 무료 도구</a></nav>
+<h1>SUMIFS 조건 합계 8가지</h1>
+<p>매출·지출 표에서 "12월만", "이 거래처만", "미수만" 합계를 낼 때 필터를 걸고 손으로 더하면 매번 틀립니다. 아래 수식은 7행짜리 테스트 시트를 구글 시트에 올려 결과를 확인한 것입니다. 엑셀에서도 같은 함수로 동작합니다(배열 상수 부분 제외, 아래 주의 참고).</p>
+<h2>예시 표</h2>
+<table><tr><th>날짜(A)</th><th>거래처(B)</th><th>분류(C)</th><th>상태(D)</th><th>금액(E)</th></tr><tr><td>2026-11-04</td><td>Acme Corp</td><td>Design</td><td>Paid</td><td>300</td></tr><tr><td>2026-11-15</td><td>Beta Ltd</td><td>Dev</td><td>Unpaid</td><td>500</td></tr><tr><td>2026-11-28</td><td>Acme Inc</td><td>Dev</td><td>Paid</td><td>200</td></tr><tr><td>2026-12-02</td><td>Gamma</td><td>Design</td><td>Unpaid</td><td>150</td></tr><tr><td>2026-12-09</td><td>Beta Ltd</td><td>Design</td><td>Paid</td><td>250</td></tr><tr><td>2026-12-11</td><td>Acme Corp</td><td>Consult</td><td>(빈칸)</td><td>100</td></tr><tr><td>2026-12-14</td><td>Delta</td><td>Dev</td><td>Paid</td><td>400</td></tr></table>
+<h2>1. 기간 합계 (12월)</h2>
+<pre><code>=SUMIFS(E2:E8,A2:A8,&quot;&gt;=&quot;&amp;DATE(2026,12,1),A2:A8,&quot;&lt;=&quot;&amp;DATE(2026,12,31))</code></pre>
+<p>결과: 900</p>
+<h2>2. 두 조건 동시 (Dev이면서 Paid)</h2>
+<pre><code>=SUMIFS(E2:E8,C2:C8,&quot;Dev&quot;,D2:D8,&quot;Paid&quot;)</code></pre>
+<p>결과: 600</p>
+<h2>3. 거래처명 일부 일치 (Acme로 시작)</h2>
+<pre><code>=SUMIFS(E2:E8,B2:B8,&quot;Acme*&quot;)</code></pre>
+<p>결과: 600 (Acme Corp 300 + Acme Inc 200 + Acme Corp 100)</p>
+<h2>4. 특정 값 제외 (Design 빼고)</h2>
+<pre><code>=SUMIFS(E2:E8,C2:C8,&quot;&lt;&gt;Design&quot;)</code></pre>
+<p>결과: 1200</p>
+<h2>5. 상태가 빈칸인 행만</h2>
+<pre><code>=SUMIFS(E2:E8,D2:D8,&quot;&quot;)</code></pre>
+<p>결과: 100 (상태를 안 적은 건 찾기)</p>
+<h2>6. OR 조건 (Design 또는 Consult)</h2>
+<pre><code>=SUMIFS(E2:E8,C2:C8,&quot;Design&quot;)+SUMIFS(E2:E8,C2:C8,&quot;Consult&quot;)</code></pre>
+<p>결과: 800</p>
+<h2>7. 다른 열에 걸친 OR (Dev이거나 Unpaid)</h2>
+<pre><code>=SUMPRODUCT((C2:C8=&quot;Dev&quot;)+(D2:D8=&quot;Unpaid&quot;)&gt;0,E2:E8)</code></pre>
+<p>결과: 1250 (Dev이면서 Unpaid인 행도 한 번만 더함)</p>
+<h2>8. 조건 맞는 건수 (12월 전 미수)</h2>
+<pre><code>=COUNTIFS(D2:D8,&quot;Unpaid&quot;,A2:A8,&quot;&lt;&quot;&amp;DATE(2026,12,1))</code></pre>
+<p>결과: 1</p>
+<h2>주의: OR를 배열 상수로 줄이면 틀릴 수 있음</h2>
+<p>OR 조건을 <code>=SUM(SUMIFS(E2:E8,C2:C8,{"Design","Consult"}))</code>처럼 줄여 쓰는 방법이 자주 소개됩니다. 이번 테스트(엑셀 파일을 구글 시트로 변환)에서는 ARRAYFORMULA로 감싸도 <b>700</b>, 즉 첫 번째 값(Design)만 더해졌습니다. 정답은 800입니다. 결과를 꼭 확인하거나, 위 6번처럼 SUMIFS를 더하는 방식을 쓰세요.</p>
+<div class="cta"><b>매달 같은 집계를 손으로 한다면</b><br>월별·거래처별·미수 집계를 매달 손으로 만들고 있다면 크몽에서 자동화해 드리고 있습니다.<br><a href="https://kmong.com/gig/885705">엑셀·구글 시트 반복 업무 자동화 (크몽)</a> · <a href="https://kmong.com/gig/885709">엑셀 파일 취합·정리 (크몽)</a></div>
+<p class="muted">관련: <a href="/google-sheets-query-sales-log/">QUERY 집계 수식 7개</a> · <a href="/google-sheets-date-formulas/">날짜 계산 수식 9개</a> · <a href="/google-sheets-xlookup-two-criteria/">조회 수식 7개</a> · <a href="/excel-receivables-template/">미수금 관리 엑셀 양식</a></p>
+</main>
+</body>
+</html>
