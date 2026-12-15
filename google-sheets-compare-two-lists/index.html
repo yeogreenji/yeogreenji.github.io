@@ -29,6 +29,7 @@ table{border-collapse:collapse;width:100%;font-size:.95rem}td,th{border:1px soli
 <table><tr><th>A 탭</th><td>C001 김민수 100 / C002 이영희 200 / C003 박지훈 150 / C002 이영희 200 / C005 최수진 300</td></tr>
 <tr><th>B 탭</th><td>C001 김민수 100 / C002 이영희 250 / C004 정우성 80 / C005 최수진 300</td></tr></table>
 <p>열 구성은 A열 ID, B열 이름, C열 금액이고 1행은 머리글입니다.</p>
+<p><a href="compare-practice.xlsx" download>연습 파일 받기 (A·B 탭 예시+수식 6개, xlsx)</a> · 구글 드라이브에 올린 뒤 "Google 스프레드시트로 열기"로 여세요. 범위 안(A2:A100)에 다른 메모를 적으면 건수가 달라집니다.</p>
 <h2>1. 같은 목록 안 중복 표시 (E2, 아래로 복사)</h2>
 <pre><code>=IF(COUNTIF($A$2:$A$100,A2)&gt;1,&quot;중복&quot;,&quot;&quot;)</code></pre>
 <p>결과: C002 두 줄만 &#x27;중복&#x27;.</p>
