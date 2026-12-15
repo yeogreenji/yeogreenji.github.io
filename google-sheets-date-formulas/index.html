@@ -27,6 +27,7 @@ table{border-collapse:collapse;width:100%;font-size:.95rem}td,th{border:1px soli
 <p>월말 정산, 주간 보고, 납기 계산을 달력 보고 손으로 세면 한 번씩 틀립니다. 아래 수식은 7행짜리 테스트 시트를 구글 시트에 올려 결과를 확인한 것입니다.</p>
 <h2>예시 표 (A 날짜, B 금액)</h2>
 <table><tr><td>11-03 120 / 11-07 80 / 11-18 200 / 11-30 50 / 12-01 90 / 12-08 60 / 12-12 40 (모두 2026년, 1행은 머리글)</td></tr></table>
+<p><a href="date-practice.xlsx" download>연습 파일 받기 (예시 표+날짜 수식 8개+월별 QUERY 탭, xlsx)</a> · 구글 드라이브에 올린 뒤 "Google 스프레드시트로 열기"로 여세요.</p>
 <h2>1. 한 달 합계 (말일까지 자동)</h2>
 <pre><code>=SUMIFS(B2:B8,A2:A8,&quot;&gt;=&quot;&amp;DATE(2026,11,1),A2:A8,&quot;&lt;=&quot;&amp;EOMONTH(DATE(2026,11,1),0))</code></pre>
 <p>결과: 450</p>
