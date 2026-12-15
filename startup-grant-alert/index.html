@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>정부지원사업 공고 알림 텔레그램으로 받기 | 창업·바우처 키워드만</title>
+<meta name="description" content="K-Startup 모집 공고 중 '예비창업', '바우처', 'AI'처럼 원하는 키워드가 들어간 공고만 텔레그램으로 받는 방법. 직접 만드는 법과 실제로 돌려 본 파이썬 코드, 대신 설정해 주는 서비스(9,000원부터)를 정리했습니다.">
+<link rel="canonical" href="https://yeogreenji.github.io/startup-grant-alert/">
+<meta property="og:title" content="정부지원사업 공고, 키워드만 골라 텔레그램으로">
+<meta property="og:description" content="창업·바우처·AI 지원사업 공고를 놓치지 않게. 직접 하는 법과 대신 설정해 주는 서비스.">
+<meta property="og:type" content="article">
+<style>
+:root{--ink:#121826;--sub:#4a5568;--line:#e3e7ee;--accent:#ffd43b;--navy:#0f1b2d;--link:#1d5fa0;--bg:#ffffff;--soft:#f3f6fa}
+@media (prefers-color-scheme:dark){:root{--ink:#e8edf5;--sub:#a9b4c4;--line:#2a3445;--bg:#0f1520;--soft:#172031;--link:#7db4ec}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 -apple-system,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;word-break:keep-all}
+main{max-width:720px;margin:0 auto;padding:32px 16px 64px}
+.tag{display:inline-block;background:var(--accent);color:#111;font-weight:700;font-size:13px;padding:3px 9px;border-radius:4px}
+h1{font-size:30px;line-height:1.35;margin:14px 0 10px;letter-spacing:-.5px}
+h2{font-size:22px;margin:44px 0 10px;padding-top:8px;border-top:2px solid var(--ink)}
+p.lead{color:var(--sub);margin:0 0 20px}
+img{width:100%;height:auto;border-radius:8px;border:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;font-size:15px;margin:12px 0}
+th,td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top}
+th{background:var(--soft)}
+a{color:var(--link)}
+.cta{background:var(--navy);color:#fff;border-radius:10px;padding:22px 20px;margin:28px 0}
+.cta b{color:var(--accent)}
+.cta a.btn{display:inline-block;margin-top:10px;background:var(--accent);color:#111;font-weight:700;text-decoration:none;padding:11px 18px;border-radius:6px}
+.cta small{display:block;color:#b9c6d8;margin-top:8px}
+ol li,ul li{margin:4px 0}
+code{word-break:break-all;background:var(--soft);padding:1px 5px;border-radius:4px;font-size:15px}
+footer{margin-top:48px;font-size:14px;color:var(--sub)}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"어떤 공고를 받을 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"K-Startup 창업지원포털이 공식으로 제공하는 '모집중 공고' RSS를 읽습니다. 제목에 원하는 키워드(예: 예비창업, 초기창업, 바우처, AI)가 들어간 새 공고만 골라 보내고, '결과 발표'처럼 빼고 싶은 단어도 정할 수 있습니다."}},
+{"@type":"Question","name":"다른 공고 사이트도 같이 볼 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"지자체·기관 게시판처럼 로그인 없이 공고 목록이 보이는 곳은 대부분 추가할 수 있습니다. 사이트마다 구조가 달라서 결제 전에 주소를 보내 주시면 가능 여부를 먼저 확인해 드립니다."}},
+{"@type":"Question","name":"얼마나 자주 확인하나요?","acceptedAnswer":{"@type":"Answer","text":"대신 설정해 드리는 경우 5분 간격으로 확인합니다. 공고는 하루에 몇 건씩 올라오므로 직접 돌리실 때는 30분~1시간 간격이면 충분합니다."}}
+]}
+</script>
+</head>
+<body><main>
+<span class="tag">지원사업 · 텔레그램 알림</span>
+<h1>정부지원사업 공고, 원하는 키워드만 골라 텔레그램으로 받기</h1>
+<p class="lead">창업 지원사업은 모집 기간이 짧은 공고가 많고(12월 15일 기준 마감 D-7인 공고도 있었습니다), 포털에는 모집 중인 공고만 100건 넘게 올라와 있습니다. 매일 들어가서 훑어보지 않으면 맞는 공고를 마감 직전에야 보게 됩니다. 공식 RSS를 이용하면 '예비창업', '바우처', 'AI'처럼 내 상황에 맞는 단어가 들어간 새 공고만 휴대폰으로 받을 수 있습니다.</p>
+
+<h2>방법 3가지 비교</h2>
+<table>
+<tr><th></th><th>포털에 직접 들어가 확인</th><th>직접 알림봇 만들기</th><th>알림봇 대신 설정</th></tr>
+<tr><td>비용</td><td>무료</td><td>무료(서버는 직접)</td><td>9,000원부터(크몽)</td></tr>
+<tr><td>키워드 거르기</td><td>매번 검색</td><td>가능</td><td>가능, 제외 단어 포함</td></tr>
+<tr><td>여러 공고 사이트</td><td>사이트마다 따로</td><td>사이트마다 코드 추가</td><td>한 대화방으로 모음</td></tr>
+<tr><td>컴퓨터 꺼도 동작</td><td>-</td><td>서버가 있어야 함</td><td>운영 기간 동안 제가 운영</td></tr>
+</table>
+
+<h2>직접 만들고 싶다면: 순서</h2>
+<ol>
+<li>텔레그램에서 <code>@BotFather</code>에게 <code>/newbot</code>을 보내 내 봇을 만들고 토큰을 받습니다.</li>
+<li>K-Startup 모집중 공고 RSS(<code>www.k-startup.go.kr/web/contents/rss/bizpbanc-ongoing.do</code>)를 읽습니다. 사이트가 공식으로 안내하는 주소이고, 12월 15일 기준 모집 중 공고 114건이 들어 있었습니다.</li>
+<li>공고 번호(<code>id=</code>)를 저장해 두고, 처음 보는 번호 중 제목에 키워드가 있는 것만 봇으로 보냅니다. 첫 실행 때는 기존 공고를 저장만 해야 100건이 한꺼번에 오지 않습니다.</li>
+<li>예약 실행 환경(서버, GitHub Actions 등)에 올려 주기적으로 돌립니다.</li>
+</ol>
+<p>실제로 돌려 본 전체 파이썬 코드(첫 실행 처리, 제외 단어, 연결 끊김 처리 포함)는 <a href="https://velog.io/@brielab/kstartup-grant-telegram-alert-python">벨로그 글</a>에 있습니다.</p>
+
+<div class="cta">
+<b>서버 없이 바로 받고 싶다면</b><br>
+공고 사이트 주소와 키워드만 알려 주시면 텔레그램 알림 설정부터 첫 달 운영까지 맡아 드립니다. 주문 전에 사이트별로 가능한지 먼저 확인해 드립니다.
+<br><a class="btn" href="https://kmong.com/gig/894048">크몽에서 보기 (9,000원부터)</a>
+<small>Brie Lab · 결제와 메시지는 크몽에서 진행됩니다.</small>
+</div>
+
+<h2>자주 묻는 질문</h2>
+<p><b>어떤 공고를 받을 수 있나요?</b><br>K-Startup이 공식 제공하는 모집중 공고 RSS를 읽고, 제목에 원하는 키워드가 들어간 새 공고만 보냅니다. 빼고 싶은 단어도 정할 수 있습니다.</p>
+<p><b>다른 공고 사이트도 같이 볼 수 있나요?</b><br>로그인 없이 목록이 보이는 기관·지자체 게시판은 대부분 추가할 수 있습니다. 결제 전에 주소를 보내 주시면 먼저 확인해 드립니다.</p>
+<p><b>얼마나 자주 확인하나요?</b><br>대신 설정해 드리는 경우 5분 간격입니다. 직접 돌리실 때는 30분~1시간 간격이면 충분합니다.</p>
+
+<h2>관련 알림</h2>
+<ul>
+<li><a href="/disclosure-alert/">DART 공시 알림 텔레그램으로 받기</a></li>
+<li><a href="/restock-alert/">품절 상품 재입고 알림 텔레그램으로 받기</a></li>
+</ul>
+<footer>Brie Lab · <a href="/">다른 무료 도구</a></footer>
+</main></body></html>
