@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>구글 시트 두 목록 대조 수식 (중복·누락·금액 불일치 찾기)</title>
+<meta name="description" content="COUNTIF·XLOOKUP·FILTER로 구글 시트 두 목록의 중복, 상대편에 없는 행, 금액이 다른 행을 찾는 수식 6개. 테스트 시트로 결과를 확인했습니다.">
+<link rel="canonical" href="https://yeogreenji.github.io/google-sheets-compare-two-lists/">
+<meta property="og:title" content="구글 시트 두 목록 대조 수식 (중복·누락·금액 불일치 찾기)">
+<meta property="og:description" content="COUNTIF·XLOOKUP·FILTER로 구글 시트 두 목록의 중복, 상대편에 없는 행, 금액이 다른 행을 찾는 수식 6개. 테스트 시트로 결과를 확인했습니다.">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ko_KR">
+<style>
+:root{--bg:#ffffff;--fg:#16181d;--muted:#555b66;--card:#fff;--line:#dfe3ea;--accent:#1d3a8a;--soft:#eef2fb}
+@media (prefers-color-scheme:dark){:root{--bg:#14161a;--fg:#eceef2;--muted:#a4a9b3;--card:#1d2026;--line:#333842;--accent:#9db4f5;--soft:#1e2433}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.7 system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all}
+main{max-width:760px;margin:0 auto;padding:24px 16px 56px}h1{font-size:1.6rem;line-height:1.35;margin:8px 0 12px}h2{font-size:1.2rem;margin:2em 0 .5em}a{color:var(--accent)}
+pre{background:var(--soft);border-radius:8px;padding:12px;overflow-x:auto;font-size:.86rem}code{font-family:ui-monospace,Menlo,Consolas,monospace}
+.cta{background:var(--soft);border-radius:10px;padding:16px;margin:24px 0}.muted{color:var(--muted);font-size:.92rem}nav{font-size:.9rem}
+table{border-collapse:collapse;width:100%;font-size:.95rem}td,th{border:1px solid var(--line);padding:7px 9px;text-align:left}
+</style>
+</head>
+<body>
+<main>
+<nav><a href="/">Brie Lab 무료 도구</a></nav>
+<h1>구글 시트 두 목록 대조 수식 6개</h1>
+<p>거래처 명단, 정산표, 재고표를 눈으로 맞춰 보면 한 줄씩 꼭 빠집니다. 아래 수식은 예시 시트(A 탭 5행, B 탭 4행)를 구글 시트에 올려 계산 결과를 확인한 것입니다.</p>
+<h2>예시 표</h2>
+<table><tr><th>A 탭</th><td>C001 김민수 100 / C002 이영희 200 / C003 박지훈 150 / C002 이영희 200 / C005 최수진 300</td></tr>
+<tr><th>B 탭</th><td>C001 김민수 100 / C002 이영희 250 / C004 정우성 80 / C005 최수진 300</td></tr></table>
+<p>열 구성은 A열 ID, B열 이름, C열 금액이고 1행은 머리글입니다.</p>
+<h2>1. 같은 목록 안 중복 표시 (E2, 아래로 복사)</h2>
+<pre><code>=IF(COUNTIF($A$2:$A$100,A2)&gt;1,&quot;중복&quot;,&quot;&quot;)</code></pre>
+<p>결과: C002 두 줄만 &#x27;중복&#x27;.</p>
+<h2>2. 상대 목록에 없는 행 (F2)</h2>
+<pre><code>=IF(COUNTIF(B!$A$2:$A$100,A2)=0,&quot;B에 없음&quot;,&quot;있음&quot;)</code></pre>
+<p>결과: C003만 &#x27;B에 없음&#x27;.</p>
+<h2>3. 같은 ID인데 금액이 다른 행 (G2)</h2>
+<pre><code>=IFERROR(IF(XLOOKUP(A2,B!$A$2:$A$100,B!$C$2:$C$100)=C2,&quot;일치&quot;,&quot;다름&quot;),&quot;-&quot;)</code></pre>
+<p>결과: C001·C005 일치, C002 다름(200 대 250), C003은 &#x27;-&#x27;.</p>
+<h2>4. A에만 있는 ID 목록 (I2 한 칸)</h2>
+<pre><code>=FILTER(A2:A100,A2:A100&lt;&gt;&quot;&quot;,COUNTIF(B!A2:A100,A2:A100)=0)</code></pre>
+<p>결과: C003</p>
+<h2>5. B에만 있는 ID 목록 (J2 한 칸)</h2>
+<pre><code>=FILTER(B!A2:A100,B!A2:A100&lt;&gt;&quot;&quot;,COUNTIF(A2:A100,B!A2:A100)=0)</code></pre>
+<p>결과: C004</p>
+<h2>6. 중복 뺀 실제 건수 (K2)</h2>
+<pre><code>=COUNTUNIQUE(A2:A100)</code></pre>
+<p>결과: 4 (5행 중 C002가 두 번)</p>
+<h2>주의할 점</h2>
+<p>범위는 <code>A2:A</code>보다 <code>A2:A100</code>처럼 닫아 두는 편이 엑셀로 내려받을 때 덜 깨집니다. ID 앞뒤 공백은 <code>=TRIM(A2)</code>로 먼저 정리하세요. 엑셀(Microsoft 365)에서는 COUNTUNIQUE 대신 <code>=COUNTA(UNIQUE(FILTER(A2:A100,A2:A100&lt;&gt;"")))</code>를 쓰면 됩니다.</p>
+<div class="cta"><b>대조할 파일이 수십 개라면</b><br>파일을 하나로 모은 뒤 중복·누락을 표시해 정리하는 작업은 크몽에서 맡고 있습니다.<br><a href="https://kmong.com/gig/885709">엑셀 파일 취합·정리 의뢰하기 (크몽)</a> · <a href="https://kmong.com/gig/885705">반복 업무 자동화 (크몽)</a></div>
+<p class="muted">관련: <a href="/google-sheets-merge-tabs/">구글 시트 여러 탭 합치기 수식</a> · <a href="/excel-receivables-template/">미수금 관리 엑셀 양식(무료)</a></p>
+</main>
+</body>
+</html>
