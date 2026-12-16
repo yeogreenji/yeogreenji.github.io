@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free log LUTs for S-Log3, C-Log3, V-Log, F-Log2 and Apple Log</title>
+<meta name="description" content="Free .cube LUTs that give the same look across Sony S-Log3, Canon C-Log3, Panasonic V-Log, Fujifilm F-Log2, Apple Log and Rec.709. Checked against Fujifilm and Panasonic official LUTs.">
+<link rel="canonical" href="https://yeogreenji.github.io/free-log-luts/">
+<meta property="og:title" content="Free log LUTs that match across cameras">
+<meta property="og:description" content="One look, six log formats. Free .cube download.">
+<meta property="og:image" content="https://yeogreenji.github.io/free-log-luts/looks.jpg">
+<meta property="og:type" content="article">
+<style>
+body{margin:0;background:#fff;color:#151515;font:17px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+main{max-width:760px;margin:0 auto;padding:40px 20px 80px}
+h1{font-size:34px;line-height:1.2;margin:0 0 14px;letter-spacing:-.02em}
+h2{font-size:23px;margin:42px 0 10px}
+img{width:100%;height:auto;border-radius:8px;display:block;margin:18px 0}
+.cta{display:inline-block;background:#151515;color:#fff;text-decoration:none;font-weight:700;padding:14px 22px;border-radius:8px;margin:8px 10px 8px 0}
+.cta.alt{background:#fff;color:#151515;border:2px solid #151515}
+table{border-collapse:collapse;width:100%;font-size:15px}
+td,th{border-bottom:1px solid #ddd;padding:8px 6px;text-align:left}
+small{color:#666}
+</style>
+</head>
+<body>
+<main>
+<h1>Free log LUTs that give the same look on six cameras</h1>
+<p>If you shoot a Sony in S-Log3 and an iPhone in Apple Log on the same job, most free LUTs leave you matching the two by hand. This pack has each look built separately for every log format, so the B-camera lands close to the A-camera before you touch a wheel.</p>
+<a class="cta" href="https://jihyunan.gumroad.com/l/matchgrade-free?utm_source=brielab_site&amp;utm_medium=page&amp;utm_campaign=free_log_luts">Download the free pack (.cube)</a>
+<img src="looks.jpg" alt="Grid of the Matchgrade looks applied to the same frames" width="1200" height="675">
+
+<h2>What is in the free pack</h2>
+<table>
+<tr><th>Input</th><th>Curve / gamut used</th></tr>
+<tr><td>Sony</td><td>S-Log3 / S-Gamut3.Cine</td></tr>
+<tr><td>Canon</td><td>C-Log3 / Cinema Gamut</td></tr>
+<tr><td>Panasonic</td><td>V-Log / V-Gamut</td></tr>
+<tr><td>Fujifilm</td><td>F-Log2 / F-Gamut</td></tr>
+<tr><td>iPhone</td><td>Apple Log</td></tr>
+<tr><td>Already graded</td><td>Rec.709</td></tr>
+</table>
+<p>33-point .cube files. They load in DaVinci Resolve, Premiere Pro, Final Cut Pro, CapCut desktop and LumaFusion.</p>
+<img src="camera-match.jpg" alt="The same look applied to footage from different log formats" width="1200" height="675">
+
+<h2>How close is it to the camera makers' own LUTs?</h2>
+<p>The base conversion was checked against Fujifilm's official F-Log2 to BT.709 LUT and Panasonic's official V-Log to V709 LUT on a 24-patch colour chart plus a 10-step grey ramp. Average hue difference was 3.3° for F-Log2 and 2.8° for V-Log, both skin patches stayed within 3°, and the grey ramp stayed neutral.</p>
+<p><small>The test frames were photos converted into each log format, not real camera recordings, so treat the numbers as a check of the maths, not of a specific camera body. Sony, Canon and Apple were not compared against an official LUT.</small></p>
+<img src="vs-maker.jpg" alt="Matchgrade base conversion next to the Fujifilm and Panasonic official LUTs" width="1200" height="675">
+
+<h2>How to use it</h2>
+<ol>
+<li>Put the LUT for your camera's log format on the clip (or on a node after exposure and white balance in Resolve).</li>
+<li>Fix exposure first. A log LUT expects the image to be exposed as the manufacturer intended.</li>
+<li>For a second camera, use the same look name with that camera's log format.</li>
+</ol>
+
+<h2>Full set</h2>
+<p>The free pack has a few looks. The full set has 12 looks for all six inputs plus five plain conversions, 77 files in total.</p>
+<a class="cta" href="https://jihyunan.gumroad.com/l/matchgrade-free?utm_source=brielab_site&amp;utm_medium=page&amp;utm_campaign=free_log_luts">Get the free pack</a>
+<a class="cta alt" href="https://jihyunan.gumroad.com/l/matchgrade?utm_source=brielab_site&amp;utm_medium=page&amp;utm_campaign=free_log_luts">See the full set ($12)</a>
+<p><small>Made by Brie Lab. Sample photos from Pexels.</small></p>
+</main>
+</body>
+</html>
