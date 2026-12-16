@@ -28,6 +28,7 @@ table{border-collapse:collapse;width:100%;font-size:.95rem}td,th{border:1px soli
 <h2>예시 표</h2>
 <table><tr><th>Orders 탭</th><td>A 날짜, B 거래처, C 품목, D 수량, E 단가<br>11-02 Acme Paper 10 4 / 11-05 Bolt Ink 3 20 / 11-09 Acme Ink 2 22 / 11-15 Acme Paper 5 4.5 / 11-20 Bolt Paper 8 4.2 / 11-28 Acme Ink 1 21</td></tr>
 <tr><th>Tiers 탭</th><td>A 하한, B 할인율: 0→0, 100→0.05, 500→0.1, 1000→0.15</td></tr></table>
+<p><a href="xlookup-practice.xlsx" download>연습 파일 받기 (Orders·Tiers 표+수식 7개, xlsx)</a> · 엑셀 365에서 바로 열리고, 구글 드라이브에 올린 뒤 "Google 스프레드시트로 열기"로도 같은 결과가 나옵니다.</p>
 <h2>1. 조건 두 개로 찾기 (첫 번째 일치)</h2>
 <pre><code>=XLOOKUP(1,(B2:B7=&quot;Acme&quot;)*(C2:C7=&quot;Ink&quot;),E2:E7,&quot;없음&quot;)</code></pre>
 <p>결과: 22. 두 조건을 곱하면 둘 다 맞는 행만 1이 됩니다.</p>
