@@ -1,7 +1,25 @@
 [
  {
-  "slug": "student-os",
+  "slug": "korea-company-check",
   "order": 0,
+  "name": "Korea Company Check — English Verification Report on a South Korean Company (48h)",
+  "url": "https://jihyunan.gumroad.com/l/korea-company-check",
+  "summary": "One English PDF report on a South Korean company within 48 hours: identity, tax status, filings, ownership and sanctions screening, with a source link for every finding.",
+  "description_html": "<p>An English report on one South Korean company, delivered as a PDF within 48 hours. Built from Korean primary sources, with a link to the source document for every finding.</p><h3>What the report covers</h3><ul>\n<li>\n<strong>Identity:</strong> legal name in Korean and English, corporate and business registration numbers, incorporation date, registered address, representative director. Each item is cross-checked across sources.</li>\n<li>\n<strong>Status:</strong> National Tax Service business status (active, suspended or closed) and tax type. For listed companies, also listing status and audit opinion.</li>\n<li>\n<strong>Filings and financials:</strong> key DART disclosures from the last 12 months, plus revenue, profit, assets and liabilities where filed.</li>\n<li>\n<strong>Ownership and management:</strong> largest shareholders and directors, from filings or the court registry.</li>\n<li>\n<strong>Litigation and regulatory sanctions</strong> reported in filings.</li>\n<li>\n<strong>Sanctions screening:</strong> the company, related entities and its representative, checked against the US OFAC SDN list and the UN Security Council consolidated list.</li>\n<li>\n<strong>Summary:</strong> the points a counterparty should watch, written in plain English.</li>\n</ul><h3>Pricing</h3><ul>\n<li>\n<strong>Listed or audited company:</strong> $59</li>\n<li>\n<strong>Unlisted company:</strong> $89, including a fresh court registry extract</li>\n</ul><h3>How to order</h3><p>At checkout, enter the company's name, plus its business registration number or website if you have one.</p><p>We confirm the company with you by email before we start. If we cannot identify it, you get a full refund.</p><p>A free sample report on Silicon2 Co., Ltd. (KOSDAQ 257720) is available. Reply to your receipt or see the link on our profile.</p><h3>What this report is not</h3><p>This is not a credit rating, a legal opinion or investment advice. It covers public filings and registers as of the report date. We do not visit sites, call the company or check private individuals.</p>",
+  "price_cents": 5900,
+  "price_formatted": "$59",
+  "currency": "USD",
+  "pay_what_you_want": false,
+  "suggested_price_cents": null,
+  "recurring": false,
+  "recurrences": [],
+  "image": null,
+  "thumbnail": null,
+  "updated_at": "2026-12-17T01:29:05Z"
+ },
+ {
+  "slug": "student-os",
+  "order": 1,
   "name": "Student OS: Notion Grade Tracker & Semester Planner",
   "url": "https://jihyunan.gumroad.com/l/student-os",
   "summary": "",
@@ -19,7 +37,7 @@
  },
  {
   "slug": "matchgrade-free",
-  "order": 1,
+  "order": 2,
   "name": "Free Cinematic LUTs: Harbor & Clean Skin for Rec.709 and iPhone Apple Log (Matchgrade Sampler)",
   "url": "https://jihyunan.gumroad.com/l/matchgrade-free",
   "summary": "4 free .cube LUTs (Harbor + Clean Skin) for Rec.709 and iPhone Apple Log. Works in Premiere, Resolve, Final Cut, CapCut.",
@@ -37,11 +55,11 @@
  },
  {
   "slug": "matchgrade",
-  "order": 2,
+  "order": 3,
   "name": "Matchgrade LUTs: 12 Cinematic Looks for iPhone Apple Log, Sony S-Log3, Canon C-Log3, Lumix V-Log, Fuji F-Log2 & Rec.709",
   "url": "https://jihyunan.gumroad.com/l/matchgrade",
   "summary": "77 .cube LUTs: 12 looks matched across iPhone, Sony, Canon, Lumix, Fuji and Rec.709. Instant download.",
-  "description_html": "<p>Shoot on more than one camera? Most LUT packs are built for one log format, so your iPhone B-cam never quite matches your Sony A-cam. Matchgrade gives you the same 12 looks built separately for six formats, so a look called Harbor lands in the same place whichever camera you used.</p><h3>What you get</h3><ul>\n<li>12 creative looks, each in 6 versions: Rec.709 (normal video and photos), iPhone Apple Log, Sony S-Log3 / S-Gamut3.Cine, Canon C-Log3 / Cinema Gamut, Panasonic Lumix V-Log / V-Gamut, Fujifilm F-Log2 / F-Gamut</li>\n<li>5 neutral log-to-Rec.709 base LUTs for your own grading</li>\n<li>77 .cube files, 33-point, in clearly named folders</li>\n<li>A plain-English install guide for Premiere Pro, DaVinci Resolve, Final Cut Pro, CapCut desktop and Photoshop</li>\n</ul><h3>The looks</h3><ul>\n<li>\n<strong>Harbor</strong>: cool shadows, warm skin. Travel and everyday cinematic.</li>\n<li>\n<strong>Kodiak 250</strong>: warm print-film colour, dense reds, creamy highlights.</li>\n<li>\n<strong>Paper Moon</strong>: faded matte blacks and soft pastels.</li>\n<li>\n<strong>Night Market</strong>: deep blacks, rich neon, sodium-warm lights.</li>\n<li>\n<strong>Overcast</strong>: muted, cool and calm.</li>\n<li>\n<strong>Golden Mile</strong>: late-afternoon warmth without orange skin.</li>\n<li>\n<strong>Clean Skin</strong>: neutral and flattering for talking heads and interviews.</li>\n<li>\n<strong>Bleach Day</strong>: low saturation, hard contrast.</li>\n<li>\n<strong>Velvet Mono</strong>: black and white with a red-filter mix.</li>\n<li>\n<strong>Green Hour</strong>: olive-teal foliage for forest and outdoor footage.</li>\n<li>\n<strong>Coastline</strong>: bright, airy blues for beach and summer.</li>\n<li>\n<strong>Northline</strong>: steel-blue shadows for moody and winter scenes.</li>\n</ul><h3>How they are built</h3><p>Every log version starts from the manufacturer's published log curve and colour gamut, converts to Rec.709 with a filmic tone curve that rolls smoothly into white, then applies the look. Skin tones are protected in every look, so faces stay natural while the rest of the frame moves. Each file was tested in an independent LUT engine on hue and exposure sweeps to check for banding or breaks.</p><h3>Good to know</h3><ul>\n<li>Pick the folder that matches how you shot. Log LUTs on normal footage will look wrong.</li>\n<li>DJI D-Log M and Nikon N-Log are not included yet.</li>\n<li>Set exposure and white balance first, then add the LUT. Lower its intensity if you want a lighter touch.</li>\n</ul><p>Licence: use in unlimited personal and commercial projects, including client work. Please do not resell or share the files.</p><p>Want to try first? There is a free sampler with Harbor and Clean Skin on my profile.</p>",
+  "description_html": "<p>Shoot on more than one camera? Most LUT packs are built for one log format, so your iPhone B-cam never quite matches your Sony A-cam. Matchgrade gives you the same 12 looks built separately for six formats, so a look called Harbor lands in the same place whichever camera you used.</p><h3>What you get</h3><ul>\n<li>12 creative looks, each in 6 versions: Rec.709 (normal video and photos), iPhone Apple Log, Sony S-Log3 / S-Gamut3.Cine, Canon C-Log3 / Cinema Gamut, Panasonic Lumix V-Log / V-Gamut, Fujifilm F-Log2 / F-Gamut</li>\n<li>5 neutral log-to-Rec.709 base LUTs for your own grading</li>\n<li>77 .cube files, 33-point, in clearly named folders</li>\n<li>A plain-English install guide for Premiere Pro, DaVinci Resolve, Final Cut Pro, CapCut desktop and Photoshop</li>\n</ul><h3>The looks</h3><ul>\n<li>\n<strong>Harbor</strong>: cool shadows, warm skin. Travel and everyday cinematic.</li>\n<li>\n<strong>Kodiak 250</strong>: warm print-film colour, dense reds, creamy highlights.</li>\n<li>\n<strong>Paper Moon</strong>: faded matte blacks and soft pastels.</li>\n<li>\n<strong>Night Market</strong>: deep blacks, rich neon, sodium-warm lights.</li>\n<li>\n<strong>Overcast</strong>: muted, cool and calm.</li>\n<li>\n<strong>Golden Mile</strong>: late-afternoon warmth without orange skin.</li>\n<li>\n<strong>Clean Skin</strong>: neutral and flattering for talking heads and interviews.</li>\n<li>\n<strong>Bleach Day</strong>: low saturation, hard contrast.</li>\n<li>\n<strong>Velvet Mono</strong>: black and white with a red-filter mix.</li>\n<li>\n<strong>Green Hour</strong>: olive-teal foliage for forest and outdoor footage.</li>\n<li>\n<strong>Coastline</strong>: bright, airy blues for beach and summer.</li>\n<li>\n<strong>Northline</strong>: steel-blue shadows for moody and winter scenes.</li>\n</ul><h3>How they are built</h3><p>Every log version starts from the manufacturer's published log curve and colour gamut, converts to Rec.709 with a filmic tone curve that rolls smoothly into white, then applies the look. Skin tones are protected in every look, so faces stay natural while the rest of the frame moves. Each file was tested in an independent LUT engine on hue and exposure sweeps to check for banding or breaks.</p><h3>Good to know</h3><ul>\n<li>Pick the folder that matches how you shot. Log LUTs on normal footage will look wrong.</li>\n<li>DJI D-Log M and Nikon N-Log are not included yet.</li>\n<li>Set exposure and white balance first, then add the LUT. Lower its intensity if you want a lighter touch.</li>\n</ul><p>New in v1.2: a skin guard on every colour look. Skin hues are pulled back toward where they were and skin saturation is capped at about +12%, so warm looks like Golden Mile no longer push faces orange (measured on ColorChecker skin patches).</p><p>Licence: use in unlimited personal and commercial projects, including client work. Please do not resell or share the files.</p><p>Want to try first? There is a free sampler with Harbor and Clean Skin on my profile.</p>",
   "price_cents": 1200,
   "price_formatted": "$12",
   "currency": "USD",
@@ -51,11 +69,11 @@
   "recurrences": [],
   "image": "https://public-files.gumroad.com/cio07yogucj3wc049fpsr2gjrv5v",
   "thumbnail": "https://public-files.gumroad.com/xdauw990x387bxz2p0v09w5dot3u",
-  "updated_at": "2026-12-16T08:43:11Z"
+  "updated_at": "2026-12-17T01:21:38Z"
  },
  {
   "slug": "shelf-stats-card-pack",
-  "order": 3,
+  "order": 4,
   "name": "Shelf Stats Card Pack: Reading Year Cards from Your Goodreads Export (6 Themes, Year Compare)",
   "url": "https://jihyunan.gumroad.com/l/shelf-stats-card-pack",
   "summary": "",
@@ -73,7 +91,7 @@
  },
  {
   "slug": "pinbatch-lifetime",
-  "order": 4,
+  "order": 5,
   "name": "PinBatch Lifetime — Bulk Pinterest Pin Maker (Unlimited Pins, 11 Layouts)",
   "url": "https://jihyunan.gumroad.com/l/pinbatch-lifetime",
   "summary": "",
@@ -91,7 +109,7 @@
  },
  {
   "slug": "korea-import-pack",
-  "order": 5,
+  "order": 6,
   "name": "Korea Import & Compliance Pack 2027",
   "url": "https://jihyunan.gumroad.com/l/korea-import-pack",
   "summary": "39-page PDF + 7 workbook files: the documents, HS codes and label checks that clear Korean cosmetics, food and consumer goods in 20 markets.",
@@ -109,7 +127,7 @@
  },
  {
   "slug": "korea-market-desk",
-  "order": 6,
+  "order": 7,
   "name": "Korea Market Desk",
   "url": "https://jihyunan.gumroad.com/l/korea-market-desk",
   "summary": "The Korea brief global teams read at 7:00 every morning — English summaries of Korean media, policy and consumer news, with tone calls and source links.",
@@ -129,7 +147,7 @@
  },
  {
   "slug": "korean-in-laws-kit",
-  "order": 7,
+  "order": 8,
   "name": "Korean In-Laws Kit: What to Call, Say & Text Your Korean Partner's Family",
   "url": "https://jihyunan.gumroad.com/l/korean-in-laws-kit",
   "summary": "",
@@ -147,7 +165,7 @@
  },
  {
   "slug": "free-media-kit-templates",
-  "order": 8,
+  "order": 9,
   "name": "Free Media Kit & Rate Card Templates for Creators",
   "url": "https://jihyunan.gumroad.com/l/free-media-kit-templates",
   "summary": "Two designed templates you fill in and print to PDF in ten minutes, plus five starter prompts. No email wall.",
@@ -165,7 +183,7 @@
  },
  {
   "slug": "notion-life-os-bundle",
-  "order": 9,
+  "order": 10,
   "name": "Notion Life OS Bundle: Job Search, Travel, Fitness & Freelance (4 Templates)",
   "url": "https://jihyunan.gumroad.com/l/notion-life-os-bundle",
   "summary": "Job Search, Travel, Fitness and Freelance Client OS: 4 complete Notion systems for $24 instead of $40.",
@@ -183,7 +201,7 @@
  },
  {
   "slug": "free-no-spend-january-2027",
-  "order": 10,
+  "order": 11,
   "name": "Free No Spend January 2027 + 100 Envelope & 52 Week Savings Challenge Printables",
   "url": "https://jihyunan.gumroad.com/l/free-no-spend-january-2027",
   "summary": "",
@@ -201,7 +219,7 @@
  },
  {
   "slug": "free-notion-workout-planner",
-  "order": 11,
+  "order": 12,
   "name": "Free Notion Workout Log & Weekly Meal Planner",
   "url": "https://jihyunan.gumroad.com/l/free-notion-workout-planner",
   "summary": "A free Notion workout log and meal planner for the gym.",
@@ -219,7 +237,7 @@
  },
  {
   "slug": "new-year-reset-bundle-2027",
-  "order": 12,
+  "order": 13,
   "name": "2027 New Year Reset Bundle: Planner, Budget & Debt Payoff, Habit + Book Tracker Spreadsheets",
   "url": "https://jihyunan.gumroad.com/l/new-year-reset-bundle-2027",
   "summary": "",
@@ -237,7 +255,7 @@
  },
  {
   "slug": "free-notion-trip-planner",
-  "order": 13,
+  "order": 14,
   "name": "Free Notion Trip Planner (Itinerary, Packing List & Countdown)",
   "url": "https://jihyunan.gumroad.com/l/free-notion-trip-planner",
   "summary": "A free one-page Notion trip planner: itinerary, packing list and countdown.",
@@ -255,7 +273,7 @@
  },
  {
   "slug": "free-notion-job-tracker",
-  "order": 14,
+  "order": 15,
   "name": "Free Notion Job Application Tracker (Board, Follow-up Dates & Pipeline)",
   "url": "https://jihyunan.gumroad.com/l/free-notion-job-tracker",
   "summary": "A free Notion board for every job you apply to, with follow-up dates.",
@@ -273,7 +291,7 @@
  },
  {
   "slug": "ogcard-pro",
-  "order": 15,
+  "order": 16,
   "name": "OGCard Pro — Open Graph Image API (no watermark)",
   "url": "https://jihyunan.gumroad.com/l/ogcard-pro",
   "summary": "",
@@ -293,7 +311,7 @@
  },
  {
   "slug": "cronbeat-pro",
-  "order": 16,
+  "order": 17,
   "name": "CronBeat Pro — Cron Job Monitoring (100 checks)",
   "url": "https://jihyunan.gumroad.com/l/cronbeat-pro",
   "summary": "",
@@ -313,7 +331,7 @@
  },
  {
   "slug": "invoice-pro",
-  "order": 17,
+  "order": 18,
   "name": "Invoice Generator Pro: Logo, Saved Clients, No Credit Line",
   "url": "https://jihyunan.gumroad.com/l/invoice-pro",
   "summary": "Add your logo, save clients and remove the credit line from your PDF invoices. Works with the free invoice generator.",
@@ -334,7 +352,7 @@
  },
  {
   "slug": "resume-match-pro",
-  "order": 18,
+  "order": 19,
   "name": "Resume Keyword Checker Pro (Unlimited ATS Match)",
   "url": "https://jihyunan.gumroad.com/l/resume-match-pro",
   "summary": "Unlimited resume vs job description checks, plus where each missing keyword fits best.",
@@ -354,7 +372,7 @@
  },
  {
   "slug": "notion-widgets-pro",
-  "order": 19,
+  "order": 20,
   "name": "Notion Widgets Pro: Weather, Pomodoro, Habit Heatmap & Client Tracker",
   "url": "https://jihyunan.gumroad.com/l/notion-widgets-pro",
   "summary": "Unlock Weather, Pomodoro, Habit heatmap and Client project tracker widgets for Notion, and remove the credit link. Works with the free widget builder.",
@@ -375,7 +393,7 @@
  },
  {
   "slug": "fitness-meal-planner-os",
-  "order": 20,
+  "order": 21,
   "name": "Fitness Tracker OS — Notion Workout Log, Personal Bests, Macros & Body Log",
   "url": "https://jihyunan.gumroad.com/l/fitness-meal-planner-os",
   "summary": "Log workouts and sets, see your personal bests, track calories and protein per meal, and check in on your body weekly. One Notion page.",
@@ -393,7 +411,7 @@
  },
  {
   "slug": "travel-planner-os",
-  "order": 21,
+  "order": 22,
   "name": "Travel Planner OS — Notion Trip Planner with Itinerary, Budget, Bookings & Packing List",
   "url": "https://jihyunan.gumroad.com/l/travel-planner-os",
   "summary": "Plan every trip in one Notion page: day-by-day itinerary, bookings, budget with per-person split, and a packing list with progress.",
@@ -411,7 +429,7 @@
  },
  {
   "slug": "job-search-os",
-  "order": 22,
+  "order": 23,
   "name": "Job Search OS — Notion Job Application Tracker with Interviews, Referrals & Follow-ups",
   "url": "https://jihyunan.gumroad.com/l/job-search-os",
   "summary": "Track every application, contact and interview in one Notion page, with follow-up reminders and your real interview rate.",
@@ -429,7 +447,7 @@
  },
  {
   "slug": "sketch-shorts-pro",
-  "order": 23,
+  "order": 24,
   "name": "Sketch Shorts Pro: No Watermark, 4 Sizes, End Cards and Series Export",
   "url": "https://jihyunan.gumroad.com/l/sketch-shorts-pro",
   "summary": "",
@@ -450,7 +468,7 @@
  },
  {
   "slug": "tracker-bundle-2027",
-  "order": 24,
+  "order": 25,
   "name": "2027 Reading + Habit Tracker Bundle for Google Sheets & Excel",
   "url": "https://jihyunan.gumroad.com/l/tracker-bundle-2027",
   "summary": "Both 2027 trackers for Google Sheets and Excel: a 300-book reading log with goal dashboard and challenge, plus a 12-month habit tracker. Save $7.",
@@ -468,13 +486,13 @@
  },
  {
   "slug": "sponsorship-kit-2027",
-  "order": 25,
+  "order": 26,
   "name": "Creator Sponsorship Kit — Rate Card Calculator, Brand Pitch Emails & Deal Tracker (Excel + PDF)",
   "url": "https://jihyunan.gumroad.com/l/sponsorship-kit-2027",
   "summary": "18 files, 76 pages: the rate workbook, the contract and its 15 red flags, the invoice, the tax form, and the emails that get you paid.",
   "description_html": "<p><strong>Why creators pick this one</strong></p><ul>\n<li>Type your views and audience once and the workbook gives a floor, target and stretch rate for nine placements, so you can explain every number to a brand.</li>\n<li>A contract you can send as-is, plus the 15 clauses that quietly take money out of a deal and what to ask for instead.</li>\n<li>The invoice, the W-8BEN walkthrough that stops the 30% default US withholding, and three emails for the day a payment is late.</li>\n</ul><p><strong>Guarantee:</strong> reply to your receipt email within 30 days for a full refund. Bugs you report by receipt reply are fixed within 48 hours.</p><p>A brand says yes. Then what?</p><p>Most creator kits stop at \"here is what to charge\". This one carries the deal from the number to the money in your account: the workbook that prices nine placements and tracks every deal, the contract you can actually send, the fifteen clauses that quietly take money out of it, the invoice finance will process, the W-8BEN that stops the 30% default withholding, and the three emails that start on the day a payment is late.</p><p>WHAT YOU GET</p><p>One ZIP file (1.6 MB). Inside: 18 files, 76 pages of PDF.</p><p>01 Rate Workbook (.xlsx, 10 tabs) — rate calculator for nine placements (floor / target / stretch), package ladder, pipeline with status and overdue flags, payout net after fees and conversion, quarterly tax reserve, expenses, invoice log, benchmarks, dashboard. Live formulas and conditional formatting; works in Excel, Google Sheets, Numbers.</p><p>02 Media Kit one-pager — a designed A4 sheet you edit in the browser and print to PDF. The attachment that makes a pitch look like a business.</p><p>03 Sponsorship Agreement — a balanced 14-section contract with four schedules, in Word (editable) and PDF.</p><p>04 Contract Red Flags (7 pages) — 15 clauses: what they write, what it costs in dollars, and the sentence you send back. Plus a one-page checklist to print.</p><p>05 Invoice Template — the eight fields finance checks, the 0% VAT line for a non-resident business, and the W-8BEN note. HTML + filled example.</p><p>06 W-8BEN &amp; Tax Guide (7 pages) — the form line by line, the 10% treaty rate, what actually arrives after fees, and the Korean side.</p><p>07 Late Payment Emails (5 pages) — day 1, 14, 30 and the final notice, written and ready to send.</p><p>08 Pitch Playbook 2027 (22 pages) — the six numbers that set a rate, finding the buyer, the call, ten objections answered, when to walk, raising your rate.</p><p>09 Email Swipe File (17 pages) — 30 emails: first contact, follow-ups, negotiation, contract, delivery, collection.</p><p>10 Rate Card Templates — three designs (minimal, editorial, bold), print A4.</p><p>11 Delivery &amp; Reporting Checklist (4 pages) — kickoff to the day-30 report.</p><p>12 Negotiation Cheat Sheet (2 pages) — print it and keep it on the desk during the call.</p><p>13 Campaign Report Template — the day-30 report that sells the next deal.</p><p>WHO IT IS FOR</p><p>Creators with a repeatable median view count who are already getting brand enquiries — or who want to start the conversation properly. YouTube, Shorts, TikTok, Instagram, newsletters and podcasts.</p><p>WHAT MAKES IT DIFFERENT</p><p>It is built backwards from three failures: a rate you cannot defend, rights you gave away because the fee came first, and an invoice nobody chased. Every file in the kit exists to prevent one of those, and the numbers match the free calculators at <a href=\"http://creator-calc-hub.vercel.app\" target=\"_blank\" rel=\"noopener noreferrer nofollow\">creator-calc-hub.vercel.app</a> — so you can try the arithmetic before you buy anything.</p><p>TRY IT FREE FIRST</p><p>The media kit, the rate card and five starter prompts are free at <a href=\"http://creator-calc-hub.vercel.app/free-templates\" target=\"_blank\" rel=\"noopener noreferrer nofollow\">creator-calc-hub.vercel.app/free-templates</a>. No email needed.</p><p>INSTANT DOWNLOAD, 30-DAY REFUND</p><p>Pay once and the ZIP is yours immediately. If it does not get a pitch out of you, reply to the receipt within 30 days and I will refund it.</p><p>NOT LEGAL OR TAX ADVICE</p><p>The agreement is a balanced starting point, not a substitute for a lawyer reading the signed version. The tax guide describes general rules that change; confirm your own position with an accountant.</p><p><br></p><p><br></p>",
-  "price_cents": 700,
-  "price_formatted": "$7",
+  "price_cents": 1200,
+  "price_formatted": "$12",
   "currency": "USD",
   "pay_what_you_want": false,
   "suggested_price_cents": null,
@@ -482,11 +500,11 @@
   "recurrences": [],
   "image": "https://public-files.gumroad.com/3dpk2c76xlr7kgi0so9whvshym7a",
   "thumbnail": "https://public-files.gumroad.com/rio2mofdht797hq85yeop28jlz2q",
-  "updated_at": "2026-12-16T03:56:30Z"
+  "updated_at": "2026-12-17T00:22:24Z"
  },
  {
   "slug": "free-notion-client-invoice-tracker",
-  "order": 26,
+  "order": 27,
   "name": "Free Notion Client & Invoice Tracker for Freelancers",
   "url": "https://jihyunan.gumroad.com/l/free-notion-client-invoice-tracker",
   "summary": "",
@@ -504,7 +522,7 @@
  },
  {
   "slug": "auhncp",
-  "order": 27,
+  "order": 28,
   "name": "Fan Event Desk — Free Cupsleeve Stock Planner",
   "url": "https://jihyunan.gumroad.com/l/auhncp",
   "summary": "Free offline stock planner for K-pop cupsleeve and birthday café organizers.",
@@ -522,7 +540,7 @@
  },
  {
   "slug": "pagesnap-pro",
-  "order": 28,
+  "order": 29,
   "name": "PageSnap Pro – Full Page Screenshot & PDF (Firefox · Edge)",
   "url": "https://jihyunan.gumroad.com/l/pagesnap-pro",
   "summary": "Full-page screenshots plus A4 PDF, annotations and blur. Monthly or yearly, cancel any time.",
@@ -543,7 +561,7 @@
  },
  {
   "slug": "habit-tracker-lite",
-  "order": 29,
+  "order": 30,
   "name": "Free 2027 Habit Tracker Lite for Google Sheets & Excel (5 Habits)",
   "url": "https://jihyunan.gumroad.com/l/habit-tracker-lite",
   "summary": "A free habit tracker for Google Sheets and Excel: 5 habits, any month, automatic dates and scores.",
@@ -561,7 +579,7 @@
  },
  {
   "slug": "habit-tracker-2027",
-  "order": 30,
+  "order": 31,
   "name": "2027 Habit Tracker Spreadsheet with Streaks & Year Chart (Google Sheets & Excel)",
   "url": "https://jihyunan.gumroad.com/l/habit-tracker-2027",
   "summary": "Tick off up to 15 daily habits for all 12 months of 2027, with mood, sleep and a year dashboard. Google Sheets + Excel.",
@@ -579,7 +597,7 @@
  },
  {
   "slug": "reading-tracker-lite",
-  "order": 31,
+  "order": 32,
   "name": "Free 2027 Reading Tracker Lite for Google Sheets & Excel (30 Books)",
   "url": "https://jihyunan.gumroad.com/l/reading-tracker-lite",
   "summary": "A free reading log for Google Sheets and Excel: 30 books, goal progress and a simple dashboard.",
@@ -597,7 +615,7 @@
  },
  {
   "slug": "reading-tracker-2027",
-  "order": 32,
+  "order": 33,
   "name": "2027 Book Tracker Spreadsheet with Auto Bookshelf (Google Sheets & Excel)",
   "url": "https://jihyunan.gumroad.com/l/reading-tracker-2027",
   "summary": "Log every book, hit your 2027 reading goal and see your year at a glance. Google Sheets + Excel.",
@@ -615,7 +633,7 @@
  },
  {
   "slug": "free-budget-mini",
-  "order": 33,
+  "order": 34,
   "name": "Free Monthly Budget Spreadsheet (Mini) – Excel & Google Sheets",
   "url": "https://jihyunan.gumroad.com/l/free-budget-mini",
   "summary": "",
@@ -633,7 +651,7 @@
  },
  {
   "slug": "freelance-client-os",
-  "order": 34,
+  "order": 35,
   "name": "Freelance Client OS: Notion CRM That Shows Who Still Owes You Money",
   "url": "https://jihyunan.gumroad.com/l/freelance-client-os",
   "summary": "Run your freelance business from one Notion page: clients, projects, hours, invoices and expenses, with overdue alerts and your real hourly rate.",
@@ -651,7 +669,7 @@
  },
  {
   "slug": "claude-code-playbook-pro",
-  "order": 35,
+  "order": 36,
   "name": "Claude Code Playbook Pro: Tested Hooks, Subagents & CLAUDE.md Templates",
   "url": "https://jihyunan.gumroad.com/l/claude-code-playbook-pro",
   "summary": "One-command install: 11 tested hooks, 12 subagents, 10 skills, 8 stack templates, 12-page guide.",
@@ -669,7 +687,7 @@
  },
  {
   "slug": "hangul-desde-cero",
-  "order": 36,
+  "order": 37,
   "name": "Hangul desde cero: aprende a leer y escribir coreano en 7 días (PDF imprimible, 31 páginas)",
   "url": "https://jihyunan.gumroad.com/l/hangul-desde-cero",
   "summary": "Aprende el alfabeto coreano en 7 días con trazos guiados y pronunciación explicada en español.",
@@ -687,7 +705,7 @@
  },
  {
   "slug": "budget-sheet",
-  "order": 37,
+  "order": 38,
   "name": "2027 Budget & Debt Payoff Planner: See Your Debt-Free Date (Google Sheets & Excel)",
   "url": "https://jihyunan.gumroad.com/l/budget-sheet",
   "summary": "16 tabs: a Today view for your phone, bill calendar with paydays, debt payoff with what-if, sinking funds, net worth, no spend and savings challenges. Blank copy, filled-in example and a dark edition.",
@@ -705,7 +723,7 @@
  },
  {
   "slug": "hangul-lint-pro",
-  "order": 38,
+  "order": 39,
   "name": "Hangul Lint Pro — Korean Localization & Subtitle QA",
   "url": "https://jihyunan.gumroad.com/l/hangul-lint-pro",
   "summary": "Unlimited Korean localization and subtitle QA in your browser: XLIFF, PO, Android, iOS, JSON, CSV and SRT/VTT.",
@@ -726,7 +744,7 @@
  },
  {
   "slug": "korean-game-localization-kit",
-  "order": 39,
+  "order": 40,
   "name": "Korean Game Localization Kit — UI strings, 168-term glossary, store & patch-note templates",
   "url": "https://jihyunan.gumroad.com/l/korean-game-localization-kit",
   "summary": "The full Korean launch kit for indie games: 183 UI strings, 168 game terms, and ready-to-fill store, patch-note and notice templates.",
@@ -744,7 +762,7 @@
  },
  {
   "slug": "topik-checker",
-  "order": 40,
+  "order": 41,
   "name": "Free TOPIK II Writing Checker (Q53/Q54) — Manuscript Grid, Formal Endings, Spoken Words",
   "url": "https://jihyunan.gumroad.com/l/topik-checker",
   "summary": "Paste your Q53 or Q54 answer and instantly see your manuscript-cell count, polite endings that should be ‑다, spoken words to replace, and paragraph structure. English, Vietnamese, Japanese, Korean.",
@@ -762,7 +780,7 @@
  },
  {
   "slug": "korea-cosmetics-ad-checklist",
-  "order": 41,
+  "order": 42,
   "name": "Korea Cosmetics Advertising Compliance Checklist",
   "url": "https://jihyunan.gumroad.com/l/korea-cosmetics-ad-checklist",
   "summary": "Check every cosmetics ad shown in Korea against 12 legal rules, including the new ban on AI-generated expert endorsements.",
@@ -780,7 +798,7 @@
  },
  {
   "slug": "bpkzyk",
-  "order": 42,
+  "order": 43,
   "name": "CSV Audit — Offline Duplicate & Conflict Checker",
   "url": "https://jihyunan.gumroad.com/l/bpkzyk",
   "summary": "Audit duplicate rows and ID conflicts offline. Linux/Python CLI, with a clearly labeled 19-test QA edition.",
@@ -798,11 +816,11 @@
  },
  {
   "slug": "cjzrkw",
-  "order": 43,
+  "order": 44,
   "name": "Weekly Decision Brief — Offline KPI Report Builder (Source Edition)",
   "url": "https://jihyunan.gumroad.com/l/cjzrkw",
   "summary": "Build a printable weekly KPI report from CSV. See missed targets, missing data and next actions. Runs offline in a desktop browser.",
-  "description_html": "<p><strong>Turn a weekly KPI CSV into a printable report for your team.</strong> See which metrics missed their targets, what changed since last week, and who owns the next action.</p>\n<p>Built for recurring operations reviews. Open the included HTML file in a desktop browser and load your CSV. Compare actuals, targets and prior results, flag missing data, and print the report. The tool runs offline.</p>\n<p><strong>Before buying:</strong> Check your export against the sample header below. Use one row per metric, with actual, target and prior values in the same unit. If your numbers are still spread across several tools, reconcile them in your existing sheet first. The download starts with your prepared CSV.</p>\n<h3>Free preview — no purchase needed to read this example</h3>\n<p>Below is a fictional CSV and the actual report outcome verified with the Source Edition. Copy the sample for your own review workflow.</p>\n<pre>metric,actual,target,previous,direction,owner,action,due\nOrders,120,100,80,higher,Sales,Review capacity,2026-12-04\nResponse hours,8,6,10,lower,Support,Adjust staffing,2026-12-04\nRenewals,,30,28,higher,Accounts,Confirm source,2026-12-04</pre>\n<p><strong>3 metrics: 1 on target, 1 needs attention, 1 missing data.</strong></p>\n<ul>\n<li>Orders: 120 vs 100 target; +50% vs previous. Sales — Review capacity.</li>\n<li>Response hours: 8 vs 6 target; -20% vs previous, but still misses target. Support — Adjust staffing.</li>\n<li>Renewals: actual missing; change not available. Accounts — Confirm source.</li>\n</ul>\n<p><strong>Why buy the full tool?</strong> Replace the fictional data with your own CSV, generate the report automatically and use the printable view. This is a worked sample, not a live online demo.</p>\n<h3>What you receive</h3>\n<ul>\n<li>Buyer delivery ZIP: extract the archive, read QUICK-START.txt and open the HTML file in a desktop browser.</li>\n<li>Alternative Source Edition: three individual downloads. Read START HERE, rename the source TXT to .html and open it.</li>\n</ul>\n<p>English interface. One-time $19 purchase; no subscription or external AI service required. Follow the guide for the edition you use because limits differ. Chromium-tested; other browsers and physical mobile devices not independently verified. AI-assisted original software. Not a live dashboard, CRM connector, accounting system or automated email service. Review results before decisions.</p>",
+  "description_html": "<p><strong>Turn a weekly KPI CSV into a printable report for your team.</strong> See which metrics missed their targets, what changed since last week, and who owns the next action.</p>\n<p>Built for recurring operations reviews. Open the included HTML file in a desktop browser and load your CSV. Compare actuals, targets and prior results, flag missing data, and print the report. The tool runs offline.</p>\n<p><strong>Before buying:</strong> Check your export against the sample header below. Use one row per metric, with actual, target and prior values in the same unit. If your numbers are still spread across several tools, reconcile them in your existing sheet first. The download starts with your prepared CSV.</p>\n<h3>Free preview — no purchase needed to read this example</h3>\n<p>Below is a fictional CSV and the actual report outcome verified with the Source Edition. Copy the sample for your own review workflow.</p>\n<pre>metric,actual,target,previous,direction,owner,action,due\nOrders,120,100,80,higher,Sales,Review capacity,2026-12-04\nResponse hours,8,6,10,lower,Support,Adjust staffing,2026-12-04\nRenewals,,30,28,higher,Accounts,Confirm source,2026-12-04</pre>\n<p><strong>3 metrics: 1 on target, 1 needs attention, 1 missing data.</strong></p>\n<ul>\n<li>Orders: 120 vs 100 target; +50% vs previous. Sales — Review capacity.</li>\n<li>Response hours: 8 vs 6 target; -20% vs previous, but still misses target. Support — Adjust staffing.</li>\n<li>Renewals: actual missing; change not available. Accounts — Confirm source.</li>\n</ul>\n<p><strong>Why buy the full tool?</strong> Replace the fictional data with your own CSV, generate the report automatically and use the printable view. This is a worked sample, not a live online demo.</p>\n<h3>What you receive</h3>\n<ul>\n<li>Buyer delivery ZIP: extract the archive, read QUICK-START.txt and open the HTML file in a desktop browser.</li>\n<li>Alternative Source Edition: three individual downloads. Read START HERE, rename the source TXT to .html and open it.</li>\n</ul>\n<p>English interface. One-time purchase; no subscription or external AI service required. Follow the guide for the edition you use because limits differ. Chromium-tested; other browsers and physical mobile devices not independently verified. AI-assisted original software. Not a live dashboard, CRM connector, accounting system or automated email service. Review results before decisions.</p>",
   "price_cents": 900,
   "price_formatted": "$9",
   "currency": "USD",
@@ -812,11 +830,11 @@
   "recurrences": [],
   "image": "https://public-files.gumroad.com/yae1qh1ve8ns4exa4k09vbgo5ttb",
   "thumbnail": null,
-  "updated_at": "2026-12-15T23:03:12Z"
+  "updated_at": "2026-12-16T23:20:00Z"
  },
  {
   "slug": "free-hangul-sample",
-  "order": 44,
+  "order": 45,
   "name": "Free Hangul Practice Sheets: Korean Alphabet Sample (Printable PDF)",
   "url": "https://jihyunan.gumroad.com/l/free-hangul-sample",
   "summary": "Free 3-page printable sample of the Hangul Starter Workbook.",
@@ -834,7 +852,7 @@
  },
  {
   "slug": "hangul-workbook-ja",
-  "order": 45,
+  "order": 46,
   "name": "はじめてのハングル練習帳｜7日間で読み書き（印刷用PDF・31ページ）",
   "url": "https://jihyunan.gumroad.com/l/hangul-workbook-ja",
   "summary": "7日間でハングルの読み書きを。日本語の発音のコツ付き、印刷して使える31ページ。",
@@ -852,7 +870,7 @@
  },
  {
   "slug": "kbeauty-reg-watch-000",
-  "order": 46,
+  "order": 47,
   "name": "K-Beauty Reg Watch: Issue 000 (Free)",
   "url": "https://jihyunan.gumroad.com/l/kbeauty-reg-watch-000",
   "summary": "Six changes to Korea's Cosmetics Act, sorted by the day they take effect. Free.",
@@ -870,7 +888,7 @@
  },
  {
   "slug": "korea-safety-assessment-kit",
-  "order": 47,
+  "order": 48,
   "name": "Korea Cosmetics Safety Assessment Readiness Kit",
   "url": "https://jihyunan.gumroad.com/l/korea-safety-assessment-kit",
   "summary": "Find out which Korean safety assessment deadline applies to each SKU, and what to prepare now.",
@@ -888,7 +906,7 @@
  },
  {
   "slug": "budget2027",
-  "order": 48,
+  "order": 49,
   "name": "2027 Budget & Debt Payoff Planner — Hyperlinked PDF for GoodNotes & Notability",
   "url": "https://jihyunan.gumroad.com/l/budget2027",
   "summary": "32-page hyperlinked 2027 budget + debt payoff planner · EN & KR editions",
@@ -906,7 +924,7 @@
  },
  {
   "slug": "planner2027",
-  "order": 49,
+  "order": 50,
   "name": "2027 Digital Planner — Hyperlinked PDF for GoodNotes & Notability (Monday/Sunday start + Korean edition)",
   "url": "https://jihyunan.gumroad.com/l/planner2027",
   "summary": "457-page hyperlinked 2027 planner · 3 editions · GoodNotes/Notability ready",
@@ -924,7 +942,7 @@
  },
  {
   "slug": "topik54",
-  "order": 50,
+  "order": 51,
   "name": "TOPIK II Writing Q54 Practice Pack — 12 Original Prompts with Model Answers",
   "url": "https://jihyunan.gumroad.com/l/topik54",
   "summary": "12 original Q54 essay prompts, 600–700-character model answers, outline boxes and manuscript (원고지) sheets. Printable A4 PDF.",
@@ -942,7 +960,7 @@
  },
  {
   "slug": "korean-game-ui-strings-free",
-  "order": 51,
+  "order": 52,
   "name": "Free Korean Game UI Strings — 30-string sample",
   "url": "https://jihyunan.gumroad.com/l/korean-game-ui-strings-free",
   "summary": "30 free Korean game UI strings in two speech levels, JSON + CSV, with the Hangul Lint checker.",
@@ -960,7 +978,7 @@
  },
  {
   "slug": "korean-game-ui-strings",
-  "order": 52,
+  "order": 53,
   "name": "Korean Game UI Strings Pack — 183 strings (해요체 + 합니다체)",
   "url": "https://jihyunan.gumroad.com/l/korean-game-ui-strings",
   "summary": "183 ready-to-ship Korean UI strings for games, in two speech levels, with josa-safe placeholders and an offline QA checker.",
@@ -978,7 +996,7 @@
  },
  {
   "slug": "hangul-starter-workbook",
-  "order": 53,
+  "order": 54,
   "name": "Hangul Starter Workbook: Learn to Read & Write Korean in 7 Days (Printable PDF)",
   "url": "https://jihyunan.gumroad.com/l/hangul-starter-workbook",
   "summary": "A 31-page printable Hangul workbook (A4 + US Letter): all 40 letters, syllable chart, 30 first words, quizzes with answers.",
