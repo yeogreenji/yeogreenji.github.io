@@ -136,6 +136,14 @@ const EMOJI_RE = /\p{Extended_Pictographic}(?:️|‍\p{Extended_Pictographic})*
 
 // ---------- script -> videos -> scenes ----------
 const NUM_RE = /^([^\d\-]*?)(-?\d[\d,]*(?:\.\d+)?)(\s?%|[kKmM]\b)?(.*)$/;
+// pause after a line, by its last punctuation mark: full stops breathe longer than commas
+const TAIL = {stop: 0.45, soft: 0.2, none: 0.3}, MAX_SPEECH = 6;
+function tailFor(line) {
+  const end = line.replace(/\[[a-z]+\]/gi, '').replace(/[\s*"'\u201d\u2019)\]]+$/, '');
+  if (/[.!?\u2026]$/.test(end)) return TAIL.stop;
+  if (/[,;:\u2013\u2014-]$/.test(end)) return TAIL.soft;
+  return TAIL.none;
+}
 function splitVideos(text) { return text.split(/^\s*---+\s*$/m).map(s => s.trim()).filter(Boolean); }
 function parse(text, speed, maxScenes) {
   const all = text.split(/\n/).map(s => s.trim()).filter(Boolean);
@@ -148,11 +156,15 @@ function parse(text, speed, maxScenes) {
     let kind = 'text', title = line, num = null;
     if (line.startsWith('#')) { kind = 'title'; title = line.replace(/^#+\s*/, ''); }
     else { const plain = line.replace(/\*/g, ''); const m = plain.match(NUM_RE); if (m && m[2].replace(/[,\.]/g, '').length >= 2 && plain.indexOf(m[2]) < 4) { kind = 'number'; num = {pre: m[1], val: parseFloat(m[2].replace(/,/g, '')), dec: (m[2].split('.')[1] || '').length, suf: (m[3] || ''), rest: m[4].trim()}; } }
-    const words = line.split(/\s+/).length;
-    const dur = Math.min(6, Math.max(1.8, 1.0 + words * 0.32)) / speed;
+    // scene length = estimated speaking time + a pause that depends on how the line ends.
+    // The pause is part of the scene from the start (not padding added later), so the picture
+    // holds exactly as long as the line plus its breath, and captions can end where speech ends.
+    const words = line.replace(/\*/g, '').split(/\s+/).filter(Boolean).length;
+    const speechRaw = Math.max(1.5, 0.7 + words * 0.32) / speed, speech = Math.min(MAX_SPEECH, speechRaw), tail = tailFor(line);
+    const dur = speech + tail;
     let ic = icon; if (!ic) { const plain = line.replace(/\*/g, ''), hits = KEYWORDS.filter(([, re]) => re.test(plain)).map(x => x[0]), prev = scenes.length ? scenes[scenes.length - 1].icon : '';
       ic = hits.find(h => h !== prev && !scenes.slice(-3).some(x => x.icon === h)) || hits.find(h => h !== prev) || ['check', 'star', 'pencil', 'bulb'].find(h => h !== prev && !scenes.slice(-3).some(x => x.icon === h)) || 'star'; }
-    scenes.push({i, kind, text: title, num, emoji, icon: ic, t0: t, dur});
+    scenes.push({i, kind, text: title, num, emoji, icon: ic, t0: t, dur, speech, tail, long: speechRaw > MAX_SPEECH ? speechRaw : 0});
     t += dur;
   });
   return {scenes, total: t + 0.6, cut: Math.max(0, all.length - lines.length)};
@@ -256,7 +268,8 @@ function build(scriptText, forExport) {
   PROJ = {scenes, total, theme, pro, end, cut, size, wm: !pro && forExport !== 'clean'};
   const sizeNote = !pro && st.size !== '9:16' ? ' · ' + st.size + ' preview (Pro)' : '';
   $('dur').textContent = total.toFixed(1) + ' s · ' + scenes.length + ' scenes' + (videos.length > 1 ? ' · ' + videos.length + ' videos' : '') + sizeNote;
-  const warn = []; if (cut) warn.push(cut + ' line' + (cut > 1 ? 's' : '') + ' over the free ' + FREE_SCENES + '-scene limit (Pro: ' + PRO_SCENES + ')');
+  const warn = []; scenes.filter(x => x.long).slice(0, 3).forEach(x => warn.push('Line ' + (x.i + 1) + ' runs ~' + x.long.toFixed(1) + ' s: split it at a comma or trim words (screens over ' + MAX_SPEECH + ' s feel slow)'));
+  if (cut) warn.push(cut + ' line' + (cut > 1 ? 's' : '') + ' over the free ' + FREE_SCENES + '-scene limit (Pro: ' + PRO_SCENES + ')');
   const pf = pro ? [] : proFeaturesUsed(st, videos); if (pf.length) warn.push('Previewing Pro: ' + pf.join(', '));
   $('prohint').textContent = warn.join(' · ');
   return PROJ;
@@ -419,16 +432,30 @@ function thumbnail() {
   }, i * 400));
   setTimeout(() => { build(); frame(0.9); }, videos.length * 400 + 200);
 }
-// captions (.srt) timed to the scenes (Pro)
-function srtTime(t) { const ms = Math.round(t * 1000), h = Math.floor(ms / 3600000), m = Math.floor(ms / 60000) % 60, s = Math.floor(ms / 1000) % 60; return String(h).padStart(2, '0') + ':' + String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0') + ',' + String(ms % 1000).padStart(3, '0'); }
+// captions (.srt) timed to the scenes (Pro). A cue covers the spoken part of the scene, not its trailing pause;
+// with voice timing applied (applyVoiceTiming) cues use the measured speech start/end of each audio line.
+function srtTime(t) { const ms = Math.max(0, Math.round(t * 1000)), h = Math.floor(ms / 3600000), m = Math.floor(ms / 60000) % 60, s = Math.floor(ms / 1000) % 60; return String(h).padStart(2, '0') + ':' + String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0') + ',' + String(ms % 1000).padStart(3, '0'); }
+function sceneCaption(s) { return s.kind === 'number' ? (s.num.pre + s.num.val.toLocaleString('en-US', {minimumFractionDigits: s.num.dec, maximumFractionDigits: s.num.dec}) + s.num.suf + ' ' + s.num.rest).trim() : s.text.replace(/\*/g, ''); }
+function srtFor(P) {
+  let out = '', n = 0;
+  P.scenes.forEach(s => {
+    const c = s.cue || {start: s.t0, end: s.t0 + (s.speech || s.dur)}, txt = (c.text || sceneCaption(s)).replace(/\s+/g, ' ').trim();
+    if (!txt || c.end <= c.start) return;
+    out += (++n) + '\n' + srtTime(c.start) + ' --> ' + srtTime(c.end) + '\n' + txt + '\n\n';
+  });
+  return out;
+}
 function captions() {
   if (!requirePro('Captions file')) return;
-  splitVideos($('script').value).forEach(v => {
-    const P = build(v, true); let out = '';
-    P.scenes.forEach((s, i) => { const txt = s.kind === 'number' ? (s.num.pre + s.num.val.toLocaleString('en-US', {minimumFractionDigits: s.num.dec, maximumFractionDigits: s.num.dec}) + s.num.suf + ' ' + s.num.rest).trim() : s.text.replace(/\*/g, ''); out += (i + 1) + '\n' + srtTime(s.t0) + ' --> ' + srtTime(s.t0 + s.dur) + '\n' + txt + '\n\n'; });
-    download(new Blob([out], {type: 'text/plain'}), slug(titleOf(v)) + '.srt');
-  });
+  splitVideos($('script').value).forEach(v => download(new Blob([srtFor(build(v, true))], {type: 'text/plain'}), slug(titleOf(v)) + '.srt'));
   build(); frame(0.9);
+}
+// voice timing from the TTS pipeline (voice/voice_timing.py): one seg per scene with the scene window
+// and where the speech actually starts/ends inside it (leading TTS silence already removed).
+function applyVoiceTiming(tm) {
+  const P = PROJ; if (!P || !tm || !tm.segs || tm.segs.length !== P.scenes.length) throw new Error('timing has ' + (tm && tm.segs ? tm.segs.length : 0) + ' segs for ' + (P ? P.scenes.length : 0) + ' scenes');
+  P.scenes.forEach((s, i) => { const g = tm.segs[i]; s.t0 = g.t0; s.dur = g.dur; s.speech = g.speech_end - g.t0; s.tail = g.t0 + g.dur - g.speech_end; s.cue = {start: g.speech_start, end: g.speech_end, text: g.caption || ''}; });
+  P.total = tm.total; P.end = null; return P;
 }
 // upload kit: title, description and hashtags ready to paste (free)
 function uploadKit() {
@@ -486,5 +513,5 @@ function drawIcon(name, canvas, color) {   // for the doodle gallery on the page
   const opts = {seed: 11, roughness: 1.4, stroke: color, strokeWidth: 9};
   ICONS[name](new Proxy(gen, {get: (g, m) => (...a) => { Object.assign(a[a.length - 1], opts); return g[m](...a); }})).forEach(d => rc.draw(d));
 }
-window.SketchShorts = {build, frame, get project() { return PROJ; }, icons: ICON_NAMES, drawIcon};
+window.SketchShorts = {build, frame, applyVoiceTiming, srt: () => srtFor(PROJ), tailFor, get project() { return PROJ; }, icons: ICON_NAMES, drawIcon};
 })();
