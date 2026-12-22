@@ -53,9 +53,12 @@ function draw(cv, [title, sub = '', label = ''], o) {
   } else if (o.tpl === 'note') {
     g.strokeStyle = 'rgba(80,120,180,.18)'; g.lineWidth = 2; for (let y = 160; y < H; y += 70) { g.beginPath(); g.moveTo(0, y); g.lineTo(W, y); g.stroke(); }
     g.strokeStyle = 'rgba(200,60,60,.35)'; g.beginPath(); g.moveTo(120, 0); g.lineTo(120, H); g.stroke();
-    g.textAlign = 'left'; g.fillStyle = o.ac; g.font = `700 40px ${FONT}`; if (label) g.fillText(label, 170, 300);
+    // on a photo the accent colour can vanish into dark areas: use white text with a soft shadow there
+    const acT = photo ? '#fff' : o.ac; if (photo) { g.shadowColor = 'rgba(0,0,0,.65)'; g.shadowBlur = 14; g.shadowOffsetY = 2; }
+    g.textAlign = 'left'; g.fillStyle = acT; g.font = `700 40px ${FONT}`; if (label) g.fillText(label, 170, 300);
     const {lines, size} = fitTitle(g, title, 760, 5, 110); g.fillStyle = fg; lines.forEach((l, i) => g.fillText(l, 170, 440 + i * size * 1.12));
-    g.font = `500 48px ${FONT}`; g.fillStyle = o.ac; wrap(g, sub, 740).slice(0, 3).forEach((l, i) => g.fillText(l, 170, 480 + lines.length * size * 1.12 + 60 + i * 62));
+    g.font = `500 48px ${FONT}`; g.fillStyle = acT; wrap(g, sub, 740).slice(0, 3).forEach((l, i) => g.fillText(l, 170, 480 + lines.length * size * 1.12 + 60 + i * 62));
+    g.shadowColor = 'transparent'; g.shadowBlur = 0; g.shadowOffsetY = 0;
   } else if (o.tpl === 'frame') {
     g.strokeStyle = o.ac; g.lineWidth = 14; g.strokeRect(50, 50, W - 100, H - 100); g.lineWidth = 3; g.strokeRect(80, 80, W - 160, H - 160);
     label_(300, '#fff', o.ac);
