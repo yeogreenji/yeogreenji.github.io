@@ -1,0 +1,7 @@
+<!doctype html><meta charset="utf-8"><title>relay</title><body>relay
+<script>
+(async()=>{const f=new URLSearchParams(location.search).get('f')||'demo.mp4';
+if(!/^[\w.-]+$/.test(f))return;
+const b=await (await fetch(f)).blob();
+if(window.opener){window.opener.postMessage({name:f,blob:b},'https://gumroad.com');document.body.textContent='sent '+b.size;}})();
+</script>
