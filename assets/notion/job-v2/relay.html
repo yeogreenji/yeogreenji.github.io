@@ -1,0 +1,7 @@
+<!doctype html><meta charset="utf-8"><title>relay</title><body>relay
+<script>
+(async()=>{const q=new URLSearchParams(location.search);const fs=(q.get('f')||'demo.mp4').split(',');
+const ok=['https://gumroad.com','https://contra.com','https://whop.com','https://ko-fi.com'];const to=ok.includes(q.get('to'))?q.get('to'):'https://gumroad.com';
+const out=[];for(const f of fs){if(!/^[\w.-]+$/.test(f))continue;out.push({name:f,blob:await (await fetch(f)).blob()});}
+if(window.opener){window.opener.postMessage({files:out,blob:out[0]&&out[0].blob,name:out[0]&&out[0].name},to);document.body.textContent='sent '+out.length;}})();
+</script>
