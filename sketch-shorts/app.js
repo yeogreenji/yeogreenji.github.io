@@ -468,7 +468,7 @@ function uploadKit() {
   $('kit').value = kit; $('kitwrap').hidden = false;
   $('kitmsg').textContent = 'Select and copy the text below.'; try { navigator.clipboard.writeText(kit).then(() => { $('kitmsg').textContent = 'Copied. Paste it into YouTube, TikTok or Reels.'; }, () => {}); } catch (e) {}
 }
-function requirePro(what) { if (isPro()) return true; $('msg').innerHTML = what + ' is a Pro feature. <a href="https://jihyunan.gumroad.com/l/sketch-shorts-pro?wanted=true">Get Pro – $7/month</a>'; return false; }
+function requirePro(what) { if (isPro()) return true; $('msg').innerHTML = what + ' is a Pro feature. <a href="https://studioyeodan.gumroad.com/l/sketch-shorts-pro?wanted=true">Get Pro – $7/month</a>'; return false; }
 
 // ---------- my scripts (saved in this browser) ----------
 function loadSaved() { try { return JSON.parse(localStorage.getItem('ss-library') || '[]'); } catch (e) { return []; } }

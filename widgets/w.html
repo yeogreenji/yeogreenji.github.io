@@ -25,7 +25,7 @@ const THEMES={light:['#37352f','#787774','#e9e9e7'],dark:['#e6e6e4','#9b9a97','#
 const th=THEMES[g('theme','light')]||THEMES.light;R.setProperty('--fg',th[0]);R.setProperty('--muted',th[1]);R.setProperty('--track',th[2]);
 if(g('accent'))R.setProperty('--accent','#'+g('accent').replace('#',''));if(g('bg'))R.setProperty('--bg','#'+g('bg').replace('#',''));
 if(g('font')==='serif')R.setProperty('--font','Georgia,"Times New Roman",serif');if(g('font')==='mono')R.setProperty('--font','ui-monospace,Menlo,Consolas,monospace');
-const PRO_URL='https://jihyunan.gumroad.com/l/notion-widgets-pro';
+const PRO_URL='https://studioyeodan.gumroad.com/l/notion-widgets-pro';
 // Pro: license verified once per browser via Gumroad, cached
 const PRO_ID='3TC3mjffaENNqcmzvOvHIg==';
 async function isPro(){const k=g('key');if(!k)return false;try{const c=JSON.parse(localStorage.getItem('bl_pro')||'{}');if(c.k===k&&Date.now()-c.t<864e5)return c.ok}catch(e){}

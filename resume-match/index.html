@@ -44,10 +44,10 @@ textarea{font:inherit;font-size:.92rem;width:100%;height:280px;padding:10px;bord
 <div id="res"></div>
 
 <div class="card"><b>Pro · $5/month</b> <span class="muted">Unlimited checks, and for every missing keyword: where it fits (skills, summary or a bullet) and a line you can adapt. Cancel any time.</span><br>
-<input id="key" placeholder="Pro license key" style="font:inherit;margin-top:10px;padding:8px;border:1px solid var(--line);border-radius:8px;width:min(360px,100%);background:var(--bg);color:var(--fg)"> <a class="btn" href="https://jihyunan.gumroad.com/l/resume-match-pro" target="_blank" rel="noopener">Get Pro</a></div>
+<input id="key" placeholder="Pro license key" style="font:inherit;margin-top:10px;padding:8px;border:1px solid var(--line);border-radius:8px;width:min(360px,100%);background:var(--bg);color:var(--fg)"> <a class="btn" href="https://studioyeodan.gumroad.com/l/resume-match-pro" target="_blank" rel="noopener">Get Pro</a></div>
 
 <h2>Track every application too</h2>
-<p class="muted">Keep roles, follow-ups and interviews in one place with the free <a href="https://jihyunan.gumroad.com/l/free-notion-job-tracker">Notion Job Application Tracker</a>, or the full <a href="https://jihyunan.gumroad.com/l/job-search-os">Job Search OS</a> (also in the <a href="https://jihyunan.gumroad.com/l/notion-life-os-bundle">4-template bundle</a>).</p>
+<p class="muted">Keep roles, follow-ups and interviews in one place with the free <a href="https://studioyeodan.gumroad.com/l/free-notion-job-tracker">Notion Job Application Tracker</a>, or the full <a href="https://studioyeodan.gumroad.com/l/job-search-os">Job Search OS</a> (also in the <a href="https://studioyeodan.gumroad.com/l/notion-life-os-bundle">4-template bundle</a>).</p>
 
 <h2>How the score works</h2>
 <p>We pull the important terms from the job description: skills, tools, certifications and repeated phrases, weighted by how often they appear. The score is the weighted share of those terms found in your resume. Add a missing keyword only when it is true for you; recruiters read the resume after the software does. Company names and filler such as "fast-paced" or "passionate" are left out of the score, short forms count as matches for their long forms (GA4 and Google Analytics), and word forms count too (managed, manager and management; Python and Python 3). The search only sees the text a system pulls out of your file: two-column PDFs and files exported from design tools can come out jumbled. Paste your PDF into a plain notes app to see roughly what gets pulled out.</p>
@@ -80,7 +80,7 @@ const PRO_ID='A3f1tLyfL4nTFQG8odvZUg==';async function pro(){const k=$('key').va
 const FREE=5;const showLeft=()=>$('left').textContent=`Free checks left this month: ${Math.max(0,FREE-used())}`;showLeft();
 const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
 $('go').onclick=async()=>{const cv=$('cv').value,jd=$('jd').value;if(cv.trim().length<50||jd.trim().length<50){$('res').innerHTML='<p class="muted">Paste at least a few lines in both boxes.</p>';return}
- const isPro=await pro();if(!isPro&&used()>=FREE){$('res').innerHTML='<div class="card">You have used the 5 free checks this month. <a href="https://jihyunan.gumroad.com/l/resume-match-pro" target="_blank" rel="noopener">Pro</a> gives unlimited checks.</div>';return}
+ const isPro=await pro();if(!isPro&&used()>=FREE){$('res').innerHTML='<div class="card">You have used the 5 free checks this month. <a href="https://studioyeodan.gumroad.com/l/resume-match-pro" target="_blank" rel="noopener">Pro</a> gives unlimited checks.</div>';return}
  const CO=company(jd);const ALL=terms(jd);const T=ALL.filter(([k])=>!FLUFF.has(k)&&!k.split(' ').some(w=>CO.has(w)||FLUFF.has(w)));const SKIP=ALL.filter(x=>!T.includes(x)).map(([k])=>k);if(!T.length){$('res').innerHTML='<p class="muted">Could not find keywords in the job description.</p>';return}
  let tot=0,got=0;const H=[],M=[];T.forEach(([k,v])=>{tot+=v;if(has(cv,k)){got+=v;H.push(k)}else M.push(k)});const sc=Math.round(got/tot*100);if(!isPro)bump();showLeft();
  const verdict=sc>=70?'Strong match. Tailor the summary and apply.':sc>=50?'Close. Add the missing terms that are true for you.':'Low match. Rework the summary and skills for this role, or skip it.';

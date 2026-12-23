@@ -2,7 +2,7 @@
 """Build the Brie Lab shop (/shop/) from the public Gumroad storefront.
 
 Runs unattended in GitHub Actions (.github/workflows/shop-sync.yml):
-  1. reads every published product from https://jihyunan.gumroad.com
+  1. reads every published product from https://studioyeodan.gumroad.com
   2. writes shop/products.json, shop/index.html and shop/<permalink>/index.html
   3. refreshes the shop block in sitemap.xml
 
@@ -33,7 +33,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SHOP = ROOT / "shop"
 SITE = "https://yeogreenji.github.io"
-STORE = "https://jihyunan.gumroad.com"
+STORE = "https://studioyeodan.gumroad.com"
 SELLER_ID = "5613116385640"
 UA = "Mozilla/5.0 (compatible; BrieLabShopSync/1.0; +https://yeogreenji.github.io/shop/)"
 MIN_PRODUCTS = 3          # below this the fetch is treated as broken
@@ -161,7 +161,7 @@ class Clean(HTMLParser):
             return None
         u = urllib.parse.urlparse(href)
         host = u.netloc.lower()
-        if host in ("jihyunan.gumroad.com", "www.jihyunan.gumroad.com"):
+        if host.endswith(".gumroad.com"):   # own store, old or new subdomain (slug is checked below)
             slug = u.path.split("/l/")[-1].strip("/") if "/l/" in u.path else ""
             if slug in self.slugs:
                 return f"/shop/{slug}/"
