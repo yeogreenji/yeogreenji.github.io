@@ -6,31 +6,45 @@
 <meta name="google-adsense-account" content="ca-pub-3460345178700798">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3460345178700798" crossorigin="anonymous"></script>
 <title>Reading Wrapped 2026: Free Goodreads &amp; StoryGraph Wrapped Card</title>
-<meta name="description" content="Make a shareable 2026 year-in-books card from your Goodreads or StoryGraph export. Books, pages, top author, best-rated book and busiest month. Free, runs in your browser, no sign-up.">
+<meta name="description" content="Make a shareable 2026 year-in-books card from your Goodreads or StoryGraph export. Books, pages, top author, best-rated book and busiest month. No export? Type your list. Free, no sign-up.">
 <link rel="canonical" href="https://yeogreenji.github.io/reading-wrapped/">
 <meta property="og:title" content="Reading Wrapped 2026: your year in books">
-<meta property="og:description" content="Drop in your Goodreads or StoryGraph export and get a shareable year-in-books card.">
-<meta property="og:image" content="https://yeogreenji.github.io/reading-wrapped/pin.png">
+<meta property="og:description" content="See every book you finished in 2026 as one stack, with the titles readable. Use your Goodreads or StoryGraph export, or just type the list.">
+<meta property="og:image" content="https://yeogreenji.github.io/reading-wrapped/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A year of finished books drawn as one tall stack of spines">
+<meta property="og:url" content="https://yeogreenji.github.io/reading-wrapped/">
+<meta name="twitter:card" content="summary_large_image">
 <meta property="og:type" content="website">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Reading Wrapped","applicationCategory":"Lifestyle","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"url":"https://yeogreenji.github.io/reading-wrapped/"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
 {"@type":"Question","name":"How do I export my Goodreads library?","acceptedAnswer":{"@type":"Answer","text":"On the Goodreads website open My Books, then Import and export in the left menu, and press Export Library. Goodreads emails or shows a link to a CSV file. Download it and drop it on this page."}},
 {"@type":"Question","name":"How do I export from StoryGraph?","acceptedAnswer":{"@type":"Answer","text":"In StoryGraph open Manage Account, then Export StoryGraph Library. When the CSV is ready, download it and drop it on this page."}},
+{"@type":"Question","name":"Can I make one without an export file?","acceptedAnswer":{"@type":"Answer","text":"Yes. Type or paste one book per line, with \"by\" before the author if you want it. The stack is drawn from that list. Page counts and busiest month need an export."}},
 {"@type":"Question","name":"Is my reading data uploaded anywhere?","acceptedAnswer":{"@type":"Answer","text":"No. The file is read by JavaScript in your browser and never leaves your device."}},
 {"@type":"Question","name":"Why are some books missing?","acceptedAnswer":{"@type":"Answer","text":"Only books with a finish date in the year you pick are counted. Books marked read without a date are listed separately so you can add dates and export again."}}]}</script>
 <style>
-:root{--bg:#fbf8f2;--fg:#2a2723;--muted:#6b645a;--card:#fffdf9;--line:#e6ded0;--accent:#2f4a3a;--rust:#b5562e;--soft:#f3eee4}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#191714;--fg:#eee8dd;--muted:#a99f90;--card:#221f1b;--line:#38322a;--accent:#9cc3a8;--rust:#e0916a;--soft:#2a2620}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
-main{max-width:760px;margin:0 auto;padding:24px 16px 48px}h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:600;letter-spacing:-.01em}h1{font-size:1.65rem;line-height:1.3;margin:8px 0}h2{font-size:1.2rem;margin-top:2rem}a{color:var(--accent)}
-.card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:16px;margin:16px 0}
-.drop{border:2px dashed var(--line);border-radius:12px;padding:22px;text-align:center;background:var(--soft);cursor:pointer}
+@font-face{font-family:Gloock;src:url(fonts/Gloock-Regular.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Barlow Condensed";src:url(fonts/BarlowCondensed-SemiBold.woff2) format("woff2");font-weight:600;font-display:swap}
+:root{--bg:#fff;--fg:#14213d;--muted:#566078;--line:#d5d9e2;--accent:#1f43c9;--on:#fff;--soft:#f1f3f7}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10131c;--fg:#eceef4;--muted:#a3abbe;--line:#333a4c;--accent:#9db4ff;--on:#10131c;--soft:#1b202d}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:760px;margin:0 auto;padding:20px 16px 48px}h1{font:400 2.3rem/1.08 Gloock,Georgia,serif;letter-spacing:-.02em;margin:14px 0 10px;text-wrap:balance}h2{font-size:1.25rem;line-height:1.3;margin-top:2.2rem}a{color:var(--accent)}
+.card{border-top:1px solid var(--line);padding:18px 0;margin:18px 0}
+.start{display:grid;grid-template-columns:1fr;gap:18px;margin:18px 0}
+.start img{width:100%;max-width:330px;height:auto;display:block;margin:0 auto}
+@media(min-width:680px){.start{grid-template-columns:1fr 290px;align-items:start}}
+.drop{border:2px dashed var(--muted);border-radius:6px;padding:22px 16px;text-align:center;background:var(--soft);cursor:pointer}
 .drop.on{border-color:var(--accent)}
-button,.cta{font:inherit;display:inline-block;padding:10px 16px;border-radius:4px;border:0;background:var(--accent);color:var(--bg);font-weight:600;cursor:pointer;margin:4px 6px 4px 0;text-decoration:none}
+textarea{width:100%;min-height:130px;font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--muted);border-radius:6px;padding:10px}
+button,.cta{font:inherit;display:inline-block;min-height:46px;padding:10px 16px;border-radius:6px;border:0;background:var(--accent);color:var(--on);font-weight:600;cursor:pointer;margin:4px 6px 4px 0;text-decoration:none}
 button.ghost{background:var(--soft);color:var(--fg);border:1px solid var(--line)}
-select{font:inherit;padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--fg)}
-canvas{width:100%;max-width:540px;height:auto;display:block;margin:12px auto;border-radius:2px;border:1px solid var(--line)}
-.muted{color:var(--muted);font-size:.92rem}nav{font-size:.9rem}.err{color:#b3261e}
+button[aria-pressed="true"]{outline:2px solid var(--accent);outline-offset:1px}
+select{font:inherit;min-height:46px;padding:8px;border-radius:6px;border:1px solid var(--muted);background:var(--bg);color:var(--fg)}
+#sizes,#cols{display:block;margin-top:6px}
+canvas{width:100%;max-width:480px;height:auto;display:block;margin:14px auto}
+.muted{color:var(--muted);font-size:.95rem}nav{font-size:.95rem}.err{color:#b3261e}
 #result{display:none}ol li{margin:6px 0}
 </style>
 </head>
@@ -38,25 +52,33 @@ canvas{width:100%;max-width:540px;height:auto;display:block;margin:12px auto;bor
 <main>
 <nav><a href="/">Free tools</a> · <a href="/reading-tracker/">Reading tracker</a> · Reading Wrapped</nav>
 <h1>Reading Wrapped 2026: Your Year in Books</h1>
-<p>Drop in your Goodreads or StoryGraph export and get a shareable card with how many books and pages you read, your top author, your best-rated book and your busiest reading month. The file is read in your browser and never uploaded.</p>
+<p>See every book you finished this year as one stack, titles and all, then share it as a picture. Use your Goodreads or StoryGraph export, or type the list yourself. Nothing is uploaded.</p>
 
-<div class="card">
+<div class="start">
+<div>
 <div class="drop" id="drop" tabindex="0" role="button" aria-label="Choose your Goodreads or StoryGraph CSV file">
-<strong>Drop your CSV here</strong> or click to choose a file<br>
+<strong>Drop your CSV here</strong> or tap to choose a file<br>
 <span class="muted">goodreads_library_export.csv or your StoryGraph export</span>
 </div>
 <input type="file" id="file" accept=".csv,text/csv" hidden>
-<p class="muted">No export handy? <a href="#" id="sample">Try it with sample data</a>. How to export: <a href="#export">Goodreads</a> · <a href="#export">StoryGraph</a></p>
-<p class="err" id="err"></p>
+<p class="muted">Where to find it: <a href="#export">Goodreads and StoryGraph steps</a>. Just looking? <a href="#" id="sample">Try it with sample data</a>.</p>
+<label for="list"><strong>On your phone, or no export?</strong> Type one book per line.</label>
+<textarea id="list" placeholder="The Midnight Atlas by R. Calder&#10;Salt and Starlight by Mina Oh"></textarea>
+<button id="mk">Stack my list</button>
+<p class="err" id="err" role="alert"></p>
+</div>
+<img src="example.jpg" width="660" height="825" alt="Example card: 22 books and 7,356 pages drawn as a stack of labelled book spines">
 </div>
 
 <div class="card" id="result">
 <label for="year">Year </label><select id="year"></select>
-<canvas id="cv" width="1080" height="1350" aria-label="Your reading year card"></canvas>
-<button id="dl">Download image</button><button class="ghost" id="dlsq">Square version (Instagram)</button>
+<span id="sizes"><button class="ghost" data-s="post" aria-pressed="true">Post</button><button class="ghost" data-s="story" aria-pressed="false">Story</button><button class="ghost" data-s="square" aria-pressed="false">Square</button></span>
+<span id="cols"><button class="ghost" data-c="0" aria-pressed="true">Yellow</button><button class="ghost" data-c="1" aria-pressed="false">Blue</button><button class="ghost" data-c="2" aria-pressed="false">Night</button></span>
+<canvas id="cv" width="1080" height="1350" role="img" aria-label="Your reading year as a stack of books"></canvas>
+<button id="sh" hidden>Share my stack</button><button id="dl">Download image</button>
 <div id="plan27" style="border-top:1px solid var(--line);margin-top:14px;padding-top:12px">
 <p style="margin:0 0 6px"><strong id="plan27t">Beat this number in 2027.</strong></p>
-<p style="margin:0 0 8px">The 2027 Book Tracker for Google Sheets &amp; Excel imports this same CSV, so your 2026 books come with you. Then every book you log updates genre, rating and page charts, a cover bookshelf and a 24-prompt challenge, all year instead of only in December.</p>
+<p style="margin:0 0 8px">The 2027 Book Tracker for Google Sheets &amp; Excel <span id="imp">imports this same CSV, so your 2026 books come with you. Then every</span> book you log updates genre, rating and page charts, a cover bookshelf and a 24-prompt challenge, all year instead of only in December.</p>
 <a class="cta" href="https://studioyeodan.gumroad.com/l/reading-tracker-2027?utm_source=site&amp;utm_medium=reading-wrapped&amp;utm_content=after-card">Start my 2027 tracker</a>
 <a class="cta" style="background:var(--soft);color:var(--fg);border:1px solid var(--line)" href="/reading-tracker/?utm_source=reading-wrapped&amp;utm_content=after-card">Free 30-book version</a>
 </div>
@@ -73,7 +95,7 @@ canvas{width:100%;max-width:540px;height:auto;display:block;margin:12px auto;bor
 </div>
 
 <h2>Goodreads and StoryGraph Wrapped 2026, from your own export</h2>
-<p>This page makes a Spotify-style wrapped card from either app's library export, so it works whether you track books on Goodreads, StoryGraph or both. Pick 2026 or any earlier year in the menu to compare.</p>
+<p>This page turns either app's library export into one picture: every book you finished is a spine in the stack, thicker books are thicker spines, and your top-rated book gets a star. It works whether you track books on Goodreads, StoryGraph or both. Pick 2026 or any earlier year in the menu to compare.</p>
 <h2 id="export">How to export your reading data</h2>
 <h3>Goodreads</h3>
 <ol><li>On the Goodreads website (not the app) open <b>My Books</b>.</li><li>In the left menu under Tools choose <b>Import and export</b>.</li><li>Press <b>Export Library</b>, wait for the link, and download the CSV.</li></ol>
@@ -82,8 +104,9 @@ canvas{width:100%;max-width:540px;height:auto;display:block;margin:12px auto;bor
 <p class="muted">Goodreads and StoryGraph are trademarks of their owners. This page is not affiliated with either.</p>
 
 <h2>FAQ</h2>
-<h3>Is there a Goodreads Wrapped for 2026?</h3><p>Goodreads shows a Year in Books page on its own site. This page is separate: it turns your Goodreads export into an image you can download and post, with your top author, busiest month and month-by-month bars.</p>
+<h3>Is there a Goodreads Wrapped for 2026?</h3><p>Goodreads shows a Year in Books page on its own site. This page is separate: it turns your Goodreads export into one image with every title you finished, your top author and your busiest month, ready to post.</p>
 <h3>Does it work as a StoryGraph Wrapped?</h3><p>Yes. Export your library from StoryGraph and drop the CSV here. You get the same card, so you can share a 2026 wrapped image even if you switched apps during the year.</p>
+<h3>Can I make one without an export file?</h3><p>Yes. Type or paste one book per line, with "by" before the author if you want it. The stack is drawn from that list. Page counts and busiest month need an export.</p>
 <h3>Is my reading data uploaded anywhere?</h3><p>No. The file is read by JavaScript in your browser and never leaves your device.</p>
 <h3>Why are some books missing?</h3><p>Only books with a finish date in the year you pick are counted. Books marked read without a date are listed below the card so you can add dates and export again.</p>
 <h3>Why is my page count zero?</h3><p>StoryGraph exports don't always include page counts. Goodreads exports do, as long as the edition you shelved has one.</p>
@@ -94,14 +117,14 @@ const $=id=>document.getElementById(id);
 function parseCSV(t){const rows=[];let row=[],f='',q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c=='"'){if(t[i+1]=='"'){f+='"';i++}else q=false}else f+=c}else if(c=='"')q=true;else if(c==','){row.push(f);f=''}else if(c=='\n'||c=='\r'){if(c=='\r'&&t[i+1]=='\n')i++;row.push(f);rows.push(row);row=[];f=''}else f+=c}if(f!==''||row.length){row.push(f);rows.push(row)}return rows.filter(r=>r.some(x=>x.trim()!==''))}
 function pick(h,names){for(const n of names){const i=h.findIndex(x=>x.trim().toLowerCase()==n);if(i>=0)return i}return -1}
 function pdate(s){if(!s)return null;s=s.trim();let m=s.match(/^(\d{4})[\/-](\d{1,2})[\/-](\d{1,2})/);if(m)return new Date(+m[1],+m[2]-1,+m[3]);m=s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/);if(m)return new Date(+m[3],+m[1]-1,+m[2]);const d=new Date(s);return isNaN(d)?null:d}
-let books=[],undated=[];
+let books=[],undated=[],manual=false,size="post",pal=0,blob=null;
 function load(text){
  $('err').textContent='';
  const r=parseCSV(text.replace(/^﻿/,''));if(r.length<2){$('err').textContent='That file looks empty.';return}
  const h=r[0];
  const iT=pick(h,['title']),iA=pick(h,['author','authors']),iR=pick(h,['my rating','star rating']),iP=pick(h,['number of pages','pages']),iD=pick(h,['date read','last date read','read date']),iS=pick(h,['exclusive shelf','read status']);
  if(iT<0||iD<0){$('err').textContent='This does not look like a Goodreads or StoryGraph export. Check you chose the CSV file.';return}
- books=[];undated=[];
+ books=[];undated=[];manual=false;
  for(const x of r.slice(1)){
   const st=iS>=0?(x[iS]||'').toLowerCase():'read';
   if(st&&st!=='read')continue;
@@ -114,8 +137,15 @@ function load(text){
  if(!years.length){$('err').textContent='No finished books with dates were found.';return}
  const sel=$('year');sel.innerHTML=years.map(y=>`<option>${y}</option>`).join('');
  sel.value=years.includes(2026)?2026:years[0];
- $('result').style.display='block';draw();
- $('result').scrollIntoView({behavior:'smooth'});
+ show();
+}
+function show(){$('result').style.display='block';draw();$('result').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
+function typed(){
+ const L=$('list').value.split('\n').map(x=>x.replace(/^\s*(\d{1,3}[.)]|[-*•])\s+/,'').trim()).filter(Boolean);
+ if(!L.length){$('err').textContent='Type at least one book first.';return}
+ $('err').textContent='';manual=true;undated=[];
+ books=L.map(x=>{const m=x.match(/^(.+)\s+(?:by|[-–—])\s+(.+)$/i);return {t:m?m[1].trim():x,a:m?m[2].trim():'',r:0,p:0,d:new Date(2026,0,1)}});
+ $('year').innerHTML='<option>2026</option>';show();
 }
 const M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 function stats(y){
@@ -129,41 +159,69 @@ function stats(y){
  const top=Object.entries(ac).sort((a,b)=>b[1]-a[1])[0];
  const mon=Array(12).fill(0);bs.forEach(b=>mon[b.d.getMonth()]++);
  const bm=mon.indexOf(Math.max(...mon));
- return {n:bs.length,pages,avg,best,longest,top,mon,bm};
+ bs.sort((a,b)=>a.d-b.d);
+ return {bs,n:bs.length,pages,avg,best,longest,top,mon,bm};
 }
-function fit(ctx,txt,max,size,weight){let s=size;do{ctx.font=`${weight} ${s}px Georgia,"Times New Roman",serif`;s-=2}while(ctx.measureText(txt).width>max&&s>20);return txt}
-function trunc(ctx,t,max){if(ctx.measureText(t).width<=max)return t;while(t.length>1&&ctx.measureText(t+'…').width>max)t=t.slice(0,-1);return t+'…'}
+const PAL=[
+ {bg:'#FFD23F',ink:'#14213D',floor:'#14213D',on:'#FFFFFF',sp:['#2447D8','#EE3B2F','#14213D','#FFFFFF','#F58FB4','#8CCBE8']},
+ {bg:'#BFE0FF',ink:'#14213D',floor:'#14213D',on:'#FFFFFF',sp:['#EE3B2F','#14213D','#FFD23F','#FFFFFF','#2447D8','#F58FB4']},
+ {bg:'#14213D',ink:'#FFFFFF',floor:'#FFD23F',on:'#14213D',sp:['#FFD23F','#8CCBE8','#EE3B2F','#FFFFFF','#F58FB4','#4A6CF0']}];
+const SIZE={post:[1080,1350],story:[1080,1920],square:[1080,1080]};
+// Rough shelf thickness: 0.06 mm a page plus 3 mm of cover per book.
+const THINGS=[[10,'a coffee mug'],[30,'a wine bottle'],[38,'a bowling pin'],[74,'a desk'],[100,'a guitar'],[203,'a doorway'],[305,'a basketball hoop']];
+const SANS='"Barlow Condensed","Arial Narrow",system-ui,sans-serif',SERIF='Gloock,Georgia,serif';
+function trunc(c,t,max){if(c.measureText(t).width<=max)return t;while(t.length>1&&c.measureText(t+'…').width>max)t=t.slice(0,-1).trimEnd();return t+'…'}
+function big(c,t,max,z){do{c.font=`400 ${z}px ${SERIF}`;z-=2}while(c.measureText(t).width>max&&z>30);return z+2}
+function dark(h){const n=parseInt(h.slice(1),16);return ((n>>16)*299+((n>>8)&255)*587+(n&255)*114)/1000<140}
 function render(cv,W,H){
- const y=$('year').value,s=stats(y),c=cv.getContext('2d');cv.width=W;cv.height=H;
- c.fillStyle='#f3eee4';c.fillRect(0,0,W,H);c.strokeStyle='#d9d0c0';c.lineWidth=2;c.strokeRect(40,40,W-80,H-80);
- const P=80;c.fillStyle='#a8452e';c.font='600 30px system-ui,sans-serif';c.fillText('M Y   R E A D I N G   Y E A R',P,P+30);
- c.fillStyle='#2f4a3a';c.font='600 160px Georgia,"Times New Roman",serif';c.fillText(y,P-6,P+190);
- const sq=H<=W;
- let yy=P+330;
- c.font='600 120px Georgia,serif';c.fillStyle='#a8452e';c.fillText(s.n,P,yy);
- const nw=c.measureText(String(s.n)).width;c.font='500 40px system-ui,sans-serif';c.fillStyle='#55504a';c.fillText(s.n==1?'book':'books',P+nw+20,yy);
- if(s.pages){c.font='600 120px Georgia,serif';const ptxt=s.pages.toLocaleString('en-US');const px=W/2+20;c.fillStyle='#a8452e';fit(c,ptxt,W/2-P-150,120,600);c.fillText(ptxt,px,yy);const pw=c.measureText(ptxt).width;c.font='500 40px system-ui,sans-serif';c.fillStyle='#55504a';c.fillText('pages',px+pw+20,yy)}
- yy+=70;
- const rows=[];
- if(s.top&&s.top[1]>1)rows.push(['Top author',`${s.top[0]} (${s.top[1]} books)`]);
- if(s.best)rows.push(['Highest rated',`${s.best.t} ${'★'.repeat(Math.round(s.best.r))}`]);
- if(s.longest)rows.push(['Longest book',`${s.longest.t} (${s.longest.p} pages)`]);
- if(s.n)rows.push(['Busiest month',`${M[s.bm]} (${s.mon[s.bm]} books)`]);
- if(s.avg)rows.push(['Average rating',s.avg.toFixed(2)+' ★']);
- const maxRows=sq?2:4;
- for(const [k,v] of rows.slice(0,maxRows)){yy+=62;c.fillStyle='#8a847b';c.font='600 26px system-ui,sans-serif';c.fillText(k.toUpperCase(),P,yy);yy+=48;c.fillStyle='#24211e';c.font='500 44px Georgia,serif';c.fillText(trunc(c,v,W-2*P),P,yy)}
- // month bars
- const bh=sq?150:200,by=H-P-90,bw=(W-2*P)/12,mx=Math.max(1,...s.mon);
- for(let i=0;i<12;i++){const h=s.mon[i]/mx*bh;c.fillStyle=(s.mon[i]==mx&&mx>0)?'#c4703f':'#d9cdb8';const x=P+i*bw+bw*.18;c.beginPath();c.roundRect?c.roundRect(x,by-h,bw*.64,Math.max(h,4),2):c.rect(x,by-h,bw*.64,Math.max(h,4));c.fill();c.fillStyle='#8a847b';c.font='500 24px system-ui,sans-serif';c.textAlign='center';c.fillText(M[i][0],x+bw*.32,by+34);c.textAlign='left'}
- c.fillStyle='#8a847b';c.font='500 26px system-ui,sans-serif';c.fillText('yeogreenji.github.io/reading-wrapped',P,H-40);
+ const y=+$('year').value,s=stats(y),c=cv.getContext('2d'),q=PAL[pal],P=64,story=H>1500,sq=H<=W;cv.width=W;cv.height=H;
+ c.fillStyle=q.bg;c.fillRect(0,0,W,H);c.textBaseline='alphabetic';
+ let yy=story?250:P-8;
+ const n1=`${s.n} book${s.n==1?'':'s'}${s.pages?',':''}`,n2=s.pages?`${s.pages.toLocaleString('en-US')} pages.`:`in ${y}.`;
+ c.fillStyle=q.ink;c.letterSpacing='-4px';const z=Math.min(big(c,n1,W-2*P,sq?112:148),big(c,n2,W-2*P,sq?112:148));c.font=`400 ${z}px ${SERIF}`;
+ yy+=z*.86;c.fillText(n1,P-4,yy);yy+=z*.95;c.fillText(n2,P-4,yy);c.letterSpacing='0px';
+ const cm=(s.pages*.06+s.n*3)/10,known=s.bs.filter(b=>b.p).length>=s.n*.9;
+ const o=known?THINGS.filter(t=>t[0]<=cm).pop():null;
+ const sub=o?`My ${y} stack is taller than ${o[1]}.`:s.pages?`My ${y} reading stack.`:'My reading year, stacked.';
+ c.font=`600 ${sq?40:46}px ${SANS}`;yy+=sq?54:70;c.fillText(sub,P,yy);
+ // floor
+ const fh=(sq?120:176)+(story?250:0),fy=H-fh;c.fillStyle=q.floor;c.fillRect(0,fy,W,fh);
+ const bits=[];
+ if(s.top&&s.top[1]>1)bits.push(['Most read author',s.top[0]]);
+ if(s.best)bits.push(['Top rated ★',s.best.t]);
+ if(!manual&&s.n>2&&bits.length<3)bits.push(['Busiest month',`${M[s.bm]}, ${s.mon[s.bm]} books`]);
+ c.fillStyle=q.on;const bw=(W-2*P)/Math.max(bits.length,1);
+ bits.forEach((b,i)=>{const x=P+i*bw;c.globalAlpha=.75;c.font=`600 ${sq?25:29}px ${SANS}`;c.fillText(b[0],x,fy+(sq?38:48));c.globalAlpha=1;c.font=`600 ${sq?33:40}px ${SANS}`;c.fillText(trunc(c,b[1],bw-24),x,fy+(sq?72:92))});
+ c.globalAlpha=.85;c.font=`600 ${sq?25:30}px ${SANS}`;c.fillText('Make yours: yeogreenji.github.io/reading-wrapped',P,fy+(bits.length?(sq?105:143):(sq?70:96)));c.globalAlpha=1;
+ // stack, first book of the year at the bottom
+ const B=s.bs,A=fy-yy-46,cw=k=>(W-2*P-(k-1)*18)/k;let k=1;while(k<4&&A/Math.ceil(B.length/k)<46)k++;
+ const per=Math.ceil(B.length/k),C=[];for(let i=0;i<B.length;i+=per)C.push(B.slice(i,i+per));
+ const th=b=>Math.min(Math.max(b.p||320,120),1100)+260;
+ const sc=Math.min(.24,...C.map(a=>A/a.reduce((t,b)=>t+th(b),0)));
+ let g=0;C.forEach((a,ci)=>{let yb=fy;const x0=P+ci*(cw(k)+18);a.forEach(b=>{
+  const h=th(b)*sc,r=((g*7919+b.t.length*131)%97)/97,full=k==1?Math.min(cw(1),860):cw(k),w=full*(.84+.16*r),x=x0+(full-w)*(((g*37)%10)/10)+(k==1?(cw(1)-full)/2:0);
+  const col=q.sp[(g*5+ci)%q.sp.length],ink=dark(col)?'#FFFFFF':'#14213D';g++;yb-=h;
+  c.fillStyle=col;c.beginPath();c.roundRect?c.roundRect(x,yb,w,h-Math.min(2,h*.1),Math.min(6,h*.2)):c.rect(x,yb,w,h-1);c.fill();
+  c.fillStyle=ink;const e=k==1?26:14;if(h>10){c.fillRect(x+e,yb,k==1?6:4,h-2);c.fillRect(x+w-e-(k==1?6:4),yb,k==1?6:4,h-2)}
+  if(h>=15){let f=Math.min(h*.72,k==1?50:40);const ty=yb+h/2+f*.34,tx=x+e*2+4,mw=w-e*4-8;const star=b===s.best?'★ ':'';
+   do{c.font=`600 ${f}px ${SANS}`;if(c.measureText(star+b.t).width<=mw||f<=24)break;f-=1}while(true);
+   let aw=0;if(k<3&&b.a){const f2=f*.78;c.font=`600 ${f2}px ${SANS}`;const an=b.a;aw=c.measureText(an).width;c.font=`600 ${f}px ${SANS}`;if(c.measureText(star+b.t).width+aw+30<mw){c.font=`600 ${f2}px ${SANS}`;c.fillText(an,x+w-e*2-4-aw,ty)}else aw=0;c.font=`600 ${f}px ${SANS}`}
+   c.fillText(trunc(c,star+b.t,mw-(aw?aw+20:0)),tx,ty)}
+ })});
  return s;
 }
-function draw(){const s=render($('cv'),1080,1350);const y=$('year').value;const u=undated.length;const t=document.getElementById('plan27t');if(t)t.textContent=s.n?`You finished ${s.n} book${s.n==1?'':'s'} in ${y}. Beat it in 2027.`:'Make 2027 your reading year.';$('undated').textContent=u?`${u} book${u>1?'s are':' is'} marked read with no finish date, so ${u>1?'they are':'it is'} not counted.`:'';
+function paint(){const s=render($('cv'),...SIZE[size]);blob=null;$('cv').toBlob(b=>{blob=b;$('sh').hidden=!(b&&navigator.canShare&&navigator.canShare({files:[new File([b],'a.png',{type:'image/png'})]}))},'image/png');return s}
+function draw(){const s=paint();$('imp').textContent=manual?'keeps the list for you. Every':'imports this same CSV, so your 2026 books come with you. Then every';const y=$('year').value;const u=undated.length;const t=document.getElementById('plan27t');if(t)t.textContent=s.n?`You finished ${s.n} book${s.n==1?'':'s'} in ${y}. Beat it in 2027.`:'Make 2027 your reading year.';$('undated').textContent=u?`${u} book${u>1?'s are':' is'} marked read with no finish date, so ${u>1?'they are':'it is'} not counted.`:'';
  try{window.gtag&&gtag('event','wrapped_made',{books:s.n})}catch(e){}}
-function save(W,H,name){const cv=document.createElement('canvas');render(cv,W,H);cv.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;a.click();const g=document.getElementById('nudge');if(g)g.hidden=false;setTimeout(()=>URL.revokeObjectURL(a.href),2000)},'image/png')}
-$('year').onchange=draw;
-$('dl').onclick=()=>save(1080,1350,`reading-wrapped-${$('year').value}.png`);
-$('dlsq').onclick=()=>save(1080,1080,`reading-wrapped-${$('year').value}-square.png`);
+const fname=()=>`reading-wrapped-${$('year').value}-${size}.png`;
+$('dl').onclick=()=>$('cv').toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=fname();a.click();$('nudge').hidden=false;setTimeout(()=>URL.revokeObjectURL(a.href),2000)},'image/png');
+$('sh').onclick=()=>{if(!blob)return;const n=books.filter(b=>b.d.getFullYear()==$('year').value).length;
+ navigator.share({files:[new File([blob],fname(),{type:'image/png'})],text:`I read ${n} book${n==1?'':'s'} in ${$('year').value}. Make your own stack: https://yeogreenji.github.io/reading-wrapped/?utm_source=share`}).then(()=>{$('nudge').hidden=false}).catch(()=>{})};
+$('year').onchange=draw;$('mk').onclick=typed;
+for(const [id,k] of [['sizes','s'],['cols','c']])$(id).onclick=e=>{const b=e.target.closest('button');if(!b)return;if(k=='s')size=b.dataset.s;else pal=+b.dataset.c;for(const x of $(id).children)x.setAttribute('aria-pressed',x===b);paint()};
+// Visitors who arrive from a shared card keep that mark on the tracker links.
+if(new URLSearchParams(location.search).get('utm_source')=='share')document.querySelectorAll('a[href*="gumroad.com"]').forEach(a=>{a.href=a.href.replace('utm_source=site','utm_source=share')});
+if(document.fonts)Promise.all([document.fonts.load('40px Gloock'),document.fonts.load('600 40px "Barlow Condensed"')]).then(()=>{if(books.length)paint()});
 const drop=$('drop'),file=$('file');
 drop.onclick=()=>file.click();drop.onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();file.click()}};
 file.onchange=()=>{const f=file.files[0];if(f)f.text().then(load)};
