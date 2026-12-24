@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="google-adsense-account" content="ca-pub-3460345178700798">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3460345178700798" crossorigin="anonymous"></script>
-<title>Reading Wrapped 2026: Your Year in Books from a Goodreads or StoryGraph Export</title>
+<title>Reading Wrapped 2026: Free Goodreads &amp; StoryGraph Wrapped Card</title>
 <meta name="description" content="Make a shareable 2026 year-in-books card from your Goodreads or StoryGraph export. Books, pages, top author, best-rated book and busiest month. Free, runs in your browser, no sign-up.">
 <link rel="canonical" href="https://yeogreenji.github.io/reading-wrapped/">
 <meta property="og:title" content="Reading Wrapped 2026: your year in books">
@@ -54,9 +54,15 @@ canvas{width:100%;max-width:540px;height:auto;display:block;margin:12px auto;bor
 <label for="year">Year </label><select id="year"></select>
 <canvas id="cv" width="1080" height="1350" aria-label="Your reading year card"></canvas>
 <button id="dl">Download image</button><button class="ghost" id="dlsq">Square version (Instagram)</button>
+<div id="plan27" style="border-top:1px solid var(--line);margin-top:14px;padding-top:12px">
+<p style="margin:0 0 6px"><strong id="plan27t">Beat this number in 2027.</strong></p>
+<p style="margin:0 0 8px">The 2027 Book Tracker for Google Sheets &amp; Excel imports this same CSV, so your 2026 books come with you. Then every book you log updates genre, rating and page charts, a cover bookshelf and a 24-prompt challenge, all year instead of only in December.</p>
+<a class="cta" href="https://studioyeodan.gumroad.com/l/reading-tracker-2027?utm_source=site&amp;utm_medium=reading-wrapped&amp;utm_content=after-card">Start my 2027 tracker</a>
+<a class="cta" style="background:var(--soft);color:var(--fg);border:1px solid var(--line)" href="/reading-tracker/?utm_source=reading-wrapped&amp;utm_content=after-card">Free 30-book version</a>
+</div>
 <p class="muted">Want more stats from the same export? Try <a href="/shelf-stats/?utm_source=reading-wrapped">Shelf Stats</a></p>
 <p class="muted" id="undated"></p>
-<p class="muted" id="nudge" hidden>Card saved. Want this all year, not just in December? The <a href="https://studioyeodan.gumroad.com/l/reading-tracker-2027?utm_source=site&amp;utm_medium=reading-wrapped&amp;utm_content=after-download">Reading Tracker 2027 ($12)</a> builds genre, rating and pages charts as you log each book.</p>
+<p class="muted" id="nudge" hidden>Card saved. Want this all year, not just in December? The <a href="https://studioyeodan.gumroad.com/l/reading-tracker-2027?utm_source=site&amp;utm_medium=reading-wrapped&amp;utm_content=after-download">Reading Tracker 2027</a> builds genre, rating and pages charts as you log each book.</p>
 </div>
 
 <div class="card">
@@ -66,6 +72,8 @@ canvas{width:100%;max-width:540px;height:auto;display:block;margin:12px auto;bor
 <a class="cta" style="background:var(--soft);color:var(--fg);border:1px solid var(--line)" href="/reading-tracker/?utm_source=reading-wrapped">Free 30-book version</a>
 </div>
 
+<h2>Goodreads and StoryGraph Wrapped 2026, from your own export</h2>
+<p>This page makes a Spotify-style wrapped card from either app's library export, so it works whether you track books on Goodreads, StoryGraph or both. Pick 2026 or any earlier year in the menu to compare.</p>
 <h2 id="export">How to export your reading data</h2>
 <h3>Goodreads</h3>
 <ol><li>On the Goodreads website (not the app) open <b>My Books</b>.</li><li>In the left menu under Tools choose <b>Import and export</b>.</li><li>Press <b>Export Library</b>, wait for the link, and download the CSV.</li></ol>
@@ -148,7 +156,7 @@ function render(cv,W,H){
  c.fillStyle='#8a847b';c.font='500 26px system-ui,sans-serif';c.fillText('yeogreenji.github.io/reading-wrapped',P,H-40);
  return s;
 }
-function draw(){const s=render($('cv'),1080,1350);const y=$('year').value;const u=undated.length;$('undated').textContent=u?`${u} book${u>1?'s are':' is'} marked read with no finish date, so ${u>1?'they are':'it is'} not counted.`:'';
+function draw(){const s=render($('cv'),1080,1350);const y=$('year').value;const u=undated.length;const t=document.getElementById('plan27t');if(t)t.textContent=s.n?`You finished ${s.n} book${s.n==1?'':'s'} in ${y}. Beat it in 2027.`:'Make 2027 your reading year.';$('undated').textContent=u?`${u} book${u>1?'s are':' is'} marked read with no finish date, so ${u>1?'they are':'it is'} not counted.`:'';
  try{window.gtag&&gtag('event','wrapped_made',{books:s.n})}catch(e){}}
 function save(W,H,name){const cv=document.createElement('canvas');render(cv,W,H);cv.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;a.click();const g=document.getElementById('nudge');if(g)g.hidden=false;setTimeout(()=>URL.revokeObjectURL(a.href),2000)},'image/png')}
 $('year').onchange=draw;
