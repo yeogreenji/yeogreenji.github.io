@@ -40,7 +40,7 @@ figure{margin:16px 0}figcaption{font-size:.88rem;color:var(--muted)}img{max-widt
 <p class="muted">Opens Google's "Make a copy" screen. The copy goes to your own Google Drive; nothing is shared with us.</p>
 
 <div class="card" style="background:var(--soft)">
-<b>Want the full 2027 version?</b> Up to 30 habits on 12 month tabs with one-click checkboxes, best and current streaks that carry across months, a Top 10 streaks leaderboard and your Habit of the year, mood and sleep rows with monthly averages, and a year dashboard with two charts. Google Sheets + Excel, $9.
+<b>Want the full 2027 version?</b> Up to 30 habits on 12 month tabs with one-click checkboxes, best and current streaks that carry across months, a Top 10 streaks leaderboard and your Habit of the year, mood and sleep rows with monthly averages, and a year dashboard with two charts. Google Sheets + Excel, pay once.
 <p style="margin:10px 0 0"><a class="cta" href="https://studioyeodan.gumroad.com/l/habit-tracker-2027?utm_source=site&amp;utm_medium=habit-tracker">Get the 2027 Habit Tracker</a></p>
 <p class="muted" style="margin:8px 0 0">Planning the whole year? The <a href="https://studioyeodan.gumroad.com/l/new-year-reset-bundle-2027?utm_source=site&amp;utm_medium=habit-tracker">2027 New Year Reset Bundle</a> has this tracker plus the book tracker, a 457-page digital planner and a budget &amp; debt payoff spreadsheet: 4 for $17.99.</p>
 </div>
@@ -50,6 +50,11 @@ figure{margin:16px 0}figcaption{font-size:.88rem;color:var(--muted)}img{max-widt
 <p class="muted" style="margin-top:0">Tap a box to mark a day done. This is how the sheet works, shrunk to a week.</p>
 <div style="overflow-x:auto"><table class="grid" id="grid"></table></div>
 <div class="score" id="score"></div>
+<div id="plan27" hidden style="border-top:1px solid var(--line);margin-top:12px;padding-top:10px">
+<p style="margin:0 0 6px"><strong>That was one week. Now picture all of 2027.</strong> The full tracker runs 12 month tabs with up to 30 habits, and your best and current streaks carry from one month to the next, so a run that starts in late January keeps counting in February. A year tab charts every habit and names your Habit of the year.</p>
+<a class="cta" href="https://studioyeodan.gumroad.com/l/habit-tracker-2027?utm_source=site&amp;utm_medium=habit-tracker&amp;utm_content=after-try">Start my 2027 habit tracker</a>
+<a class="cta" style="background:var(--soft);color:var(--fg);border:1px solid var(--line)" href="https://docs.google.com/spreadsheets/d/1De7UskgRBfHYRveWAfA4FxNIF9i6-jGM8eWFtQndA8U/copy">Free 5-habit version</a>
+</div>
 </div>
 
 <h2>What's in the free tracker</h2>
@@ -102,7 +107,7 @@ function render(){
   const total=on.flat().reduce((a,b)=>a+b,0),best=habits[on.map(r=>r.reduce((a,b)=>a+b,0)).indexOf(Math.max(...on.map(r=>r.reduce((a,b)=>a+b,0))))];
   document.getElementById('score').innerHTML=`This week: <b>${Math.round(total/21*100)}%</b> · best habit: <b>${best}</b>`;
 }
-g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;on[b.dataset.i][b.dataset.j]^=1;render()});
+g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;on[b.dataset.i][b.dataset.j]^=1;render();document.getElementById('plan27').hidden=false});
 render();
 </script>
 </body>
