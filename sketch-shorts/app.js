@@ -407,7 +407,7 @@ async function recordOne(text) {
 }
 async function exportVideo() {
   const pro = isPro();
-  if (!pro) { const q = quota(); if (q.n >= FREE_EXPORTS_PER_DAY) { $('msg').textContent = 'Free plan: ' + FREE_EXPORTS_PER_DAY + ' exports a day. Pro removes the limit and the watermark.'; return; } }
+  if (!pro) { const q = quota(); if (q.n >= FREE_EXPORTS_PER_DAY) { $('msg').innerHTML = 'You have made ' + q.n + ' videos today, the free daily limit. <a href="https://studioyeodan.gumroad.com/l/sketch-shorts-pro?wanted=true&utm_source=sketch-shorts&utm_medium=limit" target="_blank" rel="noopener">Export this one now without a watermark: Pro, $7/month</a>, or come back tomorrow. Save the script first so you keep it.'; return; } }
   const mime = pickMime(); if (!mime || !cv.captureStream) { $('msg').textContent = 'Your browser cannot record video. Please use a recent Chrome, Edge or Firefox.'; return; }
   const videos = splitVideos($('script').value); const list = pro ? videos : videos.slice(0, 1);
   const st = settings(); const dropped = pro ? [] : proFeaturesUsed(st, videos);
