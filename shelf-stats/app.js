@@ -182,7 +182,7 @@ async function card(yv, L, pages, rated, au) {
 function wrap(g, text, x, y, w, lh, max) { const words = text.split(' '); let line = '', n = 0;
   for (const wd of words) { const tst = line ? line + ' ' + wd : wd; if (g.measureText(tst).width > w && line) { g.fillText(line, x, y + n * lh); line = wd; if (++n >= max) return; } else line = tst; }
   if (line) g.fillText(line, x, y + n * lh); }
-const packLink = (medium, label) => `<a href="https://studioyeodan.gumroad.com/l/shelf-stats-card-pack?wanted=true&utm_source=shelf-stats&utm_medium=${medium}" target="_blank" rel="noopener">${label}</a>`;
+const packLink = (medium, label) => `<a href="https://studioyeodan.gumroad.com/l/shelf-stats-card-pack?wanted=true&utm_source=shelf-stats&utm_medium=${medium}&utm_campaign=shelf_stats_app" target="_blank" rel="noopener">${label}</a>`;
 function compare() {
   const box = $('cmp');
   if (!isPro()) {
