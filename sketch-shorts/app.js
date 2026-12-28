@@ -407,7 +407,7 @@ async function recordOne(text) {
 }
 async function exportVideo() {
   const pro = isPro();
-  if (!pro) { const q = quota(); if (q.n >= FREE_EXPORTS_PER_DAY) { $('msg').innerHTML = 'You have made your ' + FREE_EXPORTS_PER_DAY + ' free videos today. Export this one tomorrow for free, or ' + proLink('export it now without a watermark ($7/month)') + '.'; return; } }
+  if (!pro) { const q = quota(); if (q.n >= FREE_EXPORTS_PER_DAY) { $('msg').innerHTML = 'You have made ' + q.n + ' videos today, the free daily limit. <a href="https://studioyeodan.gumroad.com/l/sketch-shorts-pro?wanted=true&utm_source=sketch-shorts&utm_medium=limit" target="_blank" rel="noopener">Export this one now without a watermark: Pro, $7/month</a>, or come back tomorrow. Save the script first so you keep it.'; return; } }
   const mime = pickMime(); if (!mime || !cv.captureStream) { $('msg').textContent = 'Your browser cannot record video. Please use a recent Chrome, Edge or Firefox.'; return; }
   const videos = splitVideos($('script').value); const list = pro ? videos : videos.slice(0, 1);
   const st = settings(); const dropped = pro ? [] : proFeaturesUsed(st, videos);
@@ -472,7 +472,7 @@ function uploadKit() {
   $('kit').value = kit; $('kitwrap').hidden = false;
   $('kitmsg').textContent = 'Select and copy the text below.'; try { navigator.clipboard.writeText(kit).then(() => { $('kitmsg').textContent = 'Copied. Paste it into YouTube, TikTok or Reels.'; }, () => {}); } catch (e) {}
 }
-function proLink(label) { return '<a href="https://studioyeodan.gumroad.com/l/sketch-shorts-pro?utm_source=sketch-shorts&utm_medium=limit" target="_blank" rel="noopener">' + label + '</a>'; }
+function proLink(label) { return '<a href="https://studioyeodan.gumroad.com/l/sketch-shorts-pro?utm_source=sketch-shorts&utm_medium=feature" target="_blank" rel="noopener">' + label + '</a>'; }
 // what: name of the feature, why: what the person gets from it
 function requirePro(what, why) { if (isPro()) return true; $('msg').innerHTML = what + ': ' + why + ' ' + proLink('Get it with Pro ($7/month)') + '. Your video export stays free.'; return false; }
 

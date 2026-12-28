@@ -13,7 +13,6 @@ const PALETTES = [['#f4ece1', '#b5452c', '#1f1b16'], ['#fdf6f0', '#e60023', '#11
 let FONT = FONTS.sans;
 const WT = w => FONT.startsWith('Anton') ? 400 : w;
 const FREE_TPL = ['photoband', 'block', 'split', 'note'];
-const buyLink = label => `<a href="https://studioyeodan.gumroad.com/l/pinbatch-lifetime?utm_source=pinbatch&utm_medium=limit" target="_blank" rel="noopener">${label}</a>`;
 const isPro = () => { try { return localStorage.getItem('pinbatch-pro') === '1'; } catch (e) { return false; } };
 
 function rows() { return $('rows').value.split('\n').map(l => l.split(/\t|\|/).map(s => s.trim())).filter(r => r[0]); }
@@ -99,15 +98,16 @@ function draw(cv, [title, sub = '', label = ''], o) {
   if (!isPro() && !FREE_TPL.includes(o.tpl)) { g.save(); g.translate(W / 2, H / 2); g.rotate(-.5); g.font = `800 150px ${FONTS.sans}`; g.fillStyle = 'rgba(0,0,0,.16)'; g.fillText('PREVIEW', 0, 0); g.restore(); }
   if (!isPro()) { g.font = `400 22px ${FONT}`; g.fillStyle = 'rgba(0,0,0,.35)'; if (photo) g.fillStyle = 'rgba(255,255,255,.6)'; g.textAlign = 'right'; g.fillText('PinBatch', W - 24, H - 22); }
 }
+const buyLink = (medium, label) => `<a href="https://studioyeodan.gumroad.com/l/pinbatch-lifetime?wanted=true&utm_source=pinbatch&utm_medium=${medium}" target="_blank" rel="noopener">${label}</a>`;
 function make() {
   FONT = FONTS[ST.font] || FONTS.sans;
   const o = {tpl: ST.tpl, bg: $('bg').value, ac: $('ac').value, fg: $('fg').value, foot: $('foot').value};
-  let R = rows(); const total = R.length, capped = !isPro() && R.length > FREE_LIMIT; if (capped) R = R.slice(0, FREE_LIMIT);
+  let R = rows(); const total = R.length, capped = !isPro() && total > FREE_LIMIT; if (capped) R = R.slice(0, FREE_LIMIT);
   $('grid').innerHTML = ''; canvases = R.map((r, i) => { const c = document.createElement('canvas'); draw(c, r, {...o, photo: photos.length ? photos[i % photos.length] : null}); $('grid').appendChild(c); return {c, name: slug(r[0])}; });
-  const left = total - canvases.length;
-  $('msg').innerHTML = canvases.length + (canvases.length === 1 ? ' pin' : ' pins')
-    + (capped ? ' ready. ' + left + ' more of your rows ' + (left === 1 ? 'is' : 'are') + ' waiting. Free makes ' + FREE_LIMIT + ' at a time; ' + buyLink('Lifetime makes all ' + total + ' in one ZIP ($9 once)') : '')
-    + (!isPro() && !FREE_TPL.includes(o.tpl) ? ' · ' + TPL_NAMES[o.tpl] + ' is a Lifetime layout (preview only)' : '');
+  const left = total - FREE_LIMIT, preview = !isPro() && !FREE_TPL.includes(o.tpl);
+  if (preview) $('msg').innerHTML = `Preview only. To download ${total > 1 ? 'these ' + total + ' pins' : 'this pin'} in the ${TPL_NAMES[o.tpl]} layout: ${buyLink('layout', 'PinBatch Lifetime, $9 once')}`;
+  else if (capped) $('msg').innerHTML = `${canvases.length} of your ${total} pins are ready. The other ${left === 1 ? 'row is' : left + ' rows are'} waiting: ${buyLink('limit', 'make all ' + total + ' for $9 once')}`;
+  else $('msg').textContent = canvases.length + (canvases.length === 1 ? ' pin' : ' pins');
 }
 const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60) || 'pin';
 // ---- minimal ZIP writer (stored, no compression) ----
@@ -124,7 +124,7 @@ function zip(files) { const parts = [], central = []; let off = 0; const enc = n
   return new Blob([...parts, ...central, new Uint8Array(e.buffer)], {type: 'application/zip'}); }
 async function download() {
   if (!canvases.length) make();
-  if (!isPro() && !FREE_TPL.includes(ST.tpl)) { $('msg').innerHTML = TPL_NAMES[ST.tpl] + ' is a Lifetime layout. ' + buyLink('Unlock all 11 layouts ($9 once)') + ', or pick Photo band, Bold, Split or Notebook to download now for free.'; return; }
+  if (!isPro() && !FREE_TPL.includes(ST.tpl)) { $('msg').innerHTML = `The ${TPL_NAMES[ST.tpl]} layout is preview only. ${buyLink('layout', 'Unlock all 11 layouts for $9 once')}, or pick Photo band, Bold, Split or Notebook to download free.`; return; }
   const seen = {}; const files = await Promise.all(canvases.map(async ({c, name}) => { seen[name] = (seen[name] || 0) + 1; const n = seen[name] > 1 ? name + '-' + seen[name] : name;
     const blob = await new Promise(r => c.toBlob(r, 'image/png')); return {name: n + '.png', data: new Uint8Array(await blob.arrayBuffer())}; }));
   const a = document.createElement('a'); a.href = URL.createObjectURL(zip(files)); a.download = 'pins.zip'; a.click();
