@@ -419,12 +419,16 @@ async function exportVideo() {
   }
   $('export').disabled = false;
   if (!pro) { const q = quota(); try { localStorage.setItem(q.k, q.n + 1); } catch (e) {} }
-  $('msg').textContent = 'Saved ' + saved.join(', ') + '.' + (dropped.length ? ' Free export used 9:16 with a watermark; Pro keeps ' + dropped.join(', ') + '.' : '');
+  const waiting = videos.length - list.length;
+  const kept = dropped.filter(x => !/videos at once$/.test(x)); // already said in the 'waiting' line
+  $('msg').innerHTML = 'Saved ' + saved.join(', ') + '.'
+    + (waiting > 0 ? ' ' + waiting + ' more video' + (waiting > 1 ? 's' : '') + ' in this script ' + (waiting > 1 ? 'were' : 'was') + ' not exported: free saves the first one, ' + proLink('Pro saves all ' + videos.length + ' in one go') + '.' : '')
+    + (kept.length ? ' Free export used 9:16 with a watermark; Pro keeps ' + kept.join(', ') + '.' : '');
   build(); frame(0.9);
 }
 // thumbnail: the title scene, fully drawn, as PNG (Pro)
 function thumbnail() {
-  if (!requirePro('Thumbnail PNG')) return;
+  if (!requirePro('Thumbnail PNG', 'the finished title drawing as a clean image, ready to upload as the cover.')) return;
   const videos = splitVideos($('script').value);
   videos.forEach((v, i) => setTimeout(() => {
     build(v, 'clean'); const s = PROJ.scenes[0]; if (!s) return; frame(s.t0 + s.dur * .95);
@@ -446,7 +450,7 @@ function srtFor(P) {
   return out;
 }
 function captions() {
-  if (!requirePro('Captions file')) return;
+  if (!requirePro('Captions file', 'an .srt already timed to every scene, so you do not type captions by hand.')) return;
   splitVideos($('script').value).forEach(v => download(new Blob([srtFor(build(v, true))], {type: 'text/plain'}), slug(titleOf(v)) + '.srt'));
   build(); frame(0.9);
 }
@@ -468,7 +472,9 @@ function uploadKit() {
   $('kit').value = kit; $('kitwrap').hidden = false;
   $('kitmsg').textContent = 'Select and copy the text below.'; try { navigator.clipboard.writeText(kit).then(() => { $('kitmsg').textContent = 'Copied. Paste it into YouTube, TikTok or Reels.'; }, () => {}); } catch (e) {}
 }
-function requirePro(what) { if (isPro()) return true; $('msg').innerHTML = what + ' is a Pro feature. <a href="https://studioyeodan.gumroad.com/l/sketch-shorts-pro?wanted=true">Get Pro – $7/month</a>'; return false; }
+function proLink(label) { return '<a href="https://studioyeodan.gumroad.com/l/sketch-shorts-pro?utm_source=sketch-shorts&utm_medium=feature" target="_blank" rel="noopener">' + label + '</a>'; }
+// what: name of the feature, why: what the person gets from it
+function requirePro(what, why) { if (isPro()) return true; $('msg').innerHTML = what + ': ' + why + ' ' + proLink('Get it with Pro ($7/month)') + '. Your video export stays free.'; return false; }
 
 // ---------- my scripts (saved in this browser) ----------
 function loadSaved() { try { return JSON.parse(localStorage.getItem('ss-library') || '[]'); } catch (e) { return []; } }

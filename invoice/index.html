@@ -95,9 +95,10 @@ $('next').onclick=()=>{$('no').value=$('no').value.replace(/(\d+)(?!.*\d)/,m=>St
 const PRO_ID='ito0A-XQF4HEsT0fJ8UIGw==';async function check(){const k=$('key').value.trim();pro=false;if(k&&PRO_ID){try{const r=await fetch('https://api.gumroad.com/v2/licenses/verify',{method:'POST',body:new URLSearchParams({product_id:PRO_ID,license_key:k})}).then(r=>r.json());const p=r.purchase||{};pro=!!r.success&&!p.refunded&&!p.subscription_cancelled_at&&!p.subscription_failed_at&&!p.subscription_ended_at}catch(e){}}
  $('prostate').textContent=k?(pro?'Pro active':'Key not recognised'):'';if(pro)LS('inv_key',k);render()}
 $('key').addEventListener('change',check);const sk=LS('inv_key');if(sk){$('key').value=sk;check()}
-$('logo').onchange=e=>{if(!pro){$('prostate').textContent='Logo needs Pro';return}const f=e.target.files[0];if(!f)return;const r=new FileReader;r.onload=()=>{logo=r.result;render()};r.readAsDataURL(f)};
+const proMsg=t=>t+' <a href="https://studioyeodan.gumroad.com/l/invoice-pro?utm_source=invoice&amp;utm_medium=limit" target="_blank" rel="noopener">Get Pro ($4/month)</a>. Your PDF still downloads free.';
+$('logo').onchange=e=>{if(!pro){$('prostate').innerHTML=proMsg('Put your logo at the top and remove the credit line at the bottom.');e.target.value='';return}const f=e.target.files[0];if(!f)return;const r=new FileReader;r.onload=()=>{logo=r.result;render()};r.readAsDataURL(f)};
 function loadClients(){const c=LS('inv_clients')||[];$('clients').length=1;c.forEach((x,i)=>$('clients').add(new Option(x.split('\n')[0],i)))}
-$('save').onclick=()=>{if(!pro){$('prostate').textContent='Saved clients need Pro';return}const c=LS('inv_clients')||[];c.push($('to').value);LS('inv_clients',c);loadClients()};
+$('save').onclick=()=>{if(!pro){$('prostate').innerHTML=proMsg('Save this client once and fill the next invoice from a list.');return}const c=LS('inv_clients')||[];c.push($('to').value);LS('inv_clients',c);loadClients()};
 $('clients').onchange=e=>{const c=LS('inv_clients')||[];if(e.target.value!==''){$('to').value=c[+e.target.value];render()}};
 drawItems();loadClients();render();
 </script>
