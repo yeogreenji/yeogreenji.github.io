@@ -13,6 +13,7 @@ const PALETTES = [['#f4ece1', '#b5452c', '#1f1b16'], ['#fdf6f0', '#e60023', '#11
 let FONT = FONTS.sans;
 const WT = w => FONT.startsWith('Anton') ? 400 : w;
 const FREE_TPL = ['photoband', 'block', 'split', 'note'];
+const buyLink = label => `<a href="https://studioyeodan.gumroad.com/l/pinbatch-lifetime?utm_source=pinbatch&utm_medium=limit" target="_blank" rel="noopener">${label}</a>`;
 const isPro = () => { try { return localStorage.getItem('pinbatch-pro') === '1'; } catch (e) { return false; } };
 
 function rows() { return $('rows').value.split('\n').map(l => l.split(/\t|\|/).map(s => s.trim())).filter(r => r[0]); }
@@ -101,9 +102,12 @@ function draw(cv, [title, sub = '', label = ''], o) {
 function make() {
   FONT = FONTS[ST.font] || FONTS.sans;
   const o = {tpl: ST.tpl, bg: $('bg').value, ac: $('ac').value, fg: $('fg').value, foot: $('foot').value};
-  let R = rows(); const capped = !isPro() && R.length > FREE_LIMIT; if (capped) R = R.slice(0, FREE_LIMIT);
+  let R = rows(); const total = R.length, capped = !isPro() && R.length > FREE_LIMIT; if (capped) R = R.slice(0, FREE_LIMIT);
   $('grid').innerHTML = ''; canvases = R.map((r, i) => { const c = document.createElement('canvas'); draw(c, r, {...o, photo: photos.length ? photos[i % photos.length] : null}); $('grid').appendChild(c); return {c, name: slug(r[0])}; });
-  $('msg').textContent = canvases.length + ' pins' + (capped ? ' (free plan: first ' + FREE_LIMIT + ' rows)' : '') + (!isPro() && !FREE_TPL.includes(o.tpl) ? ' · this template is in PinBatch Lifetime (preview only)' : '');
+  const left = total - canvases.length;
+  $('msg').innerHTML = canvases.length + (canvases.length === 1 ? ' pin' : ' pins')
+    + (capped ? ' ready. ' + left + ' more of your rows ' + (left === 1 ? 'is' : 'are') + ' waiting. Free makes ' + FREE_LIMIT + ' at a time; ' + buyLink('Lifetime makes all ' + total + ' in one ZIP ($9 once)') : '')
+    + (!isPro() && !FREE_TPL.includes(o.tpl) ? ' · ' + TPL_NAMES[o.tpl] + ' is a Lifetime layout (preview only)' : '');
 }
 const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60) || 'pin';
 // ---- minimal ZIP writer (stored, no compression) ----
@@ -120,7 +124,7 @@ function zip(files) { const parts = [], central = []; let off = 0; const enc = n
   return new Blob([...parts, ...central, new Uint8Array(e.buffer)], {type: 'application/zip'}); }
 async function download() {
   if (!canvases.length) make();
-  if (!isPro() && !FREE_TPL.includes(ST.tpl)) { $('msg').textContent = 'This layout is part of PinBatch Lifetime ($9 once, see below). Photo band, Bold, Split and Notebook are free.'; return; }
+  if (!isPro() && !FREE_TPL.includes(ST.tpl)) { $('msg').innerHTML = TPL_NAMES[ST.tpl] + ' is a Lifetime layout. ' + buyLink('Unlock all 11 layouts ($9 once)') + ', or pick Photo band, Bold, Split or Notebook to download now for free.'; return; }
   const seen = {}; const files = await Promise.all(canvases.map(async ({c, name}) => { seen[name] = (seen[name] || 0) + 1; const n = seen[name] > 1 ? name + '-' + seen[name] : name;
     const blob = await new Promise(r => c.toBlob(r, 'image/png')); return {name: n + '.png', data: new Uint8Array(await blob.arrayBuffer())}; }));
   const a = document.createElement('a'); a.href = URL.createObjectURL(zip(files)); a.download = 'pins.zip'; a.click();
