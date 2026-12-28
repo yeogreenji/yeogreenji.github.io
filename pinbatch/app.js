@@ -98,7 +98,7 @@ function draw(cv, [title, sub = '', label = ''], o) {
   if (!isPro() && !FREE_TPL.includes(o.tpl)) { g.save(); g.translate(W / 2, H / 2); g.rotate(-.5); g.font = `800 150px ${FONTS.sans}`; g.fillStyle = 'rgba(0,0,0,.16)'; g.fillText('PREVIEW', 0, 0); g.restore(); }
   if (!isPro()) { g.font = `400 22px ${FONT}`; g.fillStyle = 'rgba(0,0,0,.35)'; if (photo) g.fillStyle = 'rgba(255,255,255,.6)'; g.textAlign = 'right'; g.fillText('PinBatch', W - 24, H - 22); }
 }
-const buyLink = (medium, label) => `<a href="https://studioyeodan.gumroad.com/l/pinbatch-lifetime?wanted=true&utm_source=pinbatch&utm_medium=${medium}" target="_blank" rel="noopener">${label}</a>`;
+const buyLink = (medium, label) => `<a href="https://studioyeodan.gumroad.com/l/pinbatch-lifetime?wanted=true&utm_source=pinbatch&utm_medium=${medium}&utm_campaign=pinbatch_app" target="_blank" rel="noopener">${label}</a>`;
 function make() {
   FONT = FONTS[ST.font] || FONTS.sans;
   const o = {tpl: ST.tpl, bg: $('bg').value, ac: $('ac').value, fg: $('fg').value, foot: $('foot').value};
