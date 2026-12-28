@@ -63,9 +63,15 @@ def _get(url: str, accept: str = "application/json") -> bytes:
             req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": accept})
             with urllib.request.urlopen(req, timeout=30) as r:
                 return r.read()
-        except Exception as e:  # network hiccup: back off and retry
+        except Exception as e:  # network hiccup or 429: back off and retry
             last = e
-            time.sleep(2 * (attempt + 1))
+            wait = 2 * (attempt + 1)
+            if getattr(e, "code", None) == 429:
+                try:
+                    wait = max(int(e.headers.get("Retry-After") or 0), 20 * (attempt + 1))
+                except Exception:
+                    wait = 20 * (attempt + 1)
+            time.sleep(min(wait, 90))
     raise RuntimeError(f"GET {url} failed: {last}")
 
 
@@ -102,6 +108,7 @@ def fetch_catalog() -> list[dict]:
     products = []
     for i, p in enumerate(items):
         slug = urllib.parse.urlparse(p["url"]).path.split("/l/")[-1].strip("/")
+        time.sleep(1.5)   # stay under Gumroad's rate limit (429 seen 12/28 with 65 products)
         d = json.loads(_get(f"{STORE}/l/{urllib.parse.quote(slug)}.json"))
         if d.get("is_published") is False:
             continue
