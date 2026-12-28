@@ -57,13 +57,13 @@ client@example.com</textarea>
 <label>Pro license key</label><input id="key" placeholder="Paste key"><div class="muted" id="prostate"></div>
 <label>Logo (Pro)</label><input type="file" id="logo" accept="image/*">
 <label>Saved clients (Pro)</label><div class="g2"><select id="clients"><option value="">Choose a saved client</option></select><button type="button" class="btn ghost" id="save">Save this client</button></div>
-<p class="muted">$4/month or $36/year. <a href="https://studioyeodan.gumroad.com/l/invoice-pro" target="_blank" rel="noopener">Get Pro</a></p></details>
+<p class="muted">$4/month or $36/year. <a href="https://studioyeodan.gumroad.com/l/invoice-pro?utm_source=site&amp;utm_medium=invoice&amp;utm_campaign=invoice" target="_blank" rel="noopener">Get Pro</a></p></details>
 <p style="margin-top:14px"><button type="button" class="btn" id="pdf">Download PDF</button> <button type="button" class="btn ghost" id="next">New invoice # +1</button></p>
 </div>
 <div id="inv"></div>
 </div>
 <h2>Track who has paid</h2>
-<p class="muted">Keep clients, projects and invoice status in Notion with the free <a href="https://studioyeodan.gumroad.com/l/free-notion-client-invoice-tracker">Client &amp; Invoice Tracker</a>, or the full <a href="https://studioyeodan.gumroad.com/l/freelance-client-os">Freelance Client OS</a> with time tracking and projects.</p>
+<p class="muted">Keep clients, projects and invoice status in Notion with the free <a href="https://studioyeodan.gumroad.com/l/free-notion-client-invoice-tracker?utm_source=site&amp;utm_medium=invoice&amp;utm_campaign=invoice">Client &amp; Invoice Tracker</a>, or the full <a href="https://studioyeodan.gumroad.com/l/freelance-client-os?utm_source=site&amp;utm_medium=invoice&amp;utm_campaign=invoice">Freelance Client OS</a> with time tracking and projects.</p>
 <h2>What to put on a freelance invoice</h2>
 <p>Your name and contact, the client's name, a unique invoice number, issue and due dates, each service with quantity and rate, tax if you charge it, the total, and how to pay you. Number invoices in sequence so you can match payments later.</p>
 <p class="muted"><a href="/privacy.html">Privacy</a></p>
@@ -95,7 +95,7 @@ $('next').onclick=()=>{$('no').value=$('no').value.replace(/(\d+)(?!.*\d)/,m=>St
 const PRO_ID='ito0A-XQF4HEsT0fJ8UIGw==';async function check(){const k=$('key').value.trim();pro=false;if(k&&PRO_ID){try{const r=await fetch('https://api.gumroad.com/v2/licenses/verify',{method:'POST',body:new URLSearchParams({product_id:PRO_ID,license_key:k})}).then(r=>r.json());const p=r.purchase||{};pro=!!r.success&&!p.refunded&&!p.subscription_cancelled_at&&!p.subscription_failed_at&&!p.subscription_ended_at}catch(e){}}
  $('prostate').textContent=k?(pro?'Pro active':'Key not recognised'):'';if(pro)LS('inv_key',k);render()}
 $('key').addEventListener('change',check);const sk=LS('inv_key');if(sk){$('key').value=sk;check()}
-const proMsg=t=>t+' <a href="https://studioyeodan.gumroad.com/l/invoice-pro?utm_source=invoice&amp;utm_medium=limit" target="_blank" rel="noopener">Get Pro ($4/month)</a>. Your PDF still downloads free.';
+const proMsg=t=>t+' <a href="https://studioyeodan.gumroad.com/l/invoice-pro?utm_source=invoice&amp;utm_medium=limit&amp;utm_campaign=invoice" target="_blank" rel="noopener">Get Pro ($4/month)</a>. Your PDF still downloads free.';
 $('logo').onchange=e=>{if(!pro){$('prostate').innerHTML=proMsg('Put your logo at the top and remove the credit line at the bottom.');e.target.value='';return}const f=e.target.files[0];if(!f)return;const r=new FileReader;r.onload=()=>{logo=r.result;render()};r.readAsDataURL(f)};
 function loadClients(){const c=LS('inv_clients')||[];$('clients').length=1;c.forEach((x,i)=>$('clients').add(new Option(x.split('\n')[0],i)))}
 $('save').onclick=()=>{if(!pro){$('prostate').innerHTML=proMsg('Save this client once and fill the next invoice from a list.');return}const c=LS('inv_clients')||[];c.push($('to').value);LS('inv_clients',c);loadClients()};
