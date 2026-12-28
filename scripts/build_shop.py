@@ -69,11 +69,26 @@ def _get(url: str, accept: str = "application/json") -> bytes:
     raise RuntimeError(f"GET {url} failed: {last}")
 
 
+def _section_id() -> str:
+    """Gumroad stopped accepting section_id=default-products (12/24): read the storefront's real section id."""
+    try:
+        page = _get(f"{STORE}/", accept="text/html").decode("utf-8", "replace")
+        m = re.search(r'data-page="([^"]*)"', page)
+        props = json.loads(html.unescape(m.group(1)))["props"]
+        for sec in props.get("sections") or []:
+            if sec.get("type") == "SellerProfileProductsSection" and sec.get("id"):
+                return sec["id"]
+    except Exception as e:
+        print(f"section id lookup failed: {e}")
+    return "default-products"
+
+
 def fetch_catalog() -> list[dict]:
     items, seen, start = [], set(), 1
+    section = _section_id()
     while True:
         q = urllib.parse.urlencode({"sort": "page_layout", "user_id": SELLER_ID,
-                                    "section_id": "default-products", "from": start})
+                                    "section_id": section, "from": start})
         data = json.loads(_get(f"{STORE}/products/search?{q}"))
         batch = data.get("products") or []
         new = [p for p in batch if p.get("id") not in seen]
