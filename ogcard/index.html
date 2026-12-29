@@ -33,34 +33,50 @@ p code{overflow-wrap:anywhere}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
 label{display:flex;flex-direction:column;gap:4px;font-size:.85rem;color:var(--muted);margin-bottom:10px}
 input,select{font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;min-width:0}
-.prev img{width:100%;aspect-ratio:1200/630;border-radius:10px;border:1px solid var(--line);background:var(--code);display:block}
+.prev img{width:100%;height:auto;aspect-ratio:1200/630;border-radius:10px;border:1px solid var(--line);background:var(--code);display:block}
 .btn{display:inline-block;background:var(--accent);color:var(--accent-fg);border:0;border-radius:10px;padding:8px 14px;font:inherit;font-weight:600;cursor:pointer;text-decoration:none}
 .btn.ghost{background:transparent;color:var(--fg);border:1px solid var(--line)}
 table{border-collapse:collapse;width:100%;font-size:.92rem}td,th{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
 .plans{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}.price{font-size:1.5rem;font-weight:700}
 footer{border-top:1px solid var(--line);color:var(--muted);font-size:.88rem}footer div{max-width:1000px;margin:0 auto;padding:18px 16px}
+.themes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:4px 0 14px;padding:0;border:0;min-width:0}
+.themes legend{font-size:.85rem;color:var(--muted);padding:0;margin-bottom:6px}
+.th{aspect-ratio:1200/630;border:1px solid var(--line);border-radius:6px;padding:7px 8px;text-align:left;cursor:pointer;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;font:inherit;min-width:0}
+.th b{font-size:.7rem;line-height:1.2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.th span{font-size:.75rem;font-weight:600}
+.th[aria-pressed=true]{outline:3px solid var(--accent);outline-offset:2px}
+@media (max-width:480px){.th{padding:6px}.th b{-webkit-line-clamp:1}}
+.more summary{cursor:pointer;font-weight:600;padding:10px 0}.more[open] summary{margin-bottom:6px}
+.mark{margin:10px 0 0;font-size:.95rem}
 </style>
 </head>
 <body>
 <header class="top"><div><a class="brand" href="/ogcard/">OG<span>Card</span></a><nav><a href="/ogcard/checker/">Checker</a><a href="/ogcard/open-graph-tags/">Guide</a><a href="#builder">Builder</a><a href="#api">API</a><a href="#pricing">Pricing</a></nav></div></header>
 <main>
 <h1>Open Graph images from a URL.</h1>
-<p class="lead">Every page needs a 1200×630 social image. Put the title in a query string and point your <code>og:image</code> at it. Free, no signup, no API key. Images are cached at the edge.</p>
+<p class="lead">Type a title, pick a look, copy the tags. Your link gets a 1200×630 preview image when someone shares it. Free, no signup, no API key.</p>
 
 <div class="builder" id="builder">
 <div class="card">
-<label>Title<input id="title" maxlength="120" value="Ship your side project this weekend"></label>
-<label>Subtitle<input id="subtitle" maxlength="160" value="A practical checklist from idea to first user"></label>
-<label>Tag (small label above title)<input id="tag" maxlength="30" value="Blog"></label>
-<label>Brand / site name<input id="brand" maxlength="40" value="yoursite.com"></label>
-<label>Theme<select id="theme"><option>light</option><option>dark</option><option>forest</option><option selected>ocean</option><option>sand</option><option>mono</option></select></label>
-<label>Accent color (hex, optional)<input id="accent" maxlength="6" placeholder="e.g. ff5a5f"></label>
-<label>Logo URL (https PNG or JPG, optional)<input id="logo" maxlength="400" placeholder="https://yoursite.com/logo.png"></label>
-<label>Pro license key (optional, removes the mark)<input id="key" maxlength="64" placeholder="from your Gumroad receipt" class="mono"></label>
-<label>Background / text color (hex, optional)<span class="row" style="display:flex;gap:8px"><input id="bg" maxlength="6" placeholder="bg e.g. 1e1e2e" style="flex:1"><input id="fg" maxlength="6" placeholder="text e.g. f5f5f5" style="flex:1"></span></label>
+<label>Page title<input id="title" maxlength="120" value="Ship your side project this weekend"></label>
+<label>Site name<input id="brand" maxlength="40" value="yoursite.com"></label>
+<fieldset class="themes" id="themes"><legend>Pick a look</legend></fieldset>
+<input type="hidden" id="theme" value="ocean">
+<details class="more" id="more"><summary>Add a subtitle, logo or your own colors</summary>
+<label>Subtitle<input id="subtitle" maxlength="160" placeholder="e.g. A practical checklist"></label>
+<label>Tag (small label above the title)<input id="tag" maxlength="30" placeholder="e.g. Blog"></label>
+<label>Logo URL (https PNG or JPG)<input id="logo" maxlength="400" placeholder="https://yoursite.com/logo.png"></label>
+<label>Accent color (hex)<input id="accent" maxlength="7" placeholder="e.g. ff5a5f"></label>
+<label>Background color (hex)<input id="bg" maxlength="7" placeholder="e.g. 1e1e2e"></label>
+<label>Text color (hex)<input id="fg" maxlength="7" placeholder="e.g. f5f5f5"></label>
+</details>
+<details class="more" id="morekey"><summary>I have a Pro license key</summary>
+<label>Pro license key (removes the mark)<input id="key" maxlength="64" placeholder="from your Gumroad receipt" class="mono"></label>
+</details>
 </div>
 <div>
 <div class="prev"><img id="img" alt="Generated Open Graph image preview" width="1200" height="630"></div>
+<p class="mark" id="mark">Free cards carry a small “made with OGCard” mark in the corner. <a href="https://studioyeodan.gumroad.com/l/ogcard-pro?utm_source=github_io&amp;utm_medium=feature&amp;utm_campaign=ogcard" rel="noopener">Remove it with Pro, $4/month</a></p>
 <p style="margin:12px 0 4px"><b>Image URL</b> <button class="btn ghost" id="cpurl" style="padding:3px 10px;font-size:.82rem">Copy</button></p>
 <pre id="url"></pre>
 <p style="margin:12px 0 4px"><b>Meta tags</b> <button class="btn ghost" id="cpmeta" style="padding:3px 10px;font-size:.82rem">Copy</button></p>
@@ -79,7 +95,7 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:.88rem}foot
 <tr><td><code>accent</code></td><td>Optional 6-digit hex without <code>#</code>.</td></tr>
 <tr><td><code>bg</code>, <code>fg</code></td><td>Optional background and text colors (6-digit hex) to match your brand.</td></tr>
 <tr><td><code>logo</code></td><td>Optional public <code>https</code> PNG or JPG, up to 400 KB, shown bottom-left. Fetched once and cached for an hour.</td></tr>
-<tr><td><code>key</code></td><td>Pro license key from your <a href="https://studioyeodan.gumroad.com/l/ogcard-pro" rel="noopener">Gumroad receipt</a>: removes the small “made with OGCard” mark.</td></tr></table>
+<tr><td><code>key</code></td><td>Pro license key from your <a href="https://studioyeodan.gumroad.com/l/ogcard-pro?utm_source=github_io&amp;utm_medium=api&amp;utm_campaign=ogcard" rel="noopener">Gumroad receipt</a>: removes the small “made with OGCard” mark.</td></tr></table>
 
 <h2>Use it in your framework</h2>
 <p><b>Static HTML / Jekyll / Hugo</b>: build the URL in your template from the page title (<a href="/ogcard/hugo-jekyll/">Hugo and Jekyll guide</a>).</p>
@@ -96,7 +112,7 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:.88rem}foot
 <h2 id="pricing">Pricing</h2>
 <div class="plans">
 <div class="card"><b>Free</b><div class="price">$0</div><p class="muted" style="margin:6px 0 0">All themes, your logo and brand colors. Small “made with OGCard” mark in the corner.</p></div>
-<div class="card"><b>Pro</b><div class="price">$4<span style="font-size:1rem;font-weight:400">/month</span></div><p style="margin:6px 0 0">Your logo and colors with no OGCard mark, so every card looks like your own. Use your key on any number of sites.</p><p id="procta" style="margin:10px 0 0"><a class="btn" href="https://studioyeodan.gumroad.com/l/ogcard-pro" rel="noopener">Get Pro ($4/month)</a><br><span style="font-size:.88rem;color:var(--muted)">After checkout, paste the license key from your Gumroad receipt into <b>Pro license key</b> in the builder (or add <code>&amp;key=</code> to your image URL). Cancel anytime; cards fall back to the free version.</span></p></div>
+<div class="card"><b>Pro</b><div class="price">$4<span style="font-size:1rem;font-weight:400">/month</span></div><p style="margin:6px 0 0">Your logo and colors with no OGCard mark, so every card looks like your own. Use your key on any number of sites.</p><p id="procta" style="margin:10px 0 0"><a class="btn" href="https://studioyeodan.gumroad.com/l/ogcard-pro?utm_source=github_io&amp;utm_medium=pricing&amp;utm_campaign=ogcard" rel="noopener">Get Pro ($4/month)</a><br><span style="font-size:.88rem;color:var(--muted)">After checkout, paste the license key from your Gumroad receipt into <b>I have a Pro license key</b> in the builder (or add <code>&amp;key=</code> to your image URL). Cancel anytime; cards fall back to the free version.</span></p></div>
 </div>
 <p style="margin-top:28px">Also from the same maker: <a href="/cronbeat/">CronBeat</a>, free cron job monitoring.</p>
 </main>
@@ -104,9 +120,15 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:.88rem}foot
 <script>
 var API="https://rtekfsmupinxncwigmnf.supabase.co/functions/v1/og";
 var ids=["title","subtitle","tag","brand","theme","accent","logo","bg","fg","key"],t=null;
-function build(){var q=[];ids.forEach(function(i){var v=document.getElementById(i).value.trim();if(v)q.push(i+"="+encodeURIComponent(v))});return API+"?"+q.join("&")}
+function build(){var q=[];ids.forEach(function(i){var v=document.getElementById(i).value.trim();if(/^(accent|bg|fg)$/.test(i))v=v.replace(/^#/,"");if(v)q.push(i+"="+encodeURIComponent(v))});return API+"?"+q.join("&")}
 function esc(s){return s.replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;")}
-function upd(){var u=build();document.getElementById("url").textContent=u;
+var T={light:["#fbfaf7","#1c1b19","#b4462b"],dark:["#151614","#f1efe9","#f08a6c"],forest:["#10241b","#eef6f1","#7cc9a4"],ocean:["#0d1b2a","#eef3f8","#5fb3f0"],sand:["#f4ecdf","#2a2118","#9a5b13"],mono:["#ffffff","#111111","#111111"]};
+var box=document.getElementById("themes"),th=document.getElementById("theme");
+Object.keys(T).forEach(function(k){var b=document.createElement("button");b.type="button";b.className="th";b.dataset.k=k;b.style.background=T[k][0];b.style.color=T[k][1];b.innerHTML="<b></b><span></span>";b.lastChild.textContent=k[0].toUpperCase()+k.slice(1);b.lastChild.style.color=T[k][2];b.onclick=function(){th.value=k;upd()};box.appendChild(b)});
+function upd(){var u=build(),ti=document.getElementById("title").value.trim()||"Your title";
+ box.querySelectorAll(".th").forEach(function(b){b.firstChild.textContent=ti;b.setAttribute("aria-pressed",b.dataset.k===th.value)});
+ document.getElementById("mark").hidden=!!document.getElementById("key").value.trim();
+ document.getElementById("url").textContent=u;
  document.getElementById("meta").textContent='<meta property="og:image" content="'+esc(u)+'">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n<meta name="twitter:card" content="summary_large_image">\n<meta name="twitter:image" content="'+esc(u)+'">';
  clearTimeout(t);t=setTimeout(function(){document.getElementById("img").src=u},350)}
 ids.forEach(function(i){document.getElementById(i).addEventListener("input",upd)});
