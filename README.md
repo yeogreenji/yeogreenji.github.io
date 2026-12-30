@@ -36,6 +36,18 @@ page with its own script: nothing is uploaded anywhere and every calculation run
 
 - **Korea cosmetics regulation** — `/korea-cosmetics-regulation/` — plain-English notes on MFDS
   rules for cosmetics sold in Korea, with official sources.
+- **Korea reimbursement changes** — `/korea-reimbursement-changes/` — HIRA and MOHW drug and
+  medical-device notices in English, each with its official notice number (December 2026:
+  152 notices in the last 90 days, data checked 29 Dec 2026).
+
+### Korea market how-to (Korean)
+
+- **Restock alert** — `/restock-alert/` — getting a Telegram message when a sold-out listing is
+  back, checked every five minutes: how to build it yourself, or have it set up.
+- **DART disclosure alert** — `/disclosure-alert/` — Telegram alerts for DART filings and keyword
+  news on the stocks you follow.
+- **Government grant alert** — `/startup-grant-alert/` — K-Startup announcements filtered by
+  keyword, with the Python script that runs it.
 
 ### Developer utilities
 
@@ -46,8 +58,15 @@ page with its own script: nothing is uploaded anywhere and every calculation run
 | OGCard | Open Graph share image API (1200×630) from a URL, no API key | `/ogcard/` |
 | Open Graph checker | Link-card previews for Facebook, X, LinkedIn and Slack, and what to fix | `/ogcard/checker/` |
 | AgentLint | Lints `CLAUDE.md`, `settings.json` and `.mcp.json` for leaked keys, broken hooks and risky permissions | `/agent-lint/` |
+| Apps Script 6-minute limit | Run a long Google Sheets job in resumable batches past Google's 6-minute limit | `/apps-script-6-minute-limit/` |
 
 How to monitor cron jobs: `/cronbeat/how-to-monitor-cron-jobs/`.
+
+### Camera and colour
+
+- **Free Log LUTs** — `/free-log-luts/` — `.cube` LUTs that give one look across Sony S-Log3, Canon
+  C-Log3, Panasonic V-Log, Fujifilm F-Log2, Apple Log and Rec.709; free sample of 8 LUTs, one for
+  each format.
 
 ### Semiconductor calculators
 
@@ -57,6 +76,21 @@ How to monitor cron jobs: `/cronbeat/how-to-monitor-cron-jobs/`.
   a yield prediction for another die size.
 - **Thermal oxidation (Deal-Grove)** — `/thermal-oxidation-calculator/` — SiO₂ thickness from time,
   or time for a target thickness; dry or wet, (100) or (111).
+
+### Google Sheets & Excel formula guides (Korean)
+
+Eight formula guides in Korean, each checked on a sample sheet:
+
+| Guide | Path | What it solves |
+|---|---|---|
+| Compare two lists | `/google-sheets-compare-two-lists/` | Duplicates, rows missing on the other side, amounts that differ — COUNTIF, XLOOKUP, FILTER |
+| Conditional formatting | `/google-sheets-conditional-formatting/` | Eight custom formulas that colour the whole row: duplicate ID, overdue, due in 7 days, top 3 |
+| Date formulas | `/google-sheets-date-formulas/` | Month-end totals (EOMONTH), working days (NETWORKDAYS), due dates (WORKDAY), week numbers |
+| Merge tabs | `/google-sheets-merge-tabs/` | Monthly or per-owner tabs combined into one sheet with QUERY and VSTACK |
+| QUERY sales log | `/google-sheets-query-sales-log/` | By owner, by region this month, a cross-tab, top 3 — seven QUERY formulas |
+| SUMIFS conditions | `/google-sheets-sumifs-conditions/` | Date range, two conditions, wildcard, exclude, blanks, OR — eight patterns |
+| Clean a list | `/google-sheets-text-cleanup/` | TRIM and PROPER, phone digits, email domains, unique emails |
+| XLOOKUP on two criteria | `/google-sheets-xlookup-two-criteria/` | Two-criteria lookup, latest value, discount tiers |
 
 ### Spreadsheets, templates and small generators
 
@@ -73,6 +107,18 @@ How to monitor cron jobs: `/cronbeat/how-to-monitor-cron-jobs/`.
 | 재고·발주·견적서 엑셀 양식 | `/excel-inventory-quote-template/` |
 | 스마트스토어·쿠팡 상품명 금지어 검사기 | `/smartstore-product-name-checker/` |
 | 생활 계산기 연구소 — 글자 수 세기, 만 나이 계산기 등 | `/autonomous-luca/` |
+
+### Arabic printables and Ramadan (Arabic · English)
+
+- **Arabic alphabet flashcards** — `/arabic-alphabet-flashcards/` — eight fold-over cards (Alif to
+  Daal) with the picture word, sound hint and all four letter shapes; US Letter and A4.
+- **Arabic alphabet tracing worksheets** — `/arabic-alphabet-worksheets/` — a letter chart, tracing
+  pages for Alif in its four shapes, and fold-over flashcards.
+- **Arabic numbers worksheets** — `/arabic-numbers-worksheets/` — a 0 to 20 chart with tracing.
+- **Free Ramadan 2027 tracker** — `/free/ramadan-arabic/` — a 30-day Quran reading plan in English
+  and Arabic, and an alphabet chart for children.
+- **Salla and Zid Ramadan banners** — `/salla-ramadan-banners/` — Arabic guide to designing and
+  installing a Ramadan banner in a Salla or Zid store without the account password.
 
 ### Debt payoff and money calculators (English)
 

@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Log LUTs that match across S-Log3, C-Log3, V-Log, F-Log2 and Apple Log</title>
-<meta name="description" content=".cube LUTs that give the same look across Sony S-Log3, Canon C-Log3, Panasonic V-Log, Fujifilm F-Log2, Apple Log and Rec.709. Free sample pack for Apple Log and Rec.709. Checked against Fujifilm and Panasonic official LUTs.">
+<meta name="description" content=".cube LUTs that give the same look across Sony S-Log3, Canon C-Log3, Panasonic V-Log, Fujifilm F-Log2, Apple Log and Rec.709. Free sample: 8 LUTs, one for every format. Checked against Fujifilm and Panasonic official LUTs.">
 <link rel="canonical" href="https://yeogreenji.github.io/free-log-luts/">
 <meta property="og:title" content="Free log LUTs that match across cameras">
-<meta property="og:description" content="One look, six log formats. Free Apple Log and Rec.709 sample.">
+<meta property="og:description" content="One look, six formats. Free sample with 8 .cube files.">
 <meta property="og:image" content="https://yeogreenji.github.io/free-log-luts/looks.jpg">
 <meta property="og:type" content="article">
 <style>
@@ -25,10 +25,10 @@ small{color:#666}
 </head>
 <body>
 <main>
-<h1>Log LUTs that give the same look on six cameras</h1>
+<h1>Log LUTs that give the same look in six formats</h1>
 <p>If you shoot a Sony in S-Log3 and an iPhone in Apple Log on the same job, most free LUTs leave you matching the two by hand. This pack has each look built separately for every log format, so the B-camera lands close to the A-camera before you touch a wheel.</p>
-<a class="cta" href="https://studioyeodan.gumroad.com/l/matchgrade-free?utm_source=brielab_site&amp;utm_medium=page&amp;utm_campaign=free_log_luts">Download the free sample (Apple Log + Rec.709)</a>
-<img src="looks.jpg" alt="Grid of the Matchgrade looks applied to the same frames" width="1200" height="675">
+<a class="cta" href="https://studioyeodan.gumroad.com/l/matchgrade-free?utm_source=brielab_site&amp;utm_medium=page&amp;utm_campaign=free_log_luts">Download the free sample (8 LUTs, all six formats)</a>
+<img src="looks.jpg?v=2" alt="The 12 Matchgrade v2 looks on stock photos, with names and suggested uses" width="1400" height="905">
 
 <h2>Log formats covered by the full set</h2>
 <table>
@@ -40,13 +40,17 @@ small{color:#666}
 <tr><td>iPhone</td><td>Apple Log</td></tr>
 <tr><td>Already graded</td><td>Rec.709</td></tr>
 </table>
-<p>The free sample has two looks from Matchgrade v2, Harbor and Natural, for Apple Log and Rec.709 (4 files). The full set adds 10 more looks, the other log formats and false-colour exposure LUTs (92 .cube files). They load in DaVinci Resolve, Premiere Pro, Final Cut Pro, CapCut desktop and LumaFusion.</p>
+<p>The free sample has 8 files: Natural for all six formats, plus Harbor for Apple Log and Rec.709. The full set has 12 looks for every format, neutral log to Rec.709 bases and false-colour exposure LUTs (97 .cube files). The README has install steps for DaVinci Resolve, Premiere Pro, Final Cut Pro, CapCut desktop and LumaFusion.</p>
 <img src="camera-match.jpg" alt="The same look applied to footage from different log formats" width="1200" height="675">
 
 <h2>How close is it to the camera makers' own LUTs?</h2>
 <p>The base conversion was checked against Fujifilm's official F-Log2 to BT.709 LUT and Panasonic's official V-Log to V709 LUT on a 24-patch colour chart plus a 10-step grey ramp. Average hue difference was 3.3° for F-Log2 and 2.8° for V-Log, both skin patches stayed within 3°, and the grey ramp stayed neutral.</p>
 <p><small>The test frames were photos converted into each log format, not real camera recordings, so treat the numbers as a check of the maths, not of a specific camera body. Sony, Canon and Apple were not compared against an official LUT.</small></p>
 <img src="vs-maker.jpg" alt="Matchgrade base conversion next to the Fujifilm and Panasonic official LUTs" width="1200" height="675">
+
+<h2>Do you need these, or the camera maker's own LUT?</h2>
+<p>If you use one camera and only want a neutral Rec.709 picture, start with the maker's official LUT. It is free: <a href="https://sony-cinematography.com/resources/luts/">Sony</a>, <a href="https://asia.canon/en/support/0200751202">Canon</a>, <a href="https://av.jpn.support.panasonic.com/support/global/cs/dsc/download/lut/index.html">Panasonic Lumix</a>, <a href="https://www.fujifilm-x.com/en-gb/support/download/lut/">Fujifilm</a> and <a href="https://www.dji.com/lut">DJI</a>. Read each maker's terms before paid work. Canon's download page limits use to personal, non-commercial use (checked December 28, 2026).</p>
+<p>Matchgrade is for two or more cameras on one job, or for a finished look in one step. Its licence covers personal and commercial projects, including client work.</p>
 
 <h2>How to use it</h2>
 <ol>
@@ -55,8 +59,15 @@ small{color:#666}
 <li>For a second camera, use the same look name with that camera's log format.</li>
 </ol>
 
+<h2>Loading it in a LUMIX S9 or Sony a7S III</h2>
+<ul>
+<li><strong>LUMIX S9:</strong> use the V-Log file and put it in the top folder of the card. On SD and SDHC cards a file name can have at most 8 characters, so use the short-name copy, <code>camera/LUMIX_SD/NATURAL.cube</code>. <a href="https://eww.pavc.panasonic.co.jp/dscoi/DC-S9/html/DC-S9_DVQP3138_eng/0074.html">Panasonic's S9 manual</a></li>
+<li><strong>Sony a7S III, firmware 4.00 or later:</strong> use the S-Log3 file and put it in <code>/Private/Sony/PRO/LUT</code> on an SD card. <a href="https://helpguide.sony.net/ilc/2410/v1/en/contents/211h_manage_lut.html">Sony's help guide</a></li>
+</ul>
+<p><small>The files are 33-point .cube, which fits the limits in both manuals. We checked this against the manuals, not on a camera.</small></p>
+
 <h2>Full set</h2>
-<p>The free sample has 2 looks for Apple Log and Rec.709. The full set has 12 looks for all six inputs plus five plain conversions, 77 files in total.</p>
+<p>The free sample has Natural for all six formats and Harbor for two of them. The full set has all 12 looks for all six formats, plus neutral bases and exposure tools: 97 .cube files.</p>
 <a class="cta" href="https://studioyeodan.gumroad.com/l/matchgrade-free?utm_source=brielab_site&amp;utm_medium=page&amp;utm_campaign=free_log_luts">Get the free sample</a>
 <a class="cta alt" href="https://studioyeodan.gumroad.com/l/matchgrade?utm_source=brielab_site&amp;utm_medium=page&amp;utm_campaign=free_log_luts">See the full set ($12)</a>
 <p><small>Made by Brie Lab. Sample photos from Pexels.</small></p>

@@ -59,7 +59,7 @@ function load(text, save = true, sample = false) {
   if (save) try { localStorage.setItem('shelf-csv', text.length < 4e6 ? text : ''); } catch (e) {}
   const years = [...new Set(BOOKS.filter(b => b.date).map(b => b.date.getFullYear()))].sort((a, b) => b - a);
   $('year').innerHTML = years.map(y => `<option>${y}</option>`).join('') + '<option value="all">All time</option>';
-  $('y2').innerHTML = years.map(y => `<option>${y}</option>`).join('');
+  $('y2').innerHTML = years.map(y => `<option>${y}</option>`).join(''); if (years.length > 1) $('y2').selectedIndex = 1;
   $('src').innerHTML = sample ? 'Showing an <b>example library</b> of 45 classics. Open your export to see yours.'
     : `<b>Your library</b>: ${BOOKS.length} read books. <a href="#" id="reset">Show the example instead</a>`;
   $('res-title').textContent = sample ? 'The example shelf' : 'Your shelf';
@@ -182,8 +182,15 @@ async function card(yv, L, pages, rated, au) {
 function wrap(g, text, x, y, w, lh, max) { const words = text.split(' '); let line = '', n = 0;
   for (const wd of words) { const tst = line ? line + ' ' + wd : wd; if (g.measureText(tst).width > w && line) { g.fillText(line, x, y + n * lh); line = wd; if (++n >= max) return; } else line = tst; }
   if (line) g.fillText(line, x, y + n * lh); }
+const packLink = (medium, label) => `<a href="https://studioyeodan.gumroad.com/l/shelf-stats-card-pack?wanted=true&utm_source=shelf-stats&utm_medium=${medium}&utm_campaign=shelf_stats_app" target="_blank" rel="noopener">${label}</a>`;
 function compare() {
-  const box = $('cmp'); if (!isPro()) { box.textContent = 'Unlock the Card Pack to compare years.'; return; }
+  const box = $('cmp');
+  if (!isPro()) {
+    const a = $('year').value, b = $('y2').value, n = y => BOOKS.filter(x => x.date && x.date.getFullYear() === +y).length, books = c => c + (c === 1 ? ' book' : ' books');
+    if (a === 'all' || !b || a === b) box.textContent = 'Pick two different years to compare them. Included in the Card Pack.';
+    else box.innerHTML = `${+a}: ${books(n(a))}. ${+b}: ${books(n(b))}. ${packLink('compare', 'See pages and the change side by side, $4 once')}`;
+    return;
+  }
   $('pro').classList.remove('lock'); const a = $('year').value, b = $('y2').value; if (a === 'all') { box.textContent = 'Pick a single year above.'; return; }
   const f = y => BOOKS.filter(x => x.date && x.date.getFullYear() === +y), A = f(a), B = f(b), pg = L => L.reduce((s, x) => s + x.pages, 0);
   box.textContent = `${a}: ${A.length} books, ${pg(A).toLocaleString('en-US')} pages · ${b}: ${B.length} books, ${pg(B).toLocaleString('en-US')} pages · change ${A.length - B.length >= 0 ? '+' : ''}${A.length - B.length} books`;
@@ -226,7 +233,7 @@ addEventListener('drop', e => { e.preventDefault(); dc = 0; document.body.classL
 $('themes').innerHTML = Object.entries(THEMES).map(([k, t]) => `<button data-t="${k}" title="${t.name}${t.free ? ' (free)' : ' (Card Pack)'}" aria-label="${t.name}" style="background:linear-gradient(135deg,${t.bg} 55%,${t.accent} 55%)">${t.free ? '' : '<span class="lk">$</span>'}</button>`).join('');
 $('themes').onclick = e => { const b = e.target.closest('button'); if (b) { THEME = b.dataset.t; render(); } };
 $('fmt').onchange = render; $('year').onchange = render; $('goal').oninput = render; $('y2').onchange = compare; $('activate').onclick = activate;
-$('save').onclick = () => { if (!isPro() && !THEMES[THEME].free) { $('licmsg').textContent = 'This theme is part of the Card Pack. Midnight is free.'; $('lic').focus(); return; }
+$('save').onclick = () => { if (!isPro() && !THEMES[THEME].free) { $('licmsg').innerHTML = `The ${THEMES[THEME].name} theme is preview only. ${packLink('theme', 'Get all 6 themes without the PREVIEW mark, $4 once')}, or save this card in Midnight for free.`; return; }
   const a = document.createElement('a'); try { a.href = $('c-card').toDataURL('image/png'); } catch (e) { return; } a.download = 'year-in-books-' + THEME + '.png'; a.click(); };
 let saved = ''; try { saved = localStorage.getItem('shelf-csv') || ''; } catch (e) {}
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => BOOKS.length && render());
