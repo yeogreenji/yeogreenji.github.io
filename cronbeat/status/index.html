@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f6f4ef;--fg:#16181a;--muted:#5b5f62;--card:#fff;--line:#dedad1;--line2:#ebe8e1;--ok:#2f7d5b;--down:#b3402a;--empty:#d9d5cc}
+:root{--bg:#f4f5f7;--fg:#16181a;--muted:#5b5f62;--card:#fff;--line:#d8dbdf;--line2:#e6e8eb;--ok:#2f7d5b;--down:#b3402a;--empty:#cfd3d8}
 @media (prefers-color-scheme:dark){:root{--bg:#101312;--fg:#e9ece9;--muted:#9aa29d;--card:#171b19;--line:#2a302d;--line2:#222825;--ok:#6fc79c;--down:#ef8a6f;--empty:#2c322f}}
 [hidden]{display:none!important}*{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 "IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
@@ -25,10 +25,11 @@ ul{list-style:none;margin:16px 0 0;padding:0;border:1px solid var(--line);border
 li{padding:16px 18px;border-top:1px solid var(--line2)}li:first-child{border-top:0}
 .top{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
 .nm{display:flex;align-items:center;gap:10px;font:500 .95rem "IBM Plex Mono",ui-monospace,monospace;min-width:0;overflow-wrap:anywhere}
-.st{font:600 .72rem/1 "IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.05em;color:var(--ok)}.st.down{color:var(--down)}.st.new{color:var(--muted)}
+.st{font:600 .72rem/1 "IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.05em;color:var(--ok)}.st.down{color:var(--down)}.st.new,.st.paused{color:var(--muted)}
 .strip{display:flex;gap:2px;margin:12px 0 6px;height:26px}
 .strip i{flex:1;border-radius:2px;background:var(--ok);opacity:.85}.strip i.f{background:var(--down);opacity:1}.strip i.e{background:var(--empty);opacity:1}
 .meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:.82rem;color:var(--muted)}
+.demo a:not(.go){color:inherit;display:inline-flex;align-items:center;min-height:44px}.demo{margin:20px 0 0;padding:16px 18px;border-radius:8px;border:1px solid var(--line);background:var(--card);display:flex;gap:12px 20px;align-items:center;justify-content:space-between;flex-wrap:wrap}.demo p{margin:0;flex:1 1 320px}.demo a.go{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:6px;background:var(--fg);color:var(--bg);font-weight:600;text-decoration:none}
 footer{padding:28px 0 48px;font-size:.85rem;color:var(--muted)}
 footer a{color:inherit}
 h1,h2{font-family:"IBM Plex Sans Condensed","IBM Plex Sans",system-ui,sans-serif;font-weight:700;letter-spacing:-.01em}
@@ -39,6 +40,7 @@ h1,h2{font-family:"IBM Plex Sans Condensed","IBM Plex Sans",system-ui,sans-serif
 <header><h1 id="title">Job status</h1><p class="muted" id="sub" style="margin:0">Scheduled jobs and their last 30 runs. Updates every minute.</p>
 <div class="sum" id="sum" hidden><span class="dot" id="sumdot"></span><span id="sumtxt"></span></div></header>
 <main><p class="muted" id="msg">Loading…</p><ul id="list" hidden></ul></main>
+<div class="demo" id="demo" hidden><p><b>This is a sample with made-up jobs.</b> Yours shows your real jobs, refreshes every minute, and never shows ping keys or webhooks. You can turn the link off at any time.</p><a class="go" href="https://studioyeodan.gumroad.com/l/cronbeat-pro?utm_source=github_io&amp;utm_medium=status_sample&amp;utm_campaign=cronbeat" rel="noopener">Get Pro, $5/month</a><a href="/cronbeat/#app">Try 20 checks free first</a></div>
 <footer>Monitored by <a href="https://yeogreenji.github.io/cronbeat/">CronBeat</a> · <span id="gen"></span></footer>
 </div>
 <script>
@@ -47,8 +49,12 @@ var slug=new URLSearchParams(location.search).get("s")||"";
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function ago(t){if(!t)return"no runs yet";var s=(Date.now()-new Date(t))/1000;if(s<60)return"last run "+Math.round(s)+"s ago";if(s<3600)return"last run "+Math.round(s/60)+"m ago";if(s<86400)return"last run "+Math.round(s/3600)+"h ago";return"last run "+Math.round(s/86400)+"d ago"}
 function per(e){if(typeof e==="string")return e;var m={300:"every 5 min",900:"every 15 min",1800:"every 30 min",3600:"hourly",21600:"every 6 hours",43200:"every 12 hours",86400:"daily",604800:"weekly"};return m[e]||("every "+e+"s")}
-function load(){if(!/^[0-9a-f]{16}$/.test(slug)){document.getElementById("msg").textContent="This status page link is not valid.";return}
- fetch(API+"/page/"+slug).then(function(r){return r.json().then(function(j){if(!r.ok)throw j;return j})}).then(function(d){
+function sample(){var n=Date.now(),H=36e5;function runs(k,bad){var a=[];for(var i=0;i<k;i++)a.push(bad.indexOf(i)<0);return a}
+ return{generated_at:n,checks:[{name:"Nightly store backup",status:"up",every:86400,last_ping:n-6*H,runs:runs(30,[])},{name:"Order sync to warehouse",status:"up",every:900,last_ping:n-4*6e4,runs:runs(30,[11])},{name:"Weekly sales report email",status:"down",every:604800,last_ping:n-28*H,runs:runs(22,[0])},{name:"SSL certificate renewal",status:"up",every:86400,last_ping:n-9*H,runs:runs(30,[])},{name:"Product feed update",status:"paused",every:3600,last_ping:n-50*H,runs:runs(30,[])}]}}
+function load(){if(slug==="demo"){document.getElementById("title").textContent="Example client: job status";document.getElementById("demo").hidden=false;draw(sample());return}
+ if(!/^[0-9a-f]{16}$/.test(slug)){document.getElementById("msg").textContent="This status page link is not valid.";return}
+ fetch(API+"/page/"+slug).then(function(r){return r.json().then(function(j){if(!r.ok)throw j;return j})}).then(draw).catch(function(e){document.getElementById("msg").textContent=(e&&e.error)==="status page not found"?"This status page is not available.":"Could not load the status. Retrying in a minute."})}
+function draw(d){
   var down=d.checks.filter(function(c){return c.status==="down"}).length;
   document.getElementById("msg").hidden=true;var ul=document.getElementById("list");ul.hidden=false;
   var sum=document.getElementById("sum");sum.hidden=false;sum.className="sum"+(down?" bad":"");
@@ -60,7 +66,7 @@ function load(){if(!/^[0-9a-f]{16}$/.test(slug)){document.getElementById("msg").
    var st=c.status==="down"?"down":c.status==="up"?"up":c.status==="paused"?"paused":"new";
    return'<li><div class="top"><span class="nm"><span class="dot '+st+'"></span>'+esc(c.name)+'</span><span class="st '+st+'">'+(st==="up"?"On schedule":st==="down"?"Missed or failed":st==="paused"?"Paused for maintenance":"Waiting")+'</span></div><div class="strip" aria-hidden="true">'+bars+'</div><div class="meta"><span>'+esc(per(c.every))+' · '+ago(c.last_ping)+'</span><span>'+pct+'</span></div></li>'}).join("");
   document.getElementById("gen").textContent="updated "+new Date(d.generated_at).toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"});
- }).catch(function(e){document.getElementById("msg").textContent=(e&&e.error)==="status page not found"?"This status page is not available.":"Could not load the status. Retrying in a minute."})}
+}
 load();setInterval(function(){if(!document.hidden)load()},60000);
 </script>
 </body>
