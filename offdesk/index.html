@@ -46,6 +46,7 @@ ul{list-style:none;margin:0;padding:0}
 #items select{min-height:44px;width:auto;font-size:14px;padding:0 6px;background:var(--fill);border-color:transparent}
 #items button{width:44px;height:44px;border:0;background:none;color:var(--sub);font-size:22px;cursor:pointer;border-radius:4px}
 #items button:hover{background:var(--fill);color:var(--ac)}
+.msum{display:none}
 .txt{border:0;background:none;color:var(--ac);font:700 15px Pret,system-ui,sans-serif;min-height:44px;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 .paper{position:relative;padding:32px 36px;overflow:hidden;min-height:520px}
 .paper:after{content:"SAMPLE";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-24deg);font-size:clamp(80px,12vw,150px);font-weight:700;color:#6a1b2b14;pointer-events:none;letter-spacing:.02em}
@@ -66,7 +67,7 @@ ul{list-style:none;margin:0;padding:0}
 dl{margin:0}dt{font-weight:700}dd{margin:4px 0 0;padding-bottom:16px;margin-bottom:16px;border-bottom:1px solid #b5c2ce;max-width:64ch}
 footer{padding:0 0 40px;font-size:14px;color:var(--sub)}
 footer .wrap{display:flex;gap:20px;flex-wrap:wrap}
-@media(max-width:860px){.wrap{width:calc(100% - 32px)}.lead,.try,.full .g,.know .g{grid-template-columns:minmax(0,1fr);gap:16px}.full .g,.know .g{gap:28px}.log{padding:18px 16px}.paper{padding:24px 18px;min-height:0}.full,.know{padding:56px 0}.buy .btn,.next .btn{width:100%}}
+@media(max-width:860px){.msum{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:12px 0;padding:0 12px;background:var(--fill);border-radius:4px;font-weight:700;font-size:15px}.msum a{display:inline-flex;align-items:center;min-height:44px;white-space:nowrap}.wrap{width:calc(100% - 32px)}.lead,.try,.full .g,.know .g{grid-template-columns:minmax(0,1fr);gap:16px}.full .g,.know .g{gap:28px}.log{padding:18px 16px}.paper{padding:24px 18px;min-height:0}.full,.know{padding:56px 0}.buy .btn,.next .btn{width:100%}}
 @media print{header,.lead,.log,.next,.full,.know,footer{display:none}.try{display:block}.paper:after{color:#6a1b2b33;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style>
 </head>
@@ -80,9 +81,10 @@ footer .wrap{display:flex;gap:20px;flex-wrap:wrap}
 <div class="log"><h2>What happened this week</h2>
 <form id="f"><label class="t"><span>One line of work</span><input id="t" maxlength="140" autocomplete="off" placeholder="Sent the Q1 budget to finance"></label>
 <label><span>Where it stands</span><select id="s"></select></label><button class="btn">Add line</button></form>
+<p class="msum"><span id="msum"></span><a href="#report">View report</a></p>
 <ul id="items"></ul>
 <button class="txt" id="clear" type="button">Clear the example</button></div>
-<article class="paper" aria-label="Weekly work report, sample"><div class="ph"><b>My workboard</b><span id="per"></span></div>
+<article class="paper" id="report" aria-label="Weekly work report, sample"><div class="ph"><b>My workboard</b><span id="per"></span></div>
 <h2>Weekly work report</h2><p class="sum" id="sum" aria-live="polite"></p><div id="rep"></div></article></div>
 <p class="next"><a class="btn" href="https://studioyeodan.gumroad.com/l/qrjhdk?utm_source=github.io&amp;utm_medium=try-report&amp;utm_campaign=offdesk-en">Get it without the SAMPLE mark, $15</a><span>The full file keeps your records and builds this report from them each week.</span></p>
 </div></section>
@@ -106,7 +108,7 @@ footer .wrap{display:flex;gap:20px;flex-wrap:wrap}
 <script>
 (function(){
 var S=['Done','In progress','Waiting','Planned','Decision','Issue'],$=function(i){return document.getElementById(i)};
-var rows=[['Approved the onboarding checklist','Done'],['Closed out the November expense report','Done'],['Vendor contract, with legal until Thursday','Waiting'],['New starter schedule','In progress'],['Move the training day to January','Decision'],['Two laptops arrive late','Issue']],example=true;
+var rows=[['Approved the onboarding checklist','Done'],['Closed out the November expense report','Done'],['Vendor contract, with legal until Thursday','Waiting'],['New starter schedule','In progress'],['Move the training day to January','Decision'],['Two laptops arrive late','Issue']],samples=rows.slice(),example=true;
 function opts(el,v){S.forEach(function(x){el.add(new Option(x,x,false,x===v))})}
 opts($('s'),'Done');
 var d=new Date(),m=new Date(d.getFullYear(),d.getMonth(),d.getDate()-(d.getDay()+6)%7),e=new Date(m.getFullYear(),m.getMonth(),m.getDate()+6);
@@ -115,7 +117,7 @@ $('per').textContent=fmt(m)+' – '+fmt(e);
 function pick(a){return rows.filter(function(r){return a.indexOf(r[1])>=0})}
 function report(){
  var done=pick(['Done']),wait=pick(['Waiting']),log=pick(['Decision','Issue']),next=pick(['In progress','Planned','Waiting']);
- $('sum').textContent=rows.length?'Done '+done.length+', open '+next.length+', waiting '+wait.length:'Add a line and it appears here.';
+ $('msum').textContent=$('sum').textContent=rows.length?'Done '+done.length+', open '+next.length+', waiting '+wait.length:'Add a line and it appears here.';
  var box=$('rep');box.textContent='';
  [['Completed this week',done],['Waiting',wait],['Issues and decisions',log],['Next steps',next]].forEach(function(g){
   if(!g[1].length)return;var h=document.createElement('h3'),u=document.createElement('ul');h.textContent=g[0];
@@ -127,11 +129,12 @@ function list(){
   t.textContent=r[0];opts(s,r[1]);s.setAttribute('aria-label','Status of '+r[0]);s.onchange=function(){r[1]=s.value;report()};
   b.type='button';b.textContent='×';b.setAttribute('aria-label','Remove '+r[0]);b.onclick=function(){rows.splice(rows.indexOf(r),1);draw();$('t').focus()};
   l.append(t,s,b);u.append(l)});
+ example=rows.some(function(r){return samples.indexOf(r)>=0});
  $('clear').hidden=!rows.length;$('clear').textContent=example?'Clear the example':'Clear all lines';
 }
 function draw(){list();report()}
 $('f').onsubmit=function(ev){ev.preventDefault();var v=$('t').value.trim();if(!v){$('t').focus();return}rows.unshift([v,$('s').value]);$('t').value='';draw();$('t').focus()};
-$('clear').onclick=function(){rows=[];example=false;draw();$('t').focus()};
+$('clear').onclick=function(){rows=example?rows.filter(function(r){return samples.indexOf(r)<0}):[];draw();$('t').focus()};
 draw();
 })();
 </script>
