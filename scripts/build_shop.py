@@ -324,6 +324,7 @@ h1{font-size:clamp(1.6rem,4vw,2.3rem);line-height:1.2;margin:0 0 10px;letter-spa
 .pd .hero{overflow:hidden;background:var(--soft)}
 .buybox{background:var(--bg);border-top:2px solid var(--fg);padding:16px 0 0;position:sticky;top:16px}
 .buybox .price{font-size:1.6rem}.buybox .btn{width:100%;text-align:center;padding:13px 16px;font-size:1rem;margin-top:12px}
+.buybox .try{margin:10px 0 0;font-size:.95rem}.buybox .try a{color:var(--fg);text-decoration:underline;text-underline-offset:3px}
 .buybox ul{margin:14px 0 0;padding-left:18px;color:var(--muted);font-size:.88rem}
 .desc{max-width:720px;margin-top:28px}.desc h3{font-size:1.1rem;margin:1.6em 0 .4em}.desc h4{font-size:1rem;margin:1.4em 0 .3em}
 .desc li{margin:.25em 0}.desc a,.crumb a,.lead a{text-decoration:underline;text-underline-offset:2px}
@@ -336,13 +337,13 @@ footer div{max-width:1080px;margin:0 auto;padding:20px 16px 32px}footer a{color:
 GUMROAD_JS = '<script src="https://gumroad.com/js/gumroad.js" defer></script>'
 
 
-def head(title: str, desc: str, canonical: str, image: str | None, extra: str = "", lang: str = "en") -> str:
+def head(title: str, desc: str, canonical: str, image: str | None, extra: str = "", lang: str = "en", robots: str = "") -> str:
     img = f'<meta property="og:image" content="{html.escape(image)}">\n<meta name="twitter:card" content="summary_large_image">' if image else '<meta name="twitter:card" content="summary">'
     return f"""<!doctype html>
 <html lang="{lang}">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">{robots}
 <title>{html.escape(title)}</title>
 <meta name="description" content="{html.escape(desc)}">
 <link rel="canonical" href="{canonical}">
@@ -425,6 +426,17 @@ def render_index(products: list[dict], updated: str) -> str:
 """ + FOOT
 
 
+# 12/31: Google left the whole site "crawled, not indexed". Product pages repeat the Gumroad
+# description word for word, so they are kept out of Google only (Bing and others still index).
+# Undo by setting this to "" and restoring the product rows in update_sitemap(). Recheck 1/14.
+GOOGLE_NOINDEX = '\n<meta name="googlebot" content="noindex">'
+
+# Free try pages on this site, shown under the buy button of the matching product.
+TRY_LINKS = {
+    "qrjhdk": ("/offdesk/?utm_source=site&utm_medium=shop&utm_campaign=offdesk_try", "Try the weekly report, no sign-up"),
+}
+
+
 def render_product(p: dict, products: list[dict], slugs: set[str]) -> str:
     desc_html = clean_html(p["description_html"], slugs)
     pl = price_label(p)
@@ -456,14 +468,16 @@ def render_product(p: dict, products: list[dict], slugs: set[str]) -> str:
     hero = (f'<img src="{html.escape(p["image"])}" alt="{html.escape(short_name(p["name"]))}" width="1200" height="900">'
             if p.get("image") else f'<div class="thumb"><div class="ph">{html.escape(short_name(p["name"]))}</div></div>')
     shelf = shelf_of(p)
-    return head(f"{p['name']} | Brie Lab", meta_desc, f"{SITE}/shop/{p['slug']}/", p.get("image"), extra, lang_of(p)) + f"""<main>
+    t = TRY_LINKS.get(p["slug"])
+    try_html = f'\n<p class="try"><a href="{html.escape(t[0])}">{html.escape(t[1])} →</a></p>' if t else ""
+    return head(f"{p['name']} | Brie Lab", meta_desc, f"{SITE}/shop/{p['slug']}/", p.get("image"), extra, lang_of(p), GOOGLE_NOINDEX) + f"""<main>
 <div class="crumb"><a href="/shop/">Shop</a> › <a href="/shop/#{shelf[0]}">{html.escape(shelf[1])}</a></div>
 <div class="pd">
 <div><div class="hero">{hero}</div></div>
 <aside class="buybox">
 <h1 style="font-size:1.4rem">{html.escape(p['name'])}</h1>
 <div class="price{' free' if free else ''}">{html.escape(pl)}</div>
-<a class="btn" href="{p['url']}" data-gumroad-overlay-checkout="true">{'Get it free' if free else 'Buy now'}</a>
+<a class="btn" href="{p['url']}" data-gumroad-overlay-checkout="true">{'Get it free' if free else 'Buy now'}</a>{try_html}
 <ul><li>{html.escape(terms)}</li><li>Instant delivery by email after checkout.</li><li>Secure checkout by Gumroad (card or PayPal).</li></ul>
 </aside>
 </div>
@@ -479,9 +493,7 @@ def update_sitemap(products: list[dict], today: str) -> None:
     sm = path.read_text(encoding="utf-8")
     sm = re.sub(r"\s*<!-- shop:start -->.*?<!-- shop:end -->", "", sm, flags=re.S)
     rows = [f'<url><loc>{SITE}/shop/</loc><lastmod>{today}</lastmod></url>']
-    for p in products:
-        lm = (p.get("updated_at") or today)[:10]
-        rows.append(f'<url><loc>{SITE}/shop/{p["slug"]}/</loc><lastmod>{lm}</lastmod></url>')
+    # product pages are Google-noindexed (see GOOGLE_NOINDEX), so only the list page is listed
     block = "\n<!-- shop:start -->\n" + "\n".join(rows) + "\n<!-- shop:end -->"
     sm = sm.replace("</urlset>", block.lstrip("\n") + "\n</urlset>") if "</urlset>" in sm else sm
     sm = re.sub(r"\n{2,}", "\n", sm)
