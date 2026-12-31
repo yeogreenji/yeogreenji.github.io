@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Weekly work report from your task list: try Offdesk free</title>
+<meta name="description" content="Type what you finished, what is waiting and what comes next. Watch it become a weekly work report. No sign-up, and nothing you type leaves your browser.">
+<link rel="canonical" href="https://yeogreenji.github.io/offdesk/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Type your week. Read your weekly report.">
+<meta property="og:description" content="Try the report from Offdesk, an offline work board in one file. No sign-up.">
+<meta property="og:url" content="https://yeogreenji.github.io/offdesk/">
+<meta property="og:image" content="https://yeogreenji.github.io/offdesk/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+@font-face{font-family:Pret;src:url(p-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Pret;src:url(p-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{--bg:#dce4eb;--sheet:#fbfcfd;--ink:#241a1e;--sub:#5b5560;--ln:#c9d3dc;--fill:#edf1f5;--ac:#6a1b2b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Pret,"Segoe UI",system-ui,sans-serif;letter-spacing:-.01em}
+.wrap{width:min(1200px,100% - 64px);margin:auto}
+a{color:var(--ac)}
+h1,h2,h3{letter-spacing:-.04em;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(36px,4.6vw,60px)}h2{font-size:clamp(28px,3vw,40px)}
+:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 20px;border:0;border-radius:4px;background:var(--ac);color:#fff;font:700 16px/1.2 Pret,system-ui,sans-serif;text-decoration:none;cursor:pointer}
+.btn:hover{background:#4f1220}.btn:active{transform:translateY(1px)}
+header .wrap{display:flex;justify-content:space-between;align-items:center;min-height:64px}
+.brand{font-weight:700;font-size:20px;letter-spacing:-.04em;text-decoration:none;color:var(--ink)}
+.top{padding:24px 0 72px}
+.lead{display:grid;grid-template-columns:1.35fr 1fr;gap:40px;align-items:end;margin-bottom:28px}
+.lead p{margin:0;font-size:18px;max-width:46ch}
+.try{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:16px;align-items:start}
+.log,.paper{background:var(--sheet);border-radius:4px;padding:24px}
+.log h2,.paper h2{font-size:22px}
+form{display:grid;grid-template-columns:1fr auto;gap:8px;margin:16px 0 8px}
+form .t{grid-column:1/-1}
+label span{display:block;font-size:14px;color:var(--sub);margin-bottom:4px}
+input,select{width:100%;min-height:46px;border:1px solid #9aa8b5;border-radius:4px;background:#fff;color:var(--ink);font:16px Pret,system-ui,sans-serif;padding:0 12px}
+form .btn{align-self:end;min-height:46px}
+ul{list-style:none;margin:0;padding:0}
+#items li{display:grid;grid-template-columns:1fr auto auto;gap:8px;align-items:center;border-top:1px solid var(--ln);padding:6px 0}
+#items span{overflow-wrap:anywhere;font-size:15px}
+#items select{min-height:44px;width:auto;font-size:14px;padding:0 6px;background:var(--fill);border-color:transparent}
+#items button{width:44px;height:44px;border:0;background:none;color:var(--sub);font-size:22px;cursor:pointer;border-radius:4px}
+#items button:hover{background:var(--fill);color:var(--ac)}
+.msum{display:none}
+.txt{border:0;background:none;color:var(--ac);font:700 15px Pret,system-ui,sans-serif;min-height:44px;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.paper{position:relative;padding:32px 36px;overflow:hidden;min-height:520px}
+.paper:after{content:"SAMPLE";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-24deg);font-size:clamp(80px,12vw,150px);font-weight:700;color:#6a1b2b14;pointer-events:none;letter-spacing:.02em}
+.ph{display:flex;justify-content:space-between;gap:12px;font-size:14px;border-bottom:2px solid var(--ac);padding-bottom:12px;margin-bottom:20px}
+.paper h2{font-size:30px}
+.sum{background:var(--fill);padding:12px 14px;margin:14px 0 20px}
+.paper h3{font-size:16px;letter-spacing:-.02em;border-bottom:1px solid var(--ln);padding-bottom:8px;margin-top:20px}
+.paper li{padding:8px 0 0 14px;position:relative;font-size:15px;overflow-wrap:anywhere}
+.paper li:before{content:"";position:absolute;left:0;top:17px;width:5px;height:5px;border-radius:50%;background:var(--ac)}
+.full{background:var(--sheet);padding:80px 0}
+.full .g{display:grid;grid-template-columns:5fr 7fr;gap:48px;align-items:center}
+.full img{width:100%;height:auto;display:block;border:1px solid var(--ln);border-radius:4px}
+.full p{max-width:52ch;margin:16px 0 0}
+.next{margin:16px 0 0;display:flex;gap:12px 16px;align-items:center;flex-wrap:wrap}
+.buy{margin-top:24px!important;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.know{padding:72px 0}
+.know .g{display:grid;grid-template-columns:5fr 7fr;gap:48px}
+dl{margin:0}dt{font-weight:700}dd{margin:4px 0 0;padding-bottom:16px;margin-bottom:16px;border-bottom:1px solid #b5c2ce;max-width:64ch}
+footer{padding:0 0 40px;font-size:14px;color:var(--sub)}
+footer .wrap{display:flex;gap:20px;flex-wrap:wrap}
+@media(max-width:860px){.msum{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:12px 0;padding:0 12px;background:var(--fill);border-radius:4px;font-weight:700;font-size:15px}.msum a{display:inline-flex;align-items:center;min-height:44px;white-space:nowrap}.wrap{width:calc(100% - 32px)}.lead,.try,.full .g,.know .g{grid-template-columns:minmax(0,1fr);gap:16px}.full .g,.know .g{gap:28px}.log{padding:18px 16px}.paper{padding:24px 18px;min-height:0}.full,.know{padding:56px 0}.buy .btn,.next .btn{width:100%}}
+@media print{header,.lead,.log,.next,.full,.know,footer{display:none}.try{display:block}.paper:after{color:#6a1b2b33;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="brand" href="#top">Offdesk</a><a href="/shop/qrjhdk/">About the full file</a></div></header>
+<main id="top">
+<section class="top"><div class="wrap">
+<div class="lead"><h1>Type your week. Read your weekly report.</h1>
+<p>This is the report from Offdesk, an offline work board for one person. Swap the example lines for your own. Nothing you type is saved or sent.</p></div>
+<div class="try">
+<div class="log"><h2>What happened this week</h2>
+<form id="f"><label class="t"><span>One line of work</span><input id="t" maxlength="140" autocomplete="off" placeholder="Sent the Q1 budget to finance"></label>
+<label><span>Where it stands</span><select id="s"></select></label><button class="btn">Add line</button></form>
+<p class="msum"><span id="msum"></span><a href="#report">View report</a></p>
+<ul id="items"></ul>
+<button class="txt" id="clear" type="button">Clear the example</button></div>
+<article class="paper" id="report" aria-label="Weekly work report, sample"><div class="ph"><b>My workboard</b><span id="per"></span></div>
+<h2>Weekly work report</h2><p class="sum" id="sum" aria-live="polite"></p><div id="rep"></div></article></div>
+<p class="next"><a class="btn" href="https://studioyeodan.gumroad.com/l/qrjhdk?utm_source=github.io&amp;utm_medium=try-report&amp;utm_campaign=offdesk-en">Get it without the SAMPLE mark, $15</a><span>The full file keeps your records and builds this report from them each week.</span></p>
+</div></section>
+<section class="full"><div class="wrap g">
+<div><h2>In the full file, the report comes from your days</h2>
+<p>You log tasks on a daily board as you work. Offdesk sorts them into weekly and monthly reports, which you can edit, copy, print, save as a PDF or export as CSV.</p>
+<p>Save finished reports to the archive. When a performance review or a job change comes up, you can read back what you did instead of trying to remember it.</p>
+<p>It is one HTML file. After the download it opens, saves and prints without internet, an account or a subscription.</p>
+<p class="buy"><a class="btn" href="https://studioyeodan.gumroad.com/l/qrjhdk?utm_source=github.io&amp;utm_medium=try&amp;utm_campaign=offdesk-en">Get Offdesk for $15</a><span>One payment, English edition</span></p></div>
+<img src="day.webp" width="1600" height="875" alt="Offdesk daily board with a dated task list, categories and the status of each task" loading="lazy">
+</div></section>
+<section class="know"><div class="wrap g"><h2>Check these before you buy</h2><dl>
+<dt>What do I need to run it?</dt><dd>A computer with Chrome or Edge. This page works on a phone, but the full file is made for a desktop screen.</dd>
+<dt>Where are my records kept?</dt><dd>In the browser you use. Clearing its site data also clears your records, so download the backup file regularly and before you change computers.</dd>
+<dt>Can I use it at work?</dt><dd>Yes. One purchase is for one person, on the computers that person works on. A colleague needs their own copy.</dd>
+<dt>Does it sync or support a team?</dt><dd>No. It is for one person, with no automatic sync between devices and no shared editing.</dd>
+<dt>Does it write the report for me?</dt><dd>It sorts what you logged. You add the context and the conclusion. There is no AI writing in it.</dd>
+</dl></div></section>
+</main>
+<footer><div class="wrap"><span>Studio Yeodan</span><a href="/shop/">All products</a><a href="/privacy.html">Privacy</a></div></footer>
+<script>
+(function(){
+var S=['Done','In progress','Waiting','Planned','Decision','Issue'],$=function(i){return document.getElementById(i)};
+var rows=[['Approved the onboarding checklist','Done'],['Closed out the November expense report','Done'],['Vendor contract, with legal until Thursday','Waiting'],['New starter schedule','In progress'],['Move the training day to January','Decision'],['Two laptops arrive late','Issue']],samples=rows.slice(),example=true;
+function opts(el,v){S.forEach(function(x){el.add(new Option(x,x,false,x===v))})}
+opts($('s'),'Done');
+var d=new Date(),m=new Date(d.getFullYear(),d.getMonth(),d.getDate()-(d.getDay()+6)%7),e=new Date(m.getFullYear(),m.getMonth(),m.getDate()+6);
+var fmt=function(x){return x.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})};
+$('per').textContent=fmt(m)+' – '+fmt(e);
+function pick(a){return rows.filter(function(r){return a.indexOf(r[1])>=0})}
+function report(){
+ var done=pick(['Done']),wait=pick(['Waiting']),log=pick(['Decision','Issue']),next=pick(['In progress','Planned','Waiting']);
+ $('msum').textContent=$('sum').textContent=rows.length?'Done '+done.length+', open '+next.length+', waiting '+wait.length:'Add a line and it appears here.';
+ var box=$('rep');box.textContent='';
+ [['Completed this week',done],['Waiting',wait],['Issues and decisions',log],['Next steps',next]].forEach(function(g){
+  if(!g[1].length)return;var h=document.createElement('h3'),u=document.createElement('ul');h.textContent=g[0];
+  g[1].forEach(function(r){var l=document.createElement('li');l.textContent=(g[1]===log?r[1]+' / ':'')+r[0];u.append(l)});box.append(h,u)});
+}
+function list(){
+ var u=$('items');u.textContent='';
+ rows.forEach(function(r){var l=document.createElement('li'),t=document.createElement('span'),s=document.createElement('select'),b=document.createElement('button');
+  t.textContent=r[0];opts(s,r[1]);s.setAttribute('aria-label','Status of '+r[0]);s.onchange=function(){r[1]=s.value;report()};
+  b.type='button';b.textContent='×';b.setAttribute('aria-label','Remove '+r[0]);b.onclick=function(){rows.splice(rows.indexOf(r),1);draw();$('t').focus()};
+  l.append(t,s,b);u.append(l)});
+ example=rows.some(function(r){return samples.indexOf(r)>=0});
+ $('clear').hidden=!rows.length;$('clear').textContent=example?'Clear the example':'Clear all lines';
+}
+function draw(){list();report()}
+$('f').onsubmit=function(ev){ev.preventDefault();var v=$('t').value.trim();if(!v){$('t').focus();return}rows.unshift([v,$('s').value]);$('t').value='';draw();$('t').focus()};
+$('clear').onclick=function(){rows=example?rows.filter(function(r){return samples.indexOf(r)<0}):[];draw();$('t').focus()};
+draw();
+})();
+</script>
+</body></html>
