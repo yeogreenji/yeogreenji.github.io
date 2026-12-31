@@ -52,6 +52,8 @@ function coverEl(b) {
 }
 
 // ---------- load ----------
+// In January and February the year worth looking back on is still last year.
+const wrapYear = (now = new Date()) => now.getMonth() < 2 ? now.getFullYear() - 1 : now.getFullYear();
 function load(text, save = true, sample = false) {
   let list; try { list = toBooks(parseCSV(text)); } catch (e) { $('status').textContent = e.message; return; }
   if (!list.length) { $('status').textContent = 'No read books found in that file.'; return; }
@@ -59,7 +61,10 @@ function load(text, save = true, sample = false) {
   if (save) try { localStorage.setItem('shelf-csv', text.length < 4e6 ? text : ''); } catch (e) {}
   const years = [...new Set(BOOKS.filter(b => b.date).map(b => b.date.getFullYear()))].sort((a, b) => b - a);
   $('year').innerHTML = years.map(y => `<option>${y}</option>`).join('') + '<option value="all">All time</option>';
-  $('y2').innerHTML = years.map(y => `<option>${y}</option>`).join(''); if (years.length > 1) $('y2').selectedIndex = 1;
+  $('y2').innerHTML = years.map(y => `<option>${y}</option>`).join('');
+  // Open on the year people are wrapping up, not on a new year with a book or two in it.
+  const yi = Math.max(0, years.indexOf(wrapYear())); if (years.length) $('year').selectedIndex = yi;
+  if (years.length > 1) $('y2').selectedIndex = yi + 1 < years.length ? yi + 1 : yi - 1;
   $('src').innerHTML = sample ? 'Showing an <b>example library</b> of 45 classics. Open your export to see yours.'
     : `<b>Your library</b>: ${BOOKS.length} read books. <a href="#" id="reset">Show the example instead</a>`;
   $('res-title').textContent = sample ? 'The example shelf' : 'Your shelf';
@@ -211,10 +216,10 @@ async function activate() {
 const SAMPLE = [["Pride and Prejudice", "Jane Austen", "9780141439518", 480], ["Frankenstein", "Mary Shelley", "9780141439471", 273], ["Dracula", "Bram Stoker", "9780141439846", 488], ["Jane Eyre", "Charlotte Brontë", "9780141441146", 624], ["Wuthering Heights", "Emily Brontë", "9780141439556", 416], ["Great Expectations", "Charles Dickens", "9780141439563", 544], ["Emma", "Jane Austen", "9780141439587", 474], ["Persuasion", "Jane Austen", "9780141439686", 249], ["Middlemarch", "George Eliot", "9780141439549", 880], ["Moby-Dick", "Herman Melville", "9780142437247", 720], ["Crime and Punishment", "Fyodor Dostoevsky", "9780143058144", 720], ["Anna Karenina", "Leo Tolstoy", "9780143035008", 864], ["The Picture of Dorian Gray", "Oscar Wilde", "9780141439570", 254], ["Little Women", "Louisa May Alcott", "9780147514011", 512], ["A Tale of Two Cities", "Charles Dickens", "9780141439600", 489], ["Sense and Sensibility", "Jane Austen", "9780141439662", 409], ["Northanger Abbey", "Jane Austen", "9780141439792", 251], ["The Count of Monte Cristo", "Alexandre Dumas", "9780140449266", 1276], ["Heart of Darkness", "Joseph Conrad", "9780141441672", 128], ["The Metamorphosis", "Franz Kafka", "9780553213690", 201], ["The Great Gatsby", "F. Scott Fitzgerald", "9780743273565", 180], ["The War of the Worlds", "H. G. Wells", "9780141441030", 192], ["Alice's Adventures in Wonderland", "Lewis Carroll", "9780141439761", 239], ["Treasure Island", "Robert Louis Stevenson", "9780141321004", 240], ["Mrs Dalloway", "Virginia Woolf", "9780156628709", 194], ["The Age of Innocence", "Edith Wharton", "9780140189704", 301], ["The Secret Garden", "Frances Hodgson Burnett", "9780141321066", 288], ["Anne of Green Gables", "L. M. Montgomery", "9780141321592", 400], ["The Hound of the Baskervilles", "Arthur Conan Doyle", "9780141034324", 256], ["The Awakening", "Kate Chopin", "9780486277868", 116], ["A Room with a View", "E. M. Forster", "9780141183299", 256], ["The Wind in the Willows", "Kenneth Grahame", "9780143039099", 240], ["Bleak House", "Charles Dickens", "9780141439723", 1036], ["Les Misérables", "Victor Hugo", "9780140444308", 1232], ["The Scarlet Letter", "Nathaniel Hawthorne", "9780142437261", 238], ["Siddhartha", "Hermann Hesse", "9780553208849", 152], ["To the Lighthouse", "Virginia Woolf", "9780156907392", 209], ["The Moonstone", "Wilkie Collins", "9780140434088", 528], ["Tess of the d'Urbervilles", "Thomas Hardy", "9780141439594", 518], ["The Woman in White", "Wilkie Collins", "9780141439617", 672], ["Robinson Crusoe", "Daniel Defoe", "9780141439822", 320], ["Gulliver's Travels", "Jonathan Swift", "9780141439495", 362], ["Don Quixote", "Miguel de Cervantes", "9780060934347", 992], ["North and South", "Elizabeth Gaskell", "9780140434248", 452], ["The Odyssey", "Homer", "9780140268867", 560]];
 function sampleLoad() {
   let csv = 'Title,Author,My Rating,Number of Pages,Date Read,Exclusive Shelf,ISBN13\n', s = 11;
-  const rnd = () => (s = (s * 9301 + 49297) % 233280) / 233280, now = new Date(), cy = now.getFullYear();
+  const rnd = () => (s = (s * 9301 + 49297) % 233280) / 233280, now = new Date(), cy = wrapYear(now);
   SAMPLE.forEach(([t, a, isbn, pages], i) => {
     const y = i < 26 ? cy : i < 38 ? cy - 1 : i < 44 ? cy - 2 : cy - 3;
-    const lastM = y === cy ? Math.max(0, now.getMonth()) : 11, mo = Math.floor(rnd() * (lastM + 1)), d = 1 + Math.floor(rnd() * 27);
+    const lastM = y === now.getFullYear() ? now.getMonth() : 11, mo = Math.floor(rnd() * (lastM + 1)), d = 1 + Math.floor(rnd() * 27);
     const r = [5, 4, 4, 5, 3, 4, 5, 4, 2, 4][Math.floor(rnd() * 10)];
     csv += `"${t.replace(/"/g, '""')}","${a}",${r},${pages || 250},${y}/${String(mo + 1).padStart(2, '0')}/${String(d).padStart(2, '0')},read,${isbn}\n`;
   });
