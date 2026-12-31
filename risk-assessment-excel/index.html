@@ -26,9 +26,9 @@ small{display:block;color:var(--mut);font-size:15px;margin-top:3px}
 .f td,.f thead th:not(:first-child){text-align:right;width:15%;font-variant-numeric:tabular-nums;padding-right:0}
 .n{color:var(--mut);font-size:16px;margin-top:18px}
 ol{padding-left:1.3em;margin:0;max-width:44em}li{margin-bottom:12px}li::marker{font-weight:800}
-.full{margin-top:84px;background:var(--ink);color:#fff;padding:68px 0}.full a{color:#fff}.full .b{background:var(--y);color:var(--ink);margin-top:12px}.full .b:hover{background:#ffe272}.full .s{color:#c9c9c9}
+.full{margin-top:84px;background:var(--ink);color:#fff;padding:68px 0}.full .w{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}.full a{color:#fff}.full .b{background:var(--y);color:var(--ink);margin-top:12px}.full .b:hover{background:#ffe272}.full .s{color:#c9c9c9}
 footer{padding:34px 0 56px;font-size:15px;color:var(--mut)}
-@media(max-width:820px){body{font-size:17px}.w{padding:0 20px}.top .w{grid-template-columns:1fr;gap:34px;padding-top:38px;padding-bottom:38px}.top p{font-size:18px}.top .b,.full .b{display:block;text-align:center}section{padding-top:58px}
+@media(max-width:820px){body{font-size:17px}.w{padding:0 20px}.full .w{grid-template-columns:1fr;gap:34px}.top .w{grid-template-columns:1fr;gap:34px;padding-top:38px;padding-bottom:38px}.top p{font-size:18px}.top .b,.full .b{display:block;text-align:center}section{padding-top:58px}
 .h thead{display:none}.h tr{display:block;padding:20px 0;border-bottom:1px solid var(--ln)}.h th,.h td{display:block;border:0;padding:0}.h th{font-size:20px;margin-bottom:8px}.h td{padding:3px 0 3px 7.2em;text-indent:0;position:relative}.h td:before{content:attr(data-l);position:absolute;left:0;color:var(--mut);font-size:15px;line-height:1.7}
 .f th,.f td{font-size:16px;padding-top:13px;padding-bottom:13px}.f tbody th{padding-right:8px}.f td,.f thead th:not(:first-child){width:16.5%}}
 </style></head><body>
@@ -43,9 +43,10 @@ footer{padding:34px 0 56px;font-size:15px;color:var(--mut)}
 <section><h2>쓰는 순서</h2><ol><li>‘위험요인 찾기’ 시트에서 우리 현장에 있는 작업에 ○를 고르고, 필터로 ○만 남깁니다.</li><li>C~G열을 복사해 ‘위험성평가표’의 빈 줄에 값만 붙여 넣습니다. 이어서 I~J열을 같은 줄의 N~O열에 붙여 넣습니다.</li><li>지금 하고 있는 안전조치를 적고 가능성과 중대성을 고릅니다. 점수와 등급, 개선이 필요한지는 자동으로 나옵니다.</li></ol></section>
 <section><h2>2027년 1월 1일부터 과태료가 생깁니다</h2><p>상시근로자 50명 이상(건설업은 공사금액 50억 원 이상)이 먼저이고, 그보다 작은 사업장은 2028년 1월 1일부터입니다.</p>
 <table class="f"><thead><tr><th>위반 내용 <span style="white-space:nowrap">(만 원)</span></th><th>1차</th><th>2차</th><th>3차</th></tr></thead><tbody><tr><th scope="row">위험성평가를 하지 않음</th><td>500</td><td>700</td><td>1,000</td></tr><tr><th scope="row">근로자를 참여시키지 않음</th><td>150</td><td>300</td><td>500</td></tr><tr><th scope="row">실시 일정과 결과를 모두 알리지 않음</th><td>150</td><td>300</td><td>500</td></tr><tr><th scope="row">일정과 결과 중 하나만 알림</th><td>100</td><td>200</td><td>300</td></tr><tr><th scope="row">결과를 기록하지 않거나 3년간 보존하지 않음</th><td>50</td><td>150</td><td>300</td></tr></tbody></table>
-<p class="n">규모에 따라 줄어듭니다. 50~99명은 표 금액의 90%, 10~49명은 80%, 10명 미만은 70%입니다. 2027년 3월 31일까지는 특별지도기간이라 위반이 확인되면 먼저 시정할 시간을 주고, 고치지 않으면 부과합니다. 중대재해가 난 사업장 등은 바로 부과될 수 있습니다. 출처: <a href="https://www.newsis.com/view/NISX20261226_0003924396">뉴시스</a>, <a href="https://www.mt.co.kr/economy/2026/12/27/2026122710555979498">머니투데이</a></p></section>
+<p class="n">규모에 따라 줄어듭니다. 50~99명은 표 금액의 90%, 10~49명은 80%, 10명 미만은 70%입니다. 2027년 3월 31일까지는 특별지도기간이라 위반이 확인되면 먼저 시정할 시간을 주고, 고치지 않으면 부과합니다. 중대재해가 난 사업장 등은 바로 부과될 수 있습니다. 출처: <a href="https://m.korea.kr/briefing/pressReleaseView.do?newsId=156795427">고용노동부 12월 27일 안내</a>, <a href="https://www.newsis.com/view/NISX20261226_0003924396">뉴시스</a>, <a href="https://www.mt.co.kr/economy/2026/12/27/2026122710555979498">머니투데이</a></p></section>
 </main>
-<div class="full"><div class="w"><h2>기록까지 한 파일로 남기려면</h2><p>전체판은 평가표가 150줄이고, 근로자 참여와 결과 공유 기록, 실시규정, 체크리스트, 상시평가, 인정 자가진단, 대시보드가 함께 들어 있습니다. 저희가 크몽에서 판매하는 유료 엑셀입니다.</p>
-<a class="b" href="https://kmong.com/gig/894054">크몽에서 전체판 보기</a><p class="s">29,000원 (2026년 12월 31일 확인)</p></div></div>
+<div class="full"><div class="w"><div><h2>지게차 말고 다른 작업도 있다면</h2><p>전체판에는 프레스, 용접, 창고 입출고까지 공장·창고 작업 예시가 70건 들어 있고 평가표는 150줄입니다.</p><p>‘과태료 점검’ 시트는 근로자 참여나 결과 공유처럼 빠진 기록을 빨간색으로 보여 줍니다. 실시규정과 체크리스트, 상시평가, 인정 자가진단까지 시트 11개가 한 파일입니다. 저희가 크몽에서 판매하는 유료 엑셀입니다.</p>
+<a class="b" href="https://kmong.com/gig/894054">크몽에서 전체판 보기</a><p class="s">29,000원 (2026년 12월 31일 확인)</p></div>
+<video src="full.mp4" poster="full.jpg" controls muted playsinline preload="none" aria-label="전체판에서 작업 예시를 골라 평가표를 채우고 빠진 기록을 확인하는 화면. 소리 없음"></video></div></div>
 <footer><div class="w">작성을 돕는 양식이며 법률 자문이나 공단 인정을 보장하지 않습니다. 영상은 실제 파일을 LibreOffice로 연 화면이고, Microsoft Excel에서는 모양이 조금 다를 수 있습니다. 만든 곳: Brie Lab</div></footer>
 </body></html>
