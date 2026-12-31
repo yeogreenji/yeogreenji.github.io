@@ -370,6 +370,12 @@ FOOT = """<footer><div>Checkout, payment, download links and receipts are handle
 """
 
 
+def buy_url(p: dict) -> str:
+    """Gumroad link tagged so UTM Links counts clicks from the shop."""
+    sep = "&" if "?" in p["url"] else "?"
+    return f'{p["url"]}{sep}utm_source=site&utm_medium=shop&utm_campaign={urllib.parse.quote(p["slug"])}'
+
+
 def thumb_html(p: dict, size_hint: str = "") -> str:
     src = p.get("thumbnail") or p.get("image")
     if src:
@@ -385,7 +391,7 @@ def card(p: dict) -> str:
 <a class="thumb" href="/shop/{p['slug']}/" tabindex="-1" aria-hidden="true">{thumb_html(p)}</a>
 <div class="body"><h3><a href="/shop/{p['slug']}/">{html.escape(p['name'])}</a></h3>
 <p>{html.escape(blurb(p))}</p>
-<div class="row"><span class="price{free}">{html.escape(pl)}</span><a class="btn" href="{p['url']}" data-gumroad-overlay-checkout="true">{cta}</a></div></div>
+<div class="row"><span class="price{free}">{html.escape(pl)}</span><a class="btn" href="{html.escape(buy_url(p))}" data-gumroad-overlay-checkout="true">{cta}</a></div></div>
 </article></li>"""
 
 
@@ -477,7 +483,7 @@ def render_product(p: dict, products: list[dict], slugs: set[str]) -> str:
 <aside class="buybox">
 <h1 style="font-size:1.4rem">{html.escape(p['name'])}</h1>
 <div class="price{' free' if free else ''}">{html.escape(pl)}</div>
-<a class="btn" href="{p['url']}" data-gumroad-overlay-checkout="true">{'Get it free' if free else 'Buy now'}</a>{try_html}
+<a class="btn" href="{html.escape(buy_url(p))}" data-gumroad-overlay-checkout="true">{'Get it free' if free else 'Buy now'}</a>{try_html}
 <ul><li>{html.escape(terms)}</li><li>Instant delivery by email after checkout.</li><li>Secure checkout by Gumroad (card or PayPal).</li></ul>
 </aside>
 </div>
