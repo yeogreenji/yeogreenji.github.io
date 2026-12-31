@@ -1,7 +1,7 @@
 // PinBatch — bulk Pinterest pin images from rows of text, in the browser.
 (() => {
 'use strict';
-const PRO_PRODUCT_ID = window.PINBATCH_PRO_PRODUCT_ID || '9DAuXJBlzlUue0mENBlMqA==';
+const PRO_PRODUCT_ID = window.PINBATCH_PRO_PRODUCT_ID || '9DAuXJBIzlUue0mENBIMqA==';
 const FREE_LIMIT = 5, W = 1000, H = 1500;
 const $ = id => document.getElementById(id);
 let photos = [], canvases = [];
