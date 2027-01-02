@@ -136,6 +136,10 @@ function draw(){list();report()}
 $('f').onsubmit=function(ev){ev.preventDefault();var v=$('t').value.trim();if(!v){$('t').focus();return}rows.unshift([v,$('s').value]);$('t').value='';draw();$('t').focus()};
 $('clear').onclick=function(){rows=example?rows.filter(function(r){return samples.indexOf(r)<0}):[];draw();$('t').focus()};
 draw();
+// pass on only the known entry points, so a sale can be traced to the page that sent the visitor
+var q=new URLSearchParams(location.search),from={'littly/profile/offdesk_try':'littly','site/shop/offdesk_try':'site','site/invoice/offdesk_try':'site-invoice','gumroad/product/offdesk_try':'gumroad'},
+ k=['utm_source','utm_medium','utm_campaign'].map(function(n){var v=q.getAll(n);return v.length===1?v[0]:''}).join('/');
+if(Object.prototype.hasOwnProperty.call(from,k))document.querySelectorAll('a[href*="gumroad.com/l/qrjhdk"]').forEach(function(a){var u=new URL(a.href);u.searchParams.set('utm_source',from[k]);a.href=u.href});
 })();
 </script>
 </body></html>
