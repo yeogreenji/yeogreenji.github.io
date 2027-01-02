@@ -119,8 +119,8 @@ function calc(){
 </script>
 <script>
 // Keep only a fixed origin label (never anything the visitor typed) on the paid links.
-(function(){var m={'reading-wrapped':'wrapped','share':'share','tbr-picker':'tbr'},o=m[new URLSearchParams(location.search).get('utm_source')];if(!o)return;
-document.querySelectorAll('a[href*="studioyeodan.gumroad.com"]').forEach(function(a){var u=new URL(a.href);if(o=='share')u.searchParams.set('utm_source','share');u.searchParams.set('utm_campaign',(u.searchParams.get('utm_campaign')||'reading_tracker')+'_from_'+o);a.href=u.toString()})})();
+(function(){var m={'reading-wrapped':'wrapped','share':'share','youtube':'youtube','tbr-picker':'tbr'},o=m[new URLSearchParams(location.search).get('utm_source')];if(!o)return;
+document.querySelectorAll('a[href*="studioyeodan.gumroad.com"]').forEach(function(a){var u=new URL(a.href);if(o=='share'||o=='youtube')u.searchParams.set('utm_source',o);u.searchParams.set('utm_campaign',(u.searchParams.get('utm_campaign')||'reading_tracker')+'_from_'+o);a.href=u.toString()})})();
 </script>
 </body>
 </html>

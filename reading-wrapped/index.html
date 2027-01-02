@@ -220,7 +220,7 @@ $('sh').onclick=()=>{if(!blob)return;const n=books.filter(b=>b.d.getFullYear()==
 $('year').onchange=draw;$('mk').onclick=typed;
 for(const [id,k] of [['sizes','s'],['cols','c']])$(id).onclick=e=>{const b=e.target.closest('button');if(!b)return;if(k=='s')size=b.dataset.s;else pal=+b.dataset.c;for(const x of $(id).children)x.setAttribute('aria-pressed',x===b);paint()};
 // Visitors who arrive from a shared card keep that mark on the tracker links.
-if(new URLSearchParams(location.search).get('utm_source')=='share'){document.querySelectorAll('a[href*="gumroad.com"]').forEach(a=>{a.href=a.href.replace('utm_source=site','utm_source=share')});document.querySelectorAll('a[href^="/reading-tracker/"]').forEach(a=>{a.href=a.getAttribute('href').replace('utm_source=reading-wrapped','utm_source=share')})}
+{const src=new URLSearchParams(location.search).get('utm_source');if(src=='share'||src=='youtube'){document.querySelectorAll('a[href*="gumroad.com"]').forEach(a=>{a.href=a.href.replace('utm_source=site','utm_source='+src)});document.querySelectorAll('a[href^="/reading-tracker/"]').forEach(a=>{a.href=a.getAttribute('href').replace('utm_source=reading-wrapped','utm_source='+src)})}}
 if(document.fonts)Promise.all([document.fonts.load('40px Gloock'),document.fonts.load('600 40px "Barlow Condensed"')]).then(()=>{if(books.length)paint()});
 const drop=$('drop'),file=$('file');
 drop.onclick=()=>file.click();drop.onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();file.click()}};
